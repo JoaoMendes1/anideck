@@ -708,5 +708,21 @@
         "caminho": "/personagem?aba=atributos"
       }
     ]
+  },
+  {
+    "chave": "2026-12-14-relacoes-rankings-e-navegacao-mobile",
+    "titulo": "Relações de mangá identificadas, status traduzido no Ranking e navegação mobile mais clara",
+    "categoria": "correcao",
+    "resumo": "Na aba Sobre dos animes, adaptações de mangá e light novel agora trazem o selo do formato impresso sem abrir outro anime por engano. No Ranking, os status de exibição aparecem sempre em português.\n\nNo celular e para visitantes, as abas da página do anime ganharam indicação visual de rolagem lateral, a aba Conversa explica a proteção contra spoilers com mais clareza e a busca rápida (Ctrl+K) prioriza atalhos abertos quando você está sem login.",
+    "links": [
+      {
+        "rotulo": "Explorar Catálogo",
+        "caminho": "/descobrir"
+      },
+      {
+        "rotulo": "Ver Rankings",
+        "caminho": "/rankings"
+      }
+    ]
   }
 ]

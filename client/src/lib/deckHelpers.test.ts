@@ -92,7 +92,12 @@ describe('obterTextoProximoEp', () => {
 })
 
 
-import { obterTextoProximoEp as textoCurto } from './deckHelpers'
+import {
+  obterTextoProximoEp as textoCurto,
+  traduzirStatusObra,
+  destinoDeRelacao,
+  rotuloFormatoRelacao,
+} from './deckHelpers'
 import { describe as d2, expect as e2, it as i2 } from 'vitest'
 
 d2('obterTextoProximoEp no cartão', () => {
@@ -101,5 +106,32 @@ d2('obterTextoProximoEp no cartão', () => {
     const segunda = Date.parse('2026-11-23T12:00:00-03:00') / 1000
     const texto = textoCurto({ airingAt: segunda, episode: 8 }, agora)
     e2(texto).toBe('EP 8 • Toda segunda')
+  })
+})
+
+d2('traduzirStatusObra', () => {
+  i2('traduz status em inglês da AniList e preserva rótulos já curados em português', () => {
+    e2(traduzirStatusObra('FINISHED')).toBe('Finalizado')
+    e2(traduzirStatusObra('Finished Airing')).toBe('Finalizado')
+    e2(traduzirStatusObra('RELEASING')).toBe('Em lançamento')
+    e2(traduzirStatusObra('NOT_YET_RELEASED')).toBe('Em breve')
+    e2(traduzirStatusObra('Finalizado')).toBe('Finalizado')
+    e2(traduzirStatusObra('')).toBe('')
+  })
+})
+
+d2('destinoDeRelacao e rotuloFormatoRelacao', () => {
+  i2('gera rota apenas para relações do tipo ANIME com mal_id positivo', () => {
+    e2(destinoDeRelacao({ mal_id: 5114, type: 'ANIME' })).toBe('/anime/5114')
+    e2(destinoDeRelacao({ mal_id: 3438, type: 'MANGA' })).toBeNull()
+    e2(destinoDeRelacao({ mal_id: 120, type: 'NOVEL' })).toBeNull()
+    e2(destinoDeRelacao({ mal_id: 0, type: 'ANIME' })).toBeNull()
+    e2(destinoDeRelacao({ mal_id: null, type: 'ANIME' })).toBeNull()
+  })
+
+  i2('identifica mídia impressa para sinalizar por que o card não abre página de anime', () => {
+    e2(rotuloFormatoRelacao('MANGA')).toBe('Mangá')
+    e2(rotuloFormatoRelacao('NOVEL')).toBe('Light Novel')
+    e2(rotuloFormatoRelacao('ANIME')).toBeNull()
   })
 })

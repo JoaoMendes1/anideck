@@ -13,7 +13,7 @@ import FilterSheet from '../components/FilterSheet'
 import FilterChipGroup from '../components/FilterChipGroup'
 import AbasDescobrir from '../components/AbasDescobrir'
 import VitrineDescobrir from '../components/descobrir/VitrineDescobrir'
-import { gradienteDoCard } from '../lib/deckHelpers'
+import { gradienteDoCard, traduzirStatusObra } from '../lib/deckHelpers'
 import { invalidarCachesDoDeck } from '../lib/cacheDeTela'
 
 interface Anime {
@@ -320,15 +320,11 @@ export default function Busca() {
         setPage(1)
     }
 
-    const traduzirStatus = (statusOriginal: string) => {
-        if (statusOriginal === 'FINISHED' || statusOriginal === 'Finished Airing') return 'Finalizado'
-        if (statusOriginal === 'RELEASING' || statusOriginal === 'Currently Airing') return 'Em Lançamento'
-        if (statusOriginal === 'NOT_YET_RELEASED' || statusOriginal === 'Not yet aired') return 'Em Breve'
-        return statusOriginal
-    }
+    const traduzirStatus = traduzirStatusObra
 
     return (
         <div className="w-full min-w-0 max-w-[1440px] mx-auto pt-6 px-4 sm:px-6 lg:px-10 pb-10">
+            <h1 className="sr-only">Descobrir animes no catálogo</h1>
             <AbasDescobrir />
 
             <div className="flex items-center gap-3 surface-glass border-holo-2/60 focus-within:border-holo-3 rounded-2xl p-4 mb-4 transition-colors shadow-lg">

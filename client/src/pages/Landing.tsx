@@ -133,7 +133,7 @@ export default function Landing() {
                   <div className="absolute inset-0 bg-gradient-to-t from-void via-void/45 to-transparent" />
                 </>
               )}
-              <span className="relative z-10 inline-block font-anton text-[12px] px-2.5 py-1 rounded-lg bg-gold/20 text-gold border border-gold/40 backdrop-blur-md self-start uppercase tracking-wider">
+              <span className="relative z-10 inline-block whitespace-nowrap font-anton text-[12px] px-2.5 py-1 rounded-lg bg-gold/20 text-gold border border-gold/40 backdrop-blur-md self-start uppercase tracking-wider">
                 ★ Destaque Curado
               </span>
               <div className="relative z-10">
@@ -162,40 +162,43 @@ export default function Landing() {
                 Destaques da Curadoria
               </h2>
             </div>
-            <Link to="/descobrir" className="font-mono text-xs text-holo-3 hover:underline uppercase tracking-wider">
+            <Link to="/descobrir" className="shrink-0 whitespace-nowrap font-mono text-xs text-holo-3 hover:underline uppercase tracking-wider">
               Abrir catálogo →
             </Link>
           </div>
 
-          <div className="flex gap-4 overflow-x-auto scrollbar-hide snap-x snap-mandatory -mx-5 px-5 scroll-px-5 sm:mx-0 sm:px-0 sm:scroll-px-0 pb-2">
-            {destaques.map((anime, index) => (
-              <Link
-                key={anime.id || anime.mal_id}
-                to={`/anime/${anime.mal_id}`}
-                className="group shrink-0 w-[152px] sm:w-[176px] snap-start"
-              >
-                <div
-                  className={`relative aspect-[2/3] rounded-[14px] overflow-hidden border border-line bg-panel ${gradienteDoCard(index)} transition-transform group-hover:-translate-y-1`}
+          <div className="relative">
+            <div className="flex gap-4 overflow-x-auto custom-scrollbar snap-x snap-mandatory -mx-5 px-5 scroll-px-5 sm:mx-0 sm:px-0 sm:scroll-px-0 pb-3 pr-8">
+              {destaques.map((anime, index) => (
+                <Link
+                  key={anime.id || anime.mal_id}
+                  to={`/anime/${anime.mal_id}`}
+                  className="group shrink-0 w-[152px] sm:w-[176px] snap-start"
                 >
-                  {anime.custom_cover_image && (
-                    <img
-                      src={miniatura(anime.custom_cover_image)}
-                      alt={anime.custom_title}
-                      loading="lazy"
-                      className="absolute inset-0 w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity"
-                    />
+                  <div
+                    className={`relative aspect-[2/3] rounded-[14px] overflow-hidden border border-line bg-panel ${gradienteDoCard(index)} transition-transform group-hover:-translate-y-1`}
+                  >
+                    {anime.custom_cover_image && (
+                      <img
+                        src={miniatura(anime.custom_cover_image)}
+                        alt={anime.custom_title}
+                        loading="lazy"
+                        className="absolute inset-0 w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity"
+                      />
+                    )}
+                  </div>
+                  <h3 className="mt-2 text-[12.5px] font-bold leading-snug line-clamp-2 text-text group-hover:text-holo-3 transition-colors">
+                    {anime.custom_title}
+                  </h3>
+                  {anime.custom_format && (
+                    <p className="mt-0.5 font-mono text-xs uppercase tracking-widest text-muted-2">
+                      {anime.custom_format}
+                    </p>
                   )}
-                </div>
-                <h3 className="mt-2 text-[12.5px] font-bold leading-snug line-clamp-2 text-text group-hover:text-holo-3 transition-colors">
-                  {anime.custom_title}
-                </h3>
-                {anime.custom_format && (
-                  <p className="mt-0.5 font-mono text-xs uppercase tracking-widest text-muted-2">
-                    {anime.custom_format}
-                  </p>
-                )}
-              </Link>
-            ))}
+                </Link>
+              ))}
+            </div>
+            <span aria-hidden className="pointer-events-none hidden sm:block absolute inset-y-0 right-0 w-12 bg-gradient-to-l from-void to-transparent" />
           </div>
         </section>
       )}

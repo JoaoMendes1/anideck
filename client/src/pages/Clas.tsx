@@ -353,6 +353,14 @@ export default function Clas() {
           <p className="text-sm text-muted mt-1 max-w-sm mx-auto">
             {busca ? 'Nenhum resultado corresponde à sua pesquisa.' : 'Seja o primeiro a fundar um clã para liderar a sua guilda!'}
           </p>
+          {!busca && !session && (
+            <Link
+              to="/login"
+              className="inline-flex items-center justify-center gap-2 mt-5 px-5 py-2.5 rounded-full text-xs font-extrabold text-void bg-gradient-to-r from-holo-1 to-holo-3 hover:opacity-90 transition-opacity"
+            >
+              Entrar para fundar um clã
+            </Link>
+          )}
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

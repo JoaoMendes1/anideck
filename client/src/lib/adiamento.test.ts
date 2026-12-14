@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { adiarEpisodios, primeiroEpisodioFuturo } from './adiamento'
+import { adiarEpisodios, preservarAdiamentoNaEdicao, primeiroEpisodioFuturo } from './adiamento'
 
 const eps = [
   { number: 1, aired_at: '2026-11-03T15:00:00.000Z' },
@@ -39,5 +39,46 @@ describe('primeiroEpisodioFuturo', () => {
   it('acha o primeiro episódio que ainda não saiu', () => {
     expect(primeiroEpisodioFuturo(eps, Date.parse('2026-11-12T00:00:00Z'))).toBe(3)
     expect(primeiroEpisodioFuturo(eps, Date.parse('2027-01-01T00:00:00Z'))).toBeNull()
+  })
+})
+
+describe('preservarAdiamentoNaEdicao', () => {
+  const adiado = {
+    number: 7,
+    title: '',
+    image: '',
+    aired_at: '2026-12-07T15:00:00.000Z',
+    adiado_de: '2026-11-23T15:00:00.000Z',
+  }
+
+  it('mantém adiado_de ao editar título ou capa de um episódio adiado', () => {
+    const salvo = preservarAdiamentoNaEdicao(adiado, {
+      number: 7,
+      title: 'Lua do Rei Tirano',
+      image: 'https://cdn.exemplo/7.jpg',
+      aired_at: '2026-12-07T15:00:00.000Z',
+    })
+    expect(salvo.adiado_de).toBe('2026-11-23T15:00:00.000Z')
+    expect(salvo.title).toBe('Lua do Rei Tirano')
+  })
+
+  it('remove adiado_de quando a data volta para a original ou é apagada', () => {
+    expect(
+      preservarAdiamentoNaEdicao(adiado, {
+        number: 7,
+        title: 'Ep 7',
+        image: '',
+        aired_at: '2026-11-23T15:00:00.000Z',
+      }).adiado_de,
+    ).toBeUndefined()
+
+    expect(
+      preservarAdiamentoNaEdicao(adiado, {
+        number: 7,
+        title: 'Ep 7',
+        image: '',
+        aired_at: '',
+      }).adiado_de,
+    ).toBeUndefined()
   })
 })

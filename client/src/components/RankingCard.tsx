@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { Check, ChevronUp, ChevronDown, Minus } from 'lucide-react'
 import BotaoCopiar from './BotaoCopiar'
+import { traduzirStatusObra } from '../lib/deckHelpers'
 import { getCategoryTheme } from '../lib/filters'
 
 interface Anime {
@@ -123,7 +124,7 @@ export default function RankingCard({ anime, rank, mostrarVariacao, isSaved, isF
                             {anime.genres[0].name}
                         </span>
                     )}
-                    <span className="select-none truncate leading-none pt-[1px]">{anime.status} • {anime.episodes || '?'} EP</span>
+                    <span className="select-none truncate leading-none pt-[1px]">{traduzirStatusObra(anime.status)} • {anime.episodes || '?'} EP</span>
                 </div>
 
                 {/* Linha 2: Transparência das notas */}
@@ -145,7 +146,7 @@ export default function RankingCard({ anime, rank, mostrarVariacao, isSaved, isF
                     <span className="font-mono text-sm sm:text-[15px] font-extrabold tabular-nums text-gold select-none leading-none">
                         ★ {anime.bayesian_score ? anime.bayesian_score.toFixed(1) : (anime.score > 0 ? anime.score.toFixed(1) : 'N/A')}
                     </span>
-                    <span className={`text-[11px] font-mono font-bold uppercase mt-1 leading-none tracking-wide select-none ${anime.bayesian_score ? 'text-gold/75' : 'text-muted-2'}`}>
+                    <span className={`text-xs font-mono font-bold uppercase mt-1 leading-none tracking-wide select-none ${anime.bayesian_score ? 'text-gold/75' : 'text-muted-2'}`}>
                         {anime.bayesian_score ? 'ANIDECK' : 'ANILIST'}
                     </span>
                 </div>

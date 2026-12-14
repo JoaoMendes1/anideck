@@ -1,18 +1,21 @@
 # `sql/` — DDL versionado
 
-Registro em ordem de aplicação das alterações de banco do AniDeck. **Não é um sistema de
-migrations automático:** nada roda sozinho no deploy. Cada arquivo é colado à mão no SQL
-Editor do Supabase.
+Registro em ordem estrita das alterações de banco do AniDeck. Os arquivos `001` a `138` foram
+aplicados manualmente no SQL Editor do Supabase (marcados como `baseline` em bancos já
+populados); **a partir do `139`, o deploy na VPS executa `/app/migrate` (`cmd/migrate`)
+automaticamente** antes de recriar o container da aplicação, registrando o checksum SHA-256 em
+`public.schema_migrations`.
 
 ## Como usar
 
 > ⚠️ **Estes arquivos NÃO são idempotentes em conjunto.**
-> Rodar tudo do começo reverte correções: o `008` conserta a view que o `006` cria, o
+> Rodar tudo do começo à mão reverte correções: o `008` conserta a view que o `006` cria, o
 > `015` acrescenta uma coluna que o `006` não tem, e o `023` redefine seis views nascidas
 > no `004`, `006` e `008`. Reaplicar um arquivo antigo desfaz tudo isso, sem erro nenhum.
 >
-> Aplique **apenas** os arquivos ainda não aplicados, na ordem numérica, e registre a data
-> na tabela abaixo.
+> Nunca edite um arquivo já aplicado (a partir do `139`, mudar um byte quebra o checksum no
+> próximo deploy). Toda alteração nova entra num arquivo novo, com o próximo número da fila e
+> sem `BEGIN;`/`COMMIT;` soltos no topo (o `/app/migrate` já envolve o arquivo numa transação).
 
 **Antes de editar ou reaplicar qualquer arquivo, procure o nome do objeto nos arquivos de
 número maior.** A definição viva é a do número mais alto, não a do arquivo onde o objeto

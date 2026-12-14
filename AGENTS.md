@@ -37,8 +37,10 @@ Valem só aqui. Cada uma com o motivo, para não ser quebrada sem saber o custo.
   curadoria → cache → AniList: se a API cai, o app continua no ar com o que está gravado.
 - **O acervo curado é o dado insubstituível do projeto:** a AniList pode ser consultada de
   novo, a curadoria não.
-- **O `sql/` não é sistema de migrations: a ordem importa.** Arquivos numerados, aplicados à
-  mão; o `sql/README.md` diz como.
+- **A ordem do `sql/` é estrita e arquivo aplicado nunca é editado.** Os arquivos `001`–`138`
+  foram aplicados à mão (baseline); a partir do `139`, o deploy executa `/app/migrate`
+  (`cmd/migrate`) automaticamente antes de recriar o container, validando checksum SHA-256 em
+  `public.schema_migrations`. O `sql/README.md` detalha as regras.
 - **O service role ignora RLS.** Quem grava com ele confere a autorização antes, com o token
   do usuário.
 - **Campo numérico ausente vira `0`, não `NULL`.** Zero é tratado como "ausente" em todo o

@@ -6,17 +6,20 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useNavigate } from 'react-router-dom'
 import { ArrowRight, CornerDownLeft, Search, Tv, X } from 'lucide-react'
-import { DESTINOS, SUGESTOES_INICIAIS, buscarNoAniDeck, type Destino } from '../lib/buscaInterna'
+import { useSessao } from '../contexts/SessaoContext'
+import { buscarNoAniDeck, destinosDisponiveis, obterSugestoesIniciais, type Destino } from '../lib/buscaInterna'
 
 export default function BuscaDoAniDeck({ aberta, aoFechar }: { aberta: boolean; aoFechar: () => void }) {
   const navigate = useNavigate()
+  const { session } = useSessao()
+  const logado = Boolean(session)
   const [termo, setTermo] = useState('')
   const [ativo, setAtivo] = useState(0)
   const campo = useRef<HTMLInputElement>(null)
 
   const resultados = useMemo<Destino[]>(
-    () => (termo.trim() ? buscarNoAniDeck(termo) : SUGESTOES_INICIAIS.map((c) => DESTINOS.find((d) => d.caminho === c)).filter((d): d is Destino => Boolean(d))),
-    [termo],
+    () => (termo.trim() ? buscarNoAniDeck(termo, destinosDisponiveis(logado)) : obterSugestoesIniciais(logado)),
+    [termo, logado],
   )
   // Última linha: procurar o termo como anime.
   const total = resultados.length + (termo.trim() ? 1 : 0)
@@ -76,17 +79,17 @@ export default function BuscaDoAniDeck({ aberta, aoFechar }: { aberta: boolean; 
                 escolher(ativo)
               }
             }}
-            placeholder="Buscar: pousada, arma, agenda…"
+            placeholder={logado ? 'Buscar: pousada, arma, agenda…' : 'Buscar anime, ranking ou clã…'}
             aria-label="Buscar no AniDeck"
             className="h-12 min-w-0 flex-1 bg-transparent text-text outline-none placeholder:text-muted-2"
           />
-          <button type="button" onClick={aoFechar} aria-label="Fechar busca" className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full text-muted hover:text-text">
+          <button type="button" onClick={aoFechar} aria-label="Fechar busca" className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full text-muted hover:text-text">
             <X size={18} />
           </button>
         </div>
 
         <ul role="listbox" aria-label="Resultados" className="m-0 flex-1 list-none overflow-y-auto p-1.5">
-          {!termo.trim() && <li className="px-2.5 pb-1 pt-1.5 font-mono text-[11px] uppercase tracking-widest text-muted-2">Atalhos</li>}
+          {!termo.trim() && <li className="px-2.5 pb-1 pt-1.5 font-mono text-xs uppercase tracking-widest text-muted-2">Atalhos</li>}
           {resultados.map((d, i) => (
             <li key={d.caminho + d.titulo} role="option" aria-selected={ativo === i}>
               <button
@@ -99,7 +102,7 @@ export default function BuscaDoAniDeck({ aberta, aoFechar }: { aberta: boolean; 
                   <span className="block truncate text-sm font-bold text-text">{d.titulo}</span>
                   <span className="block truncate text-xs text-muted">{d.descricao}</span>
                 </span>
-                <span className="shrink-0 font-mono text-[10px] uppercase text-muted-2">{d.grupo}</span>
+                <span className="shrink-0 font-mono text-xs uppercase text-muted-2">{d.grupo}</span>
                 {ativo === i ? <CornerDownLeft size={14} className="shrink-0 text-muted" aria-hidden="true" /> : <ArrowRight size={14} className="shrink-0 text-muted-2" aria-hidden="true" />}
               </button>
             </li>

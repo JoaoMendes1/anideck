@@ -18,7 +18,7 @@ import FerramentasCuradoria from '../components/detalhes/FerramentasCuradoria'
 import NumerosDaObra, { type EstatisticasDaObra } from '../components/detalhes/NumerosDaObra'
 import ModalSugerirCorrecao from '../components/ModalSugerirCorrecao'
 import { getCategoryTheme } from '../lib/filters'
-import { obterTextoDiaLancamento } from '../lib/deckHelpers'
+import { destinoDeRelacao, obterTextoDiaLancamento, rotuloFormatoRelacao, traduzirStatusObra } from '../lib/deckHelpers'
 import { temHistoriaNoApp, veioDeListaRestauravel } from '../lib/posicaoDeLista'
 import ImagemAmpliada from '../components/ImagemAmpliada'
 import { lerDaMemoria, guardarNaMemoria, invalidarCachesDoDeck } from '../lib/cacheDeTela'
@@ -322,12 +322,7 @@ export default function Detalhes() {
     if (window.scrollY > alvo + 1) window.scrollTo({ top: alvo })
   }
 
-  const traduzirStatus = (statusOriginal: string) => {
-    if (statusOriginal === 'FINISHED' || statusOriginal === 'Finished Airing') return 'Finalizado'
-    if (statusOriginal === 'RELEASING' || statusOriginal === 'Currently Airing') return 'Em lançamento'
-    if (statusOriginal === 'NOT_YET_RELEASED' || statusOriginal === 'Not yet aired') return 'Em breve'
-    return statusOriginal
-  }
+  const traduzirStatus = traduzirStatusObra
 
   const traduzirRelacao = (r: string) => {
     const map: Record<string, string> = {
@@ -400,7 +395,7 @@ export default function Detalhes() {
     ? formatarTotalComunidade(comunidadeStats.total, Boolean(comunidadeStats.total_aproximado))
     : undefined
 
-  const abas: { id: AbaDetalhes; rotulo: string; contador?: string }[] = [
+  const abas: { id: AbaDetalhes; rotulo: string; contador?: string; contadorTitulo?: string }[] = [
     { id: 'sobre', rotulo: 'Sobre' },
     { id: 'episodios', rotulo: 'Episódios', contador: totalEpisodios > 0 && isLoggedIn ? `${episodiosAssistidos.length}/${totalEpisodios}` : undefined },
     { id: 'conversa', rotulo: 'Conversa', contador: comentariosNaObra > 0 ? String(comentariosNaObra) : undefined },
@@ -410,6 +405,9 @@ export default function Detalhes() {
       rotulo: 'Números',
       contador: comunidadeStats && comunidadeStats.total !== 0
         ? (comunidadeStats.total < 0 ? '< 3' : textoTotalComunidade)
+        : undefined,
+      contadorTitulo: comunidadeStats && comunidadeStats.total < 0
+        ? 'Menos de 3 pessoas com esta obra no Deck'
         : undefined,
     },
   ]
@@ -438,7 +436,7 @@ export default function Detalhes() {
         }
       }}
     />
-    <CartaoMaratona malId={anime.mal_id} />
+    {isLoggedIn && <CartaoMaratona malId={anime.mal_id} />}
     </div>
   )
 
@@ -607,30 +605,37 @@ export default function Detalhes() {
               className="sticky top-[63px] md:top-[73px] z-30 -mx-4 px-4 sm:mx-0 sm:px-0 mb-6 bg-void/95 backdrop-blur-md border-b border-line"
             >
               <div className="flex items-center justify-between gap-2">
-                <div className="flex flex-1 min-w-0 overflow-x-auto scrollbar-hide sm:flex-none">
-                  {abas.map(a => {
-                    const ativa = a.id === aba
-                    return (
-                      <button
-                        key={a.id}
-                        type="button"
-                        role="tab"
-                        id={`aba-${a.id}`}
-                        aria-selected={ativa}
-                        aria-controls={`painel-${a.id}`}
-                        onClick={() => trocarAba(a.id)}
-                        className={`relative shrink-0 whitespace-nowrap px-3.5 sm:px-5 py-3.5 text-[13px] font-bold transition-colors cursor-pointer select-none ${ativa ? 'text-text' : 'text-muted hover:text-text'}`}
-                      >
-                        {a.rotulo}
-                        {a.contador && (
-                          <span className={`ml-1.5 font-mono text-xs ${(a.id === 'episodios' || a.id === 'numeros') ? 'hidden sm:inline' : ''} ${ativa ? 'text-holo-3' : 'text-muted-2'}`}>
-                            {a.contador}
-                          </span>
-                        )}
-                        {ativa && <span className="absolute left-3 right-3 sm:left-4 sm:right-4 bottom-0 h-[3px] rounded-full bg-gradient-to-r from-holo-1 to-holo-3" />}
-                      </button>
-                    )
-                  })}
+                <div className="relative flex-1 min-w-0 sm:flex-none">
+                  <div className="flex overflow-x-auto scrollbar-hide pr-7 sm:pr-0">
+                    {abas.map(a => {
+                      const ativa = a.id === aba
+                      return (
+                        <button
+                          key={a.id}
+                          type="button"
+                          role="tab"
+                          id={`aba-${a.id}`}
+                          aria-selected={ativa}
+                          aria-controls={`painel-${a.id}`}
+                          onClick={() => trocarAba(a.id)}
+                          className={`relative shrink-0 whitespace-nowrap px-3.5 sm:px-5 py-3.5 text-[13px] font-bold transition-colors cursor-pointer select-none ${ativa ? 'text-text' : 'text-muted hover:text-text'}`}
+                        >
+                          {a.rotulo}
+                          {a.contador && (
+                            <span
+                              title={a.contadorTitulo}
+                              aria-label={a.contadorTitulo}
+                              className={`ml-1.5 font-mono text-xs ${(a.id === 'episodios' || a.id === 'numeros') ? 'hidden sm:inline' : ''} ${ativa ? 'text-holo-3' : 'text-muted-2'}`}
+                            >
+                              {a.contador}
+                            </span>
+                          )}
+                          {ativa && <span className="absolute left-3 right-3 sm:left-4 sm:right-4 bottom-0 h-[3px] rounded-full bg-gradient-to-r from-holo-1 to-holo-3" />}
+                        </button>
+                      )
+                    })}
+                  </div>
+                  <span aria-hidden className="pointer-events-none absolute inset-y-0 right-0 w-7 bg-gradient-to-l from-void to-transparent sm:hidden" />
                 </div>
                 {isLoggedIn && (
                   <button
@@ -769,28 +774,36 @@ export default function Detalhes() {
                       <div className="flex gap-3 overflow-x-auto pb-2.5 -mx-4 px-4 scroll-px-4 sm:mx-0 sm:px-0 sm:scroll-px-0 custom-scrollbar snap-x">
                         {relacoes.map((rel, i) => {
                           const relacionado = rel.entry[0]
-                          // Sem mal_id não existe página de destino: o card sai igual, só não vira link.
+                          const destino = destinoDeRelacao(relacionado)
+                          const formatoImpresso = rotuloFormatoRelacao(relacionado.type)
+                          // Só animes com mal_id positivo viram link interno: mangás e novels trazem o ID
+                          // do catálogo de mangás do MyAnimeList, que abriria outro anime por colisão de número.
                           const conteudo = (
                             <>
                               <div className="relative aspect-[2/3] rounded-xl overflow-hidden mb-1.5 bg-panel-2 border border-line">
                                 {relacionado.image ? (
-                                  <img src={relacionado.image} alt="" loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                                  <img src={relacionado.image} alt="" loading="lazy" className={`w-full h-full object-cover ${destino ? 'group-hover:scale-105 transition-transform duration-300' : ''}`} />
                                 ) : (
                                   <div className="w-full h-full flex items-center justify-center text-muted-2 text-xs">Sem capa</div>
                                 )}
                                 <span className="absolute top-2 left-2 bg-void/85 border border-line/50 font-mono text-xs text-holo-3 uppercase px-1.5 py-0.5 rounded">
                                   {traduzirRelacao(rel.relation)}
                                 </span>
+                                {formatoImpresso && (
+                                  <span className="absolute bottom-2 right-2 bg-void/90 border border-line font-mono text-xs text-muted uppercase px-1.5 py-0.5 rounded">
+                                    {formatoImpresso}
+                                  </span>
+                                )}
                               </div>
-                              <div className="font-bold text-[12.5px] leading-tight text-text group-hover:text-holo-3 transition-colors line-clamp-2">{relacionado.name}</div>
+                              <div className={`font-bold text-[12.5px] leading-tight text-text line-clamp-2 ${destino ? 'group-hover:text-holo-3 transition-colors' : ''}`}>{relacionado.name}</div>
                             </>
                           )
-                          return relacionado.mal_id != null ? (
-                            <Link key={i} to={`/anime/${relacionado.mal_id}`} className="flex-none w-[130px] sm:w-[150px] group snap-start">
+                          return destino ? (
+                            <Link key={i} to={destino} className="flex-none w-[130px] sm:w-[150px] group snap-start">
                               {conteudo}
                             </Link>
                           ) : (
-                            <div key={i} className="flex-none w-[130px] sm:w-[150px] snap-start">
+                            <div key={i} className="flex-none w-[130px] sm:w-[150px] snap-start" title={formatoImpresso ? `${formatoImpresso} (fora do catálogo de animes)` : undefined}>
                               {conteudo}
                             </div>
                           )

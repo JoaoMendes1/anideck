@@ -36,3 +36,17 @@ export function adiarEpisodios(episodes: CuratedEpisode[], aPartirDe: number, di
     return novo
   })
 }
+
+/**
+ * Preserva o selo de adiamento (`adiado_de`) ao editar título, capa ou data de um episódio individual.
+ * Se a data for apagada ou voltar para a data original pré-adiamento, remove a marca.
+ */
+export function preservarAdiamentoNaEdicao(anterior: CuratedEpisode | undefined, editado: CuratedEpisode): CuratedEpisode {
+  if (!anterior?.adiado_de) return editado
+  if (!editado.aired_at || Date.parse(anterior.adiado_de) === Date.parse(editado.aired_at)) {
+    const copia = { ...editado }
+    delete copia.adiado_de
+    return copia
+  }
+  return { ...editado, adiado_de: anterior.adiado_de }
+}

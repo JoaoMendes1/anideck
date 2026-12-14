@@ -257,14 +257,20 @@ junto o que não tem nada a ver com a AniList. O rate limiter próprio deixou de
 
 ---
 
-## 11. 🗄️ O `sql/` não é sistema de migrations — a ORDEM importa
+## 11. 🗄️ A ordem entre `sql/` e o código em execução importa
 
-Os arquivos em `sql/` são numerados e aplicados **à mão** no painel do Supabase. Não há aplicação
-automática no deploy (isso exigiria credencial de owner do banco no pipeline).
+Até o `sql/138`, os arquivos em `sql/` eram aplicados **à mão** no painel do Supabase. Desde
+20/11/2026 (#335, `sql/139`), o deploy na VPS roda `/app/migrate` (`cmd/migrate`) **antes** de
+recriar o container da aplicação, aplicando cada arquivo `>= 139` em transação única com lock
+consultivo e conferência de checksum SHA-256 em `public.schema_migrations`.
 
-**Consequência:** a ordem entre deploy de código e aplicação de SQL é responsabilidade humana e
-pode quebrar. Exemplo real: o `DROP COLUMN` do `sql/005` tinha que rodar **depois** do deploy —
-a ordem inversa quebraria o insert.
+**Onde ainda mora o risco hoje:**
+- **`/app/migrate` roda antes de derrubar o container antigo:** mudanças aditivas (tabela,
+  coluna opcional, função nova) entram na ordem certa, mas um `DROP COLUMN` de algo que o
+  container antigo ainda lê quebra durante os segundos entre a migration e o `force-recreate` —
+  continua exigindo dois deploys (primeiro tirar do código, depois dropar no SQL).
+- **Checksum imutável e transação externa:** editar um arquivo já aplicado aborta o deploy, e
+  incluir `BEGIN;`/`COMMIT;` soltos no topo de arquivos `>= 139` é recusado pelo executor.
 
 **Agravante:** homologação e produção **compartilham o mesmo projeto Supabase**. Não existe
 ambiente onde errar sem custo. Teste em homologação altera dado de produção.
@@ -1082,6 +1088,29 @@ em `classe` e `titulo_ativo`. O teste do `sql/099` confirma que o `PATCH` direto
 > **Pergunta obrigatória:** a coluna nova de `profiles` deve ser gravada pelo próprio usuário?
 > Se sim, ela entra num `GRANT ... (coluna)`. Se só uma função pode mudá-la (título, Mana,
 > moeda), ela fica de fora de todo `GRANT` e a função é `SECURITY DEFINER`.
+
+---
+
+## 39. 📚 Relações da AniList misturam `ANIME` e `MANGA` — e o `mal_id` de mangá abre outro anime
+
+**Incidente (14/12/2026, #349):** na aba `Sobre` de *PSYЯEN* (`/anime/63098`), a seção *Da
+mesma história* exibia o card `Adaptação · PSYЯEN` com a capa do volume 1 do mangá, mas clicar
+nele abria `/anime/3438` — o anime de futebol *Moero! Top Striker* (1991), sem erro nenhum.
+
+**Causa:** `relations` da AniList devolve obras relacionadas de qualquer mídia (`ANIME`, `MANGA`,
+`NOVEL`, `ONE_SHOT`). O campo `idMal` de um mangá (`3438`) pertence ao catálogo de **mangás** do
+MyAnimeList, cujo espaço numérico é separado do catálogo de **animes** (`1..N` em cada um).
+`Detalhes.tsx` checava apenas `relacionado.mal_id != null` (defesa do item 16 contra `/anime/0`) e
+montava `<Link to="/anime/3438">`, colidindo com o anime de mesmo número.
+
+**Correção:** `destinoDeRelacao` (`client/src/lib/deckHelpers.ts`) exige `type === 'ANIME'` e
+`mal_id > 0` para gerar rota interna; obras impressas (`MANGA`, `NOVEL`, `ONE_SHOT`) permanecem
+visíveis como referência editorial com o selo do formato (`Mangá`, `Light Novel`), sem link para
+`/anime/:id`.
+
+> **Pergunta obrigatória:** este `mal_id` veio de um objeto cujo `type` pode ser `MANGA` ou
+> `NOVEL`? Os IDs de anime e de mangá no MyAnimeList são sequências independentes: usar um no
+> lugar do outro não dá `404` — abre outra obra em silêncio.
 
 ---
 

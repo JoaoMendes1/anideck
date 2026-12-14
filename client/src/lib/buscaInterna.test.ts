@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { DESTINOS, buscarNoAniDeck, normalizar } from './buscaInterna'
+import { DESTINOS, buscarNoAniDeck, destinosDisponiveis, normalizar, obterSugestoesIniciais } from './buscaInterna'
 
 const titulos = (t: string) => buscarNoAniDeck(t).map((d) => d.titulo)
 
@@ -26,5 +26,12 @@ describe('busca do AniDeck', () => {
       expect(d.caminho.startsWith('/')).toBe(true)
       for (const p of d.palavras) expect(p).toBe(normalizar(p))
     }
+  })
+  it('para visitante deslogado sugere e filtra apenas rotas públicas abertas', () => {
+    const iniciaisVisitante = obterSugestoesIniciais(false)
+    expect(iniciaisVisitante.length).toBeGreaterThan(0)
+    expect(iniciaisVisitante.every((d) => d.publico)).toBe(true)
+    expect(buscarNoAniDeck('pousada', destinosDisponiveis(false))).toEqual([])
+    expect(buscarNoAniDeck('ranking', destinosDisponiveis(false))[0]?.caminho).toBe('/rankings')
   })
 })

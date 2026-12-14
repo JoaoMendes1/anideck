@@ -918,6 +918,13 @@ decidiu em 17/11/2026 que ela fecha fora da Fase 18. Escopo a detalhar em issues
 > numeração e não abrem escopo novo. Ficam registrados aqui em ordem cronológica inversa para
 > não sumirem: fase concluída não deve ser reaberta só para receber um conserto.
 
+### 14/12/2026 — Relações de mangá, tradução no Ranking e polimento mobile/visitante (#349, #350)
+
+- [x] **Bloqueio de links para mangá/novel em relações, tradução no Ranking, `CartaoMaratona` autenticado e preservação de `adiado_de` (`Detalhes.tsx`, `RankingCard.tsx`, `CuradoriaEpisodios.tsx`, `deckHelpers.ts`, `adiamento.ts`):**
+      `destinoDeRelacao` gera link para `/anime/:id` apenas quando `type === 'ANIME'` e `mal_id > 0` (exibindo selo `Mangá` / `Light Novel` nas mídias impressas, documentado no item 39 do `PITFALLS.md`); `RankingCard` passa a traduzir o status com `traduzirStatusObra`; `CartaoMaratona` só monta com sessão ativa (eliminando o `401` para visitantes); e `preservarAdiamentoNaEdicao` mantém `adiado_de` ao editar título ou imagem de episódio adiado no Painel Admin. (#349)
+- [x] **Polimento de UX mobile, visitante e acessibilidade (`Detalhes.tsx`, `ConversaDoAnime.tsx`, `BuscaDoAniDeck.tsx`, `SecaoEmAltaComunidade.tsx`, `Landing.tsx`, `Busca.tsx`, `Clas.tsx`):**
+      indicador de rolagem lateral nas abas de `Detalhes` no celular, mensagem deslogada clara no escudo de spoiler da `Conversa`, sugestões públicas na busca `Ctrl+K` para visitantes, `title`/`aria-label` no selo `< 3`, CTA em `/clas` vazio, `<h1>` semântico em `/descobrir` e alvos de toque/piso tipográfico ajustados, além do alinhamento da documentação com o executor `/app/migrate` (#335). (#350)
+
 ### 21/11/2026 — Aprimoramento individual por cópia entre heróis (#346)
 
 - [x] **Separação do aprimoramento por cópia (`sql/145_aprimoramento_por_copia.sql`, `rpg_equipamento.go`, `rpg_aprimoramento.go`, `rpg_estado.go`, `rpg_esquadrao.go`, `EscolhaDeItem.tsx`):**

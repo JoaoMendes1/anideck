@@ -58,8 +58,8 @@ export default function VitrineDescobrir({ rotulos, ano, aoEscolherRotulo, aoVer
         >
           <Flame size={96} aria-hidden className="absolute -right-4 -bottom-5 text-coral opacity-15 transition-transform duration-300 group-hover:scale-110" />
           <span className="font-mono text-xs uppercase tracking-[0.2em] text-coral font-bold">No ar agora</span>
-          <span className="block font-anton uppercase text-2xl sm:text-3xl mt-1 text-text">Em lançamento</span>
-          <span className="block text-sm text-muted mt-1">O que está saindo episódio novo toda semana.</span>
+          <span className="block font-anton uppercase text-2xl sm:text-3xl leading-tight pb-0.5 mt-1 text-text">Em lançamento</span>
+          <span className="block text-sm text-muted mt-1.5">O que está saindo episódio novo toda semana.</span>
         </button>
         <button
           type="button"
@@ -68,8 +68,8 @@ export default function VitrineDescobrir({ rotulos, ano, aoEscolherRotulo, aoVer
         >
           <CalendarDays size={96} aria-hidden className="absolute -right-4 -bottom-5 text-holo-3 opacity-15 transition-transform duration-300 group-hover:scale-110" />
           <span className="font-mono text-xs uppercase tracking-[0.2em] text-holo-3 font-bold">Safra do ano</span>
-          <span className="block font-anton uppercase text-2xl sm:text-3xl mt-1 text-text">Estreias de {ano}</span>
-          <span className="block text-sm text-muted mt-1">Tudo que estreou este ano, do mais popular ao menos.</span>
+          <span className="block font-anton uppercase text-2xl sm:text-3xl leading-tight pb-0.5 mt-1 text-text">Estreias de {ano}</span>
+          <span className="block text-sm text-muted mt-1.5">Tudo que estreou este ano, do mais popular ao menos.</span>
         </button>
       </section>
 

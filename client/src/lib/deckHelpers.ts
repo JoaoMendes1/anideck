@@ -210,3 +210,50 @@ export function reconciliarStatusDeck(
     return statusAtual
 }
 
+/** Traduz os status de exibição vindos da AniList ou do cache para português. */
+export function traduzirStatusObra(statusOriginal?: string | null): string {
+    if (!statusOriginal) return ''
+    switch (statusOriginal.trim().toUpperCase()) {
+        case 'FINISHED':
+        case 'FINISHED AIRING':
+            return 'Finalizado'
+        case 'RELEASING':
+        case 'CURRENTLY AIRING':
+            return 'Em lançamento'
+        case 'NOT_YET_RELEASED':
+        case 'NOT YET AIRED':
+            return 'Em breve'
+        case 'CANCELLED':
+            return 'Cancelado'
+        case 'HIATUS':
+            return 'Em hiato'
+        default:
+            return statusOriginal
+    }
+}
+
+/**
+ * Devolve a rota interna apenas quando a obra relacionada é um anime com ID válido.
+ * Mangás e novels trazem o mal_id do catálogo de mangás do MyAnimeList, que colide com IDs de animes.
+ */
+export function destinoDeRelacao(entry?: { mal_id?: number | null; type?: string | null } | null): string | null {
+    if (!entry || typeof entry.mal_id !== 'number' || entry.mal_id <= 0) return null
+    if ((entry.type || '').trim().toUpperCase() !== 'ANIME') return null
+    return `/anime/${entry.mal_id}`
+}
+
+/** Rótulo de mídia impressa quando a obra relacionada não faz parte do catálogo de animes. */
+export function rotuloFormatoRelacao(type?: string | null): string | null {
+    switch ((type || '').trim().toUpperCase()) {
+        case 'MANGA':
+            return 'Mangá'
+        case 'NOVEL':
+            return 'Light Novel'
+        case 'ONE_SHOT':
+            return 'One-shot'
+        default:
+            return null
+    }
+}
+
+

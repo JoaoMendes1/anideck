@@ -1,7 +1,7 @@
 // client/src/components/CuradoriaEpisodios.tsx
 import { useState } from 'react'
 import { Plus, Trash2, UploadCloud, Check, X, Lock, DownloadCloud, ListPlus, Calendar, CalendarClock } from 'lucide-react'
-import { adiarEpisodios, primeiroEpisodioFuturo } from '../lib/adiamento'
+import { adiarEpisodios, preservarAdiamentoNaEdicao, primeiroEpisodioFuturo } from '../lib/adiamento'
 import type { CuratedEpisode } from '../types/curation'
 
 interface CuradoriaEpisodiosProps {
@@ -179,12 +179,15 @@ export default function CuradoriaEpisodios({
       return
     }
 
-    const payload: CuratedEpisode = {
-      number: num,
-      title: titulo.trim(),
-      image: imagem.trim(),
-      aired_at: paraBanco(dataExibicao),
-    }
+    const payload: CuratedEpisode = preservarAdiamentoNaEdicao(
+      emEdicao ? episodes[editIndex] : undefined,
+      {
+        number: num,
+        title: titulo.trim(),
+        image: imagem.trim(),
+        aired_at: paraBanco(dataExibicao),
+      },
+    )
 
     if (emEdicao) {
       onUpdate(editIndex, payload)
@@ -435,7 +438,14 @@ export default function CuradoriaEpisodios({
                     <Trash2 size={12} />
                   </button>
                 </div>
-                <div className={`text-xs font-bold font-mono tabular-nums ${editando ? 'text-holo-3' : 'text-holo-2'}`}>EP {ep.number}</div>
+                <div className="flex items-center gap-1.5">
+                  <span className={`text-xs font-bold font-mono tabular-nums ${editando ? 'text-holo-3' : 'text-holo-2'}`}>EP {ep.number}</span>
+                  {ep.adiado_de && (
+                    <span className="px-1.5 py-0.5 rounded bg-coral/15 border border-coral/35 text-coral font-mono text-xs font-bold leading-none">
+                      Adiado
+                    </span>
+                  )}
+                </div>
                 <div className="text-xs text-text truncate">{ep.title || <span className="text-muted-2">sem título</span>}</div>
                 {ep.aired_at && (
                   <div className="text-xs text-holo-3/90 font-mono tabular-nums truncate mt-0.5" title={formatarDataCard(ep.aired_at) || ep.aired_at}>

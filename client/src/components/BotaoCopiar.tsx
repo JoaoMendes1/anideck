@@ -24,15 +24,17 @@ export default function BotaoCopiar({ texto, className = '' }: Props) {
 
     return (
         <button
+            type="button"
             onClick={handleCopiar}
-            className={`p-1.5 rounded-lg border transition-all cursor-pointer flex-shrink-0 ${
+            aria-label="Copiar nome do anime"
+            className={`min-w-8 min-h-8 p-2 rounded-lg border transition-all cursor-pointer flex items-center justify-center flex-shrink-0 ${
                 copiado 
                 ? 'bg-green/20 border-green text-green' 
                 : 'bg-panel-2/80 border-line text-muted hover:text-text hover:border-muted backdrop-blur-sm'
             } ${className}`}
             title="Copiar nome do anime"
         >
-            {copiado ? <Check size={10} /> : <Copy size={10} />}
+            {copiado ? <Check size={13} /> : <Copy size={13} />}
         </button>
     )
 }

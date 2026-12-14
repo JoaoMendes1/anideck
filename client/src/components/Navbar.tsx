@@ -72,7 +72,7 @@ export default function Navbar() {
     <>
       <BuscaDoAniDeck aberta={buscaAberta} aoFechar={() => setBuscaAberta(false)} />
       <nav
-        className={`fixed top-0 left-[var(--menu-lateral)] right-0 z-50 transition-all duration-300 ${scrolled ? 'py-2 md:py-2.5 bg-void/90 backdrop-blur-xl border-b border-line shadow-[0_8px_32px_rgba(0,0,0,0.45)]' : 'py-2.5 md:py-3.5 bg-gradient-to-b from-void/80 to-transparent'
+        className={`fixed top-0 left-[var(--menu-lateral)] right-0 z-50 transition-all duration-300 ${scrolled ? 'py-2 md:py-2.5 bg-void/92 backdrop-blur-xl border-b border-line shadow-[0_8px_32px_rgba(0,0,0,0.45)]' : 'py-2.5 md:py-3.5 bg-gradient-to-b from-void/90 via-void/55 to-transparent'
           }`}
       >
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 flex items-center justify-between gap-4">
@@ -94,7 +94,7 @@ export default function Navbar() {
                 onClick={() => setBuscaAberta(true)}
                 aria-label="Buscar no AniDeck"
                 title="Buscar no AniDeck"
-                className="w-9 h-9 cursor-pointer rounded-full border border-line bg-panel/90 text-muted flex items-center justify-center transition-colors hover:border-holo-3 hover:text-holo-3 shrink-0 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]"
+                className="w-10 h-10 cursor-pointer rounded-full border border-line bg-panel/90 text-muted flex items-center justify-center transition-colors hover:border-holo-3 hover:text-holo-3 shrink-0 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]"
               >
                 <Search size={16} />
               </button>
@@ -103,7 +103,7 @@ export default function Navbar() {
                   to="/loja"
                   aria-label="Loja Cosmética"
                   title="Loja Cosmética"
-                  className={`w-9 h-9 rounded-full border flex items-center justify-center transition-colors shrink-0 ${
+                  className={`w-10 h-10 rounded-full border flex items-center justify-center transition-colors shrink-0 ${
                     location.pathname === '/loja'
                       ? 'border-gold bg-gold/20 text-gold shadow-[0_0_10px_rgba(245,158,11,0.35)]'
                       : 'border-line bg-panel/90 text-gold hover:border-gold hover:bg-gold/15'

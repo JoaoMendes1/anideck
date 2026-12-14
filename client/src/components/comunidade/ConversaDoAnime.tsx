@@ -419,20 +419,23 @@ function EscudoDeSpoiler({ episodio, contagem, logado, marcando, onMarcar, aoIrP
 }) {
   const comentarios = contagem?.comentarios ?? 0
   const reacoes = totalDeReacoes(contagem)
+  const temAtividade = comentarios > 0 || reacoes > 0
+  const tituloEscudo = temAtividade
+    ? `${comentarios} ${comentarios === 1 ? 'comentário' : 'comentários'} e ${reacoes} ${reacoes === 1 ? 'reação' : 'reações'} no episódio ${episodio}`
+    : logado
+      ? `A conversa do episódio ${episodio} ainda está vazia`
+      : `Conversa do episódio ${episodio} protegida contra spoilers`
+
   return (
     <div className="text-center py-6 px-2">
       <span className="w-11 h-10 mx-auto rounded-full grid place-items-center bg-panel-2 border border-line mb-3">
         <Lock size={18} className="text-muted" aria-hidden />
       </span>
-      <p className="font-bold text-[14px] text-text m-0">
-        {comentarios > 0 || reacoes > 0
-          ? `${comentarios} ${comentarios === 1 ? 'comentário' : 'comentários'} e ${reacoes} ${reacoes === 1 ? 'reação' : 'reações'} no episódio ${episodio}`
-          : `A conversa do episódio ${episodio} ainda está vazia`}
-      </p>
+      <p className="font-bold text-[14px] text-text m-0">{tituloEscudo}</p>
       <p className="text-[12.5px] text-muted mt-1.5 mb-0 max-w-sm mx-auto">
         {logado
           ? 'Fica escondida até você marcar o episódio como visto. Assim ninguém leva spoiler.'
-          : 'Entre na sua conta e marque o episódio como visto para participar.'}
+          : 'Os comentários e reações só aparecem para quem entrou na conta e marcou o episódio como visto.'}
       </p>
       {logado ? (
         <div className="flex flex-wrap justify-center gap-2 mt-4">
@@ -440,19 +443,19 @@ function EscudoDeSpoiler({ episodio, contagem, logado, marcando, onMarcar, aoIrP
             type="button"
             onClick={onMarcar}
             disabled={marcando}
-            className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full text-xs font-extrabold text-void bg-gradient-to-r from-holo-1 to-holo-2 cursor-pointer disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-xs font-extrabold text-void bg-gradient-to-r from-holo-1 to-holo-2 cursor-pointer disabled:opacity-60"
           >
             <Check size={14} aria-hidden /> {marcando ? 'Marcando…' : `Já vi o ep. ${episodio}`}
           </button>
           {aoIrParaEpisodios && (
-            <button type="button" onClick={aoIrParaEpisodios} className="px-4 py-2 rounded-full text-xs font-bold border border-line text-muted hover:text-text cursor-pointer">
+            <button type="button" onClick={aoIrParaEpisodios} className="px-4 py-2.5 rounded-full text-xs font-bold border border-line text-muted hover:text-text cursor-pointer">
               Ver episódios
             </button>
           )}
         </div>
       ) : (
-        <Link to="/login" className="inline-block mt-4 px-5 py-2 rounded-full text-xs font-extrabold text-void bg-gradient-to-r from-holo-1 to-holo-2">
-          Entrar
+        <Link to="/login" className="inline-block mt-4 px-5 py-2.5 rounded-full text-xs font-extrabold text-void bg-gradient-to-r from-holo-1 to-holo-2">
+          Entrar para participar
         </Link>
       )}
     </div>

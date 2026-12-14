@@ -16,10 +16,11 @@ busca, detalhes e rankings são abertos; o deck pessoal pede convite.
 | **Meu Deck** | A coleção por status (assistindo, em dia, completo, quero assistir, dropado), com nota, favoritos e anotação |
 | **Progresso por episódio** | Marcação episódio a episódio, com trava para o que ainda não foi ao ar |
 | **Agenda** | Contagem regressiva dos próximos episódios, no horário de quem está olhando |
-| **Meu Gosto** | Afinidade por gênero, distribuição por status, streak e uma frase-resumo, com um card para compartilhar |
-| **Guilda** | Nível, rank de F a SS, especialista por gênero e insígnias, ganhos com atividade real (marcar em lote não conta) |
+| **Meu Gosto** | Afinidade por gênero, distribuição por status, streak, retrospectiva anual (Wrapped) e card para compartilhar |
+| **Comunidade & Clãs** | Conversa e reações por episódio com escudo anti-spoiler, avaliações públicas, salas de estreia ao vivo e clãs com desafios semanais |
+| **Guilda & RPG** | Nível, rank de F a SS, Coleção de Cartas Foil e aventura RPG 2D (7 classes, Mapa-Múndi, Masmorras Roguelite, Forja e Duelos) impulsionada por episódios reais |
 | **Notificações** | Aviso no app e push no celular quando sai episódio de um anime do deck |
-| **Curadoria** | Painel administrativo para sinopse, tags, episódios e links; fila de IA que propõe e o curador aprova |
+| **Curadoria** | Painel administrativo para sinopse, tags, episódios, adiamentos e links; fila de IA que propõe e o curador aprova |
 
 ## Stack
 
@@ -80,12 +81,13 @@ O CI (`.github/workflows/ci.yml`) roda os mesmos passos e o build a cada push na
 | Pasta | O que guarda |
 |---|---|
 | `cmd/web/` | Servidor HTTP: rotas, arquivos estáticos e boot |
-| `cmd/worker/` | Worker da fila de curadoria por IA |
+| `cmd/worker/` | Worker da fila de curadoria por IA e tarefas periódicas |
+| `cmd/migrate/` | Executor transacional das migrations SQL (`>= 139`) rodado no deploy |
 | `internal/handlers/` | Regras de cada rota e seus testes |
 | `internal/anilist/` | Cliente GraphQL da AniList, com cache e limite de requisições |
 | `internal/ia/` | Chamadas ao Gemini e ao Groq, com modelos de reserva |
 | `client/` | O app React |
-| `sql/` | Schema versionado, aplicado à mão em ordem (ver `sql/README.md`) |
+| `sql/` | Schema versionado em ordem estrita (`001`–`138` baseline; `>= 139` via `/app/migrate` — ver `sql/README.md`) |
 | `docs/` | Roadmap, decisões, armadilhas conhecidas e visões de produto |
 
 ## Documentação
