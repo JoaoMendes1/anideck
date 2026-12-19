@@ -16,14 +16,6 @@
       "source": "anthropics/skills",
       "sourceType": "github"
     },
-    "remotion-best-practices": {
-      "commit": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
-      "computedHash": "c19ef36c4ed94874ad98d846e01c9a16a996601e73f37ac473fd0e2e0f293b01",
-      "installMode": "copy",
-      "skillPath": "skills/remotion-best-practices/SKILL.md",
-      "source": "remotion-dev/skills",
-      "sourceType": "github"
-    },
     "skill-creator": {
       "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
       "computedHash": "2d7f889e6ae93c6c27d699856942c336b5b8644537496987d5571043d059b1dc",
