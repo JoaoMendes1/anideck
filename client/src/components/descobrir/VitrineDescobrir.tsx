@@ -57,7 +57,7 @@ export default function VitrineDescobrir({ rotulos, ano, aoEscolherRotulo, aoVer
           className="group relative overflow-hidden rounded-3xl border border-coral/35 bg-gradient-to-br from-coral/18 via-panel to-panel p-5 sm:p-6 text-left transition-all hover:border-coral/70 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] cursor-pointer"
         >
           <Flame size={96} aria-hidden className="absolute -right-4 -bottom-5 text-coral opacity-15 transition-transform duration-300 group-hover:scale-110" />
-          <span className="font-mono text-xs uppercase tracking-[0.2em] text-coral font-bold">No ar agora</span>
+          <span className="text-xs text-coral font-bold">No ar agora</span>
           <span className="block font-anton uppercase text-2xl sm:text-3xl leading-tight pb-0.5 mt-1 text-text">Em lançamento</span>
           <span className="block text-sm text-muted mt-1.5">O que está saindo episódio novo toda semana.</span>
         </button>
@@ -67,7 +67,7 @@ export default function VitrineDescobrir({ rotulos, ano, aoEscolherRotulo, aoVer
           className="group relative overflow-hidden rounded-3xl border border-holo-3/35 bg-gradient-to-br from-holo-3/18 via-panel to-panel p-5 sm:p-6 text-left transition-all hover:border-holo-3/70 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] cursor-pointer"
         >
           <CalendarDays size={96} aria-hidden className="absolute -right-4 -bottom-5 text-holo-3 opacity-15 transition-transform duration-300 group-hover:scale-110" />
-          <span className="font-mono text-xs uppercase tracking-[0.2em] text-holo-3 font-bold">Safra do ano</span>
+          <span className="text-xs text-holo-3 font-bold">Safra do ano</span>
           <span className="block font-anton uppercase text-2xl sm:text-3xl leading-tight pb-0.5 mt-1 text-text">Estreias de {ano}</span>
           <span className="block text-sm text-muted mt-1.5">Tudo que estreou este ano, do mais popular ao menos.</span>
         </button>
@@ -102,7 +102,7 @@ export default function VitrineDescobrir({ rotulos, ano, aoEscolherRotulo, aoVer
             <h2 className="font-manrope font-extrabold text-lg sm:text-xl tracking-tight text-text m-0 flex items-center gap-2">
               <Sparkles size={17} className="text-holo-1" aria-hidden /> Escolhas da curadoria
             </h2>
-            <span className="font-mono text-xs uppercase tracking-widest text-muted-2">Sinopse e episódios em português</span>
+            <span className="text-xs text-muted-2">Sinopse e episódios em português</span>
           </div>
           <div className="flex gap-4 overflow-x-auto custom-scrollbar snap-x pb-3 -mx-4 px-4 sm:mx-0 sm:px-0">
             {destaques.map(obra => (

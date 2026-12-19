@@ -151,7 +151,7 @@ export default function EscolhaDeItem({
   const conteudo = (
     <div className="flex flex-col gap-2">
       <div className="flex items-center justify-between gap-2">
-        <p className="m-0 font-mono text-xs font-semibold uppercase tracking-widest text-muted">{rotulo}</p>
+        <p className="m-0 text-xs font-semibold text-muted">{rotulo}</p>
         <span className="ml-auto inline-flex items-center gap-1 font-mono text-xs text-gold">
           <IconeOuro size={12} /> {ouro} de Ouro
         </span>

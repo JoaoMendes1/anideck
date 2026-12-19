@@ -466,7 +466,7 @@ export default function Estatisticas() {
           <div className="relative flex flex-col lg:flex-row lg:items-end lg:justify-between gap-5">
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2 mb-3">
-                <h1 className="font-mono text-xs uppercase tracking-[0.3em] text-holo-3 m-0">Meu Gosto</h1>
+                <h1 className="text-xs text-holo-3 m-0">Meu Gosto</h1>
                 {perfil.tipo && (
                   <span
                     className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-holo-2/40 bg-holo-2/10 text-xs font-bold capitalize"
@@ -780,7 +780,7 @@ export default function Estatisticas() {
                   <Clock size={18} />
                 </div>
                 <div className="min-w-0">
-                  <div className="font-mono text-xs text-coral tracking-widest mb-1.5 uppercase">Parado há {diasParado} dias</div>
+                  <div className="text-xs text-coral mb-1.5">Parado há {diasParado} dias</div>
                   <div className="font-anton text-lg leading-tight line-clamp-2 mb-1">{esquecido.title}</div>
                   <div className="text-[12px] text-muted tabular-nums">
                     Você viu {esquecido.episodios_assistidos}
@@ -823,7 +823,7 @@ export default function Estatisticas() {
             const capa = card.dados?.image_url || (card.dados?.mal_id ? capasDosRecordes[card.dados.mal_id] : undefined)
             const conteudo = (
               <>
-                <div className="font-mono text-xs text-muted-2 tracking-widest mb-2.5 uppercase">{card.rotulo}</div>
+                <div className="text-xs text-muted-2 mb-2.5">{card.rotulo}</div>
                 {card.dados ? (
                   <div className="flex items-center gap-3.5">
                     {capa && (

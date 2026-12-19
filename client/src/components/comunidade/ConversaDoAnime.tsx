@@ -262,7 +262,7 @@ export default function ConversaDoAnime({ malId, totalEpisodes, proximoAoAr, ass
                   ativo ? 'border-holo-3 bg-holo-3/10' : 'border-line bg-panel hover:border-holo-3/50'
                 }`}
               >
-                <span className="flex items-center gap-1 font-mono text-xs text-muted-2 uppercase">
+                <span className="flex items-center gap-1 text-xs text-muted-2">
                   {!visto && <Lock size={9} aria-label="não assistido" />}Ep
                 </span>
                 <span className="flex items-center gap-1.5">
@@ -359,7 +359,7 @@ export default function ConversaDoAnime({ malId, totalEpisodes, proximoAoAr, ass
             )}
 
             <div className="flex items-center justify-between gap-2 mb-3">
-              <span className="font-mono text-xs text-muted-2 uppercase tracking-wider">
+              <span className="text-xs text-muted-2">
                 {conversa?.comentarios.length ?? 0} {conversa?.comentarios.length === 1 ? 'comentário' : 'comentários'} no ep. {episodioAtual}
               </span>
               <div className="flex gap-1 p-0.5 rounded-full bg-panel-2 border border-line">

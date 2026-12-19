@@ -89,7 +89,7 @@ export default function CardPrevisoes({ className = '', malId }: Props) {
             <Sparkles size={16} />
           </div>
           <div>
-            <span className="font-mono text-xs font-bold uppercase tracking-widest text-holo-1 block">
+            <span className="text-xs font-bold text-holo-1 block">
               Oráculo da Comunidade
             </span>
             <h3 className="font-manrope font-extrabold text-base sm:text-lg tracking-tight text-text m-0">
@@ -117,7 +117,7 @@ export default function CardPrevisoes({ className = '', malId }: Props) {
               className="p-4 rounded-xl bg-void/65 border border-line hover:border-holo-1/40 transition-colors"
             >
               <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                <span className="font-mono text-xs font-bold uppercase px-2 py-0.5 rounded-full bg-holo-3/15 border border-holo-3/30 text-holo-3">
+                <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-holo-3/15 border border-holo-3/30 text-holo-3">
                   {prev.titulo_anime || 'Geral'}
                 </span>
 

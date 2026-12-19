@@ -20,7 +20,7 @@ import { SLOTS_RPG, estiloDaRaridade, resumoDoItem, type SlotId } from '../../li
 import IconeDoItem from '../rpg/IconeDoItem'
 import IconeOuro from '../IconeOuro'
 
-const TITULO_DO_GRUPO = 'm-0 font-mono text-xs font-semibold uppercase tracking-widest text-muted'
+const TITULO_DO_GRUPO = 'm-0 text-xs font-semibold text-muted'
 const GRADE = 'm-0 grid list-none grid-cols-1 gap-3 p-0 sm:grid-cols-2 lg:grid-cols-3'
 
 function Ganho({ valor, rotulo }: { valor: number; rotulo: string }) {
@@ -241,7 +241,7 @@ export default function Mercado() {
 
       {grupos.liberaDepois.length > 0 && (
         <details className="group rounded-2xl border border-line bg-panel/60 p-3">
-          <summary className="flex min-h-10 cursor-pointer list-none items-center justify-between gap-2 font-mono text-xs font-semibold uppercase tracking-widest text-muted">
+          <summary className="flex min-h-10 cursor-pointer list-none items-center justify-between gap-2 text-xs font-semibold text-muted">
             <span className="inline-flex items-center gap-1.5">
               <Lock size={13} aria-hidden="true" /> Libera em níveis mais altos ({grupos.liberaDepois.length})
             </span>

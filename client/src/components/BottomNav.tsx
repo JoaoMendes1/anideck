@@ -110,7 +110,7 @@ export default function BottomNav() {
               aria-haspopup="dialog"
               className="flex flex-col items-center justify-center h-12 rounded-xl gap-1 text-muted hover:text-text font-semibold cursor-pointer select-none transition-colors"
             >
-              <div className="w-[19px] h-[19px] rounded-full bg-gradient-to-br from-holo-1 via-holo-2 to-holo-3 flex items-center justify-center text-void font-extrabold text-[11px] leading-none">
+              <div className="w-[19px] h-[19px] rounded-full bg-gradient-to-br from-holo-1 via-holo-2 to-holo-3 flex items-center justify-center text-void font-extrabold text-xs leading-none">
                 {(session.user.user_metadata?.display_name || 'U').charAt(0).toUpperCase()}
               </div>
               <span className={rotuloClasse}>Perfil</span>

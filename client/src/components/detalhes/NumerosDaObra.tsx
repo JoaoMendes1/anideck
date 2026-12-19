@@ -78,7 +78,7 @@ export default function NumerosDaObra({ nota, ranking, stats, comunidade, minhaN
       <section className="surface-glass rounded-2xl p-5">
         <div className="flex flex-wrap items-baseline justify-between gap-2 mb-4">
           <div>
-            <p className="font-mono text-xs text-holo-3 uppercase tracking-widest m-0">No AniDeck</p>
+            <p className="text-xs text-holo-3 m-0">No AniDeck</p>
             <h3 className="font-manrope font-extrabold text-base tracking-tight text-text m-0 mt-0.5">Comunidade nesta obra</h3>
           </div>
           <span className="font-mono text-xs text-muted-2">
@@ -95,7 +95,7 @@ export default function NumerosDaObra({ nota, ranking, stats, comunidade, minhaN
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           {cartoesComunidade.map(c => (
             <div key={c.rotulo} className={`bg-panel-2 border ${c.borda} rounded-2xl p-4`}>
-              <div className="font-mono text-xs text-muted uppercase tracking-wider flex items-center gap-1.5">
+              <div className="text-xs text-muted flex items-center gap-1.5">
                 {c.icone} {c.rotulo}
               </div>
               <div className={`font-anton ${c.valor !== null && c.valor < 0 ? 'text-lg' : 'text-2xl'} mt-1 tabular-nums ${c.cor}`}>
@@ -110,7 +110,7 @@ export default function NumerosDaObra({ nota, ranking, stats, comunidade, minhaN
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         {cartoes.map(c => (
           <div key={c.rotulo} className="surface-glass rounded-2xl p-4">
-            <div className="font-mono text-xs text-muted-2 uppercase tracking-wider flex items-center gap-1.5">
+            <div className="text-xs text-muted-2 flex items-center gap-1.5">
               {c.icone} {c.rotulo}
             </div>
             <div className={`font-anton text-2xl mt-1 tabular-nums ${c.cor}`}>{c.valor}</div>

@@ -89,7 +89,7 @@ export default function BuscaDoAniDeck({ aberta, aoFechar }: { aberta: boolean; 
         </div>
 
         <ul role="listbox" aria-label="Resultados" className="m-0 flex-1 list-none overflow-y-auto p-1.5">
-          {!termo.trim() && <li className="px-2.5 pb-1 pt-1.5 font-mono text-xs uppercase tracking-widest text-muted-2">Atalhos</li>}
+          {!termo.trim() && <li className="px-2.5 pb-1 pt-1.5 text-xs text-muted-2">Atalhos</li>}
           {resultados.map((d, i) => (
             <li key={d.caminho + d.titulo} role="option" aria-selected={ativo === i}>
               <button
@@ -102,7 +102,7 @@ export default function BuscaDoAniDeck({ aberta, aoFechar }: { aberta: boolean; 
                   <span className="block truncate text-sm font-bold text-text">{d.titulo}</span>
                   <span className="block truncate text-xs text-muted">{d.descricao}</span>
                 </span>
-                <span className="shrink-0 font-mono text-xs uppercase text-muted-2">{d.grupo}</span>
+                <span className="shrink-0 text-xs text-muted-2">{d.grupo}</span>
                 {ativo === i ? <CornerDownLeft size={14} className="shrink-0 text-muted" aria-hidden="true" /> : <ArrowRight size={14} className="shrink-0 text-muted-2" aria-hidden="true" />}
               </button>
             </li>

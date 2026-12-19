@@ -413,7 +413,7 @@ export function FolhaInspecaoMonstro({
       />
 
       <div className="flex flex-col gap-1.5">
-        <h3 className="m-0 font-mono text-xs font-semibold uppercase tracking-wider text-muted">Atributos (Monstro vs. Você)</h3>
+        <h3 className="m-0 text-xs font-semibold text-muted">Atributos (Monstro vs. Você)</h3>
         <dl className="m-0 grid grid-cols-2 gap-1.5">
           {comparacao.map((linha) => (
             <div key={linha.rotulo} className="flex min-w-0 flex-col gap-0.5 rounded-xl border border-line bg-void/50 px-2.5 py-1">
@@ -432,7 +432,7 @@ export function FolhaInspecaoMonstro({
 
       {(monstro.poderes?.length ?? 0) > 0 && (
         <div className="flex flex-col gap-1.5">
-          <h3 className="m-0 font-mono text-xs font-semibold uppercase tracking-wider text-muted">Poderes & Padrões</h3>
+          <h3 className="m-0 text-xs font-semibold text-muted">Poderes & Padrões</h3>
           <ul className="m-0 flex list-none flex-col gap-1.5 p-0">
             {monstro.poderes?.map((p) => (
               <li key={p.id} className="rounded-xl border border-line bg-panel-2/50 px-3 py-2 text-xs">
@@ -459,7 +459,7 @@ export function FolhaInspecaoMonstro({
       {linhaEvolutiva.length > 1 && (
         <div className="flex flex-col gap-2 rounded-xl border border-line bg-void/45 p-2.5">
           <div className="flex flex-wrap items-center justify-between gap-1.5">
-            <h3 className="m-0 inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-muted">
+            <h3 className="m-0 inline-flex items-center gap-1.5 text-xs font-semibold text-muted">
               <GitBranch size={12} className="text-holo-3" aria-hidden="true" />
               Linha de Evolução
             </h3>
@@ -1115,7 +1115,7 @@ export default function MapaExpedicoes({
       >
         <Minus size={13} aria-hidden="true" />
       </button>
-      <span className="min-w-10 text-center font-mono text-[11px] font-bold text-text">
+      <span className="min-w-10 text-center font-mono text-xs font-bold text-text">
         {zoom.toFixed(1).replace('.', ',')}×
       </span>
       <button
@@ -1134,7 +1134,7 @@ export default function MapaExpedicoes({
             ? aplicarZoom(zoomMin)
             : aplicarZoom(ZOOM_PADRAO_MOBILE, { focarAtiva: true })
         }
-        className="inline-flex h-7 cursor-pointer items-center gap-1 rounded-full border border-line bg-panel-2 px-2.5 text-[11px] font-bold text-text transition hover:border-holo-3"
+        className="inline-flex h-7 cursor-pointer items-center gap-1 rounded-full border border-line bg-panel-2 px-2.5 text-xs font-bold text-text transition hover:border-holo-3"
       >
         <Maximize2 size={11} aria-hidden="true" />
         {zoomAmpliado ? 'Visão geral' : 'Focar'}
@@ -1375,9 +1375,9 @@ export default function MapaExpedicoes({
                   ativa ? estilo.pilulaAtiva : 'border-line bg-void/60 text-muted hover:text-text'
                 }`}
               >
-                <span className="font-mono text-[11px]">0{regiao.ordem}</span>
+                <span className="font-mono text-xs">0{regiao.ordem}</span>
                 <span>{regiao.nome}</span>
-                <span className="font-mono text-[11px] opacity-75">({regiao.monstros.filter((id) => (porId.get(id)?.bestiario?.vitorias ?? 0) > 0).length}/{qtd})</span>
+                <span className="font-mono text-xs opacity-75">({regiao.monstros.filter((id) => (porId.get(id)?.bestiario?.vitorias ?? 0) > 0).length}/{qtd})</span>
                 {regiao.em_destaque && <Sparkles size={11} className="text-gold" aria-hidden="true" />}
               </button>
             )

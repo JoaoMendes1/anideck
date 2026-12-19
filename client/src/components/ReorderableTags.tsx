@@ -153,7 +153,7 @@ export default function ReorderableTags({ tags, onChange }: ReorderableTagsProps
                     }`}
                   >
                     <span className="font-bold truncate">{r.display}</span>
-                    <span className="font-mono text-xs text-muted-2 shrink-0 uppercase">
+                    <span className="text-xs text-muted-2 shrink-0">
                       {r.tier === 'genero' ? 'gênero' : r.tier === 'demografia' ? 'demografia' : 'tema'}
                     </span>
                   </button>

@@ -77,7 +77,7 @@ export default function CombateInterativoModal({ estadoInicial, aoFechar }: Prop
         <header className="flex shrink-0 items-start justify-between gap-3 border-b border-line bg-panel px-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3 sm:px-6 sm:py-4">
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="rounded-full border border-holo-3/40 bg-holo-3/12 px-2.5 py-0.5 font-mono text-xs font-bold uppercase tracking-wider text-holo-3">
+              <span className="rounded-full border border-holo-3/40 bg-holo-3/12 px-2.5 py-0.5 text-xs font-bold text-holo-3">
                 Rodada {estado.rodada}
               </span>
               {estado.total_andares ? (
@@ -255,7 +255,7 @@ export default function CombateInterativoModal({ estadoInicial, aoFechar }: Prop
 
           {historico.length > 0 && (
             <div className="flex flex-col gap-1.5">
-              <p className="m-0 font-mono text-xs font-semibold uppercase tracking-wider text-muted">Registro da luta</p>
+              <p className="m-0 text-xs font-semibold text-muted">Registro da luta</p>
               <ol aria-label="Últimas ações do combate tático" className="m-0 flex list-none flex-col gap-1.5 p-0 text-xs">
                 {historico.map((t, i) => {
                   const { texto, valor } = descreverTurno(t, estado.alvo_nome)
@@ -288,12 +288,12 @@ export default function CombateInterativoModal({ estadoInicial, aoFechar }: Prop
                           </strong>
                         )}
                         {t.furia && (
-                          <span className="inline-flex items-center gap-0.5 rounded bg-coral/15 px-1.5 py-0.5 font-mono text-[11px] font-bold text-coral">
+                          <span className="inline-flex items-center gap-0.5 rounded bg-coral/15 px-1.5 py-0.5 font-mono text-xs font-bold text-coral">
                             <Flame size={10} aria-hidden="true" /> Fúria
                           </span>
                         )}
                         {(t.contra_ataque ?? 0) > 0 && (
-                          <span className="inline-flex items-center gap-0.5 rounded bg-green/15 px-1.5 py-0.5 font-mono text-[11px] font-bold text-green">
+                          <span className="inline-flex items-center gap-0.5 rounded bg-green/15 px-1.5 py-0.5 font-mono text-xs font-bold text-green">
                             <RotateCcw size={10} aria-hidden="true" /> Contra
                           </span>
                         )}

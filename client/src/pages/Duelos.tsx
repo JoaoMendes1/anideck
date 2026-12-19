@@ -20,7 +20,7 @@ import CombateInterativoModal from '../components/rpg/CombateInterativoModal'
 import { rotuloDoElemento } from '../lib/personagem'
 import IconeOuro from '../components/IconeOuro'
 
-const ROTULO_DE_SECAO = 'font-mono text-xs font-semibold uppercase tracking-widest text-muted m-0'
+const ROTULO_DE_SECAO = 'text-xs font-semibold text-muted m-0'
 const CONTAINER = 'w-full min-w-0 max-w-[1100px] mx-auto px-4 sm:px-6 lg:px-10 pt-3 sm:pt-6 pb-24'
 
 function SeloDoElemento({ elemento }: { elemento: string }) {
@@ -164,11 +164,11 @@ export default function Duelos() {
 
             <dl className="m-0 grid grid-cols-2 gap-2.5">
               <div className="flex flex-col gap-1 rounded-xl surface-glass p-3">
-                <dt className="flex min-w-0 items-center gap-1 truncate text-[11px] font-semibold text-muted sm:gap-1.5 sm:text-xs"><Swords size={13} className="text-coral" aria-hidden="true" /> Hoje</dt>
+                <dt className="flex min-w-0 items-center gap-1 truncate text-xs font-semibold text-muted sm:gap-1.5 sm:text-xs"><Swords size={13} className="text-coral" aria-hidden="true" /> Hoje</dt>
                 <dd className="m-0 font-mono font-bold tabular-nums text-lg leading-none sm:text-2xl">{restantes}<span className="font-mono text-xs font-normal text-muted"> de {estado.limite}</span></dd>
               </div>
               <div className="flex flex-col gap-1 rounded-xl surface-glass p-3">
-                <dt className="flex min-w-0 items-center gap-1 truncate text-[11px] font-semibold text-muted sm:gap-1.5 sm:text-xs"><Medal size={13} className="text-gold" aria-hidden="true" /> Pontos na temporada</dt>
+                <dt className="flex min-w-0 items-center gap-1 truncate text-xs font-semibold text-muted sm:gap-1.5 sm:text-xs"><Medal size={13} className="text-gold" aria-hidden="true" /> Pontos na temporada</dt>
                 <dd className="m-0 font-mono font-bold tabular-nums text-lg leading-none sm:text-2xl">{estado.pontos}</dd>
               </div>
             </dl>

@@ -163,7 +163,7 @@ export default function SecaoColecaoCartas({
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="font-mono text-xs text-muted-2 uppercase tracking-widest block">
+            <span className="text-xs text-muted-2 block">
               // colecionáveis de animes completos
             </span>
           </div>

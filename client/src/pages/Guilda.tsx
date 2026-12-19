@@ -289,7 +289,7 @@ export default function Guilda() {
   return (
     <div className="w-full min-w-0 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 pt-3 sm:pt-6 pb-24">
       <header className="mb-4 select-none sm:mb-6">
-        <p className="hidden font-mono text-xs text-muted-2 uppercase tracking-widest mb-1 sm:block">
+        <p className="hidden text-xs text-muted-2 mb-1 sm:block">
           // guilda do anideck · progressão & credibilidade
         </p>
         <div className="flex flex-wrap items-end justify-between gap-3 sm:gap-4">
@@ -347,24 +347,24 @@ export default function Guilda() {
 
               <div className="flex-1 min-w-0 text-left">
                 <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 mb-1">
-                  <span className="inline-flex items-center h-6 sm:h-7 font-mono text-[11px] sm:text-xs font-bold uppercase tracking-wider px-2 sm:px-2.5 rounded-full bg-holo-2/15 border border-holo-2/40 text-holo-2">
+                  <span className="inline-flex items-center h-6 sm:h-7 text-xs font-bold px-2 sm:px-2.5 rounded-full bg-holo-2/15 border border-holo-2/40 text-holo-2">
                     Rank {status.rank}
                   </span>
                   {status.streak_atual > 0 && <SeloStreak dias={status.streak_atual} compacto />}
                   {especialidade && (
                     <span
                       title={`Especialidade: ${especialidade.genero} (${especialidade.rotulo_nivel})`}
-                      className="inline-flex items-center gap-1 h-6 sm:h-7 font-mono text-[11px] sm:text-xs font-bold uppercase tracking-wider px-2 sm:px-2.5 rounded-full bg-holo-1/15 border border-holo-1/40 text-holo-1"
+                      className="inline-flex items-center gap-1 h-6 sm:h-7 text-xs font-bold px-2 sm:px-2.5 rounded-full bg-holo-1/15 border border-holo-1/40 text-holo-1"
                     >
                       <span aria-hidden>{especialidade.icone}</span> {especialidade.epiteto}
                     </span>
                   )}
-                  <span className="inline-flex items-center gap-1 h-6 sm:h-7 font-mono text-[11px] sm:text-xs font-bold px-2 sm:px-2.5 rounded-full bg-gold/12 border border-gold/40 text-gold">
+                  <span className="inline-flex items-center gap-1 h-6 sm:h-7 font-mono text-xs font-bold px-2 sm:px-2.5 rounded-full bg-gold/12 border border-gold/40 text-gold">
                     <IconeAniCoin size={13} /> {saldoCristais.toLocaleString('pt-BR')} ₳
                   </span>
                   <span
                     title="Missões de maratona concluídas na conta"
-                    className="inline-flex items-center gap-1 h-6 sm:h-7 font-mono text-[11px] sm:text-xs font-bold px-2 sm:px-2.5 rounded-full bg-panel-2 border border-line text-text"
+                    className="inline-flex items-center gap-1 h-6 sm:h-7 font-mono text-xs font-bold px-2 sm:px-2.5 rounded-full bg-panel-2 border border-line text-text"
                   >
                     <span aria-hidden="true">🏁</span> {status.maratonas_concluidas ?? 0}{' '}
                     {(status.maratonas_concluidas ?? 0) === 1 ? 'maratona' : 'maratonas'}
@@ -379,14 +379,14 @@ export default function Guilda() {
                 <h2 className="font-anton text-xl sm:text-3xl uppercase m-0 tracking-wide">
                   {status.titulo_rank}
                 </h2>
-                <p className="font-mono text-[11px] sm:text-xs text-muted mt-1">
+                <p className="font-mono text-xs text-muted mt-1">
                   Nível <b className="text-text">{status.nivel}</b> · {status.xp_no_nivel} /{' '}
                   {status.xp_para_proximo} XP<span className="hidden sm:inline"> ({status.xp_total.toLocaleString('pt-BR')} XP total)</span>
                 </p>
 
                 <BarraVital tipo="xp" pct={status.progresso_pct} className="h-2 sm:h-2.5 w-full mt-2 sm:mt-3" />
 
-                <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 mt-2 sm:mt-3 font-mono text-[11px] sm:text-xs text-muted-2">
+                <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 mt-2 sm:mt-3 font-mono text-xs text-muted-2">
                   <span>
                     Hoje:{' '}
                     <b className={status.xp_hoje >= status.teto_diario ? 'text-gold' : 'text-green'}>
@@ -445,7 +445,7 @@ export default function Guilda() {
               <section className="p-4 sm:p-5 rounded-2xl bg-panel border border-line">
                 <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <p className="font-mono text-xs text-muted-2 uppercase tracking-widest m-0">
+                    <p className="text-xs text-muted-2 m-0">
                       // combate & temporada
                     </p>
                     <h3 className="font-anton text-lg uppercase m-0 mt-0.5">Atividades da Guilda</h3>
@@ -503,7 +503,7 @@ export default function Guilda() {
               <section id="insignias" className="scroll-mt-28 p-5 sm:p-6 rounded-2xl bg-panel border border-line">
                 <div className="flex items-center justify-between gap-2 mb-3">
                   <div>
-                    <p className="font-mono text-xs text-muted-2 uppercase tracking-widest m-0">
+                    <p className="text-xs text-muted-2 m-0">
                       // coleção de insígnias
                     </p>
                     <h3 className="font-anton text-lg uppercase m-0 mt-0.5">Insígnias</h3>
@@ -576,7 +576,7 @@ export default function Guilda() {
               <section id="extrato" className="scroll-mt-28 p-5 sm:p-6 rounded-2xl bg-panel border border-line">
             <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
               <div>
-                <p className="font-mono text-xs text-muted-2 uppercase tracking-widest m-0">
+                <p className="text-xs text-muted-2 m-0">
                   // livro-razão ({abaLivroRazao === 'xp' ? 'xp_ledger' : 'crystal_ledger'})
                 </p>
                 <h3 className="font-anton text-lg uppercase m-0 mt-0.5">
@@ -625,7 +625,7 @@ export default function Guilda() {
                 {(dados.pendentes?.length ?? 0) > 0 && (
                   <div className="mb-4 p-3.5 rounded-xl bg-panel-2 border border-gold/30">
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                      <div className="flex items-center gap-1.5 font-mono text-xs font-bold text-gold uppercase tracking-wider">
+                      <div className="flex items-center gap-1.5 text-xs font-bold text-gold">
                         <Hourglass size={13} /> Fila XP a receber (Acervo)
                       </div>
                       <span className="font-mono text-xs text-muted-2">
@@ -759,7 +759,7 @@ export default function Guilda() {
                   <div className="flex items-center gap-3">
                     <IconeAniCoin size={26} animar />
                     <div>
-                      <span className="font-mono text-xs text-muted-2 uppercase tracking-wider block">Saldo da Carteira</span>
+                      <span className="text-xs text-muted-2 block">Saldo da Carteira</span>
                       <span className="font-anton text-2xl text-holo-3">{saldoCristais.toLocaleString('pt-BR')} ₳</span>
                     </div>
                   </div>
@@ -847,7 +847,7 @@ export default function Guilda() {
               <section id="especialidade" className="scroll-mt-28 p-5 sm:p-6 rounded-2xl bg-panel border border-line">
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                   <div>
-                    <p className="font-mono text-xs text-muted-2 uppercase tracking-widest m-0">
+                    <p className="text-xs text-muted-2 m-0">
                       // bagagem de acervo · moeda 2
                     </p>
                     <h3 className="font-anton text-lg uppercase m-0 mt-0.5">Especialista de Gênero</h3>
@@ -921,7 +921,7 @@ export default function Guilda() {
 
               {/* ESCADA DE RANKS F → SS */}
               <section className="p-5 sm:p-6 rounded-2xl bg-panel border border-line">
-                <p className="font-mono text-xs text-muted-2 uppercase tracking-widest m-0">
+                <p className="text-xs text-muted-2 m-0">
                   // hierarquia da guilda
                 </p>
                 <h3 className="font-anton text-lg uppercase m-0 mt-0.5 mb-3">Classes F → SS</h3>

@@ -40,7 +40,7 @@ export default function Landing() {
       <div className="container max-w-[1140px] mx-auto px-5 pt-6">
         <div className="rounded-2xl border border-gold/35 bg-gradient-to-r from-gold/10 via-panel to-holo-2/10 px-4 py-3.5 sm:px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <div className="flex items-start sm:items-center gap-3">
-            <span className="px-2.5 py-1 rounded-full bg-gold/20 border border-gold/40 text-gold font-mono text-xs font-extrabold uppercase tracking-wider shrink-0">
+            <span className="px-2.5 py-1 rounded-full bg-gold/20 border border-gold/40 text-gold text-xs font-extrabold shrink-0">
               Beta Fechado
             </span>
             <p className="text-xs sm:text-[13px] text-muted leading-snug">
@@ -140,7 +140,7 @@ export default function Landing() {
                 <div className="font-anton text-[16px] uppercase text-text leading-tight line-clamp-2">
                   {cardTopo?.custom_title || 'Sua próxima obsessão'}
                 </div>
-                <div className="text-xs text-holo-3 font-mono mt-1 uppercase truncate">
+                <div className="text-xs text-holo-3 mt-1 truncate">
                   {cardTopo?.custom_tags?.slice(0, 3).join(' · ') || 'AÇÃO · FANTASIA · CURADORIA'}
                 </div>
               </div>
@@ -155,14 +155,14 @@ export default function Landing() {
         <section ref={addToRefs} className="container max-w-[1140px] mx-auto px-5 py-8 reveal">
           <div className="flex items-end justify-between gap-4 mb-5">
             <div>
-              <div className="font-mono text-xs text-holo-3 tracking-[0.14em] uppercase mb-1">
+              <div className="text-xs text-holo-3 mb-1">
                 // EXPLORE AGORA SEM CONTA
               </div>
               <h2 className="font-anton uppercase text-[clamp(1.4rem,3vw,1.9rem)] m-0">
                 Destaques da Curadoria
               </h2>
             </div>
-            <Link to="/descobrir" className="shrink-0 whitespace-nowrap font-mono text-xs text-holo-3 hover:underline uppercase tracking-wider">
+            <Link to="/descobrir" className="shrink-0 whitespace-nowrap text-xs text-holo-3 hover:underline">
               Abrir catálogo →
             </Link>
           </div>
@@ -191,7 +191,7 @@ export default function Landing() {
                     {anime.custom_title}
                   </h3>
                   {anime.custom_format && (
-                    <p className="mt-0.5 font-mono text-xs uppercase tracking-widest text-muted-2">
+                    <p className="mt-0.5 text-xs text-muted-2">
                       {anime.custom_format}
                     </p>
                   )}

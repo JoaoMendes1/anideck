@@ -41,7 +41,7 @@ export default function ConfrontoElemental({
 
   return (
     <section aria-label="Confronto" className="flex flex-col gap-1.5 rounded-xl border border-line bg-void/45 p-3 text-xs leading-snug">
-      <h3 className="m-0 font-mono text-xs font-semibold uppercase tracking-wider text-muted">
+      <h3 className="m-0 text-xs font-semibold text-muted">
         Confronto: você ({seu}) × {nomeDoMonstro} ({dele})
       </h3>
       <p className={`m-0 flex items-start gap-1.5 font-bold ${linhaElemento.cor}`}>
@@ -88,7 +88,7 @@ export default function ConfrontoElemental({
       )}
       {estimativa && (
         <div className="mt-1 flex flex-col gap-1.5 rounded-xl border border-holo-3/30 bg-panel-2/60 p-2.5">
-          <p className="m-0 inline-flex items-center gap-1 font-mono text-xs font-bold uppercase tracking-wider text-holo-3">
+          <p className="m-0 inline-flex items-center gap-1 text-xs font-bold text-holo-3">
             <Info size={12} aria-hidden="true" />
             Probabilidades dinâmicas (seus atributos × alvo)
           </p>

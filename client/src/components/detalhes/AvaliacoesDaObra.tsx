@@ -352,7 +352,7 @@ export default function AvaliacoesDaObra({ malId, ehCompleto, aoContarReviews }:
                         {r.autor.handle && <span className="font-mono text-xs text-muted-2">@{r.autor.handle}</span>}
                         <span className="font-mono text-xs text-muted-2">· {tempoRelativo(r.updated_at || r.created_at, agora)}</span>
                         {r.meu && (
-                          <span className="px-1.5 py-0.5 rounded bg-holo-3/15 border border-holo-3/30 font-mono text-[11px] font-bold text-holo-3">
+                          <span className="px-1.5 py-0.5 rounded bg-holo-3/15 border border-holo-3/30 font-mono text-xs font-bold text-holo-3">
                             sua avaliação
                           </span>
                         )}

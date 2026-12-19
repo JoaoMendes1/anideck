@@ -499,7 +499,7 @@ export default function Clas() {
                     onChange={(e) => setTag(e.target.value.toUpperCase())}
                     placeholder="Ex: HUNT"
                     maxLength={4}
-                    className="w-full px-4 py-2.5 rounded-xl bg-void border border-line text-sm font-mono font-bold uppercase focus:border-holo-3 focus:outline-none"
+                    className="w-full px-4 py-2.5 rounded-xl bg-void border border-line text-sm font-bold focus:border-holo-3 focus:outline-none"
                   />
                 </div>
 

@@ -70,7 +70,7 @@ export default function TrilhasDaCuradoria({ trilhas }: { trilhas: TrilhaDaHome[
                 </Link>
               ))}
             </div>
-            <div className="flex items-center gap-1.5 mt-5 font-mono text-xs text-muted-2 uppercase tracking-widest">
+            <div className="flex items-center gap-1.5 mt-5 text-xs text-muted-2">
               <Compass size={12} /> Trilha montada pela curadoria do AniDeck
             </div>
           </>

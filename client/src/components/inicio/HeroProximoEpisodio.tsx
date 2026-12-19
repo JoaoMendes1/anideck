@@ -153,7 +153,7 @@ export default function HeroProximoEpisodio({
           {/* Cabeçalho do Card: Badge + Tags (desktop em linha única) e Controles do Carrossel */}
           <div className="flex items-center justify-between gap-2.5 mb-2.5">
             <div className="flex items-center gap-1.5 min-w-0 overflow-hidden">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-holo-1/15 border border-holo-1/35 text-holo-1 font-mono text-xs font-bold uppercase tracking-wider shrink-0">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-holo-1/15 border border-holo-1/35 text-holo-1 text-xs font-bold shrink-0">
                 <Play size={10} fill="currentColor" />
                 <span className="hidden sm:inline">Seu próximo episódio</span>
                 <span className="sm:hidden">Próximo ep.</span>

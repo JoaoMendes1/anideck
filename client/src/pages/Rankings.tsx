@@ -465,7 +465,7 @@ export default function Rankings() {
                         </div>
                         
                         <div>
-                            <p className="font-mono text-xs text-muted-2 tracking-widest mb-3 select-none uppercase">
+                            <p className="text-xs text-muted-2 mb-3 select-none">
                                 Gêneros e Tags
                             </p>
                             <div className="flex flex-wrap gap-2">

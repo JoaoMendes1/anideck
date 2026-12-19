@@ -7,10 +7,6 @@ import MenuLateral from './MenuLateral'
 const preCarregar = vi.fn()
 vi.mock('../lib/rotasPreguicosas', () => ({ preCarregarRota: (p: string) => preCarregar(p) }))
 vi.mock('../contexts/SessaoContext', () => ({ useSessao: () => ({ isAdmin: false }) }))
-vi.mock('../hooks/useResumoGuilda', () => ({ useResumoGuilda: () => null }))
-vi.mock('../hooks/useComunidade', () => ({
-  useComunidade: () => ({ estado: { perfil: { existe: true, publico: true, handle: 'ana' } } }),
-}))
 
 afterEach(cleanup)
 
@@ -23,16 +19,16 @@ function montar(rota: string) {
 }
 
 describe('MenuLateral', () => {
-  it('tem o perfil público e o grupo Comunidade', () => {
+  it('separa animes, jogo e comunidade, sem o perfil (que fica no menu do avatar)', () => {
     montar('/')
-    expect(screen.getByText('COMUNIDADE')).toBeTruthy()
-    expect(screen.getByTitle('Meu Perfil').getAttribute('href')).toBe('/u/ana')
+    expect(screen.getByText('Animes')).toBeTruthy()
+    expect(screen.getByText('Comunidade')).toBeTruthy()
+    expect(screen.queryByTitle('Personagem')).toBeNull()
   })
 
   it('abre sozinho o submenu da página atual e marca o subitem', () => {
     montar('/expedicoes')
     expect(screen.getByLabelText('Fechar atalhos de Guilda').getAttribute('aria-expanded')).toBe('true')
-    expect(screen.getByLabelText('Abrir atalhos de Personagem').getAttribute('aria-expanded')).toBe('false')
     expect(screen.getByText('Expedições').getAttribute('aria-current')).toBe('page')
   })
 
@@ -40,7 +36,7 @@ describe('MenuLateral', () => {
     montar('/')
     fireEvent.click(screen.getByLabelText('Abrir atalhos de Guilda'))
     expect(screen.getByLabelText('Fechar atalhos de Guilda').getAttribute('aria-expanded')).toBe('true')
-    expect(screen.getByText('Extrato de XP').getAttribute('href')).toBe('/guilda#extrato')
+    expect(screen.getByText('Personagem').getAttribute('href')).toBe('/personagem')
   })
 
   it('baixa a página ao passar o mouse no item', () => {

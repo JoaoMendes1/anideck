@@ -25,7 +25,7 @@ export default function Feed() {
   return (
     <div className="w-full min-w-0 max-w-[1100px] mx-auto px-4 sm:px-6 lg:px-10 pt-3 sm:pt-6 pb-28">
       <header className="mb-6">
-        <p className="font-mono text-xs font-semibold uppercase tracking-widest text-muted m-0">// comunidade</p>
+        <p className="text-xs font-semibold text-muted m-0">// comunidade</p>
         <h1 className="font-anton text-3xl sm:text-4xl uppercase m-0">Feed</h1>
         <p className="text-sm text-muted m-0 mt-1 max-w-xl">O que a comunidade anda assistindo, completando e comentando nos últimos 60 dias.</p>
       </header>

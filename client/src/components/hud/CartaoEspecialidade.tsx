@@ -37,7 +37,7 @@ export default function CartaoEspecialidade({ especialidade: e, passiva, vazio }
           {e.icone}
         </span>
         <div className="min-w-0 flex-1">
-          <p className="font-mono text-xs text-muted-2 uppercase tracking-widest m-0">Especialidade · {e.genero}</p>
+          <p className="text-xs text-muted-2 m-0">Especialidade · {e.genero}</p>
           <div className="flex items-center gap-2 flex-wrap">
             <h3 className="font-anton text-2xl uppercase leading-none m-0 mt-0.5 text-text">{e.epiteto}</h3>
             <span className={`font-mono text-xs font-bold px-2 py-0.5 rounded-full border ${

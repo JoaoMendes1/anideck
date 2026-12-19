@@ -43,7 +43,7 @@ export default function SecaoEmAltaComunidade({ compacta = false }: Props) {
           <h2 className="font-manrope font-extrabold text-lg sm:text-xl tracking-tight m-0 flex items-center gap-2">
             <Flame size={17} className="text-coral" aria-hidden /> Animes em alta no AniDeck
           </h2>
-          <Link to="/rankings?modo=em_alta" className="font-mono text-xs uppercase tracking-widest text-holo-3 hover:underline shrink-0">
+          <Link to="/rankings?modo=em_alta" className="text-xs text-holo-3 hover:underline shrink-0">
             Ver ranking →
           </Link>
         </div>
@@ -84,7 +84,7 @@ export default function SecaoEmAltaComunidade({ compacta = false }: Props) {
       <div className="relative z-10 mb-5 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
         <div>
           <div className="flex items-center gap-2 mb-1.5">
-            <span className="font-mono text-xs uppercase tracking-widest text-coral select-none flex items-center gap-1.5 font-bold">
+            <span className="text-xs text-coral select-none flex items-center gap-1.5 font-bold">
               <Flame size={13} className="text-coral" aria-hidden />
               Animes em alta
             </span>

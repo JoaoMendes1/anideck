@@ -79,7 +79,7 @@ export default function ModalApoiador({ aberto, onFechar }: ModalApoiadorProps) 
             <Heart size={20} className="fill-holo-1/30" />
           </span>
           <div>
-            <span className="font-mono text-xs uppercase tracking-widest text-holo-1 font-bold">
+            <span className="text-xs text-holo-1 font-bold">
               // sustentabilidade comunitária
             </span>
             <h2 className="font-anton text-2xl uppercase tracking-wide m-0 text-text">
@@ -105,7 +105,7 @@ export default function ModalApoiador({ aberto, onFechar }: ModalApoiadorProps) 
 
         {/* Cosméticos Exclusivos */}
         <div className="mt-5">
-          <h3 className="font-mono text-xs uppercase tracking-wider text-muted-2 mb-3">
+          <h3 className="text-xs text-muted-2 mb-3">
             Reconhecimento Especial na Comunidade:
           </h3>
           <div className="grid grid-cols-3 gap-2.5">
@@ -152,7 +152,7 @@ export default function ModalApoiador({ aberto, onFechar }: ModalApoiadorProps) 
           {config.chave_pix && (
             <div className="p-3 rounded-2xl bg-panel-2 border border-line flex items-center justify-between gap-3">
               <div className="min-w-0 flex-1">
-                <span className="block font-mono text-xs uppercase text-muted-2">Chave Pix de Apoio:</span>
+                <span className="block text-xs text-muted-2">Chave Pix de Apoio:</span>
                 <span className="block font-mono text-xs text-text truncate">{config.chave_pix}</span>
               </div>
               <button

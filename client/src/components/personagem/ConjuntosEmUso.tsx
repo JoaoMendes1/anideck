@@ -19,7 +19,7 @@ export default function ConjuntosEmUso({ estado }: { estado: EstadoEquipamento }
 
   return (
     <section aria-labelledby="titulo-dos-conjuntos" className="flex flex-col gap-2">
-      <h2 id="titulo-dos-conjuntos" className="m-0 font-mono text-xs font-semibold uppercase tracking-widest text-muted">
+      <h2 id="titulo-dos-conjuntos" className="m-0 text-xs font-semibold text-muted">
         Conjuntos
       </h2>
       <ul className="m-0 grid list-none gap-2 p-0 sm:grid-cols-2">

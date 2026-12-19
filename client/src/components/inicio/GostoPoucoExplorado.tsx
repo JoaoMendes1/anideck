@@ -77,7 +77,7 @@ export default function GostoPoucoExplorado({
       )}
       <div className="relative grid gap-6 xl:grid-cols-[320px_minmax(0,1fr)] xl:items-center">
         <div>
-          <p className="font-mono text-xs uppercase tracking-[0.25em] text-gold m-0 mb-2 flex items-center gap-2">
+          <p className="text-xs text-gold m-0 mb-2 flex items-center gap-2">
             <Gem size={14} aria-hidden /> Gosto pouco explorado
           </p>
           <h2 className="font-anton uppercase text-3xl sm:text-4xl leading-none m-0">{rotulo}</h2>
@@ -97,7 +97,7 @@ export default function GostoPoucoExplorado({
           </Link>
         </div>
         <div className="min-w-0">
-          <p className="font-mono text-xs uppercase tracking-widest text-muted-2 m-0 mb-3">Curadas e ainda fora do seu Deck</p>
+          <p className="text-xs text-muted-2 m-0 mb-3">Curadas e ainda fora do seu Deck</p>
           {children}
         </div>
       </div>

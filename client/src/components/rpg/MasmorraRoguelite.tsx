@@ -175,7 +175,7 @@ export default function MasmorraRoguelite({
       <div className="flex flex-col gap-3 rounded-2xl border border-holo-3/45 bg-panel p-3.5 sm:p-5">
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div className="min-w-0">
-            <p className="m-0 font-mono text-xs font-semibold uppercase tracking-widest text-holo-3">
+            <p className="m-0 text-xs font-semibold text-holo-3">
               Incursão Roguelite
             </p>
             <h2 className="m-0 break-words font-anton text-2xl uppercase leading-none text-text">{sessao.masmorra.nome}</h2>
@@ -273,7 +273,7 @@ export default function MasmorraRoguelite({
 
       {sessao.escolhas_bencao.length > 0 && (
         <div className="flex flex-col gap-3">
-          <h3 className="m-0 font-mono text-xs font-semibold uppercase tracking-widest text-holo-3">
+          <h3 className="m-0 text-xs font-semibold text-holo-3">
             Escolha 1 de 3 bênçãos para o esquadrão
           </h3>
           <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
