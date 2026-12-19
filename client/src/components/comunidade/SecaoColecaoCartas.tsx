@@ -7,6 +7,7 @@ import CardCartaColecao from './CardCartaColecao'
 import Paginacao from '../ui/Paginacao'
 import { useMidia } from '../../hooks/useMidia'
 import type { CartaColecao } from '../../lib/cartas'
+import Seletor from '../ui/Seletor'
 
 const CARTAS_POR_PAGINA_DESKTOP = 24
 const CARTAS_POR_PAGINA_MOBILE = 6
@@ -164,7 +165,7 @@ export default function SecaoColecaoCartas({
         <div>
           <div className="flex items-center gap-2 mb-1">
             <span className="text-xs text-muted-2 block">
-              // colecionáveis de animes completos
+              Colecionáveis de animes completos
             </span>
           </div>
           <h3 className="font-anton text-2xl uppercase m-0 leading-none text-text">
@@ -269,23 +270,24 @@ export default function SecaoColecaoCartas({
           {/* Seletor de ordenação */}
           <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-panel-2 border border-line">
             <ArrowUpDown size={13} className="text-muted shrink-0" aria-hidden="true" />
-            <label htmlFor="ordem-cartas-colecao" className="tabular-nums text-xs text-muted shrink-0">
+            <span className="text-xs text-muted shrink-0" aria-hidden>
               Ordenar:
-            </label>
-            <select
+            </span>
+            <Seletor<OrdemCarta>
               id="ordem-cartas-colecao"
               aria-label="Ordenar cartas"
-              value={ordem}
-              onChange={(e) => {
-                setOrdem(e.target.value as OrdemCarta)
+              valor={ordem}
+              aoMudar={(valor) => {
+                setOrdem(valor)
                 mudarPagina(1)
               }}
-              className="bg-transparent tabular-nums text-xs font-bold text-text focus:outline-none cursor-pointer"
-            >
-              <option value="recentes" className="bg-panel text-text">Recentes</option>
-              <option value="nota" className="bg-panel text-text">Nota</option>
-              <option value="raridade" className="bg-panel text-text">Raridade</option>
-            </select>
+              className="bg-transparent text-xs font-bold text-text"
+              opcoes={[
+                { valor: 'recentes', rotulo: 'Recentes' },
+                { valor: 'nota', rotulo: 'Nota' },
+                { valor: 'raridade', rotulo: 'Raridade' },
+              ]}
+            />
           </div>
 
           {/* Campo de Busca rápida */}

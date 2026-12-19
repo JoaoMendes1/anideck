@@ -185,7 +185,7 @@ export default function CombateInterativoModal({ estadoInicial, aoFechar }: Prop
           {!estado.encerrado && (
             <div className={`flex flex-col gap-1 rounded-2xl border p-3 ${corIntencao(estado.intencao.tipo)}`}>
               <div className="flex flex-wrap items-center justify-between gap-1.5">
-                <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide">
+                <span className="inline-flex items-center gap-1.5 text-xs font-extrabold">
                   <AlertTriangle size={14} className="shrink-0" aria-hidden="true" />
                   Próxima intenção: {estado.intencao.titulo}
                 </span>

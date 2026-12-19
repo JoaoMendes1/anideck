@@ -150,7 +150,7 @@ export default function CardPrevisoes({ className = '', malId }: Props) {
                   </div>
 
                   {prev.status === 'resolvida' && (
-                    <span className={`font-bold uppercase px-2 py-0.5 rounded ${prev.meu_resultado ? 'bg-green/20 text-green' : 'bg-coral/20 text-coral'}`}>
+                    <span className={`font-bold px-2 py-0.5 rounded ${prev.meu_resultado ? 'bg-green/20 text-green' : 'bg-coral/20 text-coral'}`}>
                       {prev.meu_resultado ? 'Acertou! (+2x MP e AniCoins)' : 'Errou'}
                     </span>
                   )}
@@ -207,7 +207,7 @@ export default function CardPrevisoes({ className = '', malId }: Props) {
                       type="button"
                       disabled={processando}
                       onClick={() => handleApostar(prev.id)}
-                      className="px-4 py-1.5 rounded-full font-bold text-xs uppercase tracking-wider bg-holo-1 text-void hover:opacity-95 transition-opacity disabled:opacity-50 cursor-pointer"
+                      className="px-4 py-1.5 rounded-full font-bold text-xs bg-holo-1 text-void hover:opacity-95 transition-opacity disabled:opacity-50 cursor-pointer"
                     >
                       {processando ? 'Apostando...' : 'Confirmar Previsão'}
                     </button>

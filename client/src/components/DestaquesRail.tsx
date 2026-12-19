@@ -179,7 +179,7 @@ export default function DestaquesRail({
                       loading="lazy"
                     />
                   ) : (
-                    <span className="text-xs font-bold text-muted-2 text-center uppercase leading-tight">
+                    <span className="text-xs font-bold text-muted-2 text-center leading-tight">
                       Sem<br />Capa
                     </span>
                   )}

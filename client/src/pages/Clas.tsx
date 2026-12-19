@@ -167,7 +167,7 @@ export default function Clas() {
       {/* CABEÇALHO */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 border-b border-line pb-8">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-holo-3/10 border border-holo-3/30 text-holo-3 text-xs font-bold tracking-wider uppercase mb-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-holo-3/10 border border-holo-3/30 text-holo-3 text-xs font-bold mb-3">
             <Users size={14} />
             <span>Comunidade Viva</span>
           </div>
@@ -231,7 +231,7 @@ export default function Clas() {
                     [{meuCla.tag}]
                   </span>
                   <h2 className="text-2xl font-black">{meuCla.nome}</h2>
-                  <span className="text-xs px-2.5 py-0.5 rounded-full bg-panel-2 border border-line text-muted uppercase font-bold tracking-wider">
+                  <span className="text-xs px-2.5 py-0.5 rounded-full bg-panel-2 border border-line text-muted font-bold">
                     {meuCla.meu_papel === 'lider' ? '👑 Líder' : meuCla.meu_papel === 'vice' ? '🛡️ Vice-Líder' : '⚔️ Membro'}
                   </span>
                 </div>
@@ -243,11 +243,11 @@ export default function Clas() {
 
             <div className="flex items-center gap-4 flex-wrap sm:flex-nowrap">
               <div className="text-left sm:text-right px-4 py-2 rounded-xl bg-void/50 border border-line/60">
-                <span className="text-xs uppercase font-bold text-muted block">XP Esta Semana</span>
+                <span className="text-xs font-bold text-muted block">XP Esta Semana</span>
                 <span className="text-lg font-black text-holo-3">+{meuCla.xp_semana || 0} XP</span>
               </div>
               <div className="text-left sm:text-right px-4 py-2 rounded-xl bg-void/50 border border-line/60">
-                <span className="text-xs uppercase font-bold text-muted block">Membros</span>
+                <span className="text-xs font-bold text-muted block">Membros</span>
                 <span className="text-lg font-black text-text">{meuCla.total_membros || 1} / 30</span>
               </div>
               <Link
@@ -400,15 +400,15 @@ export default function Clas() {
 
                   <div className="grid grid-cols-3 gap-2 py-3 border-y border-line/60 text-center mb-4">
                     <div>
-                      <span className="text-xs text-muted block uppercase font-bold">Membros</span>
+                      <span className="text-xs text-muted block font-bold">Membros</span>
                       <span className="text-xs font-black text-text">{cla.total_membros} / 30</span>
                     </div>
                     <div>
-                      <span className="text-xs text-muted block uppercase font-bold">XP Semana</span>
+                      <span className="text-xs text-muted block font-bold">XP Semana</span>
                       <span className="text-xs font-black text-holo-3">+{cla.xp_semana}</span>
                     </div>
                     <div>
-                      <span className="text-xs text-muted block uppercase font-bold">Nível Mín.</span>
+                      <span className="text-xs text-muted block font-bold">Nível Mín.</span>
                       <span className="text-xs font-black text-text">Nv. {cla.nivel_minimo}</span>
                     </div>
                   </div>
@@ -471,7 +471,7 @@ export default function Clas() {
 
             <form onSubmit={handleCriar} className="space-y-4">
               <div>
-                <label htmlFor="clas-nome-do-cla" className="block text-xs font-bold uppercase text-muted mb-1.5">
+                <label htmlFor="clas-nome-do-cla" className="block text-xs font-bold text-muted mb-1.5">
                   Nome do Clã (3 a 30 caracteres)
                 </label>
                 <input
@@ -488,7 +488,7 @@ export default function Clas() {
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="clas-tag-do-cla" className="block text-xs font-bold uppercase text-muted mb-1.5">
+                  <label htmlFor="clas-tag-do-cla" className="block text-xs font-bold text-muted mb-1.5">
                     Tag do Clã (2 a 4 letras)
                   </label>
                   <input
@@ -504,7 +504,7 @@ export default function Clas() {
                 </div>
 
                 <div>
-                  <label htmlFor="clas-nivel-minimo-do-membro" className="block text-xs font-bold uppercase text-muted mb-1.5">
+                  <label htmlFor="clas-nivel-minimo-do-membro" className="block text-xs font-bold text-muted mb-1.5">
                     Nível Mínimo do Membro
                   </label>
                   <CampoNumerico
@@ -519,7 +519,7 @@ export default function Clas() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase text-muted mb-1.5">
+                <label className="block text-xs font-bold text-muted mb-1.5">
                   Tipo de Ingresso
                 </label>
                 <div className="grid grid-cols-2 gap-3">
@@ -547,7 +547,7 @@ export default function Clas() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase text-muted mb-1.5">
+                <label className="block text-xs font-bold text-muted mb-1.5">
                   Emblema do Clã
                 </label>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
@@ -572,7 +572,7 @@ export default function Clas() {
               </div>
 
               <div>
-                <label htmlFor="clas-descricao-ou-manifesto" className="block text-xs font-bold uppercase text-muted mb-1.5">
+                <label htmlFor="clas-descricao-ou-manifesto" className="block text-xs font-bold text-muted mb-1.5">
                   Descrição ou Manifesto (Opcional)
                 </label>
                 <textarea

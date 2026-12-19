@@ -307,7 +307,7 @@ export default function Calendario() {
                 {loading ? (
                     <div className="min-h-[40vh] flex flex-col items-center justify-center">
                         <div className="w-12 h-12 rounded-full border-4 border-line border-t-holo-1 animate-spin mb-4"></div>
-                        <p className="tabular-nums text-muted text-sm tracking-widest">// CALCULANDO TEMPORIZADORES...</p>
+                        <p className="tabular-nums text-muted text-sm ">Calculando os horários…</p>
                     </div>
                 ) : error ? (
                     <div className="p-10 text-center text-coral tabular-nums text-sm">{error}</div>
@@ -416,7 +416,7 @@ export default function Calendario() {
                                                                     )
                                                                 })()}
                                                                 {anime.status && temaStatus && (
-                                                                    <span className={`font-extrabold text-xs uppercase tracking-wider px-2 py-0.5 rounded-md border ${temaStatus.bg} ${temaStatus.text} ${temaStatus.border}`}>
+                                                                    <span className={`font-extrabold text-xs px-2 py-0.5 rounded-md border ${temaStatus.bg} ${temaStatus.text} ${temaStatus.border}`}>
                                                                         {anime.status}
                                                                     </span>
                                                                 )}

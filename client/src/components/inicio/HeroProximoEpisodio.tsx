@@ -284,7 +284,7 @@ export default function HeroProximoEpisodio({
 
           <div className="flex flex-wrap items-center gap-2 pt-1">
             {concluidoLocal ? (
-              <span className="inline-flex items-center gap-1.5 h-10 px-4 rounded-full bg-jade/15 border border-jade/40 text-jade font-extrabold text-xs uppercase tracking-wide whitespace-nowrap">
+              <span className="inline-flex items-center gap-1.5 h-10 px-4 rounded-full bg-jade/15 border border-jade/40 text-jade font-extrabold text-xs whitespace-nowrap">
                 <Check size={14} /> Concluído
               </span>
             ) : bloqueado ? (
@@ -302,7 +302,7 @@ export default function HeroProximoEpisodio({
                 type="button"
                 disabled={marcando}
                 onClick={handleMarcar}
-                className="inline-flex items-center gap-1.5 h-10 px-4 rounded-full bg-holo-1 text-void font-extrabold text-xs uppercase tracking-wide whitespace-nowrap shadow-[0_8px_24px_-8px_rgba(255,138,179,0.5)] hover:brightness-110 transition-all cursor-pointer disabled:opacity-60"
+                className="inline-flex items-center gap-1.5 h-10 px-4 rounded-full bg-holo-1 text-void font-extrabold text-xs whitespace-nowrap shadow-[0_8px_24px_-8px_rgba(255,138,179,0.5)] hover:brightness-110 transition-all cursor-pointer disabled:opacity-60"
               >
                 {jaMarcado ? <Check size={14} /> : <Plus size={14} />} Marcar ep. {episodio} visto
               </button>

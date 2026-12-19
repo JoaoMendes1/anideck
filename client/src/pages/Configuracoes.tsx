@@ -725,7 +725,7 @@ export default function Configuracoes() {
                         </div>
                     </div>
 
-                    <label htmlFor="nome" className="block text-xs font-bold text-muted mb-2 uppercase tracking-wide select-none">
+                    <label htmlFor="nome" className="block text-xs font-bold text-muted mb-2 select-none">
                         Nome de exibição
                     </label>
                     <input
@@ -742,7 +742,7 @@ export default function Configuracoes() {
                         É o seu nome único no AniDeck: aparece no seu Deck, no topo do site, nos comentários e no seu perfil público.
                     </p>
 
-                    <label htmlFor="email" className="block text-xs font-bold text-muted mb-2 uppercase tracking-wide select-none">
+                    <label htmlFor="email" className="block text-xs font-bold text-muted mb-2 select-none">
                         E-mail
                     </label>
                     <input
@@ -789,7 +789,7 @@ export default function Configuracoes() {
                                     className="border-2 border-line/80 shadow-2xl"
                                 />
                                 {usaAvatarCustom && (
-                                    <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-holo-2 text-void shadow">
+                                    <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-full text-xs font-bold bg-holo-2 text-void shadow">
                                         Ativo no perfil
                                     </span>
                                 )}
@@ -835,7 +835,7 @@ export default function Configuracoes() {
                         <div className="flex-1 flex flex-col gap-5 min-w-0">
                             {/* 1. Fundo */}
                             <div>
-                                <label className="block text-xs font-bold text-muted mb-2 uppercase tracking-wide">
+                                <label className="block text-xs font-bold text-muted mb-2">
                                     Tema do Fundo
                                 </label>
                                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -860,7 +860,7 @@ export default function Configuracoes() {
                             {/* 2. Formato */}
                             <div>
                                 <div>
-                                    <label className="block text-xs font-bold text-muted mb-2 uppercase tracking-wide">
+                                    <label className="block text-xs font-bold text-muted mb-2">
                                         Formato da Base
                                     </label>
                                     <div className="flex gap-2">
@@ -894,7 +894,7 @@ export default function Configuracoes() {
             {/* PREFERÊNCIAS DE GOSTO (#139) */}
             <Secao id="gosto" titulo="Preferências de Gosto">
                 <Card>
-                    <div className="flex items-center gap-2 text-holo-2 text-xs font-bold uppercase tracking-wider mb-1">
+                    <div className="flex items-center gap-2 text-holo-2 text-xs font-bold mb-1">
                         <Sparkles size={14} /> Recomendações da Página Inicial
                     </div>
                     <p className="text-[12.5px] text-muted mb-5">
@@ -902,7 +902,7 @@ export default function Configuracoes() {
                     </p>
 
                     <div className="mb-5">
-                        <label className="block text-xs font-bold text-text mb-2.5 uppercase tracking-wide">
+                        <label className="block text-xs font-bold text-text mb-2.5">
                             Gêneros Favoritos ({generosFavoritos.length})
                         </label>
                         <div className="flex flex-wrap gap-2">
@@ -928,7 +928,7 @@ export default function Configuracoes() {
                     </div>
 
                     <div className="pt-4 border-t border-line mb-5">
-                        <label className="block text-xs font-bold text-muted mb-1 uppercase tracking-wide">
+                        <label className="block text-xs font-bold text-muted mb-1">
                             Gêneros Ocultos / Bloqueados ({generosBloqueados.length})
                         </label>
                         <p className="text-xs text-muted-2 mb-2.5">
@@ -999,7 +999,7 @@ export default function Configuracoes() {
 
                     {previaMal && (
                         <div className="mt-5 p-4 rounded-xl bg-panel-2 border border-line space-y-4">
-                            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-holo-3">
+                            <div className="flex items-center gap-2 text-xs font-bold text-holo-3">
                                 <FileText size={14} /> Prévia da Importação ({previaMal.total} animes)
                             </div>
 
@@ -1052,7 +1052,7 @@ export default function Configuracoes() {
                                     type="button"
                                     onClick={confirmarImportacaoMal}
                                     disabled={importandoMal}
-                                    className="px-6 py-2.5 rounded-xl bg-holo-1 text-void text-xs font-extrabold uppercase tracking-wider cursor-pointer hover:opacity-95 disabled:opacity-40"
+                                    className="px-6 py-2.5 rounded-xl bg-holo-1 text-void text-xs font-extrabold cursor-pointer hover:opacity-95 disabled:opacity-40"
                                 >
                                     {importandoMal ? 'Importando sua lista...' : `Confirmar Importação (${previaMal.total} animes)`}
                                 </button>
@@ -1145,7 +1145,7 @@ export default function Configuracoes() {
                             </svg>
                             Conta Google
                         </div>
-                        <span className={`text-xs font-bold uppercase tracking-wide border rounded-full px-2.5 py-1 ${
+                        <span className={`text-xs font-bold border rounded-full px-2.5 py-1 ${
                             temGoogle ? 'text-holo-3 border-holo-3/40' : 'text-muted-2 border-line'
                         }`}>
                             {temGoogle ? 'Conectada' : 'Não conectada'}
@@ -1169,7 +1169,7 @@ export default function Configuracoes() {
 
                 {temSenha && (
                     <Card className="mb-4">
-                        <label htmlFor="configuracoes-senha-atual" className="block text-xs font-bold text-muted mb-2 uppercase tracking-wide">Senha atual</label>
+                        <label htmlFor="configuracoes-senha-atual" className="block text-xs font-bold text-muted mb-2">Senha atual</label>
                         <input
                             id="configuracoes-senha-atual"
                             type="password"
@@ -1179,7 +1179,7 @@ export default function Configuracoes() {
                             className="w-full bg-panel-2 border border-line rounded-xl px-4 py-3 text-sm outline-none"
                         />
 
-                        <label htmlFor="configuracoes-nova-senha" className="block text-xs font-bold text-muted mb-2 mt-4 uppercase tracking-wide">Nova senha</label>
+                        <label htmlFor="configuracoes-nova-senha" className="block text-xs font-bold text-muted mb-2 mt-4">Nova senha</label>
                         <input
                             id="configuracoes-nova-senha"
                             type="password"
@@ -1226,7 +1226,7 @@ export default function Configuracoes() {
                         <div className="space-y-3">
                                                       {temSenha ? (
                                 <div>
-                                    <label htmlFor="configuracoes-sua-senha" className="block text-xs font-bold text-muted mb-2 uppercase tracking-wide">
+                                    <label htmlFor="configuracoes-sua-senha" className="block text-xs font-bold text-muted mb-2">
                                         Sua senha
                                     </label>
                                     <input
@@ -1240,7 +1240,7 @@ export default function Configuracoes() {
                                 </div>
                             ) : (
                                 <div>
-                                    <label className="block text-xs font-bold text-muted mb-2 uppercase tracking-wide">
+                                    <label className="block text-xs font-bold text-muted mb-2">
                                         Confirme sua identidade
                                     </label>
                                     <button
@@ -1257,7 +1257,7 @@ export default function Configuracoes() {
                             )}
 
                             <div>
-                                <label htmlFor="configuracoes-digite-excluir-para-confirmar" className="block text-xs font-bold text-muted mb-2 uppercase tracking-wide">
+                                <label htmlFor="configuracoes-digite-excluir-para-confirmar" className="block text-xs font-bold text-muted mb-2">
                                     Digite <span className="text-coral">EXCLUIR</span> para confirmar
                                 </label>
                                 <input
@@ -1334,7 +1334,7 @@ export default function Configuracoes() {
                   fonte está no ar — seria uma promessa que o dado não sustenta.
                 */}
                 <div className={`rounded-2xl border px-5 py-4 mb-5 ${indisponivel ? 'border-gold/40 bg-gold/10' : 'border-line bg-panel'}`}>
-                    <div className="text-xs font-bold uppercase tracking-wide text-muted mb-1 select-none">
+                    <div className="text-xs font-bold text-muted mb-1 select-none">
                         Fonte externa de catálogo
                     </div>
                     <p className={`text-[13px] font-bold ${indisponivel ? 'text-gold' : 'text-text'}`}>

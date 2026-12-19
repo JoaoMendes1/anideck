@@ -84,7 +84,7 @@ export default function CuradoriaLinks({
   return (
     <div className="p-4 border border-line bg-panel-2 rounded-xl w-full max-w-full overflow-hidden">
       <div className="flex items-center justify-between mb-1">
-        <h4 className="text-xs font-bold text-muted uppercase">Onde Assistir</h4>
+        <h4 className="text-xs font-bold text-muted">Onde Assistir</h4>
         <span className="text-xs text-muted-2">Toque no link para editar</span>
       </div>
       <p className="text-xs text-muted-2 mb-4">

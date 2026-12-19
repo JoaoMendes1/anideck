@@ -65,7 +65,7 @@ export default function GraficoColunas({ colunas, tom, desenhado, aoClicar, larg
                 />
                 {c.valor > 0 && (
                   <span
-                    className={`absolute left-1/2 -translate-x-1/2  text-xs tabular-nums whitespace-nowrap pointer-events-none transition-opacity ${ehMaior ? `${t.texto} font-bold` : 'text-muted'} ${valoresSempre || ehMaior ? 'opacity-100' : 'opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100'}`}
+                    className={`absolute left-1/2 -translate-x-1/2 text-xs tabular-nums whitespace-nowrap pointer-events-none transition-opacity ${ehMaior ? `${t.texto} font-bold` : 'text-muted'} ${valoresSempre || ehMaior ? 'opacity-100' : 'opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100'}`}
                     style={{ bottom: `calc(${altura}% + 4px)` }}
                   >
                     {c.valor}

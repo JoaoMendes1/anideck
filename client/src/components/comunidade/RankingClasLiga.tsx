@@ -223,7 +223,7 @@ export default function RankingClasLiga() {
           {/* Pódio dos Top 3 */}
           {dados.ranking.filter(r => r.elegivel_liga && r.posicao && r.posicao <= 3).length > 0 && (
             <div>
-              <p className="text-xs text-muted-2 mb-3 select-none">// líderes da liga</p>
+              <p className="text-xs text-muted-2 mb-3 select-none">Líderes da liga</p>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                 {dados.ranking
                   .filter(r => r.elegivel_liga && r.posicao && r.posicao <= 3)
@@ -284,7 +284,7 @@ export default function RankingClasLiga() {
           {/* Tabela do Ranking Completo */}
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <p className="text-xs text-muted-2 m-0 select-none">// classificação geral</p>
+              <p className="text-xs text-muted-2 m-0 select-none">Classificação geral</p>
               <span className="text-xs text-muted-2 tabular-nums">
                 {dados.ranking.length} clã{dados.ranking.length === 1 ? '' : 's'} ranqueado{dados.ranking.length === 1 ? '' : 's'}
               </span>

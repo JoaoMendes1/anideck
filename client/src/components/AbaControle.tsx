@@ -9,6 +9,7 @@ import { useTaxonomia, normalizar, CAMADAS, type Camada } from '../hooks/useTaxo
 import { useToast } from '../contexts/ToastContext'
 import SecaoCuradoriaIA from './SecaoCuradoriaIA'
 import CampoNumerico from './CampoNumerico'
+import Seletor from './ui/Seletor'
 
 type Props = {
   apiHealth: 'OK' | 'WARNING' | 'OFFLINE'
@@ -332,7 +333,7 @@ export function AbaControle({
                   className={`flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold border cursor-pointer transition-colors ${forceOffline ? 'bg-coral/10 border-coral/40 text-coral' : 'bg-panel-2 border-line text-muted hover:text-text'
                     }`}
                 >
-                  <PowerOff size={13} /> {forceOffline ? 'OFFLINE' : 'ONLINE'}
+                  <PowerOff size={13} /> {forceOffline ? 'Offline' : 'Online'}
                 </button>
               </div>
 
@@ -497,14 +498,13 @@ export function AbaControle({
                       placeholder={novoRaw.trim() || 'Nome na tela'}
                       className="bg-panel border border-line rounded-lg px-3 py-2 text-[13px] outline-none focus:border-holo-2"
                     />
-                    <select
+                    <Seletor<Camada>
                       aria-label="Camada do rótulo"
-                      value={novaCamada}
-                      onChange={e => setNovaCamada(e.target.value as Camada)}
-                      className="bg-panel border border-line rounded-lg px-2 py-2 text-[13px] outline-none text-text"
-                    >
-                      {CAMADAS.map(c => <option key={c.id} value={c.id}>{c.nome}</option>)}
-                    </select>
+                      valor={novaCamada}
+                      aoMudar={setNovaCamada}
+                      className="w-full bg-panel border border-line rounded-lg px-3 py-2 text-[13px] text-text"
+                      opcoes={CAMADAS.map(c => ({ valor: c.id, rotulo: c.nome }))}
+                    />
                   </div>
 
                   <div className="mt-2">
@@ -645,26 +645,13 @@ export function AbaControle({
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <div className="relative flex-1 min-w-[180px]">
-                    <select
+                    <Seletor<string>
                       aria-label="Rótulo para o Olheiro"
-                      value={novoRotuloOlheiro}
-                      onChange={e => setNovoRotuloOlheiro(e.target.value)}
-                      className="w-full appearance-none bg-panel border border-line rounded-lg pl-3 pr-9 py-2.5 text-sm text-text outline-none focus:border-holo-2 cursor-pointer"
-                    >
-                      <option value="">
-                        {disponiveisOlheiro.length === 0
-                          ? 'Nenhum rótulo disponível'
-                          : 'Escolha um rótulo…'}
-                      </option>
-                      {disponiveisOlheiro.map(d => (
-                        <option key={d.raw_name} value={d.raw_name}>
-                          {d.rotulo} ({d.raw_name})
-                        </option>
-                      ))}
-                    </select>
-                    <ChevronDown
-                      size={16}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-2 pointer-events-none"
+                      valor={novoRotuloOlheiro}
+                      aoMudar={setNovoRotuloOlheiro}
+                      vazio={disponiveisOlheiro.length === 0 ? 'Nenhum rótulo disponível' : 'Escolha um rótulo…'}
+                      className="w-full bg-panel border border-line rounded-lg px-3 py-2.5 text-sm text-text focus-visible:border-holo-2"
+                      opcoes={disponiveisOlheiro.map(d => ({ valor: d.raw_name, rotulo: `${d.rotulo} (${d.raw_name})` }))}
                     />
                   </div>
 

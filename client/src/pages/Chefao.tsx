@@ -97,7 +97,7 @@ export default function Chefao() {
           </p>
           <Link
             to="/guilda"
-            className="px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider bg-holo-3/20 border border-holo-3/40 text-holo-3 hover:bg-holo-3/30 transition-colors inline-block"
+            className="px-6 py-2.5 rounded-full text-xs font-bold bg-holo-3/20 border border-holo-3/40 text-holo-3 hover:bg-holo-3/30 transition-colors inline-block"
           >
             Voltar para a Guilda
           </Link>
@@ -158,7 +158,7 @@ export default function Chefao() {
 
             <div className="min-w-0 flex-1">
               <p className="text-xs text-coral mb-1">
-                {chefao.titulo || '// Inimigo Mundial'}
+                {chefao.titulo || 'Inimigo mundial'}
               </p>
               <h1 className="font-anton text-3xl sm:text-4xl lg:text-5xl uppercase tracking-wide text-text m-0 mb-3 drop-shadow-md">
                 {chefao.nome}
@@ -174,7 +174,7 @@ export default function Chefao() {
             <div className="flex items-end justify-between gap-2 mb-2 tabular-nums">
               <div className="flex items-center gap-2">
                 <ShieldAlert size={18} className="text-coral" />
-                <span className="text-xs sm:text-sm font-bold uppercase tracking-wider text-muted">
+                <span className="text-xs sm:text-sm font-bold text-muted">
                   Vida Coletiva do Monstro
                 </span>
               </div>
@@ -231,7 +231,7 @@ export default function Chefao() {
                 </p>
                 <Link
                   to="/login"
-                  className="inline-block px-4 py-2 rounded-full font-bold text-xs uppercase tracking-wider bg-holo-1 text-void hover:opacity-90 transition-opacity"
+                  className="inline-block px-4 py-2 rounded-full font-bold text-xs bg-holo-1 text-void hover:opacity-90 transition-opacity"
                 >
                   Entrar para lutar
                 </Link>

@@ -4,6 +4,7 @@ import { supabase } from '../lib/supabase'
 import { useToast } from '../contexts/ToastContext'
 import type { EconomiaGuilda, FaixaRank } from '../lib/guilda'
 import CampoNumerico from './CampoNumerico'
+import Seletor from './ui/Seletor'
 
 interface InsigniaConfigAdmin {
   id: string
@@ -174,7 +175,7 @@ export default function AbaGuilda() {
           <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
             <div>
               <p className="text-xs text-muted-2 m-0">
-                // economia de xp · app_settings
+                Economia de xp · app_settings
               </p>
               <h2 className="font-anton text-xl uppercase m-0 mt-0.5">Pesos, Teto Diário e Eventos</h2>
             </div>
@@ -189,7 +190,7 @@ export default function AbaGuilda() {
               }`}
             >
               <Power size={13} />
-              {economia.ativo ? 'XP ATIVO' : 'XP PAUSADO (KILL SWITCH)'}
+              {economia.ativo ? 'XP ativo' : 'XP pausado (chave geral)'}
             </button>
           </div>
 
@@ -377,7 +378,7 @@ export default function AbaGuilda() {
           <div className="flex items-center justify-between gap-2 mb-3">
             <div>
               <p className="text-xs text-muted-2 m-0">
-                // escada de classes
+                Escada de classes
               </p>
               <h2 className="font-anton text-xl uppercase m-0 mt-0.5">Faixas F → SS</h2>
             </div>
@@ -444,7 +445,7 @@ export default function AbaGuilda() {
           <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
             <div>
               <p className="text-xs text-muted-2 m-0">
-                // cartas colecionáveis
+                Cartas colecionáveis
               </p>
               <h2 className="font-anton text-xl uppercase m-0 mt-0.5">Catálogo de Insígnias</h2>
             </div>
@@ -533,23 +534,17 @@ export default function AbaGuilda() {
                     placeholder="Descrição curta do requisito"
                   />
 
-                  <select
+                  <Seletor<string>
                     aria-label={`Regra da insígnia ${idx + 1}`}
-                    value={ins.regra}
-                    onChange={(e) => {
-                      const val = e.target.value
+                    valor={ins.regra}
+                    aoMudar={(val) => {
                       setInsignias((prev) =>
                         prev.map((item, i) => (i === idx ? { ...item, regra: val } : item)),
                       )
                     }}
-                    className="px-2.5 py-1.5 rounded-lg bg-panel border border-line text-xs text-text"
-                  >
-                    {REGRAS_DISPONIVEIS.map((r) => (
-                      <option key={r.valor} value={r.valor}>
-                        {r.rotulo}
-                      </option>
-                    ))}
-                  </select>
+                    className="w-full px-2.5 py-1.5 rounded-lg bg-panel border border-line text-xs text-text"
+                    opcoes={REGRAS_DISPONIVEIS.map((r) => ({ valor: r.valor, rotulo: r.rotulo }))}
+                  />
 
                   <CampoNumerico semBotoes
                     min={1}
@@ -566,20 +561,20 @@ export default function AbaGuilda() {
                     title="Meta numérica"
                   />
 
-                  <select
+                  <Seletor<string>
                     aria-label={`Estilo da insígnia ${idx + 1}`}
-                    value={ins.estilo}
-                    onChange={(e) => {
-                      const val = e.target.value
+                    valor={ins.estilo}
+                    aoMudar={(val) => {
                       setInsignias((prev) =>
                         prev.map((item, i) => (i === idx ? { ...item, estilo: val } : item)),
                       )
                     }}
-                    className="px-2.5 py-1.5 rounded-lg bg-panel border border-line tabular-nums text-xs text-text"
-                  >
-                    <option value="foil">Foil Violeta</option>
-                    <option value="foil2">Foil Ouro</option>
-                  </select>
+                    className="w-full px-2.5 py-1.5 rounded-lg bg-panel border border-line text-xs text-text"
+                    opcoes={[
+                      { valor: 'foil', rotulo: 'Foil Violeta' },
+                      { valor: 'foil2', rotulo: 'Foil Ouro' },
+                    ]}
+                  />
                 </div>
               </div>
             ))}
@@ -614,7 +609,7 @@ export default function AbaGuilda() {
             <ShieldAlert size={16} className="text-gold" />
             <div>
               <p className="text-xs text-muted-2 m-0">
-                // auditoria de ritmo
+                Auditoria de ritmo
               </p>
               <h3 className="font-manrope font-extrabold text-base tracking-tight m-0">Atividade no Ledger</h3>
             </div>

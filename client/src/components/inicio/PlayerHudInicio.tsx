@@ -190,7 +190,7 @@ export default function PlayerHudInicio({
             <Link to="/guilda" className="rounded-xl focus-visible:outline-2 focus-visible:outline-holo-3" aria-label={`Rank ${status.rank}: ${status.titulo_rank}. Abrir a Guilda`}>
               <InsigniaRank rank={status.rank} tamanho={130} />
             </Link>
-            <span className="tabular-nums text-xs font-bold tracking-[0.16em] text-holo-3">RANK {status.rank}</span>
+            <span className="tabular-nums text-xs font-bold text-holo-3">Rank {status.rank}</span>
             <span className="font-anton text-xl uppercase text-center leading-tight text-text">{status.titulo_rank}</span>
             {status.proximo_rank && (
               <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-line bg-void/60 text-xs font-bold text-muted">

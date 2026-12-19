@@ -13,6 +13,7 @@ import { usePosicaoDeLista } from '../lib/posicaoDeLista'
 import { useCatalogoStatus } from '../contexts/CatalogoStatusContext'
 import { useSessao } from '../contexts/SessaoContext'
 import { chaveDoUsuario, lerDaMemoria, guardarNaMemoria } from '../lib/cacheDeTela'
+import Seletor from '../components/ui/Seletor'
 
 interface Entrada {
     id: string
@@ -366,20 +367,20 @@ export default function MeuDeck() {
                                     </button>
                                 )}
                             </div>
-                            <label className="inline-flex items-center gap-1.5 bg-panel border border-line rounded-full px-3 py-1.5 text-xs text-muted shrink-0 focus-within:border-holo-3 transition-colors">
-                                <ArrowUpDown size={12} className="text-muted-2 shrink-0" />
-                                <span className="sr-only">Ordenar deck</span>
-                                <select
-                                    value={ordenacao}
-                                    onChange={(e) => setOrdenacao(e.target.value as OrdenacaoDeck)}
+                            <div className="inline-flex items-center gap-1.5 bg-panel border border-line rounded-full pl-3 pr-2 py-1.5 text-xs text-muted shrink-0 focus-within:border-holo-3 transition-colors">
+                                <ArrowUpDown size={12} className="text-muted-2 shrink-0" aria-hidden />
+                                <Seletor<OrdenacaoDeck>
+                                    valor={ordenacao}
+                                    aoMudar={setOrdenacao}
                                     aria-label="Ordenar deck"
-                                    className="bg-transparent text-xs font-bold text-text outline-none cursor-pointer"
-                                >
-                                    <option value="favoritos" className="bg-panel text-text">Favoritos</option>
-                                    <option value="nota" className="bg-panel text-text">Maior nota</option>
-                                    <option value="titulo" className="bg-panel text-text">Título (A–Z)</option>
-                                </select>
-                            </label>
+                                    className="bg-transparent text-xs font-bold text-text"
+                                    opcoes={[
+                                        { valor: 'favoritos', rotulo: 'Favoritos' },
+                                        { valor: 'nota', rotulo: 'Maior nota' },
+                                        { valor: 'titulo', rotulo: 'Título (A–Z)' },
+                                    ]}
+                                />
+                            </div>
                         </div>
                     )}
                 </div>

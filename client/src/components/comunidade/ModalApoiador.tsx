@@ -80,7 +80,7 @@ export default function ModalApoiador({ aberto, onFechar }: ModalApoiadorProps) 
           </span>
           <div>
             <span className="text-xs text-holo-1 font-bold">
-              // sustentabilidade comunitária
+              Sustentabilidade comunitária
             </span>
             <h2 className="font-anton text-2xl uppercase tracking-wide m-0 text-text">
               Seja um Apoiador

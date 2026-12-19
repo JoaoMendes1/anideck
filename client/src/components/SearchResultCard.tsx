@@ -36,7 +36,7 @@ export default function SearchResultCard({
             isFavorite={isFavorite}
             gradientClass={gradientClass}
             statusBadge={
-                <span className="select-none text-[9px] md:text-[9.5px] leading-none font-extrabold px-1.5 py-1 rounded-md uppercase tracking-wider border bg-void/85 text-holo-3 border-holo-3/45 truncate max-w-full">
+                <span className="select-none text-[11px] leading-none font-extrabold px-1.5 py-1 rounded-md border bg-void/85 text-holo-3 border-holo-3/45 truncate max-w-full">
                     {statusLabel}
                 </span>
             }

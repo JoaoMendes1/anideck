@@ -247,7 +247,7 @@ export default function EpisodeGrid({ malId, totalEpisodes, streamingEpisodes = 
           {isAdmin && (
             <Link
               to={`/admin?aba=curadoria&mal_id=${malId}`}
-              className="shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-coral text-void font-extrabold text-xs uppercase tracking-wider hover:opacity-90 transition-opacity"
+              className="shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-coral text-void font-extrabold text-xs hover:opacity-90 transition-opacity"
             >
               ✏️ Realizar Curadoria
             </Link>
