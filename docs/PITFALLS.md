@@ -1135,6 +1135,25 @@ cair na reserva do banco.
 
 ---
 
+## 41. 🎞️ Animação de `transform` com `fill-mode: both` no invólucro da página prende tudo que é `fixed`
+
+**Incidente (19/12/2026, #386):** depois da identidade Noite, a gaveta de filtros do Explorar
+abria no celular só como um fundo escuro e borrado: o painel não aparecia. Nada falhava no
+console, e no desktop a gaveta vira bloco da página, então o defeito só existia no celular.
+
+**Causa:** a entrada de página (`entrada-pagina`) animava `transform` com
+`animation-fill-mode: both`. Enquanto a animação de `transform` está em vigor, inclusive pelo
+preenchimento depois do fim, o elemento vira o bloco de referência dos descendentes
+`position: fixed`. A gaveta passou a se alinhar ao fim do invólucro da página, fora da tela.
+
+**Correção:** a entrada de página usa só `opacity` e `fill-mode: backwards`. Modais que já
+usavam `createPortal` (como o `Sheet`) não eram afetados.
+
+> **Pergunta obrigatória:** este elemento envolve conteúdo com `position: fixed`? Se sim, nada
+> de `transform`, `filter`, `will-change` nem animação dessas propriedades que fique em vigor.
+
+---
+
 ## 🧭 Como manter este arquivo
 
 - Toda vez que um bug **silencioso** chegar a produção (não quebrou, só devolveu dado errado),

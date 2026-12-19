@@ -223,7 +223,7 @@ export default function CuradoriaEpisodios({
   return (
     <div className="p-4 border border-line bg-panel-2 rounded-xl w-full max-w-full overflow-hidden">
       <div className="flex items-center justify-between mb-1">
-        <h4 className="text-xs font-bold text-muted uppercase">Episódios Curados</h4>
+        <h4 className="text-xs font-bold text-muted">Episódios Curados</h4>
         <span className="text-xs text-muted-2">Toque no episódio para editar</span>
       </div>
       <p className="text-xs text-muted-2 mb-3">
@@ -420,7 +420,7 @@ export default function CuradoriaEpisodios({
                   {ep.image ? (
                     <img src={ep.image} alt={ep.title || `Episódio ${ep.number}`} className="w-full h-full object-cover" loading="lazy" />
                   ) : (
-                    <div className="w-full h-full flex flex-col items-center justify-center text-xs text-muted-2 uppercase font-bold leading-tight bg-panel/50">
+                    <div className="w-full h-full flex flex-col items-center justify-center text-xs text-muted-2 font-bold leading-tight bg-panel/50">
                       <UploadCloud size={16} className="mb-1 opacity-50" />
                       NO<br />IMAGE
                     </div>
@@ -439,7 +439,7 @@ export default function CuradoriaEpisodios({
                   </button>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <span className={`text-xs font-bold  tabular-nums ${editando ? 'text-holo-3' : 'text-holo-2'}`}>EP {ep.number}</span>
+                  <span className={`text-xs font-bold tabular-nums ${editando ? 'text-holo-3' : 'text-holo-2'}`}>EP {ep.number}</span>
                   {ep.adiado_de && (
                     <span className="px-1.5 py-0.5 rounded bg-coral/15 border border-coral/35 text-coral tabular-nums text-xs font-bold leading-none">
                       Adiado

@@ -27,7 +27,7 @@ export default function ImageUploadField({
           <button
             type="button"
             onClick={() => onChange('')}
-            className="text-xs font-bold text-coral hover:text-coral/80 uppercase cursor-pointer"
+            className="text-xs font-bold text-coral hover:text-coral/80 cursor-pointer"
           >
             🗑️ Limpar
           </button>

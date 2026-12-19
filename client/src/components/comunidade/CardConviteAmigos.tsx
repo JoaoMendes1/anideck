@@ -114,7 +114,7 @@ export default function CardConviteAmigos({ className = '', onResgatado }: Props
             </div>
             <div>
               <span className="text-xs text-muted-2 block">
-                // recrutamento & recompensas (fase 17.5b)
+                Recrutamento & recompensas (fase 17.5b)
               </span>
               <h3 className="font-anton text-lg uppercase text-text m-0 flex items-center gap-2">
                 Convide Amigos & Ganhe AniCoins
@@ -157,7 +157,7 @@ export default function CardConviteAmigos({ className = '', onResgatado }: Props
           <button
             type="button"
             onClick={handleCopiar}
-            className={`inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider transition-all cursor-pointer shrink-0 ${
+            className={`inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl font-bold text-xs transition-all cursor-pointer shrink-0 ${
               copiado
                 ? 'bg-green text-void shadow-md'
                 : 'bg-holo-1 text-void hover:opacity-95 shadow-md'

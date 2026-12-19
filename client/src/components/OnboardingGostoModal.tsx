@@ -74,7 +74,7 @@ export default function OnboardingGostoModal({
     <Sheet isOpen={isOpen} onClose={onClose} title="Personalize seu Gosto" maxWidthClass="md:max-w-xl">
       <div className="space-y-5">
         <div className="bg-gradient-to-br from-holo-1/10 via-holo-2/10 to-holo-3/10 border border-holo-2/30 rounded-2xl p-4">
-          <div className="flex items-center gap-2 text-holo-2 text-xs font-bold uppercase tracking-wider mb-1">
+          <div className="flex items-center gap-2 text-holo-2 text-xs font-bold mb-1">
             <Sparkles size={14} /> Recomendações sob medida
           </div>
           <p className="text-xs text-muted leading-relaxed">
@@ -84,7 +84,7 @@ export default function OnboardingGostoModal({
 
         <div>
           <div className="flex items-center justify-between mb-2.5">
-            <span className="text-xs font-bold uppercase tracking-wider text-text">
+            <span className="text-xs font-bold text-text">
               1. O que você mais curte assistir? ({favoritos.length} selecionados)
             </span>
             {favoritos.length < 3 && (
@@ -114,7 +114,7 @@ export default function OnboardingGostoModal({
         </div>
 
         <div className="pt-2 border-t border-line">
-          <span className="block text-xs font-bold uppercase tracking-wider text-muted mb-1">
+          <span className="block text-xs font-bold text-muted mb-1">
             2. Quer evitar algum gênero nas sugestões? (Opcional)
           </span>
           <p className="text-xs text-muted-2 mb-2.5">

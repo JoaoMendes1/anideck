@@ -211,7 +211,7 @@ export default function CelebracaoMissaoModal({
         <button
           type="button"
           onClick={aoFechar}
-          className="mt-5 h-10 w-full cursor-pointer rounded-full bg-gradient-to-r from-gold via-holo-1 to-holo-3 px-5 text-xs font-extrabold uppercase tracking-wider text-void shadow-lg transition hover:brightness-110 active:scale-[0.98]"
+          className="mt-5 h-10 w-full cursor-pointer rounded-full bg-gradient-to-r from-gold via-holo-1 to-holo-3 px-5 text-xs font-extrabold text-void shadow-lg transition hover:brightness-110 active:scale-[0.98]"
         >
           Continuar
         </button>

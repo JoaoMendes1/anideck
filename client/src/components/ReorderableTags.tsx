@@ -83,7 +83,7 @@ export default function ReorderableTags({ tags, onChange }: ReorderableTagsProps
   return (
     <div className="flex flex-col gap-2">
       <div className="flex items-center justify-between">
-        <label className="block text-xs font-bold text-muted uppercase">
+        <label className="block text-xs font-bold text-muted">
           Tags Customizadas
         </label>
         {tags.length > 1 && (

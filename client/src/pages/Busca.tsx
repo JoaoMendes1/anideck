@@ -458,7 +458,7 @@ export default function Busca() {
                     />
 
                     <div className="flex flex-wrap gap-2 p-3 bg-panel-2 border border-line rounded-xl">
-                        <span className="text-xs font-bold text-muted uppercase w-full mb-1">
+                        <span className="text-xs font-bold text-muted w-full mb-1">
                             Ano de lançamento (opcional com ou sem temporada):
                         </span>
                         {YEAR_OPTIONS.map(y => (
@@ -519,7 +519,7 @@ export default function Busca() {
 
             {loading && page === 1 && (
                 <>
-                    <p className="tabular-nums text-xs text-holo-3 tracking-widest mb-4 select-none">// CARREGANDO CATÁLOGO...</p>
+                    <p className="tabular-nums text-xs text-holo-3 mb-4 select-none">Carregando catálogo…</p>
                     <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-3 md:gap-4">
                         {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => (
                             <div key={n} className="aspect-[3/4.2] rounded-[14px] shimmer border border-line" />
@@ -538,7 +538,7 @@ export default function Busca() {
 
             {!error && hasSearched && resultados.length > 0 && (
                 <>
-                    {page === 1 && <p className="tabular-nums text-xs text-holo-3 tracking-widest mb-4 select-none">// RESULTADOS DA BUSCA</p>}
+                    {page === 1 && <p className="tabular-nums text-xs text-holo-3 mb-4 select-none">Resultados da busca</p>}
                     <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-3 md:gap-4">
                         {resultados.map((anime, index) => (
                             <SearchResultCard

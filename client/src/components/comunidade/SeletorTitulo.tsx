@@ -46,7 +46,7 @@ export default function SeletorTitulo({
           numa coluna estreita. */}
       <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-4">
         <div className="min-w-0">
-          <span className="text-xs text-muted-2 block">// títulos de honra</span>
+          <span className="text-xs text-muted-2 block">Títulos de honra</span>
           <h3 className="font-manrope font-extrabold text-base sm:text-lg tracking-tight text-text m-0">Título equipado</h3>
           <p className="text-xs text-muted m-0 mt-1">Aparece ao lado do seu nome no perfil e nos comentários. Novos títulos vêm de eventos, do Chefão e de convites.</p>
         </div>

@@ -54,7 +54,7 @@ export default function Tabs<T extends string>({
             <span>{item.label}</span>
             {item.badge !== undefined && (
               <span
-                className={`px-1.5 py-0.5 rounded-full  text-xs tabular-nums leading-none ${
+                className={`px-1.5 py-0.5 rounded-full text-xs tabular-nums leading-none ${
                   active ? 'bg-void/20 text-void' : 'bg-panel-2 text-muted-2'
                 }`}
               >

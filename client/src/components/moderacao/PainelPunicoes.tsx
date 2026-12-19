@@ -20,6 +20,7 @@ import {
   type PunicaoRegistrada,
   type TipoPunicao,
 } from '../../lib/moderacao'
+import Seletor from '../ui/Seletor'
 
 const campo = 'w-full bg-panel-2 border border-line rounded-lg px-3 py-2 text-sm text-text'
 const rotuloMotivo = (m: string) => MOTIVOS_DENUNCIA.find(x => x.id === m)?.rotulo ?? m
@@ -168,12 +169,16 @@ export default function PainelPunicoes() {
               ))}
             </div>
           </div>
-          <label className="block">
-            <span className="block text-xs font-bold text-muted mb-1">Punição</span>
-            <select value={tipo} onChange={e => setTipo(e.target.value as TipoPunicao)} className={campo}>
-              {(Object.keys(ROTULO_PUNICAO) as TipoPunicao[]).map(t => <option key={t} value={t}>{ROTULO_PUNICAO[t]}</option>)}
-            </select>
-          </label>
+          <div className="block">
+            <span className="block text-xs font-bold text-muted mb-1" aria-hidden>Punição</span>
+            <Seletor<TipoPunicao>
+              aria-label="Punição"
+              valor={tipo}
+              aoMudar={setTipo}
+              className={`w-full ${campo}`}
+              opcoes={(Object.keys(ROTULO_PUNICAO) as TipoPunicao[]).map(t => ({ valor: t, rotulo: ROTULO_PUNICAO[t] }))}
+            />
+          </div>
           {comDias && (
             <label className="block">
               <span className="block text-xs font-bold text-muted mb-1">Dias (vazio = sem fim)</span>

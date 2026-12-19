@@ -468,7 +468,7 @@ function FichaDoPersonagem({
           {equipamento && slotAberto && (
             <EscolhaDeItem estado={equipamento} slot={slotAberto} aoFechar={fecharSlot} aoAtualizar={aoAtualizarEquipamento} />
           )}
-          <span className="absolute left-4 top-4 rounded-full border border-gold bg-void/70 px-3 py-1.5 tabular-nums text-xs font-semibold tracking-wider text-gold">
+          <span className="absolute left-4 top-4 rounded-full border border-gold bg-void/70 px-3 py-1.5 tabular-nums text-xs font-semibold text-gold">
             RANK {progressao.rank}
           </span>
           <span
@@ -907,7 +907,7 @@ function FichaDoPersonagem({
         >
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <div>
-              <p className="m-0 text-xs text-muted-2">// afinidade de acervo</p>
+              <p className="m-0 text-xs text-muted-2">Afinidade de acervo</p>
               <h2 id="titulo-especialidade-personagem" className="m-0 mt-0.5 font-anton text-lg uppercase">
                 Especialidade
               </h2>
@@ -930,7 +930,7 @@ function FichaDoPersonagem({
         >
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <div>
-              <p className="m-0 text-xs text-muted-2">// coleção de cartas</p>
+              <p className="m-0 text-xs text-muted-2">Coleção de cartas</p>
               <h2 id="titulo-insignias-personagem" className="m-0 mt-0.5 font-anton text-lg uppercase">
                 Insígnias
               </h2>

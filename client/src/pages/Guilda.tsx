@@ -290,7 +290,7 @@ export default function Guilda() {
     <div className="w-full min-w-0 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 pt-3 sm:pt-6 pb-24">
       <header className="mb-4 select-none sm:mb-6">
         <p className="hidden text-xs text-muted-2 mb-1 sm:block">
-          // guilda do anideck · progressão & credibilidade
+          Guilda do anideck · progressão & credibilidade
         </p>
         <div className="flex flex-wrap items-end justify-between gap-3 sm:gap-4">
           <div>
@@ -446,7 +446,7 @@ export default function Guilda() {
                 <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <p className="text-xs text-muted-2 m-0">
-                      // combate & temporada
+                      Combate & temporada
                     </p>
                     <h3 className="font-anton text-lg uppercase m-0 mt-0.5">Atividades da Guilda</h3>
                   </div>
@@ -504,7 +504,7 @@ export default function Guilda() {
                 <div className="flex items-center justify-between gap-2 mb-3">
                   <div>
                     <p className="text-xs text-muted-2 m-0">
-                      // coleção de insígnias
+                      Coleção de insígnias
                     </p>
                     <h3 className="font-anton text-lg uppercase m-0 mt-0.5">Insígnias</h3>
                   </div>
@@ -577,7 +577,7 @@ export default function Guilda() {
             <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
               <div>
                 <p className="text-xs text-muted-2 m-0">
-                  // livro-razão ({abaLivroRazao === 'xp' ? 'xp_ledger' : 'crystal_ledger'})
+                  Livro-razão ({abaLivroRazao === 'xp' ? 'xp_ledger' : 'crystal_ledger'})
                 </p>
                 <h3 className="font-anton text-lg uppercase m-0 mt-0.5">
                   {abaLivroRazao === 'xp' ? 'Como você ganhou XP' : 'Extrato de AniCoins'}
@@ -848,7 +848,7 @@ export default function Guilda() {
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                   <div>
                     <p className="text-xs text-muted-2 m-0">
-                      // bagagem de acervo · moeda 2
+                      Bagagem de acervo · moeda 2
                     </p>
                     <h3 className="font-anton text-lg uppercase m-0 mt-0.5">Especialista de Gênero</h3>
                   </div>
@@ -922,7 +922,7 @@ export default function Guilda() {
               {/* ESCADA DE RANKS F → SS */}
               <section className="p-5 sm:p-6 rounded-2xl bg-panel border border-line">
                 <p className="text-xs text-muted-2 m-0">
-                  // hierarquia da guilda
+                  Hierarquia da guilda
                 </p>
                 <h3 className="font-anton text-lg uppercase m-0 mt-0.5 mb-3">Classes F → SS</h3>
 

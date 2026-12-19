@@ -77,7 +77,7 @@ export default function CuradoriaPersonagens({
   return (
     <div className="p-4 border border-line bg-panel-2 rounded-xl w-full max-w-full overflow-hidden">
       <div className="flex items-center justify-between mb-4">
-        <h4 className="text-xs font-bold text-muted uppercase">Elenco Curado (Personagens)</h4>
+        <h4 className="text-xs font-bold text-muted">Elenco Curado (Personagens)</h4>
         <span className="text-xs text-muted-2">Toque no personagem para editar</span>
       </div>
 
@@ -183,7 +183,7 @@ export default function CuradoriaPersonagens({
                   {char.image ? (
                     <img src={char.image} alt={char.name} className="w-full h-full object-cover" loading="lazy" />
                   ) : (
-                    <div className="w-full h-full flex flex-col items-center justify-center text-xs text-muted-2 uppercase font-bold leading-tight bg-panel/50">
+                    <div className="w-full h-full flex flex-col items-center justify-center text-xs text-muted-2 font-bold leading-tight bg-panel/50">
                       <UploadCloud size={16} className="mb-1 opacity-50" />
                       NO<br/>IMAGE
                     </div>

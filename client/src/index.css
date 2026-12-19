@@ -250,14 +250,16 @@ html[data-tema='estudio'] {
   &[data-carregada="false"] { opacity: 0; filter: blur(10px); }
   @media (prefers-reduced-motion: reduce) { transition: none; filter: none; }
 }
-/* Entrada de página: sobe 6 px e aparece em 220 ms. É o único movimento que não responde a um gesto. */
+/* Entrada de página: aparece em 200 ms, só com opacidade e sem preenchimento no fim.
+   Um transform, ou uma animação que fica "em vigor", tornaria o invólucro da página o
+   bloco de referência dos elementos `fixed`, e gavetas e modais ficariam presos nele. */
 @utility entrada-pagina {
-  animation: entrada-pagina .22s ease-out both;
+  animation: entrada-pagina .2s ease-out backwards;
   @media (prefers-reduced-motion: reduce) { animation: none; }
 }
 @keyframes entrada-pagina {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: none; }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 @keyframes shimmer {
   0% { background-position: 200% 0; }

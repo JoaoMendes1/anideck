@@ -11,6 +11,7 @@ import { useComunidade, avisarComunidadeAtualizada } from '../../hooks/useComuni
 import { MAX_BIO, sugerirHandle, validarHandle, type EstadoComunidade } from '../../lib/comunidade'
 import { useLoja } from '../../hooks/useLoja'
 import BarrasVitais from './BarrasVitais'
+import Seletor from '../ui/Seletor'
 
 interface AnimeDaVitrine {
   mal_id: number
@@ -19,7 +20,7 @@ interface AnimeDaVitrine {
 }
 
 const campo = 'w-full bg-panel-2 border border-line rounded-xl px-4 py-3 text-sm outline-none focus:border-holo-3 transition-colors'
-const rotulo = 'block text-xs font-bold text-muted mb-2 uppercase tracking-wide select-none'
+const rotulo = 'block text-xs font-bold text-muted mb-2 select-none'
 
 function dataCurta(iso: string) {
   const [a, m, d] = iso.split('-').map(Number)
@@ -389,17 +390,14 @@ function Formulario({ estado, token, nomeSugerido, daEquipe }: { estado: EstadoC
                       Vai viajar ou entrar em semana de provas? Congele a Vitalidade por alguns dias. Uma vez a cada 30 dias.
                     </p>
                     <div className="flex flex-wrap items-center gap-2">
-                      <label htmlFor="dias-descanso" className="sr-only">Dias de descanso</label>
-                      <select
+                      <Seletor<number>
                         id="dias-descanso"
-                        value={diasDescanso}
-                        onChange={e => setDiasDescanso(Number(e.target.value))}
-                        className="bg-panel-2 border border-line rounded-xl px-3 py-2 text-[13px] outline-none focus:border-holo-3"
-                      >
-                        {opcoesDeDias.map(d => (
-                          <option key={d} value={d}>{d} dias</option>
-                        ))}
-                      </select>
+                        aria-label="Dias de descanso"
+                        valor={diasDescanso}
+                        aoMudar={setDiasDescanso}
+                        className="bg-panel-2 border border-line rounded-xl px-3 py-2 text-[13px] text-text focus-visible:border-holo-3"
+                        opcoes={opcoesDeDias.map(d => ({ valor: d, rotulo: `${d} dias` }))}
+                      />
                       <button
                         type="button"
                         onClick={ativarDescanso}

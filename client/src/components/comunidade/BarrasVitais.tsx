@@ -44,7 +44,7 @@ export default function BarrasVitais({
     <div className={compacta ? 'space-y-2' : 'space-y-4'}>
       <div>
         <div className="flex items-center justify-between tabular-nums text-xs mb-1.5">
-          <span className="inline-flex items-center gap-1.5 text-muted uppercase tracking-wider">
+          <span className="inline-flex items-center gap-1.5 text-muted">
             <Heart size={12} className="text-coral" aria-hidden /> HP
             {temBonusVitalidade && (
               <span className="inline-flex items-center gap-0.5 px-1.5 py-px rounded-full text-xs font-bold bg-green/15 text-green border border-green/30">
@@ -71,7 +71,7 @@ export default function BarrasVitais({
 
       <div>
         <div className="flex items-center justify-between tabular-nums text-xs mb-1.5">
-          <span className="inline-flex items-center gap-1.5 text-muted uppercase tracking-wider">
+          <span className="inline-flex items-center gap-1.5 text-muted">
             <Droplet size={12} className="text-mana" aria-hidden /> Mana
             {temBonusVitalidade && (
               <span className="text-xs tabular-nums text-mana font-bold normal-case tracking-normal">

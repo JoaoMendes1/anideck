@@ -238,7 +238,7 @@ export default function SalaEstreia() {
           <p className="text-muted text-sm mb-6">{erro || 'A sala de estreia solicitada não existe ou já foi expurgada.'}</p>
           <Link
             to="/descobrir"
-            className="px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider bg-holo-3/20 border border-holo-3/40 text-holo-3 hover:bg-holo-3/30 transition-colors inline-block"
+            className="px-5 py-2.5 rounded-full text-xs font-bold bg-holo-3/20 border border-holo-3/40 text-holo-3 hover:bg-holo-3/30 transition-colors inline-block"
           >
             Voltar ao Descobrir
           </Link>
@@ -443,7 +443,7 @@ export default function SalaEstreia() {
             <p className="text-xs text-muted mb-2">Faça login para interagir e enviar mensagens na sala de estreia.</p>
             <Link
               to="/login"
-              className="px-5 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-holo-1 text-void hover:opacity-90 transition-opacity inline-block"
+              className="px-5 py-2 rounded-full text-xs font-bold bg-holo-1 text-void hover:opacity-90 transition-opacity inline-block"
             >
               Entrar na Conta
             </Link>
@@ -512,7 +512,7 @@ export default function SalaEstreia() {
               &quot;{msgDenunciar.conteudo}&quot;
             </div>
 
-            <label htmlFor="sala-estreia-motivo-da-denuncia" className="block text-xs font-bold text-text uppercase tracking-wider mb-1.5">
+            <label htmlFor="sala-estreia-motivo-da-denuncia" className="block text-xs font-bold text-text mb-1.5">
               Motivo da denúncia
             </label>
             <textarea
