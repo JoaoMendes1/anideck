@@ -1,3 +1,4 @@
+import IndicadorAba from '../components/ui/IndicadorAba'
 import { useState, useEffect } from 'react'
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import {
@@ -423,12 +424,11 @@ export default function Guilda() {
                   aria-selected={ativa}
                   aria-controls={`painel-guilda-${aba.id}`}
                   onClick={() => selecionarAba(aba.id)}
-                  className={`px-2 py-2 sm:px-3 sm:py-2.5 rounded-xl font-mono text-xs font-bold transition-colors cursor-pointer text-center ${
-                    ativa
-                      ? 'bg-holo-3 text-void shadow-sm'
-                      : 'text-muted hover:text-text hover:bg-panel-2/70'
+                  className={`relative isolate px-2 py-2 sm:px-3 sm:py-2.5 rounded-xl font-mono text-xs font-bold transition-colors duration-200 cursor-pointer text-center ${
+                    ativa ? 'text-void' : 'text-muted hover:text-text hover:bg-panel-2/70'
                   }`}
                 >
+                  {ativa && <IndicadorAba grupo="guilda" className="inset-0 rounded-xl bg-holo-3 shadow-sm" />}
                   {aba.rotulo}
                 </button>
               )

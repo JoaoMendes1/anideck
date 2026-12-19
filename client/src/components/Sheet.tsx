@@ -29,15 +29,20 @@ export default function Sheet({ isOpen, onClose, title, children, maxWidthClass 
                 isOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
             }`}
         >
-            <div className="absolute inset-0 bg-void/80 backdrop-blur-sm" onClick={onClose} aria-hidden="true" />
+            {/* O desfoque cresce junto com a opacidade: o fundo "afunda" enquanto o painel chega. */}
+            <div
+                className={`absolute inset-0 bg-void/80 transition-[backdrop-filter] duration-500 ease-out ${isOpen ? 'backdrop-blur-md' : 'backdrop-blur-none'}`}
+                onClick={onClose}
+                aria-hidden="true"
+            />
 
            <div
                 role="dialog"
                 aria-modal="true"
                 aria-label={title}
                 // Trocamos o 'md:max-w-sm' fixo pela variável genérica
-                className={`relative bg-panel/95 backdrop-blur-xl border-t md:border border-line rounded-t-3xl md:rounded-2xl w-full ${maxWidthClass} p-5 sm:p-6 pb-safe md:pb-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_24px_60px_-12px_rgba(0,0,0,0.85)] max-h-[85dvh] overflow-y-auto custom-scrollbar transition-transform duration-300 transform ${
-                    isOpen ? 'translate-y-0' : 'translate-y-full'
+                className={`relative bg-panel/95 backdrop-blur-xl border-t md:border border-line rounded-t-3xl md:rounded-2xl w-full ${maxWidthClass} p-5 sm:p-6 pb-safe md:pb-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_24px_60px_-12px_rgba(0,0,0,0.85)] max-h-[85dvh] overflow-y-auto custom-scrollbar transition-transform duration-[380ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+                    isOpen ? 'translate-y-0 md:scale-100' : 'translate-y-full md:translate-y-5 md:scale-95'
                 }`}
             >
                 <div className="flex justify-between items-center gap-3 mb-5 pb-3 border-b border-line/60">

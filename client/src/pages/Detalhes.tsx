@@ -1,3 +1,4 @@
+import IndicadorAba from '../components/ui/IndicadorAba'
 import { useState, useEffect, useRef, type ReactNode } from 'react'
 import { useParams, Link, useNavigate, useSearchParams, useLocation } from 'react-router-dom'
 import { PlayCircle, Star, AlertCircle, Trophy, X, ArrowLeft, CalendarDays, ChevronDown, Heart, Radio, Sparkles, Users } from 'lucide-react'
@@ -618,7 +619,7 @@ export default function Detalhes() {
                           aria-selected={ativa}
                           aria-controls={`painel-${a.id}`}
                           onClick={() => trocarAba(a.id)}
-                          className={`relative shrink-0 whitespace-nowrap px-3.5 sm:px-5 py-3.5 text-[13px] font-bold transition-colors cursor-pointer select-none ${ativa ? 'text-text' : 'text-muted hover:text-text'}`}
+                          className={`relative isolate shrink-0 whitespace-nowrap px-3.5 sm:px-5 py-3.5 text-[13px] font-bold transition-colors cursor-pointer select-none ${ativa ? 'text-text' : 'text-muted hover:text-text'}`}
                         >
                           {a.rotulo}
                           {a.contador && (
@@ -630,7 +631,7 @@ export default function Detalhes() {
                               {a.contador}
                             </span>
                           )}
-                          {ativa && <span className="absolute left-3 right-3 sm:left-4 sm:right-4 bottom-0 h-[3px] rounded-full bg-gradient-to-r from-holo-1 to-holo-3" />}
+                          {ativa && <IndicadorAba grupo="detalhes" className="left-3 right-3 sm:left-4 sm:right-4 bottom-0 h-[3px] rounded-full bg-gradient-to-r from-holo-1 to-holo-3" />}
                         </button>
                       )
                     })}

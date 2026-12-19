@@ -1,6 +1,7 @@
 // client/src/pages/Feed.tsx
 // Feed da comunidade: o que os perfis públicos andam assistindo, completando, comentando e
 // curtindo. Aba Geral (todos) e Seguindo (só quem você segue), guardada em ?aba=.
+import IndicadorAba from '../components/ui/IndicadorAba'
 import { useCallback } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { EyeOff, Globe, Lock, UserPlus, Users } from 'lucide-react'
@@ -41,10 +42,11 @@ export default function Feed() {
                   role="tab"
                   aria-selected={ativa}
                   onClick={() => setParams(id === 'geral' ? {} : { aba: id }, { replace: true })}
-                  className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-bold transition-colors cursor-pointer ${
-                    ativa ? 'bg-holo-3/15 text-holo-3 border border-holo-3/40' : 'text-muted hover:text-text border border-transparent'
+                  className={`relative isolate inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-bold transition-colors duration-200 cursor-pointer border border-transparent ${
+                    ativa ? 'text-holo-3' : 'text-muted hover:text-text'
                   }`}
                 >
+                  {ativa && <IndicadorAba grupo="feed" className="-inset-px rounded-xl bg-holo-3/15 border border-holo-3/40" />}
                   <Icone size={15} aria-hidden /> {rotulo}
                 </button>
               )

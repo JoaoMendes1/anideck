@@ -1,5 +1,6 @@
 // client/src/components/ui/Tabs.tsx
-import type { ReactNode } from 'react'
+import { useId, type ReactNode } from 'react'
+import IndicadorAba from './IndicadorAba'
 
 export interface TabItem<T extends string> {
   id: T
@@ -23,6 +24,7 @@ export default function Tabs<T extends string>({
   ariaLabel,
   className = '',
 }: TabsProps<T>) {
+  const grupo = useId()
   return (
     <div
       role="tablist"
@@ -38,12 +40,16 @@ export default function Tabs<T extends string>({
             role="tab"
             aria-selected={active}
             onClick={() => onChange(item.id)}
-            className={`inline-flex items-center gap-1.5 shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
-              active
-                ? 'bg-gradient-to-r from-holo-1 via-holo-2 to-holo-3 text-void font-extrabold shadow-[0_6px_18px_-6px_rgba(123,92,255,0.55)]'
-                : 'text-muted hover:text-text hover:bg-panel-2/80'
+            className={`relative isolate inline-flex items-center gap-1.5 shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition-colors duration-200 cursor-pointer whitespace-nowrap ${
+              active ? 'text-void font-extrabold' : 'text-muted hover:text-text hover:bg-panel-2/80'
             }`}
           >
+            {active && (
+              <IndicadorAba
+                grupo={grupo}
+                className="inset-0 rounded-xl bg-gradient-to-r from-holo-1 via-holo-2 to-holo-3 shadow-[0_6px_18px_-6px_rgba(123,92,255,0.55)]"
+              />
+            )}
             {item.icon}
             <span>{item.label}</span>
             {item.badge !== undefined && (

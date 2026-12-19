@@ -235,9 +235,18 @@ html[data-tema='estudio'] {
 
 /* Shimmer Effect para Skeletons */
 @utility shimmer {
-  background: linear-gradient(100deg, var(--color-panel) 30%, var(--color-panel-2) 50%, var(--color-panel) 70%);
-  background-size: 200% 100%;
-  animation: shimmer 1.4s infinite;
+  /* Faixa diagonal com um toque do ciano do tema, para o esqueleto parecer carregando, não vazio. */
+  background: linear-gradient(115deg, var(--color-panel) 30%, color-mix(in srgb, var(--color-holo-3) 7%, var(--color-panel-2)) 50%, var(--color-panel) 70%);
+  background-size: 250% 100%;
+  animation: shimmer 1.6s ease-in-out infinite;
+  @media (prefers-reduced-motion: reduce) { animation: none; background: var(--color-panel-2); }
+}
+
+/* Capa que acabou de carregar entra desfocada e ganha foco, em vez de "pipocar" na tela. */
+@utility capa-revela {
+  transition: opacity .45s ease-out, filter .45s ease-out, transform .3s ease-out;
+  &[data-carregada="false"] { opacity: 0; filter: blur(10px); }
+  @media (prefers-reduced-motion: reduce) { transition: none; filter: none; }
 }
 @keyframes shimmer {
   0% { background-position: 200% 0; }

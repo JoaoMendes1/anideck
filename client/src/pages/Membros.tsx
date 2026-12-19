@@ -1,6 +1,7 @@
 // client/src/pages/Membros.tsx
 // Ranking de membros, terceira aba do Descobrir. Liga da semana com divisões,
 // Temporada atual (trimestre), Hall da Fama e Ranking por Gênero.
+import IndicadorAba from '../components/ui/IndicadorAba'
 import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Crown, Trophy, Users, Shield } from 'lucide-react'
@@ -165,10 +166,11 @@ export default function Membros() {
               role="tab"
               aria-selected={periodo === valor}
               onClick={() => setParams(valor === 'semana' ? {} : { periodo: valor }, { replace: true })}
-              className={`px-3.5 sm:px-4 py-1.5 rounded-full text-xs font-bold transition-colors cursor-pointer ${
-                periodo === valor ? 'bg-gradient-to-r from-holo-1 to-holo-2 text-void' : 'text-muted hover:text-text'
+              className={`relative isolate px-3.5 sm:px-4 py-1.5 rounded-full text-xs font-bold transition-colors duration-200 cursor-pointer ${
+                periodo === valor ? 'text-void' : 'text-muted hover:text-text'
               }`}
             >
+              {periodo === valor && <IndicadorAba grupo="membros" className="inset-0 rounded-full bg-gradient-to-r from-holo-1 to-holo-2" />}
               {texto}
             </button>
           ))}

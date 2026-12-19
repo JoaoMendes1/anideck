@@ -1,5 +1,5 @@
 // client/src/components/AnimeCard.tsx
-import { useState, type ReactNode } from 'react'
+import { useState, type PointerEvent, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { getCategoryTheme } from '../lib/filters'
 import { miniatura } from '../lib/miniatura'
@@ -35,6 +35,7 @@ export default function AnimeCard({
     gradientClass, statusBadge, extraBadges, topRightAction, nextAiringEpisode,
 }: AnimeCardProps) {
     const [imagemFalhou, setImagemFalhou] = useState(false)
+    const [imagemCarregada, setImagemCarregada] = useState(false)
     // Relógio lido uma vez na montagem: Date.now() direto no render dá um valor diferente
     // a cada renderização (a regra de pureza do React acusa isso).
     const [agora] = useState(() => Date.now() / 1000)
@@ -52,12 +53,22 @@ export default function AnimeCard({
 
     const proximoEpTexto = obterTextoProximoEp(nextAiringEpisode, agora)
 
+    // Luz que acompanha o mouse sobre a capa. Escreve direto no estilo, sem estado: mover o
+    // mouse não renderiza o card de novo. Toque e caneta não acendem a luz.
+    const moverLuz = (e: PointerEvent<HTMLDivElement>) => {
+        if (e.pointerType !== 'mouse') return
+        const caixa = e.currentTarget.getBoundingClientRect()
+        e.currentTarget.style.setProperty('--luz-x', `${e.clientX - caixa.left}px`)
+        e.currentTarget.style.setProperty('--luz-y', `${e.clientY - caixa.top}px`)
+    }
+
     const posterContent = (
         <div
+            onPointerMove={isFavorite ? undefined : moverLuz}
             className={`relative aspect-[3/4.3] w-full overflow-hidden transition-all duration-300 ${
                 isFavorite
                     ? 'carta-rara-corpo'
-                    : `rounded-2xl border border-line bg-panel shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] group-hover:border-holo-3/50 ${gradientClass}`
+                    : `rounded-2xl border border-line bg-panel shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] group-hover:border-holo-3/50 group-hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_18px_38px_-16px_rgba(63,224,240,0.45)] ${gradientClass}`
             }`}
         >
             <Link to={`/anime/${malId}`} className="absolute inset-0 z-10" aria-label={title} />
@@ -72,11 +83,22 @@ export default function AnimeCard({
 
             {imageUrl && !imagemFalhou && (
                 <img
+                    // Imagem que já estava no cache termina antes do onLoad existir: o ref confere.
+                    ref={(img) => { if (img?.complete && img.naturalWidth > 0) setImagemCarregada(true) }}
                     src={miniatura(imageUrl)}
                     alt={title}
                     loading={priority ? "eager" : "lazy"}
+                    onLoad={() => setImagemCarregada(true)}
                     onError={() => setImagemFalhou(true)}
-                    className="absolute inset-0 w-full h-full object-cover z-0 opacity-100 transition-transform duration-300 ease-out group-hover:scale-105"
+                    data-carregada={imagemCarregada}
+                    className="absolute inset-0 w-full h-full object-cover z-0 capa-revela group-hover:scale-105"
+                />
+            )}
+
+            {!isFavorite && (
+                <div
+                    aria-hidden="true"
+                    className="absolute inset-0 z-10 pointer-events-none opacity-0 transition-opacity duration-300 group-hover:opacity-100 bg-[radial-gradient(180px_circle_at_var(--luz-x,50%)_var(--luz-y,30%),rgba(255,255,255,0.14),transparent_65%)]"
                 />
             )}
 

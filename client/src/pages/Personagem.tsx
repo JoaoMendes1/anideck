@@ -4,6 +4,7 @@
 //
 // Mobile-first: no celular a arte vem em cima e a ficha embaixo; a partir de `lg` as duas
 // ficam lado a lado. Nível, XP e rank são os da Guilda: o personagem não tem XP próprio.
+import IndicadorAba from '../components/ui/IndicadorAba'
 import { useCallback, useEffect, useState, type FormEvent } from 'react'
 import { Link, useLocation, useSearchParams } from 'react-router-dom'
 import { Award, DoorOpen, ChevronLeft, Image, Lock, Orbit, Repeat, Sparkles, Sword, Swords } from 'lucide-react'
@@ -825,10 +826,11 @@ function FichaDoPersonagem({
             role="tab"
             aria-selected={abaAtiva === 'status'}
             onClick={() => selecionarAba('status')}
-            className={`min-w-0 cursor-pointer rounded-lg px-3 py-2 font-mono text-xs font-bold transition-colors sm:px-4 ${
-              abaAtiva === 'status' ? 'bg-gradient-to-r from-holo-1 to-holo-3 text-void' : 'text-muted hover:text-text'
+            className={`relative isolate min-w-0 cursor-pointer rounded-lg px-3 py-2 font-mono text-xs font-bold transition-colors duration-200 sm:px-4 ${
+              abaAtiva === 'status' ? 'text-void' : 'text-muted hover:text-text'
             }`}
           >
+            {abaAtiva === 'status' && <IndicadorAba grupo="personagem" className="inset-0 rounded-lg bg-gradient-to-r from-holo-1 to-holo-3" />}
             Status
           </button>
           <button
@@ -836,10 +838,11 @@ function FichaDoPersonagem({
             role="tab"
             aria-selected={abaAtiva === 'atributos'}
             onClick={() => selecionarAba('atributos')}
-            className={`inline-flex min-w-0 cursor-pointer items-center justify-center gap-1.5 rounded-lg px-3 py-2 font-mono text-xs font-bold transition-colors sm:px-4 ${
-              abaAtiva === 'atributos' ? 'bg-gradient-to-r from-holo-1 to-holo-3 text-void' : 'text-muted hover:text-text'
+            className={`relative isolate inline-flex min-w-0 cursor-pointer items-center justify-center gap-1.5 rounded-lg px-3 py-2 font-mono text-xs font-bold transition-colors duration-200 sm:px-4 ${
+              abaAtiva === 'atributos' ? 'text-void' : 'text-muted hover:text-text'
             }`}
           >
+            {abaAtiva === 'atributos' && <IndicadorAba grupo="personagem" className="inset-0 rounded-lg bg-gradient-to-r from-holo-1 to-holo-3" />}
             <span>Atributos</span>
             {pontosLivres > 0 && (
               <span
@@ -856,10 +859,11 @@ function FichaDoPersonagem({
             role="tab"
             aria-selected={abaAtiva === 'habilidades'}
             onClick={() => selecionarAba('habilidades')}
-            className={`min-w-0 cursor-pointer rounded-lg px-3 py-2 font-mono text-xs font-bold transition-colors sm:px-4 ${
-              abaAtiva === 'habilidades' ? 'bg-gradient-to-r from-holo-1 to-holo-3 text-void' : 'text-muted hover:text-text'
+            className={`relative isolate min-w-0 cursor-pointer rounded-lg px-3 py-2 font-mono text-xs font-bold transition-colors duration-200 sm:px-4 ${
+              abaAtiva === 'habilidades' ? 'text-void' : 'text-muted hover:text-text'
             }`}
           >
+            {abaAtiva === 'habilidades' && <IndicadorAba grupo="personagem" className="inset-0 rounded-lg bg-gradient-to-r from-holo-1 to-holo-3" />}
             Habilidades
           </button>
         </div>

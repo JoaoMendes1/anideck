@@ -724,5 +724,21 @@
         "caminho": "/rankings"
       }
     ]
+  },
+  {
+    "chave": "2026-12-19-animacoes-com-fisica",
+    "titulo": "Interface com movimento mais vivo",
+    "categoria": "layout",
+    "resumo": "As abas da Guilda, do Personagem, da página do anime, de Membros e do Feed agora têm um destaque que desliza até a aba escolhida.\n\nOs botões principais respondem ao toque com efeito de mola, as janelas de confirmação surgem do centro com o fundo desfocando aos poucos, as capas dos animes aparecem saindo do desfoque e, no computador, ganham brilho e uma luz que segue o mouse. Quem ativa \"reduzir movimento\" no sistema continua vendo tudo sem animação.",
+    "links": [
+      {
+        "rotulo": "Abrir a Guilda",
+        "caminho": "/guilda"
+      },
+      {
+        "rotulo": "Ver meu Deck",
+        "caminho": "/deck"
+      }
+    ]
   }
 ]
