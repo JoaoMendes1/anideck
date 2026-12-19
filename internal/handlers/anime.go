@@ -178,16 +178,10 @@ func (h *AnimeHandler) HandleGetAnime(w http.ResponseWriter, r *http.Request) {
 		resultados.Data.Ranking = 0
 	}
 
-	dbClient := database.Client
-	if dbClient != nil {
-		data, _, errCurado := dbClient.From("curated_animes").Select("*", "exact", false).Eq("mal_id", id).Execute()
-		var curados []models.CuratedAnime
-		if errCurado == nil {
-			json.Unmarshal(data, &curados)
-		}
-
-		if errCurado == nil && len(curados) > 0 {
-			curado := curados[0]
+	// A curadoria vem da cópia em memória (CarregarCuradoria), a mesma das listas. Antes,
+	// cada abertura do detalhe fazia uma consulta própria ao banco, ~200 ms em produção.
+	if malID, errID := strconv.Atoi(id); errID == nil && database.Client != nil {
+		if curado, ok := CarregarCuradoria(database.Client)[malID]; ok {
 			AplicarCuradoria(&resultados.Data, curado)
 
 			// O elenco customizado fica fora de AplicarCuradoria de propósito: é o único

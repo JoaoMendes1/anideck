@@ -114,3 +114,49 @@ func (c *cacheDeFichas) gravar(malID int, f fichaGuardada) {
 	}
 	c.itens[malID] = f
 }
+
+// estatisticasEmCache guarda a distribuição de notas e de status da comunidade da AniList,
+// que a tela de detalhe pede a cada abertura. Ela muda devagar (milhares de votos), então
+// 1 hora velha não muda o gráfico e poupa uma chamada do limite da AniList por visita.
+type cacheDeEstatisticas struct {
+	mu    sync.Mutex
+	itens map[int]estatisticasGuardadas
+	teto  int
+	agora func() time.Time
+}
+
+type estatisticasGuardadas struct {
+	dados AnimeStatistics
+	vence time.Time
+}
+
+var estatisticasEmCache = &cacheDeEstatisticas{itens: make(map[int]estatisticasGuardadas), teto: 2000, agora: time.Now}
+
+func (c *cacheDeEstatisticas) obter(malID int) (AnimeStatistics, bool) {
+	c.mu.Lock()
+	e, ok := c.itens[malID]
+	c.mu.Unlock()
+	if !ok || !c.agora().Before(e.vence) {
+		return AnimeStatistics{}, false
+	}
+	// Cópia das fatias: quem recebe pode alterar sem mexer no que está guardado.
+	return AnimeStatistics{
+		Scores:   append([]ScoreDistribution(nil), e.dados.Scores...),
+		Statuses: append([]StatusDistribution(nil), e.dados.Statuses...),
+	}, true
+}
+
+func (c *cacheDeEstatisticas) guardar(malID int, dados AnimeStatistics) {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	if len(c.itens) >= c.teto {
+		c.itens = make(map[int]estatisticasGuardadas)
+	}
+	c.itens[malID] = estatisticasGuardadas{
+		dados: AnimeStatistics{
+			Scores:   append([]ScoreDistribution(nil), dados.Scores...),
+			Statuses: append([]StatusDistribution(nil), dados.Statuses...),
+		},
+		vence: c.agora().Add(validadeDaFicha),
+	}
+}
