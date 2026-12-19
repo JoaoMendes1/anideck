@@ -6,6 +6,7 @@ import { useCatalogoStatus } from '../contexts/CatalogoStatusContext'
 import EmBreve from '../components/EmBreve'
 import PerfilPublicoConfig from '../components/comunidade/PerfilPublicoConfig'
 import ExportarDados from '../components/configuracoes/ExportarDados'
+import ImportarAniList from '../components/configuracoes/ImportarAniList'
 import { TEMAS, aplicarTema, useTema } from '../lib/temas'
 import { ChevronDown, MessageSquare, Check, AlertTriangle, Sparkles, Ban, Upload, FileText, Palette, RotateCcw } from 'lucide-react'
 import { Link, useNavigate } from 'react-router-dom'
@@ -30,6 +31,7 @@ const ABAS = [
     { id: 'avatar', label: 'Avatar Customizado' },
     { id: 'comunidade', label: 'Perfil público' },
     { id: 'gosto', label: 'Preferências de Gosto' },
+    { id: 'importar-anilist', label: 'Importar da AniList' },
     { id: 'importar', label: 'Importar Lista' },
     { id: 'exportar', label: 'Exportar meus dados' },
     { id: 'aparencia', label: 'Aparência' },
@@ -964,6 +966,8 @@ export default function Configuracoes() {
                     </button>
                 </Card>
             </Secao>
+
+            <ImportarAniList />
 
             {/* IMPORTAR LISTA (#140) */}
             <Secao id="importar" titulo="Importar Lista (MyAnimeList)">
