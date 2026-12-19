@@ -164,6 +164,8 @@ func main() {
 	// visitante sozinho não gastar a cota da AniList nem encher o painel de pedidos.
 	limiteDoLote := middleware.NovoLimitadorPorIP(60, time.Minute)
 	limiteDoConvite := middleware.NovoLimitadorPorIP(5, 10*time.Minute)
+	// A importação da AniList gasta uma requisição da cota por vez; 10 em 10 min por IP basta.
+	limiteDaImportacao := middleware.NovoLimitadorPorIP(10, 10*time.Minute)
 	r.With(limiteDoLote.Middleware, middleware.LimitarCorpo(64<<10)).Post("/api/anime/bulk", animeHandler.HandleGetAnimesByIDs)
 	r.With(limiteDoConvite.Middleware, middleware.LimitarCorpo(4<<10)).Post("/api/beta/request-invite", notificationsHandler.HandleRequestBetaInvite)
 	r.Post("/api/internal/check-new-episodes", notificationsHandler.HandleCheckNewEpisodes)
@@ -176,6 +178,7 @@ func main() {
 		protegido.Post("/api/entries", entriesHandler.HandleCreate)
 		protegido.Post("/api/entries/import/mal", entriesHandler.HandleImportMAL)
 		protegido.Get("/api/entries/exportar", entriesHandler.HandleExportar)
+		protegido.With(limiteDaImportacao.Middleware, middleware.LimitarCorpo(4<<10)).Post("/api/entries/import/anilist", entriesHandler.HandleImportAniList)
 		protegido.Put("/api/entries/{id}", entriesHandler.HandleUpdate)
 		protegido.Delete("/api/entries/{id}", entriesHandler.HandleDelete)
 

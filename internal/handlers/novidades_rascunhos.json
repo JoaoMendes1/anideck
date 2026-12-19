@@ -832,5 +832,17 @@
         "caminho": "/calendario"
       }
     ]
+  },
+  {
+    "chave": "2026-12-19-importar-anilist",
+    "titulo": "Traga a sua lista da AniList",
+    "categoria": "novidade",
+    "resumo": "Usa a AniList? Em Configurações, digite o seu nome de usuário de lá e o AniDeck traz a sua lista inteira, com status, episódios e notas, sem baixar arquivo. Antes de gravar, você vê quantos animes vão entrar. A lista na AniList precisa estar pública.",
+    "links": [
+      {
+        "rotulo": "Importar da AniList",
+        "caminho": "/configuracoes#importar-anilist"
+      }
+    ]
   }
 ]
