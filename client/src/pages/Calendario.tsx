@@ -13,6 +13,7 @@ import { escolherLinkStreaming } from '../lib/inicio'
 import { listarSalasAoVivo, type SalaEstreia } from '../lib/salasEstreia'
 import { useSalvarNoDeck } from '../hooks/useSalvarNoDeck'
 import BotaoSalvarNoDeck from '../components/BotaoSalvarNoDeck'
+import BotaoLevarParaAgenda from '../components/calendario/BotaoLevarParaAgenda'
 
 interface Entrada {
     mal_id: number
@@ -28,6 +29,7 @@ interface HydratedAnime {
     genres?: string[]
     status?: string
     is_favorite?: boolean
+    episodes?: number
     nextAiringEpisode?: {
         airingAt: number
         timeUntilAiring: number
@@ -164,6 +166,7 @@ export default function Calendario() {
                             genre: m.genres && m.genres.length > 0 ? m.genres[0].name : undefined,
                             genres: m.genres && m.genres.length > 0 ? m.genres.slice(0, 3).map(g => g.name) : undefined,
                             status: entry?.status,
+                            episodes: m.episodes,
                             nextAiringEpisode: m.nextAiringEpisode,
                             streaming: m.streaming ?? undefined,
                             is_favorite: entry?.is_favorite
@@ -298,6 +301,8 @@ export default function Calendario() {
                         Lançamentos Global
                     </button>
                 </div>
+
+                {abaAtiva === 'meus' && !loading && <BotaoLevarParaAgenda animes={animes} />}
 
                 {loading ? (
                     <div className="min-h-[40vh] flex flex-col items-center justify-center">

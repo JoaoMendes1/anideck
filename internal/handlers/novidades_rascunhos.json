@@ -820,5 +820,17 @@
         "caminho": "/deck"
       }
     ]
+  },
+  {
+    "chave": "2026-12-19-agenda-no-calendario",
+    "titulo": "Lançamentos no calendário do celular",
+    "categoria": "novidade",
+    "resumo": "Na Agenda, o botão Levar para o meu calendário baixa os próximos episódios dos animes do seu deck. Abra o arquivo no celular e cada lançamento vira um lembrete semanal no Google Agenda, no Calendário do iPhone ou no Outlook. Se um episódio for adiado, é só baixar de novo.",
+    "links": [
+      {
+        "rotulo": "Abrir a Agenda",
+        "caminho": "/calendario"
+      }
+    ]
   }
 ]
