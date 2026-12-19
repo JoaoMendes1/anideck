@@ -52,6 +52,7 @@ Staging sobe já na Fase 1, como projeto esqueleto — mesmo padrão do JVM Syst
 | 18.7 · Perfil social e ajustes do dono | ✅ Concluída no código (17/11/2026): Ouro na barra (#256), fundar clã com custo (#257, #261), classe da Guilda removida (#258), seguir e atividade no perfil (#259), feed (#260) título protegido (#262) e clãs consertados no banco (#263); falta aplicar `sql/096` a `100` |
 | 18.8 · Amarras do XP | ✅ Concluída no código (17/11/2026): regra de ouro, estorno imediato de missões e convites, saída de Completo com revisão, três faixas com fila de acervo e trava de remarcação em 7 dias (#265–#269); falta aplicar `sql/101` a `104` |
 | 19 · Arena de cartas | ⏳ Não começada |
+| 20 · Crescimento e portabilidade | 🚧 Em andamento (19/12/2026) |
 
 ---
 
@@ -911,6 +912,16 @@ decidiu em 17/11/2026 que ela fecha fora da Fase 18. Escopo a detalhar em issues
 - [ ] 19.1 Cartas de combate: cartas de monstro e de equipamento, com raridade, ganhas jogando
 - [ ] 19.2 Deck de 5 cartas e duelo de cartas (assíncrono, como os duelos da Fase 18)
 - [ ] 19.3 Balanceamento competitivo: carta rara nunca obrigatória para competir
+
+## 📣 Fase 20: Crescimento e portabilidade — *em andamento*
+
+Motivo: o beta ainda não tem usuários, e o produto já tem mais funções do que um novato
+consegue ver. Esta fase cuida do que traz gente de fora e do que tira o medo de entrar:
+link que vira vitrine, entrar com a lista que a pessoa já tem e sair com os próprios dados.
+Nenhum item mexe em regra de jogo. Pesquisa de ideias que originou a fase: documento
+"AniDeck: ideias de novas funcionalidades" (19/12/2026).
+
+- [x] 20.1 **Prévia rica ao compartilhar link e sitemap:** `/anime/:id`, `/u/:handle` e `/u/:handle/wrapped/:ano` saem do servidor com título, descrição e capa próprios (`cmd/web/previa.go`, só banco, sem AniList); `GET /sitemap.xml` com as páginas públicas e os animes curados (cache de 6 h) e `robots.txt`. (#368)
 
 ## 🔧 Manutenção pós-v1
 
