@@ -55,7 +55,7 @@ flowchart LR
 
 ## Rodando localmente
 
-Pré-requisitos: Go 1.26 e Node 24.
+Pré-requisitos: Go 1.26 e Node 22, a versão do `Dockerfile` e do CI.
 
 ```bash
 cp .env.example .env              # preencha com as chaves do seu projeto Supabase
