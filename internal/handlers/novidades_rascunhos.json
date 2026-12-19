@@ -784,5 +784,53 @@
         "caminho": "/"
       }
     ]
+  },
+  {
+    "chave": "2026-12-19-previa-de-link",
+    "titulo": "Links com a cara do anime",
+    "categoria": "novidade",
+    "resumo": "Ao mandar o link de um anime, do seu perfil público ou da sua retrospectiva no WhatsApp ou no Discord, a prévia agora mostra o título, a sinopse e a capa certos, em vez da imagem genérica do AniDeck.",
+    "links": [
+      {
+        "rotulo": "Ver meu perfil",
+        "caminho": "/configuracoes#comunidade"
+      }
+    ]
+  },
+  {
+    "chave": "2026-12-19-exportar-dados",
+    "titulo": "Baixe a sua lista quando quiser",
+    "categoria": "novidade",
+    "resumo": "Em Configurações, a nova seção Exportar meus dados baixa o seu deck inteiro: em planilha, para abrir no Excel ou no Google Planilhas, ou no formato do MyAnimeList, que o MAL e a AniList importam. Sua lista é sua.",
+    "links": [
+      {
+        "rotulo": "Exportar meus dados",
+        "caminho": "/configuracoes#exportar"
+      }
+    ]
+  },
+  {
+    "chave": "2026-12-19-deck-mais-rapido",
+    "titulo": "Meu Deck abre mais rápido",
+    "categoria": "correcao",
+    "resumo": "O Meu Deck, o Início e o Calendário deixaram de esperar o catálogo externo de animes toda vez que abrem. As capas e os títulos que você já viu na última hora aparecem na hora, e o site também ficou mais leve para baixar.\n\nA contagem até o próximo episódio continua exata.",
+    "links": [
+      {
+        "rotulo": "Ver meu Deck",
+        "caminho": "/deck"
+      }
+    ]
+  },
+  {
+    "chave": "2026-12-19-agenda-no-calendario",
+    "titulo": "Lançamentos no calendário do celular",
+    "categoria": "novidade",
+    "resumo": "Na Agenda, o botão Levar para o meu calendário baixa os próximos episódios dos animes do seu deck. Abra o arquivo no celular e cada lançamento vira um lembrete semanal no Google Agenda, no Calendário do iPhone ou no Outlook. Se um episódio for adiado, é só baixar de novo.",
+    "links": [
+      {
+        "rotulo": "Abrir a Agenda",
+        "caminho": "/calendario"
+      }
+    ]
   }
 ]
