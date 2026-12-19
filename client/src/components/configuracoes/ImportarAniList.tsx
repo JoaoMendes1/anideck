@@ -157,7 +157,7 @@ export default function ImportarAniList() {
               type="button"
               onClick={confirmar}
               disabled={carregando}
-              className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-holo-1 to-holo-2 text-void text-sm font-extrabold cursor-pointer hover:opacity-95 disabled:opacity-40"
+              className="px-6 py-2.5 rounded-xl bg-holo-1 text-void text-sm font-extrabold cursor-pointer hover:opacity-95 disabled:opacity-40"
             >
               {carregando ? 'Importando sua lista...' : `Importar ${previa.total} animes`}
             </button>
