@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
-  MonitorPlay, Sparkles, Layers, Compass, Trophy, CalendarDays,
+  MonitorPlay, Sparkles, Layers, Compass, CalendarDays,
   BarChart3, ShieldAlert, Mail,
 } from 'lucide-react'
 import { FullLogo } from '../components/Brand'
@@ -62,14 +62,11 @@ export default function Landing() {
         <div className="grid grid-cols-1 md:grid-cols-[1.1fr_0.9fr] gap-10 items-center text-center md:text-left">
 
           <div ref={addToRefs} className="reveal">
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-panel border border-line text-xs font-bold text-muted tracking-wide mb-6">
-              <span className="text-[13px] text-holo-3">収集</span> · SEU DECK DE ANIMES, DO SEU JEITO
-            </span>
             <h1 className="font-anton uppercase text-[clamp(2.4rem,6vw,4rem)] leading-[1.02] mb-5">
-              Todo anime que <span className="text-holo">importa</span>, guardado do seu jeito.
+              Todo anime que importa, guardado do seu jeito.
             </h1>
             <p className="text-muted text-[16.5px] leading-relaxed max-w-[490px] mx-auto md:mx-0 mb-8">
-              Catálogo completo da AniList com curadoria editorial em português, controle de episódios, agenda viva no seu fuso e uma Guilda em que cada episódio vale XP — numa interface de colecionador.
+              Anote o que assiste, acompanhe cada episódio e descubra o próximo anime, com curadoria em português.
             </p>
             <div className="flex gap-3 flex-wrap justify-center md:justify-start">
               <Link
@@ -78,25 +75,17 @@ export default function Landing() {
               >
                 <Compass size={16} /> Explorar Catálogo
               </Link>
-              <Link
-                to="/rankings"
-                className="font-bold text-[14px] px-6 py-3.5 rounded-full border-[1.5px] border-line bg-panel text-text hover:border-holo-3 transition-colors flex items-center gap-2"
-              >
-                <Trophy size={15} className="text-gold" /> Ver Rankings
-              </Link>
-              <Link
-                to="/login"
-                className="font-bold text-[14px] px-6 py-3.5 rounded-full border-[1.5px] border-line text-muted hover:text-text hover:border-holo-2 transition-colors"
-              >
-                Entrar no Beta
+              {/* Um botão principal: explorar não pede conta. Entrar fica como link discreto. */}
+              <Link to="/login" className="self-center px-2 py-3.5 text-[14px] font-bold text-muted underline-offset-4 hover:text-text hover:underline">
+                Já tenho convite: entrar
               </Link>
             </div>
 
-            <div className="flex gap-7 mt-11 flex-wrap justify-center md:justify-start">
-              <div><b className="block font-anton text-xl uppercase">Catálogo</b><span className="text-xs text-muted-2 font-bold">COMPLETO DA ANILIST</span></div>
-              <div><b className="block font-anton text-xl uppercase">Curadoria</b><span className="text-xs text-muted-2 font-bold">SINOPSES E TAGS EM PT-BR</span></div>
-              <div><b className="block font-anton text-xl uppercase">Guilda</b><span className="text-xs text-muted-2 font-bold">RANK, XP E MISSÕES</span></div>
-            </div>
+            <ul className="m-0 mt-10 flex list-none flex-col gap-1.5 p-0 text-sm text-muted">
+              <li>Catálogo completo da AniList, com sinopses e tags em português.</li>
+              <li>Episódios marcados e agenda de lançamentos no seu fuso.</li>
+              <li>Uma Guilda opcional, em que cada episódio vale XP.</li>
+            </ul>
           </div>
 
           {/* PILHA DE CARDS HOLOGRÁFICOS VIVOS (#142) */}

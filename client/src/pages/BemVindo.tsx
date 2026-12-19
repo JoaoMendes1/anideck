@@ -1,20 +1,19 @@
 // client/src/pages/BemVindo.tsx
-// Configuração inicial de quem acabou de criar a conta: perfil, o que está assistindo, gosto,
-// personagem e a recompensa de boas-vindas. Todo passo pode ser pulado e nada bloqueia o app:
+// Configuração inicial de quem acabou de criar a conta: perfil, o que está assistindo, gosto
+// e a recompensa de boas-vindas. Todo passo pode ser pulado e nada bloqueia o app:
 // "Pular tudo" leva direto à Início. O passo atual fica nos metadados da conta, então quem
 // fecha a aba volta de onde parou, em qualquer aparelho.
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Check, ChevronRight, Gift, Loader2, Sparkles, UserRound, Tv, Heart, Swords } from 'lucide-react'
+import { Check, ChevronRight, Gift, Loader2, Sparkles, UserRound, Tv, Heart } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 import { useSessao } from '../contexts/SessaoContext'
 import { useToast } from '../contexts/ToastContext'
 import { useRotulos } from '../hooks/useRotulos'
 import { validarHandle } from '../lib/comunidade'
 import { salvarPreferenciasDeGosto } from '../lib/preferenciasGosto'
-import { TelaDespertar } from './Personagem'
 import IconeAniCoin from '../components/IconeAniCoin'
-import { PASSOS_BEM_VINDO, sugerirHandle, type PassoBemVindo } from '../lib/bemVindo'
+import { PASSOS_BEM_VINDO, passoInicial, sugerirHandle, type PassoBemVindo } from '../lib/bemVindo'
 import type { AnimeDaApi } from '../types/anime'
 
 const GENEROS_FALLBACK = [
@@ -26,7 +25,6 @@ const ICONES: Record<PassoBemVindo, typeof Sparkles> = {
   perfil: UserRound,
   assistindo: Tv,
   gosto: Heart,
-  personagem: Swords,
   recompensa: Gift,
 }
 
@@ -39,9 +37,7 @@ export default function BemVindo() {
   const token = session?.access_token ?? ''
   const userId = session?.user.id ?? ''
 
-  const [passo, setPasso] = useState<PassoBemVindo>(
-    PASSOS_BEM_VINDO.includes(metadados.configuracao_passo) ? metadados.configuracao_passo : 'perfil',
-  )
+  const [passo, setPasso] = useState<PassoBemVindo>(() => passoInicial(metadados.configuracao_passo))
   const indice = PASSOS_BEM_VINDO.indexOf(passo)
   const [ocupado, setOcupado] = useState(false)
   const [erro, setErro] = useState<string | null>(null)
@@ -62,7 +58,7 @@ export default function BemVindo() {
     [rotulos],
   )
 
-  // Passo 5: recompensa
+  // Passo 4: recompensa
   const [premio, setPremio] = useState<{ ganhou: boolean; anicoins?: number; titulo?: string } | null>(null)
 
   useEffect(() => {
@@ -176,14 +172,12 @@ export default function BemVindo() {
           {passo === 'perfil' && 'Quem é você?'}
           {passo === 'assistindo' && 'O que você está assistindo?'}
           {passo === 'gosto' && 'Do que você gosta?'}
-          {passo === 'personagem' && 'O despertar'}
           {passo === 'recompensa' && 'Tudo pronto!'}
         </h1>
         <p className="text-sm text-muted mt-2 mb-0">
           {passo === 'perfil' && 'Seu nome e seu @ aparecem nos comentários, nos rankings e no seu perfil.'}
           {passo === 'assistindo' && 'Toque nos animes da temporada que você acompanha. Eles entram no seu deck como Assistindo.'}
           {passo === 'gosto' && 'Escolha alguns gêneros. As recomendações da Início partem daqui.'}
-          {passo === 'personagem' && 'Cada episódio que você assiste fortalece um herói. Escolha o seu.'}
           {passo === 'recompensa' && 'Seu AniDeck está montado. Marque o próximo episódio que assistir para ganhar o primeiro XP.'}
         </p>
       </header>
@@ -264,8 +258,6 @@ export default function BemVindo() {
         </div>
       )}
 
-      {passo === 'personagem' && <TelaDespertar aoDespertar={() => avancar()} />}
-
       {passo === 'recompensa' && (
         <div className="rounded-3xl border border-gold/40 bg-gold/10 p-6 text-center">
           {premio === null ? (
@@ -283,37 +275,37 @@ export default function BemVindo() {
           )}
         </div>
       )}
+      {passo === 'recompensa' && (
+        <p className="mt-4 text-center text-sm text-muted">
+          Quer mais? Na Guilda você desperta um herói, e cada episódio assistido também o fortalece.
+        </p>
+      )}
 
       {erro && <p className="mt-4 text-sm text-coral font-bold">{erro}</p>}
 
       {/* Ações fixas embaixo, acima da barra do celular */}
-      {passo !== 'personagem' && (
-        <div className="fixed inset-x-0 bottom-16 md:bottom-0 z-40 bg-void/90 backdrop-blur border-t border-line px-4 py-3">
-          <div className="max-w-2xl mx-auto flex flex-col-reverse sm:flex-row sm:justify-end gap-2">
-            {passo !== 'recompensa' && (
-              <button type="button" onClick={avancar} className={botaoPular}>Pular este passo</button>
-            )}
-            <button
-              type="button"
-              disabled={ocupado}
-              onClick={
-                passo === 'perfil' ? salvarPerfil
-                  : passo === 'assistindo' ? salvarAssistindo
-                    : passo === 'gosto' ? salvarGosto
-                      : () => irPara('fim')
-              }
-              className={botaoPrincipal}
-            >
-              {ocupado && <Loader2 size={16} className="animate-spin" aria-hidden />}
-              {passo === 'recompensa' ? 'Ir para a Início' : passo === 'assistindo' && escolhidos.length > 0 ? `Adicionar ${escolhidos.length} e continuar` : 'Continuar'}
-              {!ocupado && <ChevronRight size={16} aria-hidden />}
-            </button>
-          </div>
+      <div className="fixed inset-x-0 bottom-16 md:bottom-0 z-40 bg-void/90 backdrop-blur border-t border-line px-4 py-3">
+        <div className="max-w-2xl mx-auto flex flex-col-reverse sm:flex-row sm:justify-end gap-2">
+          {passo !== 'recompensa' && (
+            <button type="button" onClick={avancar} className={botaoPular}>Pular este passo</button>
+          )}
+          <button
+            type="button"
+            disabled={ocupado}
+            onClick={
+              passo === 'perfil' ? salvarPerfil
+                : passo === 'assistindo' ? salvarAssistindo
+                  : passo === 'gosto' ? salvarGosto
+                    : () => irPara('fim')
+            }
+            className={botaoPrincipal}
+          >
+            {ocupado && <Loader2 size={16} className="animate-spin" aria-hidden />}
+            {passo === 'recompensa' ? 'Ir para a Início' : passo === 'assistindo' && escolhidos.length > 0 ? `Adicionar ${escolhidos.length} e continuar` : 'Continuar'}
+            {!ocupado && <ChevronRight size={16} aria-hidden />}
+          </button>
         </div>
-      )}
-      {passo === 'personagem' && (
-        <button type="button" onClick={avancar} className={`${botaoPular} mt-4`}>Fazer isso depois</button>
-      )}
+      </div>
     </div>
   )
 }

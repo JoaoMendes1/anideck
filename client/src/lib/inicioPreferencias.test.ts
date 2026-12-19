@@ -30,11 +30,11 @@ function criarMissao(overrides: Partial<MissaoDiariaItem>): MissaoDiariaItem {
 }
 
 describe('inicioPreferencias', () => {
-  it('inicia com Continue de onde parou no topo e todas as seções visíveis', () => {
+  it('inicia com Continue de onde parou no topo, só o essencial visível e o painel do herói minimizado', () => {
     const padrao = configInicioPadrao()
     expect(padrao.ordem[0]).toBe('continuar')
-    expect(padrao.ocultas).toEqual([])
-    expect(padrao.minimizadas).toEqual([])
+    expect(padrao.ordem.filter((id) => !padrao.ocultas.includes(id))).toEqual(['continuar', 'semana', 'destaques', 'recomendados'])
+    expect(padrao.minimizadas).toEqual(['hud'])
     expect(padrao.destaque_fonte).toBe('curadoria')
   })
 

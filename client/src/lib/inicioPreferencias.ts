@@ -127,11 +127,17 @@ const CONJUNTO_SECOES = new Set<string>(ORDEM_INICIO_PADRAO)
 const CONJUNTO_FONTES = new Set<string>(FONTES_DESTAQUE.map(f => f.id))
 const PREFIXO_LOCAL = 'anideck:inicio-config:'
 
+/**
+ * Quem nunca organizou a Início vê o essencial de quem assiste anime: continuar, a semana e o
+ * que descobrir. As seções do jogo e as de exploração ficam ocultas e voltam em "Organizar".
+ */
+export const OCULTAS_INICIO_PADRAO: SecaoInicioId[] = ['missoes', 'chefao', 'cla', 'lacuna', 'trilhas', 'ranking']
+
 export function configInicioPadrao(): ConfigInicio {
   return {
     ordem: [...ORDEM_INICIO_PADRAO],
-    ocultas: [],
-    minimizadas: [],
+    ocultas: [...OCULTAS_INICIO_PADRAO],
+    minimizadas: [SECAO_HUD_INICIO],
     destaque_fonte: 'curadoria',
   }
 }
