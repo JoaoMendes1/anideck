@@ -561,3 +561,106 @@ html[data-tema='estudio'] {
     font-size: 16px;
   }
 }
+
+/* Invocação: as cartas entram viradas, cada uma gira na sua vez e as raras brilham antes.
+   Cada carta lê a cor da raridade em --cor-carta. Só transform, opacity e sombra. */
+.carta-invocacao {
+  perspective: 1000px;
+  animation: carta-invocacao-entra 420ms cubic-bezier(0.2, 0.8, 0.2, 1) var(--atraso-carta, 0ms) both;
+}
+.carta-invocacao-giro {
+  transform-style: preserve-3d;
+  transform: rotateY(180deg);
+  transition: transform 640ms cubic-bezier(0.25, 0.9, 0.3, 1.12);
+}
+.carta-invocacao[data-revelada='true'] .carta-invocacao-giro { transform: rotateY(0deg); }
+.carta-invocacao-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.carta-invocacao-verso {
+  transform: rotateY(180deg);
+  background-image: radial-gradient(70% 60% at 50% 50%, color-mix(in srgb, var(--color-holo-2) 22%, transparent), transparent 75%);
+  transition: box-shadow 300ms ease, border-color 300ms ease;
+}
+.carta-invocacao-verso:focus-visible { outline: 2px solid var(--color-holo-3); outline-offset: 2px; }
+.carta-invocacao-selo { transition: color 300ms ease; }
+
+/* Antes de virar, a carta rara pulsa na cor dela e o selo gira devagar. */
+.carta-invocacao[data-aquecendo='true'] .carta-invocacao-verso {
+  border-color: var(--cor-carta);
+  animation: carta-invocacao-aquece 520ms ease-in-out infinite alternate;
+}
+.carta-invocacao[data-aquecendo='true'] .carta-invocacao-selo {
+  color: var(--cor-carta);
+  animation: insigniaGira 2.4s linear infinite;
+}
+
+/* Frente: borda e fundo da arte na cor da raridade. */
+.carta-invocacao-frente { border-color: color-mix(in srgb, var(--cor-carta) 55%, transparent); }
+.carta-invocacao-arte {
+  background:
+    radial-gradient(60% 65% at 50% 55%, color-mix(in srgb, var(--cor-carta) 30%, transparent), transparent 72%),
+    var(--color-void);
+}
+.carta-invocacao[data-raridade='comum'] .carta-invocacao-frente { border-color: var(--color-line); }
+
+/* Raro ou melhor: brilho permanente e uma onda de luz quando a carta vira. */
+.carta-invocacao:is([data-raridade='raro'], [data-raridade='epico'], [data-raridade='lendario'])[data-revelada='true'] .carta-invocacao-frente {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--cor-carta) 35%, transparent), 0 10px 30px -10px var(--cor-carta);
+}
+.carta-invocacao:is([data-raridade='raro'], [data-raridade='epico'], [data-raridade='lendario'])[data-revelada='true'] .carta-invocacao-giro::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 1rem;
+  pointer-events: none;
+  border: 2px solid var(--cor-carta);
+  animation: carta-invocacao-onda 700ms ease-out 180ms both;
+}
+
+/* Lendário: raios dourados girando atrás da arte e um reflexo que cruza a carta uma vez. */
+.carta-invocacao[data-raridade='lendario'] .carta-invocacao-arte::before {
+  content: '';
+  position: absolute;
+  inset: -40%;
+  background: repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--color-gold) 26%, transparent) 0deg 10deg, transparent 10deg 30deg);
+  animation: insigniaGira 14s linear infinite;
+}
+.carta-invocacao[data-raridade='lendario'][data-revelada='true'] .carta-invocacao-frente {
+  background-image: linear-gradient(115deg, transparent 35%, color-mix(in srgb, var(--color-gold) 30%, transparent) 50%, transparent 65%);
+  background-size: 250% 100%;
+  background-repeat: no-repeat;
+  animation: carta-invocacao-reflexo 1.1s ease-out 300ms both;
+}
+
+/* Círculo do topo durante o pedido ao servidor. */
+.circulo-invocacao-selo { transition: opacity 400ms ease, color 400ms ease; }
+.circulo-invocacao[data-invocando='true'] .circulo-invocacao-selo { animation: insigniaGira 1.6s linear infinite; }
+
+@keyframes carta-invocacao-entra {
+  from { opacity: 0; transform: translateY(18px) scale(0.92); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes carta-invocacao-aquece {
+  from { box-shadow: 0 0 0 0 transparent; transform: rotateY(180deg) scale(1); }
+  to { box-shadow: 0 0 26px 2px var(--cor-carta); transform: rotateY(180deg) scale(1.035); }
+}
+@keyframes carta-invocacao-onda {
+  from { opacity: 0.9; transform: scale(1); }
+  to { opacity: 0; transform: scale(1.14); }
+}
+@keyframes carta-invocacao-reflexo {
+  from { background-position: 120% 0; }
+  to { background-position: -120% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carta-invocacao,
+  .carta-invocacao-giro,
+  .carta-invocacao-verso,
+  .carta-invocacao-selo,
+  .carta-invocacao-arte::before,
+  .carta-invocacao-frente,
+  .carta-invocacao-giro::after,
+  .circulo-invocacao-selo { animation: none !important; transition: none !important; }
+  .carta-invocacao-giro::after { display: none; }
+  .carta-invocacao[data-raridade='lendario'][data-revelada='true'] .carta-invocacao-frente { background-image: none; }
+}

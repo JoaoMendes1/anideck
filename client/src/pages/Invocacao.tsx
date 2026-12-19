@@ -14,49 +14,16 @@ import {
   invocar,
   obterInvocacao,
   porcentagem,
-  resumoDoItem,
   type EstadoInvocacao,
   type ItemInvocado,
   type Raridade,
 } from '../lib/rpg'
-import IconeDoItem from '../components/rpg/IconeDoItem'
-import IconeOuro from '../components/IconeOuro'
+import ResultadoDaInvocacao from '../components/invocacao/ResultadoDaInvocacao'
+import Sigilo from '../components/invocacao/Sigilo'
 
 const ROTULO_DE_SECAO = 'text-xs font-semibold text-muted m-0'
 const CONTAINER = 'w-full min-w-0 max-w-[1100px] mx-auto px-4 sm:px-6 lg:px-10 pt-3 sm:pt-6 pb-24'
 const RARIDADES: Exclude<Raridade, 'comum'>[] = ['lendario', 'epico', 'raro']
-
-function CartaoDoItem({ item, indice }: { item: ItemInvocado; indice: number }) {
-  if (item.tipo === 'ouro') {
-    return (
-      <li
-        className="flex min-w-0 flex-col gap-1.5 rounded-2xl border-2 border-gold/40 bg-gold/5 p-3 motion-safe:animate-[surgir_420ms_ease-out_both]"
-        style={{ animationDelay: `${indice * 90}ms` }}
-      >
-        <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-void/50 text-gold">
-          <IconeOuro size={24} />
-        </span>
-        <span className="truncate text-sm font-bold text-gold">{item.ouro} de Ouro</span>
-        <span className="text-xs text-muted">Sem item desta vez</span>
-      </li>
-    )
-  }
-  const estilo = estiloDaRaridade(item.raridade)
-  return (
-    <li
-      className={`flex min-w-0 flex-col gap-1.5 rounded-2xl border-2 p-3 motion-safe:animate-[surgir_420ms_ease-out_both] ${estilo.borda} ${estilo.fundo}`}
-      style={{ animationDelay: `${indice * 90}ms` }}
-    >
-      <span className={`flex h-12 w-12 items-center justify-center overflow-hidden rounded-xl bg-void/50 ${estilo.texto}`}>
-        <IconeDoItem id={item.id} slot={item.slot} tamanho={24} />
-      </span>
-      <span className={`truncate text-sm font-bold ${estilo.texto}`}>{item.nome}</span>
-      <span className="text-xs text-muted">{estilo.rotulo}</span>
-      <span className="text-xs text-muted">{resumoDoItem(item)}</span>
-      {item.garantida && <span className="tabular-nums text-xs text-gold">garantido</span>}
-    </li>
-  )
-}
 
 export default function Invocacao() {
   const [estado, setEstado] = useState<EstadoInvocacao | null>(null)
@@ -66,6 +33,8 @@ export default function Invocacao() {
   const [invocando, setInvocando] = useState(false)
   const [erroDaInvocacao, setErroDaInvocacao] = useState('')
   const [resultado, setResultado] = useState<ItemInvocado[] | null>(null)
+  // Muda a cada invocação para o resultado recomeçar a revelação do zero.
+  const [lote, setLote] = useState(0)
 
   const carregar = () => {
     setCarregando(true)
@@ -87,6 +56,7 @@ export default function Invocacao() {
     if (r.dados) {
       setEstado(r.dados)
       setResultado(r.dados.itens ?? [])
+      setLote((n) => n + 1)
       return
     }
     setErroDaInvocacao(r.erro ?? 'Não foi possível invocar agora.')
@@ -128,9 +98,13 @@ export default function Invocacao() {
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start">
           <div className="flex min-w-0 flex-col gap-5">
             <div
-              className="relative flex min-h-56 flex-col items-center justify-center gap-3 overflow-hidden rounded-2xl border border-holo-2/40 p-6 text-center shadow-lg"
+              data-invocando={invocando}
+              className="circulo-invocacao relative isolate flex min-h-56 flex-col items-center justify-center gap-3 overflow-hidden rounded-2xl border border-holo-2/40 p-6 text-center shadow-lg"
               style={{ backgroundImage: 'radial-gradient(60% 70% at 50% 45%, color-mix(in srgb, var(--color-holo-2) 45%, transparent), transparent 75%)' }}
             >
+              <Sigilo
+                className={`circulo-invocacao-selo pointer-events-none absolute left-1/2 top-1/2 -z-10 aspect-square h-[150%] max-h-96 w-auto -translate-x-1/2 -translate-y-1/2 ${invocando ? 'text-gold opacity-60' : 'text-holo-2 opacity-25'}`}
+              />
               <Sparkles size={40} className="text-gold motion-safe:animate-pulse" aria-hidden="true" />
               <h1 className="m-0 font-anton text-[1.75rem] sm:text-[2.6rem] uppercase leading-none">Círculo de Invocação</h1>
               <p className="m-0 max-w-md text-xs sm:text-sm leading-relaxed text-muted">
@@ -170,23 +144,13 @@ export default function Invocacao() {
                 {erroDaInvocacao}
               </p>
             )}
-
-            {resultado && (
-              <section aria-labelledby="titulo-do-resultado" className="flex flex-col gap-3">
-                <h2 id="titulo-do-resultado" className={ROTULO_DE_SECAO}>
-                  Você invocou
-                </h2>
-                <ul role="status" className="m-0 grid list-none grid-cols-2 gap-2.5 p-0 sm:grid-cols-3 lg:grid-cols-5">
-                  {resultado.map((item, i) => (
-                    <CartaoDoItem key={`${item.tipo === 'ouro' ? 'ouro' : item.id}-${i}`} item={item} indice={i} />
-                  ))}
-                </ul>
-                <Link to="/personagem" className="self-start text-xs font-bold text-holo-3 hover:underline">
-                  Equipar no personagem →
-                </Link>
-              </section>
-            )}
           </div>
+
+          {resultado && (
+            <div className="min-w-0 lg:order-last lg:col-span-2">
+              <ResultadoDaInvocacao key={lote} itens={resultado} />
+            </div>
+          )}
 
           <aside aria-labelledby="titulo-das-chances" className="flex flex-col gap-3 rounded-2xl border border-line bg-panel p-4">
             <h2 id="titulo-das-chances" className={ROTULO_DE_SECAO}>
