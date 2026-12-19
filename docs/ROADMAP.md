@@ -21,7 +21,7 @@ Staging sobe já na Fase 1, como projeto esqueleto — mesmo padrão do JVM Syst
 > válido como disciplina de branch, mas o passo "validar em homologação" não tem onde acontecer
 > até que um segundo container suba na VPS. Ver `DECISIONS.md` e `AGENTS.md`.
 
-## 📍 Status atual (31/10/2026)
+## 📍 Status atual (19/12/2026)
 
 | Fase | Status |
 |---|---|
@@ -49,8 +49,9 @@ Staging sobe já na Fase 1, como projeto esqueleto — mesmo padrão do JVM Syst
 | 16 · Economia e cartas | ✅ Concluída (09/11/2026, #165); missões, especialidade e perfil revisados em 17/11/2026 (#245–#248); falta abrir o beta |
 | 17 · Comunidade viva | ✅ Concluída (13/11/2026, #179) |
 | 18 · O Despertar Isekai | ✅ Concluída (17/11/2026): combate com elementos, poderes e queda (#250), masmorras (#251), expedição de clã (#252), duelos (#253) e evento da temporada (#254), além de 18.1 Meu Personagem (#199, #200), 18.2a escolha de visual (#218), 18.2b cenários (#219), 18.2e auras (#220), equipamentos com atributos (#221), expedições e reforço dos monstros (#222, #229), invocação gratuita (#223) e revisada (#240), Vida persistente com Ouro (#239), skins (#224), desempenho da tela (#226), atributos com livro de habilidades (#227), artes de monstros e itens (#237) e elenco com seis personagens (#238) |
-| 18.7 · Perfil social e ajustes do dono | ✅ Concluída no código (17/11/2026): Ouro na barra (#256), fundar clã com custo (#257, #261), classe da Guilda removida (#258), seguir e atividade no perfil (#259), feed (#260) título protegido (#262) e clãs consertados no banco (#263); falta aplicar `sql/096` a `100` |
-| 18.8 · Amarras do XP | ✅ Concluída no código (17/11/2026): regra de ouro, estorno imediato de missões e convites, saída de Completo com revisão, três faixas com fila de acervo e trava de remarcação em 7 dias (#265–#269); falta aplicar `sql/101` a `104` |
+| 18.7 · Perfil social e ajustes do dono | ✅ Concluída (17/11/2026): Ouro na barra (#256), fundar clã com custo (#257, #261), classe da Guilda removida (#258), seguir e atividade no perfil (#259), feed (#260) título protegido (#262) e clãs consertados no banco (#263) |
+| 18.8 · Amarras do XP | ✅ Concluída (17/11/2026): regra de ouro, estorno imediato de missões e convites, saída de Completo com revisão, três faixas com fila de acervo e trava de remarcação em 7 dias (#265–#269) |
+| 18.9 · Primeiro contato | 🔄 Em andamento: 46 de 52 itens entregues (#279–#334); faltam página de visitante, importação sem recompensa, insígnia de pioneiro, lutas em grupo ao vivo, celular compacto (2ª leva) e efeitos de status nos duelos |
 | 19 · Arena de cartas | ⏳ Não começada |
 
 ---
@@ -818,7 +819,7 @@ experiência pequena e funcional de cada vez.
 
 **Arte pendente (o sistema já está pronto para recebê-la, sem mudar código de regra):** ilustração de cada skin (entra em `ARTES` com o id da skin e sai de `SKINS`), ícone ou ilustração de cada item de equipamento e de cada monstro, e a segunda personagem do elenco.
 
-## 🤝 Fase 18.7: Perfil social e ajustes do dono — *concluída no código em 17/11/2026*
+## 🤝 Fase 18.7: Perfil social e ajustes do dono — *concluída em 17/11/2026*
 
 Motivo: pedidos do dono em 17/11/2026, depois de ver a Fase 18 no ar. Entra antes da Arena de
 cartas porque o perfil público e o feed dão motivo para voltar mesmo a quem não joga o RPG.
@@ -832,9 +833,9 @@ cartas porque o perfil público e o feed dão motivo para voltar mesmo a quem n�
 - [x] 18.7g Fundar, entrar e ler o próprio clã voltam a funcionar: as três funções falhavam desde o `sql/054` por ler `app_settings.value` (`TEXT`) como `jsonb`. `sql/096` e `sql/100` (#263)
 - [x] 18.7h Feed na barra inferior do celular: Início, Deck, Feed, Rankings e Perfil; Agenda e Meu Gosto ficam no menu do Perfil (#264)
 
-**Banco:** aplicar `sql/096` a `sql/100` antes de promover.
+**Banco:** `sql/096` a `sql/100` aplicados (fazem parte da baseline `001`–`138`, ver `sql/README.md`).
 
-## 🛡️ Fase 18.8: Amarras do XP — *concluída no código em 17/11/2026*
+## 🛡️ Fase 18.8: Amarras do XP — *concluída em 17/11/2026*
 
 Princípio: o XP de agora precisa ser o XP que o estado atual justifica. Desfeita a causa, sai o XP; XP de coisa antiga nunca entra na hora.
 
@@ -844,7 +845,7 @@ Princípio: o XP de agora precisa ser o XP que o estado atual justifica. Desfeit
 - [x] 18.8d **Três faixas de XP e fila de XP pendente:** Ao vivo (100% ou <= 24h após ir ao ar), Maratona (> 6 eps do mesmo anime em 30 min = 30%) e Acervo (`Completo`/lote/importação = 15% na fila `"XP a receber"`, liberando até 50 XP/dia dentro do teto diário de 180 XP com prioridade do Ao vivo) e extrato de pendentes na `/guilda`. `sql/103` (#268)
 - [x] 18.8e **Estornos e remarcação:** tabela `estornos` gravando `xp_original` ao desmarcar e travando remarcação do mesmo episódio em até 7 dias no máximo do valor original. `sql/104` (#269)
 
-**Banco:** aplicar `sql/101` a `sql/104` na ordem antes de promover.
+**Banco:** `sql/101` a `sql/104` aplicados (fazem parte da baseline `001`–`138`, ver `sql/README.md`).
 
 ## 🌱 Fase 18.9: Primeiro contato — *em andamento*
 
@@ -852,8 +853,11 @@ Motivo: o beta vai receber gente nova, e a primeira impressão decide se a pesso
 
 - [x] 18.9a Adiar episódios na curadoria numa ação só, com selo "Adiado" na Agenda e na grade (#279)
 - [x] 18.9b Configuração inicial (`/bem-vindo`) para contas novas: perfil, o que está assistindo, gosto, personagem e 50 AniCoins com o título "Recém-desperto". `sql/111`
+- [ ] 18.9c Página de visitante com demonstração jogável e personagem que evolui com a rolagem
+- [ ] 18.9d Importação com regra de zero recompensa (origem marcada no banco) e interruptor no Painel Admin
 - [x] 18.9e Denúncia de perfil e de avaliação, aviso na campainha do admin e punições (advertência, silenciar, multa de AniCoins e XP, banir, bloquear e-mail) com histórico e revogação. `sql/112` e `sql/113`
 - [x] 18.9f Aviso de Temporada 0 na Guilda e no painel da barra do topo
+- [ ] 18.9g Insígnia de pioneiro da Temporada 0 (nome e critério de "ativo" a decidir) e captcha no cadastro
 - [x] 18.9h **HP e MP únicos:** a Vitalidade da barra vira a Vida do personagem. Regenera, cura com episódio, Pousada, Poção de HP e Fonte termal; Poção de Mana; batalha tira HP; 3 dias sem episódio tiram 10%/dia até 20%. `sql/114` (#283)
 - [x] 18.9i **Novidades:** o admin publica atualizações com data e hora e caminhos para conferir; aviso no meio da tela (ao entrar e com o site aberto) controlado por novidade; página `/novidades`. `sql/115` (#284)
 - [x] 18.9j **Novidades prontas:** cada entrega traz o texto em `novidades_rascunhos.json`; no deploy vira rascunho no Painel ("Prontas para publicar") e o dono só publica. `sql/116` (#285)
@@ -867,30 +871,6 @@ Motivo: o beta vai receber gente nova, e a primeira impressão decide se a pesso
 - [x] 18.9r **Equipamentos mais ricos:** Magia, Velocidade, Crítico, Dano Crítico e Esquiva nos itens; arma por classe; elmo e luvas; 7 conjuntos com bônus de 2 e 4 peças; 41 itens Épicos e Lendários com arte. `sql/121` (#295)
 - [x] 18.9s **Loja mais clara:** moedas explicadas em cada aba, Mercado separado em comprar agora, juntar Ouro, libera depois e já tem, com o motivo no botão. (#296)
 - [x] 18.9t **Forja do Brokk:** 11 materiais (vitória de expedição e masmorra completa, ou desmontar cópia repetida); 40 receitas Épicas e Lendárias por Ouro e materiais; vender cópia repetida por Ouro. `sql/122` (#297)
-- [x] 18.9u **Sintonia elemental:** peça do elemento do herói rende +15%; 4 peças em sintonia ativam a Ressonância (+5% de Vida, Ataque e Magia). (#309)
-- [x] 18.9v **Mais equipamentos:** 32 peças com elemento (elmos e luvas desde o nível 1, armas no elemento de cada classe, joias variadas); Ressonância possível por volta do nível 18. `sql/127` (#310)
-- [x] 18.9w **Lutas extras:** depois do limite do dia, comprar batalhas (até 5) e entradas de masmorra (até 2) com Ouro, preço crescente. `sql/128` (#311)
-- [x] 18.9x **Conjuntos completos:** 13 conjuntos com os 7 slots (6 de entrada por elemento e 7 Épicos), faixa de bônus com 6 peças, 39 peças novas. `sql/129` (#312)
-- [x] 18.9x **Lendários e Comuns em todo slot:** 38 peças (conjunto Primordial, 15 Lendários dos conjuntos antigos, 18 Comuns com elemento e arma Comum da Paladina); elemento nas peças antigas dos conjuntos. `sql/130` (#314)
-- [x] 18.9x **Monstros mais fortes e pontos que valem:** monstros acima do nível 15 até +40% (nível 60); pontos em Agilidade e Destreza valem 0,7% de Esquiva e Crítico. `sql/131` (#315)
-- [x] 18.9x **Yoru, o Arqueiro das Sombras:** sétimo personagem (Trevas), classe Arqueiro com 5 habilidades e a única Véu do Eclipse, 3 arcos por raridade e o conjunto exclusivo Caçador Violeta (8 peças Lendárias). `sql/132` (#316)
-- [x] 18.9x **Requisito de atributo para equipar:** derivado dos números do item (por raridade e nível); item sem requisito fica inativo no slot e o painel de atributos avisa antes de salvar. (#317)
-- [x] 18.9x **Efeitos de status por elemento:** queimadura, veneno, sangramento, atordoamento, congelamento, armadura rachada, ofuscamento e dreno de Éter, aplicados por heróis e monstros nas expedições, masmorras e lutas em grupo; ficha do monstro e Sintonia mostram o efeito. (#318)
-- [x] 18.9x **Postura antes da luta e Confronto na ficha:** Agressiva, Equilibrada e Defensiva nas expedições e no evento, cada uma respondendo a algo do monstro; ficha diz quem tem vantagem; replay mais lento e no evento; gaveta e filtros mais enxutos. (#320)
-- [x] 18.9x **Agenda com botão de pôr no Deck**, o mesmo do Descobrir. (#321)
-- [x] 18.9x **Traços de monstro por classe:** Voador, Blindado, Resistente à magia e Etéreo; Confronto mostra o efeito na sua classe. (#322)
-- [x] 18.9x **Troca rápida de conta** no menu do perfil e "Continuar como" no login. (#323)
-- [x] 18.9x **Missão especial de maratona:** ver um anime terminado em até 24h, com intervalo mínimo entre marcações; prêmio por faixa de velocidade, cronômetro no card e aviso antes de marcar cedo demais. `sql/133` (#325)
-- [x] 18.9x **Pacote de prêmio da maratona:** cada faixa paga Ouro, bilhetes, XP (fora do teto diário) e AniCoins. `sql/134` (#326)
-- [x] 18.9x **Limite semanal da maratona:** 2 concluídas por semana, ajustável no Painel Admin (0 pausa). `sql/135` (#327)
-- [x] 18.9x **Expedições diretas no desktop:** topo enxuto com seletor no cabeçalho, grade de criaturas da região abaixo do mapa na coluna esquerda, coluna direita `sticky` dedicada à ficha do monstro com ações fixas no rodapé e sincronia automática ao trocar de região. (#328)
-- [x] 18.9x **Cronômetro da maratona na Início:** `HeroProximoEpisodio` exibe o cronômetro em tempo real e o selo de liberação (`Libera em` / `Liberado para marcar`) para maratona ativa, e a marcação rápida em `Inicio.tsx` passa a confirmar antes de marcar cedo demais e exibir o resultado. (#329)
-- [x] 18.9x **Esquadrão de até 3 heróis, Reações Elementais, seleção de heróis no grupo online e equilíbrio de força do mundo:** `SeletorEsquadrao` em Expedições e Masmorras, cálculo servidor-autoritativo de equipamento compatível por personagem desbloqueado (`rpg_esquadrao.go`), 16+ combinações de Reações Elementais (`rpg_reacoes.go`), escolha de total de heróis (`2` ou `3`) e heróis do líder no `BotaoEmGrupo` e em `Grupo.tsx` (`POST /api/rpg/grupos/{id}/configurar`), e escala adaptativa `EquilibrarMonstroParaGrupo`. `sql/136` (#330)
-- [x] 18.9x **Ecos do Anime (Cartas Foil equipáveis como slot tático):** `rpg_personagens.eco_mal_id`, `rpg_equipar_eco` (`sql/137`), derivação de bônus pelo gênero principal e raridade da carta (`rpg_ecos.go`, `GET /api/personagem/ecos`, `PUT /api/personagem/eco`) aplicada em `equipamentoDoContexto`, e `CartaoEcoPersonagem` na aba Status de `/personagem`. (#331)
-- [x] 18.9x **Masmorra Estilo Roguelite (andar a andar, bênçãos 1 de 3, altares de risco e retirada tática):** `rpg_masmorra_sessoes`, `rpg_roguelite_salvar`, `rpg_roguelite_limpar` (`sql/138`), motor andar a andar para 1 a 3 heróis em `rpg_roguelite.go` (`GET /api/rpg/masmorras/roguelite`, `POST .../iniciar`, `POST .../agir`) com 8 bênçãos, 3 altares e conclusão via `rpg_concluir_masmorra`, e tela `MasmorraRoguelite.tsx` em `Masmorras.tsx`. (#332)
-- [x] 18.9x **Combate Interativo por rodada (Expedições, Masmorras e Duelos):** motor em `rpg_combate_interativo.go` (`POST /api/rpg/combate-interativo/iniciar` e `/agir`) revelando a próxima intenção do adversário e resolvendo `golpe`, `defender` ou `ruptura` por turno (com suporte a esquadrões e Reações Elementais), concluindo pelas RPCs existentes e exposto via `CombateInterativoModal.tsx` em `Expedicoes.tsx`, `Masmorras.tsx` e `Duelos.tsx`. (#333)
-- [x] 18.9x **Mapa-Múndi Vivo (Portais Dimensionais temporários e Selos de Desafio):** rotação determinística a cada 2 horas em `rpg_mapa_vivo.go` (`PortalDimensionalAtivoEm`), 3 Selos de Desafio opcionais (`pressa_mortal`, `furia_elemental`, `sem_cura`) aplicados em `HandleBatalhar` (`AplicarSelosNoCombate`) com pagamento de materiais extras da Forja (`SortearMateriaisMapaVivo`), destaque no pino/faixa de `MapaExpedicoes.tsx` e `SelosDesafioSeletor.tsx` em `Expedicoes.tsx`. (#334)
-- [ ] 18.9y Efeitos de status e postura nos duelos (outro simulador), postura nas masmorras e Precisão/Penetração
 - [x] 18.9u **Celestia Lendária, desbloqueio de elenco por Ouro e espera na troca:** ilustração Lendária da Paladina da Luz (`paladina-luz-lendario*.webp`), 1º personagem grátis no Despertar e demais por 400 Ouro (`POST /api/personagem/desbloquear`), troca gratuita a cada 24h ou antecipada por 150 Ouro (`PUT /api/personagem/base`), sincronizando peças desequipadas de outra classe. `sql/123` (#298)
 - [x] 18.9v **Mapa 2D de exploração em Expedições, monstros com 8 atributos e IA tática:** regiões conectadas (Clareira Inicial, Bosque Sombrio, Ruínas do Vazio e Cume Ancestral) com artes ampliadas, folha de inspeção comparando os 8 atributos, dica tática liberada após a 1ª vitória no bestiário, destaque diário (+1 material da Forja garantido na vitória), poderes arcanos com custo de Éter, esquiva do monstro e alternância rápida Mapa 2D / Lista. (#299)
 - [x] 18.9w **Expansão do bestiário (64 monstros), linhas de evolução e Mapa-Múndi 2D por regiões:** extração de 56 novas criaturas em `384 × 384` RGBA (`client/src/assets/rpg/monstros/`), `sql/124_rpg_novos_monstros.sql` calibrado do nível 2 ao 58, 7 regiões conectadas por coordenadas (`X`, `Y`, `Conexoes`) com rotação semanal de destaque diário, famílias evolutivas clicáveis na inspeção (`Familia`, `Estagio`, `EvoluiDe`, `EvoluiPara`) e novo Mapa-Múndi 2D interativo em `MapaExpedicoes`. (#300)
@@ -899,9 +879,30 @@ Motivo: o beta vai receber gente nova, e a primeira impressão decide se a pesso
 - [x] 18.9z **Mapa-Múndi amplo no desktop (`1440px`) e câmera interativa com arrasto, pinça e zoom no celular:** página `Expedicoes.tsx` ampliada para `max-w-[1440px]` com painel de atributos e `PainelDaVida` lado a lado; `MapaExpedicoes.tsx` redesenhado para exibir o mapa `16:9` (`mapa-mundi.webp`) em largura total no topo com pinos em medalhão circular e HUD de zoom (`−`, `+`, `Visão geral`/`Focar`), removendo a arte vertical estática (`mapa-mundi-vertical.webp`) em favor de câmera panorâmica navegável no celular (`1,8×` com pan por arrasto e zoom por pinça). (#303)
 - [x] 18.9aa **Botão Voltar visível no celular, `Guilda` e `Personagem` na `BottomNav`, Masmorras sem cortes e painel do herói minimizável:** restaurado o botão Voltar no cabeçalho mobile de `Masmorras`, `Expedicoes`, `Personagem`, `Duelos`, `Invocacao`, `ExpedicaoDoCla` e `Chefao`; `BottomNav.tsx` ampliada com `Guilda` e `Personagem` (e destaque automático nas sub-rotas do jogo); removidos cortes por `line-clamp-2` e barras de rolagem cinzas (`flex-wrap` em `Masmorras` e `scrollbar-hide` nas faixas horizontais de `Guilda`, `Grupo` e `Rankings`); suporte à seção `'hud'` em `minimizadas` (`inicio_preferencias.go`, `inicioPreferencias.ts`, `PlayerHudInicio.tsx` e `OrganizarInicioModal.tsx`). (#304)
 - [x] 18.9ab **2 atributos por nível, missões individuais e Catálogo RPG no Admin, sem kit inicial e armas por classe:** `PontosDisponiveis` e `rpg_distribuir_pontos` alterados para `(nivel - 1) * 2` com recalibração do chefe final (`6380/320/192`); editor individual de AniCoins e XP para as 15 missões diárias e 12 semanais (`app_settings.missoes_recompensas`, `PainelRecompensasMissoesAdmin.tsx`); nova aba **Catálogo RPG** (`AbaCatalogoRPG.tsx`, `GET /api/admin/rpg/catalogo`) no Painel Admin com totais por classe, elemento, slot, raridade e posse; fim do kit inicial gratuito (`rpg_garantir_kit_inicial` sem entrega), restrição de classe em espadas/machados com limpeza de slots incompatíveis, coluna `elemento` em `rpg_itens` e 8 armas conquistáveis de nível 1 e 12 para Lanceiro, Maga, Assassina, Guerreiro e Paladina no Mercado e drops. `sql/126` (#306)
-- [ ] 18.9g Insígnia de pioneiro da Temporada 0 (nome e critério de "ativo" a decidir) e captcha no cadastro
-- [ ] 18.9c Página de visitante com demonstração jogável e personagem que evolui com a rolagem
-- [ ] 18.9d Importação com regra de zero recompensa (origem marcada no banco) e interruptor no Painel Admin
+- [x] 18.9ac **Sintonia elemental:** peça do elemento do herói rende +15%; 4 peças em sintonia ativam a Ressonância (+5% de Vida, Ataque e Magia). (#309)
+- [x] 18.9ad **Mais equipamentos:** 32 peças com elemento (elmos e luvas desde o nível 1, armas no elemento de cada classe, joias variadas); Ressonância possível por volta do nível 18. `sql/127` (#310)
+- [x] 18.9ae **Lutas extras:** depois do limite do dia, comprar batalhas (até 5) e entradas de masmorra (até 2) com Ouro, preço crescente. `sql/128` (#311)
+- [x] 18.9af **Conjuntos completos:** 13 conjuntos com os 7 slots (6 de entrada por elemento e 7 Épicos), faixa de bônus com 6 peças, 39 peças novas. `sql/129` (#312)
+- [x] 18.9ag **Lendários e Comuns em todo slot:** 38 peças (conjunto Primordial, 15 Lendários dos conjuntos antigos, 18 Comuns com elemento e arma Comum da Paladina); elemento nas peças antigas dos conjuntos. `sql/130` (#314)
+- [x] 18.9ah **Monstros mais fortes e pontos que valem:** monstros acima do nível 15 até +40% (nível 60); pontos em Agilidade e Destreza valem 0,7% de Esquiva e Crítico. `sql/131` (#315)
+- [x] 18.9ai **Yoru, o Arqueiro das Sombras:** sétimo personagem (Trevas), classe Arqueiro com 5 habilidades e a única Véu do Eclipse, 3 arcos por raridade e o conjunto exclusivo Caçador Violeta (8 peças Lendárias). `sql/132` (#316)
+- [x] 18.9aj **Requisito de atributo para equipar:** derivado dos números do item (por raridade e nível); item sem requisito fica inativo no slot e o painel de atributos avisa antes de salvar. (#317)
+- [x] 18.9ak **Efeitos de status por elemento:** queimadura, veneno, sangramento, atordoamento, congelamento, armadura rachada, ofuscamento e dreno de Éter, aplicados por heróis e monstros nas expedições, masmorras e lutas em grupo; ficha do monstro e Sintonia mostram o efeito. (#318)
+- [x] 18.9al **Postura antes da luta e Confronto na ficha:** Agressiva, Equilibrada e Defensiva nas expedições e no evento, cada uma respondendo a algo do monstro; ficha diz quem tem vantagem; replay mais lento e no evento; gaveta e filtros mais enxutos. (#320)
+- [x] 18.9am **Agenda com botão de pôr no Deck**, o mesmo do Descobrir. (#321)
+- [x] 18.9an **Traços de monstro por classe:** Voador, Blindado, Resistente à magia e Etéreo; Confronto mostra o efeito na sua classe. (#322)
+- [x] 18.9ao **Troca rápida de conta** no menu do perfil e "Continuar como" no login. (#323)
+- [x] 18.9ap **Missão especial de maratona:** ver um anime terminado em até 24h, com intervalo mínimo entre marcações; prêmio por faixa de velocidade, cronômetro no card e aviso antes de marcar cedo demais. `sql/133` (#325)
+- [x] 18.9aq **Pacote de prêmio da maratona:** cada faixa paga Ouro, bilhetes, XP (fora do teto diário) e AniCoins. `sql/134` (#326)
+- [x] 18.9ar **Limite semanal da maratona:** 2 concluídas por semana, ajustável no Painel Admin (0 pausa). `sql/135` (#327)
+- [x] 18.9as **Expedições diretas no desktop:** topo enxuto com seletor no cabeçalho, grade de criaturas da região abaixo do mapa na coluna esquerda, coluna direita `sticky` dedicada à ficha do monstro com ações fixas no rodapé e sincronia automática ao trocar de região. (#328)
+- [x] 18.9at **Cronômetro da maratona na Início:** `HeroProximoEpisodio` exibe o cronômetro em tempo real e o selo de liberação (`Libera em` / `Liberado para marcar`) para maratona ativa, e a marcação rápida em `Inicio.tsx` passa a confirmar antes de marcar cedo demais e exibir o resultado. (#329)
+- [x] 18.9au **Esquadrão de até 3 heróis, Reações Elementais, seleção de heróis no grupo online e equilíbrio de força do mundo:** `SeletorEsquadrao` em Expedições e Masmorras, cálculo servidor-autoritativo de equipamento compatível por personagem desbloqueado (`rpg_esquadrao.go`), 16+ combinações de Reações Elementais (`rpg_reacoes.go`), escolha de total de heróis (`2` ou `3`) e heróis do líder no `BotaoEmGrupo` e em `Grupo.tsx` (`POST /api/rpg/grupos/{id}/configurar`), e escala adaptativa `EquilibrarMonstroParaGrupo`. `sql/136` (#330)
+- [x] 18.9av **Ecos do Anime (Cartas Foil equipáveis como slot tático):** `rpg_personagens.eco_mal_id`, `rpg_equipar_eco` (`sql/137`), derivação de bônus pelo gênero principal e raridade da carta (`rpg_ecos.go`, `GET /api/personagem/ecos`, `PUT /api/personagem/eco`) aplicada em `equipamentoDoContexto`, e `CartaoEcoPersonagem` na aba Status de `/personagem`. (#331)
+- [x] 18.9aw **Masmorra Estilo Roguelite (andar a andar, bênçãos 1 de 3, altares de risco e retirada tática):** `rpg_masmorra_sessoes`, `rpg_roguelite_salvar`, `rpg_roguelite_limpar` (`sql/138`), motor andar a andar para 1 a 3 heróis em `rpg_roguelite.go` (`GET /api/rpg/masmorras/roguelite`, `POST .../iniciar`, `POST .../agir`) com 8 bênçãos, 3 altares e conclusão via `rpg_concluir_masmorra`, e tela `MasmorraRoguelite.tsx` em `Masmorras.tsx`. (#332)
+- [x] 18.9ax **Combate Interativo por rodada (Expedições, Masmorras e Duelos):** motor em `rpg_combate_interativo.go` (`POST /api/rpg/combate-interativo/iniciar` e `/agir`) revelando a próxima intenção do adversário e resolvendo `golpe`, `defender` ou `ruptura` por turno (com suporte a esquadrões e Reações Elementais), concluindo pelas RPCs existentes e exposto via `CombateInterativoModal.tsx` em `Expedicoes.tsx`, `Masmorras.tsx` e `Duelos.tsx`. (#333)
+- [x] 18.9ay **Mapa-Múndi Vivo (Portais Dimensionais temporários e Selos de Desafio):** rotação determinística a cada 2 horas em `rpg_mapa_vivo.go` (`PortalDimensionalAtivoEm`), 3 Selos de Desafio opcionais (`pressa_mortal`, `furia_elemental`, `sem_cura`) aplicados em `HandleBatalhar` (`AplicarSelosNoCombate`) com pagamento de materiais extras da Forja (`SortearMateriaisMapaVivo`), destaque no pino/faixa de `MapaExpedicoes.tsx` e `SelosDesafioSeletor.tsx` em `Expedicoes.tsx`. (#334)
+- [ ] 18.9az Efeitos de status e postura nos duelos (outro simulador), postura nas masmorras e Precisão/Penetração
 
 ## 🃏 Fase 19: Arena de cartas — *não começada*
 
@@ -925,6 +926,12 @@ decidiu em 17/11/2026 que ela fecha fora da Fase 18. Escopo a detalhar em issues
 - [x] **Polimento de UX mobile, visitante e acessibilidade (`Detalhes.tsx`, `ConversaDoAnime.tsx`, `BuscaDoAniDeck.tsx`, `SecaoEmAltaComunidade.tsx`, `Landing.tsx`, `Busca.tsx`, `Clas.tsx`):**
       indicador de rolagem lateral nas abas de `Detalhes` no celular, mensagem deslogada clara no escudo de spoiler da `Conversa`, sugestões públicas na busca `Ctrl+K` para visitantes, `title`/`aria-label` no selo `< 3`, CTA em `/clas` vazio, `<h1>` semântico em `/descobrir` e alvos de toque/piso tipográfico ajustados, além do alinhamento da documentação com o executor `/app/migrate` (#335). (#350)
 
+### 22/11/2026 — Reformulação do sistema de combate, probabilidades dinâmicas, MP e ATB (#347)
+
+- [x] **Retorno decrescente & probabilidades dinâmicas (`rpg_combate_regras.go`, `rpg_atributos.go`):** pontos distribuídos acima de 60 num mesmo atributo aplicam retorno decrescente suave (`EscalarAtributo`), enquanto crítico, esquiva, bloqueio e resistência passam a responder aos atributos de ambos os combatentes (`#347`)
+- [x] **Economia de Éter (MP) e Sobrecarga:** habilidades comuns consomem mais Éter e heróis com reserva abundante e Magia ativam Sobrecarga (`+10%` de potência com custo extra de Éter), com regeneração de `+3` Éter/rodada no combate tático (`#347`)
+- [x] **Barra ATB e novas mecânicas:** adicionadas iniciativa ATB (`GET /api/rpg/atb` e `BarraATB.tsx`), Fúria por Vida baixa, Contra-ataque real ao defender/esquivar, Bloqueio e Resistência a efeitos, com fórmulas compartilhadas em `client/src/lib/combate.ts` e documentadas em `docs/COMBAT.md` (`#347`)
+
 ### 21/11/2026 — Aprimoramento individual por cópia entre heróis (#346)
 
 - [x] **Separação do aprimoramento por cópia (`sql/145_aprimoramento_por_copia.sql`, `rpg_equipamento.go`, `rpg_aprimoramento.go`, `rpg_estado.go`, `rpg_esquadrao.go`, `EscolhaDeItem.tsx`):**
@@ -934,6 +941,14 @@ decidiu em 17/11/2026 que ela fecha fora da Fase 18. Escopo a detalhar em issues
 
 - [x] **Trava de cópia em uso por outro personagem (`sql/144_equipamento_exclusivo_por_heroi.sql`, `rpg_equipamento.go`, `rpg_estado.go`, `EscolhaDeItem.tsx`):**
       `rpg_equipar_item` e `HandleEquiparItemRPG` passam a contar quantas cópias (`quantidade`) estão vestidas em `rpg_equipados_herois` por outros personagens antes de equipar, bloqueando o uso simultâneo quando não há cópias livres (informando qual herói está vestindo o item). O saneamento em `sql/144` remove eventuais duplicidades anteriores e `rpg_tirar_copia_repetida` impede vender ou desmontar cópias atualmente equipadas; `EscolhaDeItem` exibe `Em uso por <Herói>` e trava o botão `Equipar`. (#344)
+
+### 21/11/2026 — Reformulação visual Holo Evoluído, navegação mobile e notificações HUD (#343)
+
+- [x] **Tokens Holo Evoluído & Scrollbars:** paleta aprofundada (`#07050E` void, superfícies `surface-glass` translúcidas), tipografia separada (`Anton` apenas em display Hero/Ranks/placar e `Manrope`/`JetBrains Mono tabular-nums` em títulos de cards, botões e números), mais barras de rolagem estilizadas em toda a aplicação (`#343`)
+- [x] **Biblioteca base `client/src/components/ui/`:** criados `Button`, `Card`, `Badge`, `PageHeader`, `Tabs` e `EmptyState` reutilizáveis com classes literais do Tailwind (`#343`)
+- [x] **Navegação mobile enxuta & Feed integrado:** `BottomNav` reorganizada em 5 botões principais (`Início`, `Deck`, doca central `Aventura` com grade de atalhos do RPG/Agenda, `Explorar`, `Perfil`) e `AbasDescobrir` com aba `Feed` para usuários autenticados (`#343`)
+- [x] **Notificações animadas de recompensa:** `ToastContext` ganhou `showRewardToast` via `RecompensaHudLista` (`framer-motion` lazy-loaded com spring, pílulas `+XP/+Ouro/+₳/HP/MP` e barra animada), integrado a `PilulaGuilda` e celebração de novo nível em `CelebracaoContext` (`#343`)
+- [x] **Padronização de cards e telas:** aplicação consistente de `surface-glass`, títulos em `Manrope`, números tabulares e ausência de overflow horizontal mobile em telas de catálogo, detalhes, estatísticas, RPG 2D, clãs, loja e painel admin (`#343`)
 
 ### 21/11/2026 — Correção do Ep. 14 fantasma, aceleração na marcação e celebração animada (#342)
 
@@ -1405,20 +1420,3 @@ senha rotacionada (26), e o painel do provedor desfaz a configuração com um cl
 - Ideia nova vai para o Backlog. Só vira fase quando houver decisão explícita de fazer.
 - Decisão estrutural (arquitetura, framework, banco, auth) não mora aqui: vai para `DECISIONS.md`.
 
----
-
-## Entregas transversais recentes
-
-### Reformulação visual Holo Evoluído, navegação mobile e notificações HUD ([#343](https://github.com/JoaoMendes1/anideck/issues/343)) — 21/11/2026
-
-- [x] **Tokens Holo Evoluído & Scrollbars:** paleta aprofundada (`#07050E` void, superfícies `surface-glass` translúcidas), tipografia separada (`Anton` apenas em display Hero/Ranks/placar e `Manrope`/`JetBrains Mono tabular-nums` em títulos de cards, botões e números), mais barras de rolagem estilizadas em toda a aplicação (`#343`)
-- [x] **Biblioteca base `client/src/components/ui/`:** criados `Button`, `Card`, `Badge`, `PageHeader`, `Tabs` e `EmptyState` reutilizáveis com classes literais do Tailwind (`#343`)
-- [x] **Navegação mobile enxuta & Feed integrado:** `BottomNav` reorganizada em 5 botões principais (`Início`, `Deck`, doca central `Aventura` com grade de atalhos do RPG/Agenda, `Explorar`, `Perfil`) e `AbasDescobrir` com aba `Feed` para usuários autenticados (`#343`)
-- [x] **Notificações animadas de recompensa:** `ToastContext` ganhou `showRewardToast` via `RecompensaHudLista` (`framer-motion` lazy-loaded com spring, pílulas `+XP/+Ouro/+₳/HP/MP` e barra animada), integrado a `PilulaGuilda` e celebração de novo nível em `CelebracaoContext` (`#343`)
-- [x] **Padronização de cards e telas:** aplicação consistente de `surface-glass`, títulos em `Manrope`, números tabulares e ausência de overflow horizontal mobile em telas de catálogo, detalhes, estatísticas, RPG 2D, clãs, loja e painel admin (`#343`)
-
-### Reformulação do sistema de combate, probabilidades dinâmicas, MP e ATB ([#347](https://github.com/JoaoMendes1/anideck/issues/347)) — 22/11/2026
-
-- [x] **Retorno decrescente & probabilidades dinâmicas (`rpg_combate_regras.go`, `rpg_atributos.go`):** pontos distribuídos acima de 60 num mesmo atributo aplicam retorno decrescente suave (`EscalarAtributo`), enquanto crítico, esquiva, bloqueio e resistência passam a responder aos atributos de ambos os combatentes (`#347`)
-- [x] **Economia de Éter (MP) e Sobrecarga:** habilidades comuns consomem mais Éter e heróis com reserva abundante e Magia ativam Sobrecarga (`+10%` de potência com custo extra de Éter), com regeneração de `+3` Éter/rodada no combate tático (`#347`)
-- [x] **Barra ATB e novas mecânicas:** adicionadas iniciativa ATB (`GET /api/rpg/atb` e `BarraATB.tsx`), Fúria por Vida baixa, Contra-ataque real ao defender/esquivar, Bloqueio e Resistência a efeitos, com fórmulas compartilhadas em `client/src/lib/combate.ts` e documentadas em `docs/COMBAT.md` (`#347`)

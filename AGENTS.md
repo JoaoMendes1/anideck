@@ -126,8 +126,8 @@ para Done à mão: isso fecha a issue antes de o código chegar à `main`.
 git checkout staging
 git pull origin staging
 
-# 2. Conferir localmente: testes do Go e build do frontend
-go test ./... && (cd client && npm run build)
+# 2. Conferir localmente os mesmos passos do CI: Go (vet e testes) e client/ (lint, testes e build)
+go vet ./... && go test ./... && (cd client && npm run lint && npm test && npm run build)
 
 # 3. Preparar e conferir, numa passada só, o que vai entrar no commit
 git add -A && git status && git --no-pager diff --cached -M
