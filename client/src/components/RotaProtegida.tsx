@@ -6,7 +6,7 @@ export default function RotaProtegida({ children }: { children: React.ReactNode 
     const { session, carregando } = useSessao()
 
     if (carregando) {
-        return <div className="p-10 text-center text-muted font-mono text-sm">Carregando...</div>
+        return <div className="p-10 text-center text-muted tabular-nums text-sm">Carregando...</div>
     }
 
     if (!session) {

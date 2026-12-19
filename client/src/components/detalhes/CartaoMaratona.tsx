@@ -91,7 +91,7 @@ export default function CartaoMaratona({ malId }: { malId: number }) {
             </span>
           </p>
           {typeof resp.total_concluidas === 'number' && (
-            <p className="m-0 font-mono text-xs text-muted">
+            <p className="m-0 tabular-nums text-xs text-muted">
               Total de maratonas concluídas: <strong className="text-gold">{resp.total_concluidas}</strong>
             </p>
           )}
@@ -124,7 +124,7 @@ export default function CartaoMaratona({ malId }: { malId: number }) {
                 </span>
                 <span className="flex flex-wrap gap-1" aria-label={pacoteEmTexto(f)}>
                   {pacoteEmPartes(f).map((parte) => (
-                    <span key={parte} aria-hidden="true" className="whitespace-nowrap rounded-full bg-gold/10 px-2 py-0.5 font-mono text-xs text-gold">
+                    <span key={parte} aria-hidden="true" className="whitespace-nowrap rounded-full bg-gold/10 px-2 py-0.5 tabular-nums text-xs text-gold">
                       {parte}
                     </span>
                   ))}
@@ -180,10 +180,10 @@ function MaratonaEmAndamento({ resp, agora }: { resp: RespostaMaratona; agora: n
   return (
     <div className="flex flex-col gap-2">
       <div className="flex flex-wrap items-end justify-between gap-2">
-        <p className="m-0 font-mono text-3xl font-bold tabular-nums text-text" aria-label="Tempo de maratona">
+        <p className="m-0 text-3xl font-bold tabular-nums text-text" aria-label="Tempo de maratona">
           {cronometro(decorrido)}
         </p>
-        <p className="m-0 font-mono text-sm text-muted">
+        <p className="m-0 tabular-nums text-sm text-muted">
           {m.episodios.length} / {m.total} episódios
         </p>
       </div>

@@ -120,8 +120,8 @@ export default function QuadranteAfinidade({ generos, notaMedia, onSelectCategor
     const zonas = [
         { x: cortaX, y: MARGEM.topo, w: LARGURA - MARGEM.direita - cortaX, h: cortaY - MARGEM.topo, cor: '#a0ff78', nome: 'zona de conforto', ancora: 'end' as const, base: false },
         { x: cortaX, y: cortaY, w: LARGURA - MARGEM.direita - cortaX, h: ALTURA - MARGEM.base - cortaY, cor: '#FF5C6C', nome: 'assiste por hábito', ancora: 'end' as const, base: true },
-        { x: MARGEM.esquerda, y: MARGEM.topo, w: cortaX - MARGEM.esquerda, h: cortaY - MARGEM.topo, cor: '#3FE0F0', nome: 'vale explorar', ancora: 'start' as const, base: false },
-        { x: MARGEM.esquerda, y: cortaY, w: cortaX - MARGEM.esquerda, h: ALTURA - MARGEM.base - cortaY, cor: '#6B5F94', nome: 'não é pra você', ancora: 'start' as const, base: true },
+        { x: MARGEM.esquerda, y: MARGEM.topo, w: cortaX - MARGEM.esquerda, h: cortaY - MARGEM.topo, cor: '#6FD6E8', nome: 'vale explorar', ancora: 'start' as const, base: false },
+        { x: MARGEM.esquerda, y: cortaY, w: cortaX - MARGEM.esquerda, h: ALTURA - MARGEM.base - cortaY, cor: '#7D86A1', nome: 'não é pra você', ancora: 'start' as const, base: true },
     ]
 
     // Posiciona os rótulos evitando sobreposição.
@@ -194,7 +194,7 @@ export default function QuadranteAfinidade({ generos, notaMedia, onSelectCategor
                     <div key={z.nome} className={`rounded-xl border p-3 ${z.cor}`}>
                         <div className="flex items-baseline justify-between gap-2 mb-2">
                             <b className={`text-sm ${z.titulo}`}>{z.nome}</b>
-                            <span className="font-mono text-xs text-muted-2">{z.dica}</span>
+                            <span className="tabular-nums text-xs text-muted-2">{z.dica}</span>
                         </div>
                         <div className="flex flex-wrap gap-1.5">
                             {z.itens.map(p => (
@@ -205,7 +205,7 @@ export default function QuadranteAfinidade({ generos, notaMedia, onSelectCategor
                                     className="inline-flex items-center gap-1.5 rounded-full border border-line bg-void/40 px-2.5 py-1 text-xs font-bold cursor-pointer"
                                 >
                                     {p.genre}
-                                    <span className="font-mono font-normal text-muted-2 tabular-nums">{p.total_watched} · {(p.media_nota_genero as number).toFixed(1)}</span>
+                                    <span className=" font-normal text-muted-2 tabular-nums">{p.total_watched} · {(p.media_nota_genero as number).toFixed(1)}</span>
                                 </button>
                             ))}
                         </div>
@@ -227,7 +227,7 @@ export default function QuadranteAfinidade({ generos, notaMedia, onSelectCategor
                             fill={z.cor}
                             opacity="0.6"
                             fontSize="8.5"
-                            fontFamily="JetBrains Mono, monospace"
+                            fontFamily="Manrope, sans-serif"
                         >
                             {z.nome}
                         </text>
@@ -243,16 +243,16 @@ export default function QuadranteAfinidade({ generos, notaMedia, onSelectCategor
                 <line x1={MARGEM.esquerda} y1={MARGEM.topo} x2={MARGEM.esquerda} y2={ALTURA - MARGEM.base} stroke="#2B2247" strokeWidth="1" />
 
                 {/* Referências dos eixos */}
-                <text x={LARGURA - MARGEM.direita} y={ALTURA - 9} textAnchor="end" fill="#6B5F94" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
+                <text x={LARGURA - MARGEM.direita} y={ALTURA - 9} textAnchor="end" fill="#7D86A1" fontSize="8.5" fontFamily="Manrope, sans-serif">
                     assiste mais →
                 </text>
-                <text x={MARGEM.esquerda - 5} y={MARGEM.topo + 7} textAnchor="end" fill="#6B5F94" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
+                <text x={MARGEM.esquerda - 5} y={MARGEM.topo + 7} textAnchor="end" fill="#7D86A1" fontSize="8.5" fontFamily="Manrope, sans-serif">
                     {notaMax.toFixed(1)}
                 </text>
-                <text x={MARGEM.esquerda - 5} y={cortaY + 3} textAnchor="end" fill="#FFC542" opacity="0.8" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
+                <text x={MARGEM.esquerda - 5} y={cortaY + 3} textAnchor="end" fill="#FFC542" opacity="0.8" fontSize="8.5" fontFamily="Manrope, sans-serif">
                     {corteNota.toFixed(1)}
                 </text>
-                <text x={MARGEM.esquerda - 5} y={ALTURA - MARGEM.base} textAnchor="end" fill="#6B5F94" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
+                <text x={MARGEM.esquerda - 5} y={ALTURA - MARGEM.base} textAnchor="end" fill="#7D86A1" fontSize="8.5" fontFamily="Manrope, sans-serif">
                     {notaMin.toFixed(1)}
                 </text>
 
@@ -271,20 +271,20 @@ export default function QuadranteAfinidade({ generos, notaMedia, onSelectCategor
                                 <line
                                     x1={r.x} y1={r.y}
                                     x2={r.paraEsquerda ? r.x - 7 : r.x + 7} y2={r.alturaRotulo - 3}
-                                    stroke="#6B5F94" strokeWidth="0.75" opacity="0.6"
+                                    stroke="#7D86A1" strokeWidth="0.75" opacity="0.6"
                                 />
                             )}
                             <circle cx={r.x} cy={r.y} r="11" fill="transparent" />
-                            <circle cx={r.x} cy={r.y} r="7" fill="#F1EEFA" opacity="0.1" className="group-hover:opacity-30 transition-opacity" />
-                            <circle cx={r.x} cy={r.y} r="3.5" fill="#F1EEFA" className="group-hover:fill-[#3FE0F0] transition-colors" />
+                            <circle cx={r.x} cy={r.y} r="7" fill="#F2F1F6" opacity="0.1" className="group-hover:opacity-30 transition-opacity" />
+                            <circle cx={r.x} cy={r.y} r="3.5" fill="#F2F1F6" className="group-hover:fill-[#6FD6E8] transition-colors" />
                             <text
                                 x={r.paraEsquerda ? r.x - 8 : r.x + 8}
                                 y={r.alturaRotulo}
                                 textAnchor={r.paraEsquerda ? 'end' : 'start'}
-                                fill="#F1EEFA"
+                                fill="#F2F1F6"
                                 fontSize="9"
                                 fontWeight="700"
-                                className="group-hover:fill-[#3FE0F0] transition-colors"
+                                className="group-hover:fill-[#6FD6E8] transition-colors"
                             >
                                 {r.genre}
                             </text>

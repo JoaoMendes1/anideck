@@ -59,12 +59,12 @@ function LinhaSecao({
         <div className="flex items-center gap-2 flex-wrap">
           <span className="font-bold text-sm text-text">{info.titulo}</span>
           {oculta && (
-            <span className="font-mono text-xs px-1.5 py-0.5 rounded bg-panel border border-line text-muted-2">
+            <span className="tabular-nums text-xs px-1.5 py-0.5 rounded bg-panel border border-line text-muted-2">
               Oculta
             </span>
           )}
           {!oculta && minimizada && (
-            <span className="font-mono text-xs px-1.5 py-0.5 rounded bg-holo-2/10 border border-holo-2/30 text-holo-2">
+            <span className="tabular-nums text-xs px-1.5 py-0.5 rounded bg-holo-2/10 border border-holo-2/30 text-holo-2">
               Minimizada
             </span>
           )}
@@ -215,7 +215,7 @@ export default function OrganizarInicioModal({
               <div className="flex items-center gap-2 flex-wrap">
                 <span className="font-bold text-sm text-text">Painel do herói (topo)</span>
                 {hudMinimizado && (
-                  <span className="font-mono text-xs px-1.5 py-0.5 rounded bg-holo-2/10 border border-holo-2/30 text-holo-2">
+                  <span className="tabular-nums text-xs px-1.5 py-0.5 rounded bg-holo-2/10 border border-holo-2/30 text-holo-2">
                     Minimizado
                   </span>
                 )}
@@ -339,7 +339,7 @@ export default function OrganizarInicioModal({
           <button
             type="button"
             onClick={aoFechar}
-            className="px-5 py-2 rounded-full bg-gradient-to-r from-holo-1 to-holo-2 text-void font-extrabold text-xs uppercase tracking-wider cursor-pointer"
+            className="px-5 py-2 rounded-full bg-holo-1 text-void font-extrabold text-xs uppercase tracking-wider cursor-pointer"
           >
             Concluir
           </button>

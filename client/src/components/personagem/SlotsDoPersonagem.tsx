@@ -58,12 +58,12 @@ export default function SlotsDoPersonagem({
                 <IconeDoItem id={item?.id} slot={id} tamanho={22} />
               </span>
               {inativo && (
-                <span className="absolute top-0.5 right-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-coral font-mono text-[10px] font-bold text-void" aria-hidden="true">
+                <span className="absolute top-0.5 right-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-coral tabular-nums text-[10px] font-bold text-void" aria-hidden="true">
                   !
                 </span>
               )}
               {(item?.aprimoramento ?? 0) > 0 && (
-                <span className="absolute right-0.5 bottom-0.5 rounded bg-void/85 px-1 font-mono text-[10px] leading-tight font-bold text-gold">
+                <span className="absolute right-0.5 bottom-0.5 rounded bg-void/85 px-1 tabular-nums text-[10px] leading-tight font-bold text-gold">
                   +{item?.aprimoramento}
                 </span>
               )}

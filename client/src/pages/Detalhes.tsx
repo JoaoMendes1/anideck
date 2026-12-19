@@ -337,7 +337,7 @@ export default function Detalhes() {
     return (
       <div className="min-h-[70vh] flex flex-col items-center justify-center">
         <div className="w-12 h-12 rounded-full border-4 border-line border-t-holo-3 animate-spin mb-4"></div>
-        <p className="font-mono text-muted text-sm tracking-widest">Carregando anime...</p>
+        <p className="tabular-nums text-muted text-sm tracking-widest">Carregando anime...</p>
       </div>
     )
   }
@@ -499,7 +499,7 @@ export default function Detalhes() {
               <BotaoCopiar texto={anime.title} className="mt-1 opacity-70 md:opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity shrink-0" />
             </div>
 
-            <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-2 gap-y-1 mt-2.5 font-mono text-xs text-muted">
+            <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-2 gap-y-1 mt-2.5 tabular-nums text-xs text-muted">
               <span className="text-holo-3 font-bold">{traduzirStatus(anime.status)}</span>
               <span className="text-muted-2">·</span>
               <span>{anime.episodes || '?'} episódios</span>
@@ -586,7 +586,7 @@ export default function Detalhes() {
                         <span className="w-1.5 h-1.5 rounded-full bg-coral animate-ping" />
                         Ao Vivo Agora
                       </span>
-                      <span className="font-mono text-xs text-muted">Episódio {salaAoVivo.episodio}</span>
+                      <span className="tabular-nums text-xs text-muted">Episódio {salaAoVivo.episodio}</span>
                     </div>
                     <p className="font-bold text-sm sm:text-base text-text m-0 mt-0.5 truncate group-hover:text-coral transition-colors">
                       Sala de Estreia Aberta! Entre no chat ao vivo com a comunidade
@@ -626,12 +626,12 @@ export default function Detalhes() {
                             <span
                               title={a.contadorTitulo}
                               aria-label={a.contadorTitulo}
-                              className={`ml-1.5 font-mono text-xs ${(a.id === 'episodios' || a.id === 'numeros') ? 'hidden sm:inline' : ''} ${ativa ? 'text-holo-3' : 'text-muted-2'}`}
+                              className={`ml-1.5 tabular-nums text-xs ${(a.id === 'episodios' || a.id === 'numeros') ? 'hidden sm:inline' : ''} ${ativa ? 'text-holo-3' : 'text-muted-2'}`}
                             >
                               {a.contador}
                             </span>
                           )}
-                          {ativa && <IndicadorAba grupo="detalhes" className="left-3 right-3 sm:left-4 sm:right-4 bottom-0 h-[3px] rounded-full bg-gradient-to-r from-holo-1 to-holo-3" />}
+                          {ativa && <IndicadorAba grupo="detalhes" className="left-3 right-3 sm:left-4 sm:right-4 bottom-0 h-[3px] rounded-full bg-holo-1" />}
                         </button>
                       )
                     })}

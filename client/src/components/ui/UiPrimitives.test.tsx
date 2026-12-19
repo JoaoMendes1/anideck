@@ -24,7 +24,7 @@ describe('UI Primitives', () => {
     )
 
     const primario = screen.getByRole('button', { name: 'Confirmar ação' })
-    expect(primario.className).toContain('from-holo-1')
+    expect(primario.className).toContain('bg-holo-1')
     fireEvent.click(primario)
     expect(onClick).toHaveBeenCalledTimes(1)
 

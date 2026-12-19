@@ -122,7 +122,7 @@ export default function ConvitesDeLuta() {
                   type="button"
                   onClick={() => aceitar(c)}
                   disabled={ocupado !== null}
-                  className="h-10 flex-1 cursor-pointer rounded-full bg-gradient-to-r from-holo-1 to-holo-3 text-sm font-extrabold text-void disabled:opacity-50"
+                  className="h-10 flex-1 cursor-pointer rounded-full bg-holo-1 text-sm font-extrabold text-void disabled:opacity-50"
                 >
                   {ocupado === c.grupo_id ? 'Entrando…' : 'Aceitar'}
                 </button>

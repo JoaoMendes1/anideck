@@ -473,7 +473,7 @@ export default function Estatisticas() {
                     title={`${perfil.concentracao.toFixed(0)}% do que você assiste está em 2 categorias`}
                   >
                     <Compass size={12} className="text-holo-2" aria-hidden /> {perfil.tipo}
-                    <span className="font-mono font-normal text-muted-2 normal-case">· {perfil.concentracao.toFixed(0)}% em 2 categorias</span>
+                    <span className="tabular-nums font-normal text-muted-2 normal-case">· {perfil.concentracao.toFixed(0)}% em 2 categorias</span>
                   </span>
                 )}
               </div>
@@ -512,10 +512,10 @@ export default function Estatisticas() {
             valor={<span className="text-xl sm:text-2xl">{traduzirGenero(generoFavorito)}</span>}
             contexto={favorito ? `${favorito.total_watched} animes` : 'cadastre animes no Deck'} />
           <Indicador tom="coral" rotulo="Sequência" icone={<Flame size={15} aria-hidden />}
-            valor={<>{Math.round(streakAtualAnimado)} <span className="font-mono text-xs font-normal text-muted-2">{streak.current === 1 ? 'dia' : 'dias'}</span></>}
+            valor={<>{Math.round(streakAtualAnimado)} <span className="tabular-nums text-xs font-normal text-muted-2">{streak.current === 1 ? 'dia' : 'dias'}</span></>}
             contexto={`recorde: ${Math.round(streakRecordeAnimado)} ${streak.longest === 1 ? 'dia' : 'dias'}`} />
           <Indicador tom="verde" rotulo="Você termina" icone={<Target size={15} aria-hidden />}
-            valor={conclusao.valida ? <>{conclusao.taxa.toFixed(0)} <span className="font-mono text-xs font-normal text-muted-2">de 10</span></> : '—'}
+            valor={conclusao.valida ? <>{conclusao.taxa.toFixed(0)} <span className="tabular-nums text-xs font-normal text-muted-2">de 10</span></> : '—'}
             contexto={conclusao.valida ? 'dos animes que começa' : 'ainda sem base para medir'} />
         </div>
 
@@ -528,7 +528,7 @@ export default function Estatisticas() {
             descricao="Episódios marcados como assistidos em cada semana"
             acao={variacao.valida ? (
               <span
-                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full border font-mono text-xs font-bold tabular-nums ${variacao.pct >= 0 ? 'border-green/40 bg-green/10 text-green' : 'border-coral/40 bg-coral/10 text-coral'}`}
+                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full border  text-xs font-bold tabular-nums ${variacao.pct >= 0 ? 'border-green/40 bg-green/10 text-green' : 'border-coral/40 bg-coral/10 text-coral'}`}
                 title="Últimas 4 semanas comparadas com as 4 anteriores"
               >
                 {variacao.pct >= 0 ? '↑' : '↓'} {Math.abs(variacao.pct).toFixed(0)}%
@@ -584,7 +584,7 @@ export default function Estatisticas() {
                     type="button"
                     aria-pressed={abaAfinidade === aba.valor}
                     onClick={() => setAbaAfinidade(aba.valor)}
-                    className={`select-none px-2.5 py-1 rounded-full text-xs font-bold transition-colors cursor-pointer ${abaAfinidade === aba.valor ? 'bg-gradient-to-r from-holo-1 to-holo-2 text-void' : 'text-muted hover:text-text'}`}
+                    className={`select-none px-2.5 py-1 rounded-full text-xs font-bold transition-colors cursor-pointer ${abaAfinidade === aba.valor ? 'bg-holo-1 text-void' : 'text-muted hover:text-text'}`}
                   >
                     {aba.label}
                   </button>
@@ -611,7 +611,7 @@ export default function Estatisticas() {
                         title={`Ver seus animes de ${traduzirGenero(g.genre)}`}
                         className="w-full grid grid-cols-[1.25rem_minmax(0,6.5rem)_1fr_2rem_3.25rem] sm:grid-cols-[1.25rem_minmax(0,8.5rem)_1fr_2rem_3.25rem] items-center gap-2.5 rounded-lg px-1.5 py-1.5 text-left transition-colors hover:bg-panel-2/70 cursor-pointer"
                       >
-                        <span className={`font-mono text-xs tabular-nums ${i === 0 ? 'text-holo-1 font-bold' : 'text-muted-2'}`}>{i + 1}</span>
+                        <span className={` text-xs tabular-nums ${i === 0 ? 'text-holo-1 font-bold' : 'text-muted-2'}`}>{i + 1}</span>
                         <span className="text-sm font-bold truncate">{traduzirGenero(g.genre)}</span>
                         <span className="h-2.5 rounded-full bg-panel-2 overflow-hidden">
                           <span
@@ -619,13 +619,13 @@ export default function Estatisticas() {
                             style={{ width: `${(g.total_watched / maxGenreWatched) * 100}%`, transitionDelay: `${i * 45}ms` }}
                           />
                         </span>
-                        <span className="font-mono text-xs text-muted tabular-nums text-right">{g.total_watched}</span>
+                        <span className=" text-xs text-muted tabular-nums text-right">{g.total_watched}</span>
                         {nota > 0 ? (
-                          <span className={`inline-flex items-center justify-center gap-0.5 rounded-md px-1 py-0.5 font-mono text-xs font-bold tabular-nums ${acima ? 'bg-green/10 text-green' : 'bg-coral/10 text-coral'}`}>
+                          <span className={`inline-flex items-center justify-center gap-0.5 rounded-md px-1 py-0.5  text-xs font-bold tabular-nums ${acima ? 'bg-green/10 text-green' : 'bg-coral/10 text-coral'}`}>
                             <Star size={10} aria-hidden /> {nota.toFixed(1)}
                           </span>
                         ) : (
-                          <span className="font-mono text-xs text-muted-2 text-center">—</span>
+                          <span className="tabular-nums text-xs text-muted-2 text-center">—</span>
                         )}
                       </button>
                     </li>
@@ -758,7 +758,7 @@ export default function Estatisticas() {
                     }`}
                   >
                     {traduzirGenero(t.genre)}
-                    <b className="font-mono text-xs font-normal text-muted-2 tabular-nums">{t.total_watched}</b>
+                    <b className=" text-xs font-normal text-muted-2 tabular-nums">{t.total_watched}</b>
                   </button>
                 ))}
               </div>

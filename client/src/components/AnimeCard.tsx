@@ -68,7 +68,7 @@ export default function AnimeCard({
             className={`relative aspect-[3/4.3] w-full overflow-hidden transition-all duration-300 ${
                 isFavorite
                     ? 'carta-rara-corpo'
-                    : `rounded-2xl border border-line bg-panel shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] group-hover:border-holo-3/50 group-hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_18px_38px_-16px_rgba(63,224,240,0.45)] ${gradientClass}`
+                    : `rounded-2xl border border-line bg-panel shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] group-hover:border-holo-3/50 group-hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_18px_38px_-16px_rgba(111,214,232,0.45)] ${gradientClass}`
             }`}
         >
             <Link to={`/anime/${malId}`} className="absolute inset-0 z-10" aria-label={title} />
@@ -110,7 +110,7 @@ export default function AnimeCard({
                 {statusBadge}
                 {extraBadges}
                 {temRanking && (
-                    <div title={`#${ranking} no ranking geral da AniList`} className="hidden sm:flex items-center gap-1 font-mono text-[10px] font-bold tabular-nums px-1.5 py-0.5 rounded-md bg-void/85 text-holo-3 border border-holo-3/40">
+                    <div title={`#${ranking} no ranking geral da AniList`} className="hidden sm:flex items-center gap-1 text-[10px] font-bold tabular-nums px-1.5 py-0.5 rounded-md bg-void/85 text-holo-3 border border-holo-3/40">
                         <span className="text-[9px] leading-none">🏆</span>#{ranking}
                     </div>
                 )}
@@ -135,7 +135,7 @@ export default function AnimeCard({
                     ))}
                 </div>
 
-                <div className={`shrink-0 font-mono text-xs font-extrabold tabular-nums px-1.5 py-0.5 rounded-md border ${
+                <div className={`shrink-0  text-xs font-extrabold tabular-nums px-1.5 py-0.5 rounded-md border ${
                     temNota
                         ? 'bg-void/85 text-gold border-gold/45'
                         : 'bg-void/85 text-muted-2 border-line'
@@ -174,7 +174,7 @@ export default function AnimeCard({
                     {title}
                 </Link>
 
-                <div className="flex items-center gap-1.5 font-mono text-xs text-muted-2 font-semibold tabular-nums truncate">
+                <div className="flex items-center gap-1.5 text-xs text-muted-2 font-semibold tabular-nums truncate">
                     {year && <span className={proximoEpTexto ? 'hidden sm:inline' : undefined}>{year}</span>}
                     {year && proximoEpTexto && <span className="hidden sm:inline opacity-40">•</span>}
                     {proximoEpTexto && (

@@ -413,7 +413,7 @@ export default function CuradoriaEpisodios({
                 key={index}
                 onClick={() => editar(index, ep)}
                 className={`w-40 shrink-0 relative group cursor-pointer rounded-lg p-2 transition-all snap-start ${
-                  editando ? 'bg-panel-2 ring-1 ring-holo-3 shadow-[0_0_15px_rgba(63,224,240,0.15)]' : 'hover:bg-panel'
+                  editando ? 'bg-panel-2 ring-1 ring-holo-3 shadow-[0_0_15px_rgba(111,214,232,0.15)]' : 'hover:bg-panel'
                 }`}
               >
                 <div className="w-full h-20 rounded-md border border-line mb-1.5 overflow-hidden bg-void relative">
@@ -439,16 +439,16 @@ export default function CuradoriaEpisodios({
                   </button>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <span className={`text-xs font-bold font-mono tabular-nums ${editando ? 'text-holo-3' : 'text-holo-2'}`}>EP {ep.number}</span>
+                  <span className={`text-xs font-bold  tabular-nums ${editando ? 'text-holo-3' : 'text-holo-2'}`}>EP {ep.number}</span>
                   {ep.adiado_de && (
-                    <span className="px-1.5 py-0.5 rounded bg-coral/15 border border-coral/35 text-coral font-mono text-xs font-bold leading-none">
+                    <span className="px-1.5 py-0.5 rounded bg-coral/15 border border-coral/35 text-coral tabular-nums text-xs font-bold leading-none">
                       Adiado
                     </span>
                   )}
                 </div>
                 <div className="text-xs text-text truncate">{ep.title || <span className="text-muted-2">sem título</span>}</div>
                 {ep.aired_at && (
-                  <div className="text-xs text-holo-3/90 font-mono tabular-nums truncate mt-0.5" title={formatarDataCard(ep.aired_at) || ep.aired_at}>
+                  <div className="text-xs text-holo-3/90 tabular-nums truncate mt-0.5" title={formatarDataCard(ep.aired_at) || ep.aired_at}>
                     {formatarDataCard(ep.aired_at)}
                   </div>
                 )}

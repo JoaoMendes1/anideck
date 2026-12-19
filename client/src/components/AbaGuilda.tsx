@@ -163,7 +163,7 @@ export default function AbaGuilda() {
   }
 
   if (carregando) {
-    return <div className="p-8 text-center font-mono text-sm text-muted">Carregando aba Guilda...</div>
+    return <div className="p-8 text-center tabular-nums text-sm text-muted">Carregando aba Guilda...</div>
   }
 
   return (
@@ -182,7 +182,7 @@ export default function AbaGuilda() {
             <button
               type="button"
               onClick={() => setEconomia((prev) => ({ ...prev, ativo: !prev.ativo }))}
-              className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full font-mono text-xs font-bold border cursor-pointer transition-colors ${
+              className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full tabular-nums text-xs font-bold border cursor-pointer transition-colors ${
                 economia.ativo
                   ? 'bg-green/12 border-green/40 text-green'
                   : 'bg-coral/15 border-coral/40 text-coral'
@@ -203,7 +203,7 @@ export default function AbaGuilda() {
                 aoMudar={(valor) =>
                   setEconomia((prev) => ({ ...prev, xp_base_episodio: valor }))
                 }
-                className="px-3 py-2 rounded-xl bg-panel-2 border border-line text-text font-mono text-sm"
+                className="px-3 py-2 rounded-xl bg-panel-2 border border-line text-text tabular-nums text-sm"
               />
             </label>
 
@@ -216,7 +216,7 @@ export default function AbaGuilda() {
                 aoMudar={(valor) =>
                   setEconomia((prev) => ({ ...prev, bonus_cedo: valor }))
                 }
-                className="px-3 py-2 rounded-xl bg-panel-2 border border-line text-text font-mono text-sm"
+                className="px-3 py-2 rounded-xl bg-panel-2 border border-line text-text tabular-nums text-sm"
               />
             </label>
 
@@ -229,7 +229,7 @@ export default function AbaGuilda() {
                 aoMudar={(valor) =>
                   setEconomia((prev) => ({ ...prev, teto_diario: valor }))
                 }
-                className="px-3 py-2 rounded-xl bg-panel-2 border border-line text-text font-mono text-sm"
+                className="px-3 py-2 rounded-xl bg-panel-2 border border-line text-text tabular-nums text-sm"
               />
             </label>
 
@@ -243,7 +243,7 @@ export default function AbaGuilda() {
                 aoMudar={(valor) =>
                   setEconomia((prev) => ({ ...prev, fator_3_a_5: valor }))
                 }
-                className="px-3 py-2 rounded-xl bg-panel-2 border border-line text-text font-mono text-sm"
+                className="px-3 py-2 rounded-xl bg-panel-2 border border-line text-text tabular-nums text-sm"
               />
             </label>
 
@@ -257,7 +257,7 @@ export default function AbaGuilda() {
                 aoMudar={(valor) =>
                   setEconomia((prev) => ({ ...prev, fator_6_mais: valor }))
                 }
-                className="px-3 py-2 rounded-xl bg-panel-2 border border-line text-text font-mono text-sm"
+                className="px-3 py-2 rounded-xl bg-panel-2 border border-line text-text tabular-nums text-sm"
               />
             </label>
 
@@ -271,7 +271,7 @@ export default function AbaGuilda() {
                 aoMudar={(valor) =>
                   setEconomia((prev) => ({ ...prev, evento_multiplicador: valor }))
                 }
-                className="px-3 py-2 rounded-xl bg-panel-2 border border-line text-text font-mono text-sm"
+                className="px-3 py-2 rounded-xl bg-panel-2 border border-line text-text tabular-nums text-sm"
               />
             </label>
 
@@ -285,7 +285,7 @@ export default function AbaGuilda() {
                 aoMudar={(valor) =>
                   setEconomia((prev) => ({ ...prev, fator_maratona: valor }))
                 }
-                className="px-3 py-2 rounded-xl bg-panel-2 border border-line text-text font-mono text-sm"
+                className="px-3 py-2 rounded-xl bg-panel-2 border border-line text-text tabular-nums text-sm"
               />
             </label>
 
@@ -298,7 +298,7 @@ export default function AbaGuilda() {
                 aoMudar={(valor) =>
                   setEconomia((prev) => ({ ...prev, maratona_limite_eps: valor }))
                 }
-                className="px-3 py-2 rounded-xl bg-panel-2 border border-line text-text font-mono text-sm"
+                className="px-3 py-2 rounded-xl bg-panel-2 border border-line text-text tabular-nums text-sm"
               />
             </label>
 
@@ -311,7 +311,7 @@ export default function AbaGuilda() {
                 aoMudar={(valor) =>
                   setEconomia((prev) => ({ ...prev, maratona_janela_min: valor }))
                 }
-                className="px-3 py-2 rounded-xl bg-panel-2 border border-line text-text font-mono text-sm"
+                className="px-3 py-2 rounded-xl bg-panel-2 border border-line text-text tabular-nums text-sm"
               />
             </label>
 
@@ -325,7 +325,7 @@ export default function AbaGuilda() {
                 aoMudar={(valor) =>
                   setEconomia((prev) => ({ ...prev, fator_acervo: valor }))
                 }
-                className="px-3 py-2 rounded-xl bg-panel-2 border border-line text-text font-mono text-sm"
+                className="px-3 py-2 rounded-xl bg-panel-2 border border-line text-text tabular-nums text-sm"
               />
             </label>
 
@@ -338,7 +338,7 @@ export default function AbaGuilda() {
                 aoMudar={(valor) =>
                   setEconomia((prev) => ({ ...prev, teto_pendente_diario: valor }))
                 }
-                className="px-3 py-2 rounded-xl bg-panel-2 border border-line text-text font-mono text-sm"
+                className="px-3 py-2 rounded-xl bg-panel-2 border border-line text-text tabular-nums text-sm"
               />
             </label>
           </div>
@@ -351,7 +351,7 @@ export default function AbaGuilda() {
                 placeholder="2026-11-15T00:00:00Z"
                 value={economia.evento_inicio}
                 onChange={(e) => setEconomia((prev) => ({ ...prev, evento_inicio: e.target.value }))}
-                className="px-3 py-2 rounded-xl bg-panel-2 border border-line text-text font-mono text-xs"
+                className="px-3 py-2 rounded-xl bg-panel-2 border border-line text-text tabular-nums text-xs"
               />
             </label>
 
@@ -362,12 +362,12 @@ export default function AbaGuilda() {
                 placeholder="2026-11-18T00:00:00Z"
                 value={economia.evento_fim}
                 onChange={(e) => setEconomia((prev) => ({ ...prev, evento_fim: e.target.value }))}
-                className="px-3 py-2 rounded-xl bg-panel-2 border border-line text-text font-mono text-xs"
+                className="px-3 py-2 rounded-xl bg-panel-2 border border-line text-text tabular-nums text-xs"
               />
             </label>
           </div>
 
-          <p className="font-mono text-xs text-muted-2 mt-3 mb-0">
+          <p className="tabular-nums text-xs text-muted-2 mt-3 mb-0">
             Mudar peso <b className="text-text">nunca é retroativo</b>: o <code className="text-holo-3">xp_ledger</code> guarda quanto cada episódio valeu na hora em que foi marcado.
           </p>
         </section>
@@ -381,7 +381,7 @@ export default function AbaGuilda() {
               </p>
               <h2 className="font-anton text-xl uppercase m-0 mt-0.5">Faixas F → SS</h2>
             </div>
-            <span className="inline-flex items-center gap-1.5 font-mono text-xs text-muted">
+            <span className="inline-flex items-center gap-1.5 tabular-nums text-xs text-muted">
               <Users size={13} /> Distribuição atual
             </span>
           </div>
@@ -414,7 +414,7 @@ export default function AbaGuilda() {
                   }}
                   className="min-w-0 w-full px-3 py-1.5 rounded-lg bg-panel border border-line text-xs font-bold text-text"
                 />
-                <div className="flex items-center gap-1 font-mono text-xs text-muted">
+                <div className="flex items-center gap-1 tabular-nums text-xs text-muted">
                   <span>Nv</span>
                   <CampoNumerico semBotoes
                     min={1}
@@ -428,10 +428,10 @@ export default function AbaGuilda() {
                         prev.map((item, i) => (i === idx ? { ...item, nivel_minimo: val } : item)),
                       )
                     }}
-                    className="w-12 sm:w-16 px-1.5 sm:px-2 py-1.5 rounded-lg bg-panel border border-line font-mono text-xs text-text disabled:opacity-50"
+                    className="w-12 sm:w-16 px-1.5 sm:px-2 py-1.5 rounded-lg bg-panel border border-line tabular-nums text-xs text-text disabled:opacity-50"
                   />
                 </div>
-                <span className="font-mono text-xs text-right text-holo-3 pr-1">
+                <span className="tabular-nums text-xs text-right text-holo-3 pr-1">
                   {distribuicao[r.rank] || 0} usu.
                 </span>
               </div>
@@ -490,7 +490,7 @@ export default function AbaGuilda() {
                         prev.map((item, i) => (i === idx ? { ...item, id: val } : item)),
                       )
                     }}
-                    className="min-w-0 px-2.5 py-1.5 rounded-lg bg-panel border border-line font-mono text-xs text-muted"
+                    className="min-w-0 px-2.5 py-1.5 rounded-lg bg-panel border border-line tabular-nums text-xs text-muted"
                     placeholder="id_unico"
                   />
                   <input
@@ -562,7 +562,7 @@ export default function AbaGuilda() {
                         prev.map((item, i) => (i === idx ? { ...item, meta: val } : item)),
                       )
                     }}
-                    className="px-2.5 py-1.5 rounded-lg bg-panel border border-line font-mono text-xs text-text"
+                    className="px-2.5 py-1.5 rounded-lg bg-panel border border-line tabular-nums text-xs text-text"
                     title="Meta numérica"
                   />
 
@@ -575,7 +575,7 @@ export default function AbaGuilda() {
                         prev.map((item, i) => (i === idx ? { ...item, estilo: val } : item)),
                       )
                     }}
-                    className="px-2.5 py-1.5 rounded-lg bg-panel border border-line font-mono text-xs text-text"
+                    className="px-2.5 py-1.5 rounded-lg bg-panel border border-line tabular-nums text-xs text-text"
                   >
                     <option value="foil">Foil Violeta</option>
                     <option value="foil2">Foil Ouro</option>
@@ -602,7 +602,7 @@ export default function AbaGuilda() {
             type="button"
             disabled={salvando}
             onClick={salvarTudo}
-            className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 rounded-full font-extrabold text-xs text-void bg-gradient-to-r from-holo-1 via-holo-2 to-holo-3 hover:opacity-95 disabled:opacity-50 cursor-pointer"
+            className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 rounded-full font-extrabold text-xs text-void bg-holo-1 hover:opacity-95 disabled:opacity-50 cursor-pointer"
           >
             <Save size={15} />
             {salvando ? 'Salvando...' : 'Salvar configurações da Guilda'}
@@ -630,20 +630,20 @@ export default function AbaGuilda() {
                   className="py-2.5 flex items-center justify-between gap-2 text-xs"
                 >
                   <div>
-                    <div className="font-mono font-bold text-text">
+                    <div className="tabular-nums font-bold text-text">
                       #{item.usuario_curto} ·{' '}
                       <span className="text-holo-2">
                         Rank {item.rank} (Nv {item.nivel})
                       </span>
                     </div>
-                    <div className="font-mono text-xs text-muted-2 mt-0.5">
+                    <div className="tabular-nums text-xs text-muted-2 mt-0.5">
                       Hoje: {item.xp_hoje}/{economia.teto_diario} XP ({item.episodios_hoje} eps) · Total:{' '}
                       {item.xp_total} XP
                     </div>
                   </div>
                   {item.alerta && (
                     <span
-                      className={`font-mono text-xs font-bold px-2 py-0.5 rounded-full shrink-0 ${
+                      className={`tabular-nums text-xs font-bold px-2 py-0.5 rounded-full shrink-0 ${
                         item.alerta.includes('teto')
                           ? 'bg-gold/15 border border-gold/40 text-gold'
                           : 'bg-holo-3/15 border border-holo-3/40 text-holo-3'

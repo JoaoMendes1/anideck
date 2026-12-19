@@ -7,7 +7,7 @@ import type { EstadoEquipamento } from '../../lib/rpg'
 function Faixa({ pecas, bonus, ativo }: { pecas: number; bonus: string; ativo: boolean }) {
   return (
     <li className={`m-0 text-xs ${ativo ? 'text-green' : 'text-muted'}`}>
-      <span className="font-mono font-bold">{pecas} peças:</span> {bonus}
+      <span className="tabular-nums font-bold">{pecas} peças:</span> {bonus}
       {!ativo && <span className="sr-only"> (ainda não vale)</span>}
     </li>
   )
@@ -28,7 +28,7 @@ export default function ConjuntosEmUso({ estado }: { estado: EstadoEquipamento }
             <p className="m-0 inline-flex items-center gap-1.5 text-sm font-bold text-holo-2">
               <Layers size={14} aria-hidden="true" />
               {c.nome}
-              <span className="ml-auto font-mono text-xs text-muted">{c.pecas} em uso</span>
+              <span className="ml-auto tabular-nums text-xs text-muted">{c.pecas} em uso</span>
             </p>
             <ul className="m-0 flex list-none flex-col gap-0.5 p-0">
               <Faixa pecas={2} bonus={c.bonus_2} ativo={c.ativo_2} />

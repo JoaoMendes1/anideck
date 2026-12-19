@@ -70,11 +70,11 @@ function CartaoMissao({ m, emResgate, compacto = false, onResgatar }: CartaoProp
             </span>
           </div>
           <div className="shrink-0 flex flex-wrap items-center justify-end gap-1">
-            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full font-mono text-xs font-bold text-holo-3 bg-holo-3/10 border border-holo-3/20">
+            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full tabular-nums text-xs font-bold text-holo-3 bg-holo-3/10 border border-holo-3/20">
               <IconeAniCoin size={11} />+{recompensa}
             </span>
             {m.recompensa_xp > 0 && (
-              <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full font-mono text-xs font-bold text-holo-2 bg-holo-2/10 border border-holo-2/25">
+              <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full tabular-nums text-xs font-bold text-holo-2 bg-holo-2/10 border border-holo-2/25">
                 +{m.recompensa_xp} XP
               </span>
             )}
@@ -86,7 +86,7 @@ function CartaoMissao({ m, emResgate, compacto = false, onResgatar }: CartaoProp
       </div>
 
       <div>
-        <div className="flex items-center justify-between font-mono text-xs text-muted-2 mb-1">
+        <div className="flex items-center justify-between tabular-nums text-xs text-muted-2 mb-1">
           <span>Progresso</span>
           <span className="font-bold text-text">
             {prog} <span className="text-muted-2">/ {meta}</span>
@@ -100,7 +100,7 @@ function CartaoMissao({ m, emResgate, compacto = false, onResgatar }: CartaoProp
                 : m.concluida
                 ? 'bg-gradient-to-r from-gold via-amber-400 to-amber-300 shadow-[0_0_8px_rgba(245,158,11,0.5)]'
                 : longa
-                ? 'bg-gradient-to-r from-holo-1 via-holo-2 to-holo-3'
+                ? 'bg-holo-1'
                 : 'bg-gradient-to-r from-holo-3 via-cyan-400 to-sky-400'
             }`}
             style={{ width: `${pct}%` }}
@@ -108,7 +108,7 @@ function CartaoMissao({ m, emResgate, compacto = false, onResgatar }: CartaoProp
         </div>
 
         {m.resgatada ? (
-          <div className="w-full py-1.5 px-3 rounded-lg bg-green/10 border border-green/30 text-green font-mono text-xs font-bold flex items-center justify-center gap-1.5 select-none">
+          <div className="w-full py-1.5 px-3 rounded-lg bg-green/10 border border-green/30 text-green tabular-nums text-xs font-bold flex items-center justify-center gap-1.5 select-none">
             <Check size={13} /> {compacto ? 'Coletada' : 'Recompensa Coletada'}
           </div>
         ) : m.concluida ? (
@@ -122,7 +122,7 @@ function CartaoMissao({ m, emResgate, compacto = false, onResgatar }: CartaoProp
             {emResgate ? 'Resgatando...' : 'Resgatar'}
           </button>
         ) : (
-          <div className="w-full py-1 px-2 rounded-lg bg-panel border border-line/40 text-muted-2 font-mono text-xs text-center select-none truncate">
+          <div className="w-full py-1 px-2 rounded-lg bg-panel border border-line/40 text-muted-2 tabular-nums text-xs text-center select-none truncate">
             {prog === 0 ? 'Não iniciada' : `Faltam ${faltam}`}
           </div>
         )}
@@ -184,7 +184,7 @@ export default function CardMissoesDiarias({
               <h3 className={`font-anton ${compacto ? 'text-base' : 'text-lg sm:text-xl'} uppercase tracking-wide m-0 text-text`}>
                 {compacto ? 'Missões' : 'Missões do Dia'}
               </h3>
-              <span className={`px-2 py-0.5 rounded-full font-mono text-xs font-bold border ${
+              <span className={`px-2 py-0.5 rounded-full tabular-nums text-xs font-bold border ${
                 todasResgatadas
                   ? 'bg-green/15 border-green/40 text-green'
                   : concluidas === total
@@ -194,7 +194,7 @@ export default function CardMissoesDiarias({
                 {concluidas}/{total}
               </span>
               {pendentesResgate > 0 && (
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-holo-3/15 border border-holo-3/40 text-holo-3 font-mono text-xs font-bold">
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-holo-3/15 border border-holo-3/40 text-holo-3 tabular-nums text-xs font-bold">
                   <Gift size={11} /> {pendentesResgate}
                 </span>
               )}
@@ -231,7 +231,7 @@ export default function CardMissoesDiarias({
                 <h4 className="font-manrope font-extrabold text-sm tracking-tight m-0 text-text inline-flex items-center gap-1.5">
                   <Trophy size={14} className="text-holo-2" /> Missões da Semana
                 </h4>
-                <span className="font-mono text-xs text-muted-2 inline-flex items-center gap-1">
+                <span className="tabular-nums text-xs text-muted-2 inline-flex items-center gap-1">
                   <Hourglass size={11} aria-hidden /> {prazo || 'toda segunda'}
                 </span>
               </div>

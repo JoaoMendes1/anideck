@@ -157,7 +157,7 @@ export default function MasmorraRoguelite({
         <button
           type="button"
           onClick={aoEncerrarResumo}
-          className="h-11 w-full cursor-pointer rounded-full bg-gradient-to-r from-holo-1 via-holo-2 to-holo-3 px-5 text-xs font-extrabold text-void sm:w-auto sm:self-start"
+          className="h-11 w-full cursor-pointer rounded-full bg-holo-1 px-5 text-xs font-extrabold text-void sm:w-auto sm:self-start"
         >
           Voltar às masmorras
         </button>
@@ -342,7 +342,7 @@ export default function MasmorraRoguelite({
                 type="button"
                 disabled={ocupado}
                 onClick={aoAvancar}
-                className="inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-full bg-gradient-to-r from-holo-1 via-holo-2 to-holo-3 px-5 text-xs font-extrabold text-void shadow-md disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-full bg-holo-1 px-5 text-xs font-extrabold text-void shadow-md disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <Swords size={15} aria-hidden="true" />
                 {ocupado ? 'Lutando…' : `Avançar para o ${sessao.andar_atual + 1}º andar`}

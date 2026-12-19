@@ -90,7 +90,7 @@ export default function DestaquesRail({
           onClick={onNovo}
           className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-extrabold border transition-all cursor-pointer shrink-0 ${
             novoAtivo
-              ? 'bg-holo-2 text-void border-holo-2 shadow-[0_0_12px_rgba(123,92,255,0.3)]'
+              ? 'bg-holo-2 text-void border-holo-2 shadow-[0_0_12px_rgba(155,140,255,0.3)]'
               : 'bg-panel-2 border-line text-text hover:border-holo-2 hover:text-holo-2'
           }`}
         >
@@ -154,7 +154,7 @@ export default function DestaquesRail({
       {/* Lista com scroll otimizado */}
       <div className="flex flex-col gap-2 overflow-y-auto max-h-[calc(100vh-300px)] custom-scrollbar pr-1 pt-0.5">
         {destaquesFiltrados.length === 0 ? (
-          <div className="text-center p-6 text-sm text-muted font-mono bg-panel-2 rounded-xl border border-line border-dashed">
+          <div className="text-center p-6 text-sm text-muted tabular-nums bg-panel-2 rounded-xl border border-line border-dashed">
             Nenhum anime encontrado nos filtros.
           </div>
         ) : (
@@ -166,7 +166,7 @@ export default function DestaquesRail({
                 onClick={() => onSelect(anime)}
                 className={`group flex items-center gap-3 p-2 rounded-xl border cursor-pointer transition-all ${
                   isSelected
-                    ? 'bg-panel-2 border-holo-2 shadow-[0_0_15px_rgba(123,92,255,0.15)]'
+                    ? 'bg-panel-2 border-holo-2 shadow-[0_0_15px_rgba(155,140,255,0.15)]'
                     : 'bg-panel-2/50 border-line hover:bg-panel-2 hover:border-muted-2'
                 }`}
               >
@@ -190,7 +190,7 @@ export default function DestaquesRail({
                     {anime.custom_title}
                   </h4>
                   <div className="flex items-center gap-2 mt-0.5 flex-wrap">
-                    <p className="text-xs font-mono text-muted">
+                    <p className="text-xs tabular-nums text-muted">
                       {anime.custom_characters?.length || 0} personagens
                       {totalEpisodiosCurado(anime) > 0 && ` · ${totalEpisodiosCurado(anime)} eps`}
                     </p>

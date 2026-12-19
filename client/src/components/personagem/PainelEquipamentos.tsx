@@ -23,7 +23,7 @@ export default function PainelEquipamentos({
           <h2 id="titulo-dos-equipamentos" className={ROTULO_DE_SECAO}>
             Status e equipamentos
           </h2>
-          <span className="rounded-full border border-line px-2.5 py-0.5 font-mono text-xs text-muted">indisponível</span>
+          <span className="rounded-full border border-line px-2.5 py-0.5 tabular-nums text-xs text-muted">indisponível</span>
         </div>
         <p className="m-0 text-xs text-muted">Não foi possível carregar os equipamentos agora.</p>
       </section>
@@ -58,7 +58,7 @@ export default function PainelEquipamentos({
         <h2 id="titulo-dos-equipamentos" className={ROTULO_DE_SECAO}>
           Status e equipamentos
         </h2>
-        <span className="inline-flex items-center gap-1 rounded-full border border-holo-2/50 bg-holo-2/12 px-3 py-0.5 font-mono text-xs font-bold text-text">
+        <span className="inline-flex items-center gap-1 rounded-full border border-holo-2/50 bg-holo-2/12 px-3 py-0.5 tabular-nums text-xs font-bold text-text">
           <Zap size={12} className="text-holo-2" aria-hidden="true" />
           Poder {atributos.poder}
         </span>
@@ -73,7 +73,7 @@ export default function PainelEquipamentos({
                 <span className="truncate">{rotulo}</span>
               </dt>
               <dd className="m-0 font-anton text-xl leading-none sm:text-3xl">{valor}</dd>
-              <span className="truncate font-mono text-xs text-muted">{bonus > 0 ? `+${bonus} itens` : 'base'}</span>
+              <span className="truncate tabular-nums text-xs text-muted">{bonus > 0 ? `+${bonus} itens` : 'base'}</span>
             </div>
           ))}
         </dl>
@@ -83,7 +83,7 @@ export default function PainelEquipamentos({
             {secundarios.map(({ rotulo, valor }) => (
               <div key={rotulo} className="flex min-w-0 items-baseline justify-between gap-2">
                 <dt className="truncate text-xs text-muted">{rotulo}</dt>
-                <dd className="m-0 font-mono text-sm font-semibold text-text">{valor}</dd>
+                <dd className="m-0 tabular-nums text-sm font-semibold text-text">{valor}</dd>
               </div>
             ))}
           </dl>

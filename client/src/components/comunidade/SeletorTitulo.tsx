@@ -50,7 +50,7 @@ export default function SeletorTitulo({
           <h3 className="font-manrope font-extrabold text-base sm:text-lg tracking-tight text-text m-0">Título equipado</h3>
           <p className="text-xs text-muted m-0 mt-1">Aparece ao lado do seu nome no perfil e nos comentários. Novos títulos vêm de eventos, do Chefão e de convites.</p>
         </div>
-        <span className="self-start font-mono text-xs font-bold text-gold inline-flex items-center gap-1 bg-gold/15 border border-gold/30 px-2.5 py-0.5 rounded-full shrink-0">
+        <span className="self-start tabular-nums text-xs font-bold text-gold inline-flex items-center gap-1 bg-gold/15 border border-gold/30 px-2.5 py-0.5 rounded-full shrink-0">
           <Award size={12} /> {titulo}
         </span>
       </div>
@@ -65,7 +65,7 @@ export default function SeletorTitulo({
               disabled={salvando}
               aria-pressed={equipado}
               onClick={() => handleEquiparTitulo(t)}
-              className={`px-3 py-1.5 rounded-xl border text-xs font-mono font-bold transition-all cursor-pointer ${
+              className={`px-3 py-1.5 rounded-xl border text-xs tabular-nums font-bold transition-all cursor-pointer ${
                 equipado
                   ? 'bg-gold/20 border-gold text-gold shadow-md'
                   : 'bg-panel-2 border-line hover:border-line/80 text-muted hover:text-text'

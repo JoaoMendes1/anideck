@@ -343,7 +343,7 @@ export function AbaControle({
                     A AniList corta em 30 por minuto. Quem define é ela, não nós.
                   </span>
                 </div>
-                <span className="font-mono text-[13px] font-semibold text-muted-2 tabular-nums">30 / min</span>
+                <span className=" text-[13px] font-semibold text-muted-2 tabular-nums">30 / min</span>
               </div>
 
               <div className="flex justify-between items-center gap-4 flex-wrap py-3.5 border-t border-line">
@@ -408,7 +408,7 @@ export function AbaControle({
                     type="button"
                     onClick={handleSalvarPeso}
                     disabled={salvandoPeso || carregando}
-                    className="px-4 py-2 rounded-full text-xs font-bold bg-gradient-to-r from-holo-1 to-holo-2 text-void disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer transition-opacity"
+                    className="px-4 py-2 rounded-full text-xs font-bold bg-holo-1 text-void disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer transition-opacity"
                   >
                     {salvandoPeso ? 'Salvando…' : 'Salvar'}
                   </button>
@@ -467,7 +467,7 @@ export function AbaControle({
                 <button
                   type="button"
                   onClick={() => setFormAberto(v => !v)}
-                  className="flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold bg-gradient-to-r from-holo-1 to-holo-2 text-void cursor-pointer transition-opacity hover:opacity-90"
+                  className="flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold bg-holo-1 text-void cursor-pointer transition-opacity hover:opacity-90"
                 >
                   <Plus size={13} /> Novo rótulo
                 </button>
@@ -529,7 +529,7 @@ export function AbaControle({
                       type="button"
                       onClick={handleCriarRotulo}
                       disabled={aplicando}
-                      className="px-4 py-1.5 rounded-full text-xs font-bold bg-gradient-to-r from-holo-1 to-holo-2 text-void disabled:opacity-50 cursor-pointer transition-opacity"
+                      className="px-4 py-1.5 rounded-full text-xs font-bold bg-holo-1 text-void disabled:opacity-50 cursor-pointer transition-opacity"
                     >
                       {aplicando ? 'Salvando…' : 'Cadastrar'}
                     </button>
@@ -552,7 +552,7 @@ export function AbaControle({
                         <h3 className="font-anton text-[13px] uppercase tracking-wide text-muted">
                           {c.nome}
                         </h3>
-                        <span className="font-mono text-xs text-muted-2">{lista.length}</span>
+                        <span className="tabular-nums text-xs text-muted-2">{lista.length}</span>
                       </div>
 
                       <div className="grid gap-1.5 sm:grid-cols-2">
@@ -564,7 +564,7 @@ export function AbaControle({
                             <div className="min-w-0">
                               <strong className="block text-[13px] font-bold truncate">{r.display}</strong>
                               {r.entradas.length > 1 && (
-                                <span className="font-mono text-xs text-muted-2 truncate block">
+                                <span className="tabular-nums text-xs text-muted-2 truncate block">
                                   {r.entradas.filter(e => e !== r.display).join(' · ')}
                                 </span>
                               )}
@@ -623,7 +623,7 @@ export function AbaControle({
                     <Minus size={14} />
                   </button>
 
-                  <span className="w-10 text-center font-mono text-sm text-holo-2 tabular-nums">
+                  <span className="w-10 text-center text-sm text-holo-2 tabular-nums">
                     {limiteLocal}
                   </span>
 
@@ -679,7 +679,7 @@ export function AbaControle({
                       <Minus size={14} />
                     </button>
 
-                    <span className="w-12 text-center font-mono text-sm text-holo-2 tabular-nums">
+                    <span className="w-12 text-center text-sm text-holo-2 tabular-nums">
                       {novoPesoOlheiro.toFixed(1).replace('.', ',')}
                     </span>
 
@@ -753,7 +753,7 @@ export function AbaControle({
                 <strong className="block text-[14.5px] font-bold">Tags fora da taxonomia</strong>
                 <span className="text-muted text-[13px]">
                   Texto gravado em anime que não existe nos Rótulos. Cai em{' '}
-                  <code className="font-mono text-[12px] text-muted-2">ignorado</code> e não entra em
+                  <code className="tabular-nums text-[12px] text-muted-2">ignorado</code> e não entra em
                   gráfico nenhum.
                 </span>
 
@@ -780,7 +780,7 @@ export function AbaControle({
                               aria-expanded={estaAberto}
                               className="w-full flex items-center gap-2.5 px-1 py-1 cursor-pointer text-left"
                             >
-                              <span className={`font-mono text-xs font-semibold px-3 py-1 rounded-full border ${o.veio_de_curadoria
+                              <span className={`tabular-nums text-xs font-semibold px-3 py-1 rounded-full border ${o.veio_de_curadoria
                                 ? 'bg-coral/10 border-coral/40 text-coral'
                                 : 'bg-gold/10 border-gold/40 text-gold'
                                 }`}>
@@ -938,7 +938,7 @@ export function AbaControle({
                   <p className="text-muted text-sm">Carregando tarefas…</p>
                 ) : tarefasPeriodicas.length === 0 ? (
                   <p className="text-muted text-[13px]">
-                    Nenhuma tarefa disponível (verifique se a migration <code className="font-mono text-muted-2">sql/044</code> foi aplicada).
+                    Nenhuma tarefa disponível (verifique se a migration <code className="tabular-nums text-muted-2">sql/044</code> foi aplicada).
                   </p>
                 ) : (
                   <div className="flex flex-col gap-2.5">
@@ -959,13 +959,13 @@ export function AbaControle({
                               <span className="text-xs px-2 py-0.5 rounded-full bg-panel border border-line text-muted-2">
                                 {t.frequencia}
                               </span>
-                              <span className="font-mono text-xs px-2 py-0.5 rounded-full bg-holo-3/10 border border-holo-3/30 text-holo-3">
+                              <span className="tabular-nums text-xs px-2 py-0.5 rounded-full bg-holo-3/10 border border-holo-3/30 text-holo-3">
                                 Período {t.periodo_atual}
                               </span>
                             </div>
                             <p className="text-[12.5px] text-muted m-0">{t.descricao}</p>
 
-                            <div className="mt-2 font-mono text-xs flex flex-wrap items-center gap-x-3 gap-y-1">
+                            <div className="mt-2 tabular-nums text-xs flex flex-wrap items-center gap-x-3 gap-y-1">
                               {u ? (
                                 <>
                                   <span className={temErro ? 'text-coral' : concluida ? 'text-green' : 'text-gold'}>
@@ -1134,7 +1134,7 @@ function LinhaOlheiro({
         <p className={`font-bold text-sm truncate ${tag.ativo ? 'text-text' : 'text-muted'}`}>
           {tag.rotulo}
         </p>
-        <p className="font-mono text-xs text-muted-2 truncate">
+        <p className="tabular-nums text-xs text-muted-2 truncate">
           {tag.raw_name} · {tag.camada}
         </p>
       </div>
@@ -1148,7 +1148,7 @@ function LinhaOlheiro({
           <Minus size={14} />
         </button>
 
-        <span className="w-12 text-center font-mono text-sm text-holo-2 tabular-nums">
+        <span className="w-12 text-center text-sm text-holo-2 tabular-nums">
           {peso.toFixed(1).replace('.', ',')}
         </span>
 

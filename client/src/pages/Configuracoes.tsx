@@ -80,7 +80,7 @@ function LinhaToggle({ titulo, desc, ligado }: { titulo: string; desc: string; l
                 <div className="text-[13.5px] font-bold">{titulo}</div>
                 <div className="text-[12px] text-muted-2 mt-0.5">{desc}</div>
             </div>
-            <div className={`relative w-[42px] h-6 rounded-full shrink-0 border ${ligado ? 'bg-gradient-to-r from-holo-1 to-holo-2 border-transparent' : 'bg-panel-2 border-line'}`}>
+            <div className={`relative w-[42px] h-6 rounded-full shrink-0 border ${ligado ? 'bg-holo-1 border-transparent' : 'bg-panel-2 border-line'}`}>
                 <div className={`absolute top-[2px] w-[18px] h-[18px] rounded-full bg-white transition-transform ${ligado ? 'translate-x-[20px]' : 'translate-x-[2px]'}`} />
             </div>
         </div>
@@ -655,7 +655,7 @@ export default function Configuracoes() {
                             <div className="flex flex-wrap items-center gap-2">
                                 <a
                                     href="#avatar"
-                                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-holo-1 to-holo-2 text-void text-[12.5px] font-bold shadow-sm hover:opacity-90 transition-opacity"
+                                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-holo-1 text-void text-[12.5px] font-bold shadow-sm hover:opacity-90 transition-opacity"
                                 >
                                     <Palette size={14} />
                                     <span>Montar Avatar Vetorial</span>
@@ -702,7 +702,7 @@ export default function Configuracoes() {
                                         value={urlFotoInput}
                                         onChange={(e) => setUrlFotoInput(e.target.value)}
                                         placeholder="https://exemplo.com/foto.jpg"
-                                        className="flex-1 bg-panel-2 border border-line rounded-xl px-3 py-1.5 text-xs text-text outline-none focus:border-holo-3 font-mono"
+                                        className="flex-1 bg-panel-2 border border-line rounded-xl px-3 py-1.5 text-xs text-text outline-none focus:border-holo-3 tabular-nums"
                                     />
                                     <button
                                         type="button"
@@ -759,7 +759,7 @@ export default function Configuracoes() {
                             type="button"
                             onClick={salvarPerfil}
                             disabled={salvando || !nomeMudou || !nomeValido}
-                            className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-holo-1 to-holo-2 text-void text-sm font-extrabold cursor-pointer hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center min-w-[140px]"
+                            className="px-6 py-2.5 rounded-xl bg-holo-1 text-void text-sm font-extrabold cursor-pointer hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center min-w-[140px]"
                         >
                             {salvando ? (
                                 <div className="w-4 h-4 border-2 border-void/30 border-t-void rounded-full animate-spin" />
@@ -800,7 +800,7 @@ export default function Configuracoes() {
                                     type="button"
                                     disabled={salvandoAvatar}
                                     onClick={handleSalvarAvatarCustom}
-                                    className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-holo-1 to-holo-2 text-void text-xs font-extrabold shadow hover:opacity-90 disabled:opacity-50 transition-opacity cursor-pointer flex items-center justify-center gap-1.5"
+                                    className="w-full py-2.5 px-4 rounded-xl bg-holo-1 text-void text-xs font-extrabold shadow hover:opacity-90 disabled:opacity-50 transition-opacity cursor-pointer flex items-center justify-center gap-1.5"
                                 >
                                     <Check size={14} />
                                     <span>{salvandoAvatar ? 'Salvando...' : 'Salvar Avatar'}</span>
@@ -911,7 +911,7 @@ export default function Configuracoes() {
                                         onClick={() => alternarGeneroFavorito(g)}
                                         className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold border transition-all cursor-pointer ${
                                             ativo
-                                                ? 'bg-gradient-to-r from-holo-1 to-holo-2 text-void border-transparent'
+                                                ? 'bg-holo-1 text-void border-transparent'
                                                 : 'bg-panel-2 border-line text-muted hover:border-holo-2 hover:text-text'
                                         }`}
                                     >
@@ -956,7 +956,7 @@ export default function Configuracoes() {
                         type="button"
                         onClick={salvarGosto}
                         disabled={salvandoGosto}
-                        className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-holo-1 to-holo-2 text-void text-sm font-extrabold cursor-pointer hover:opacity-90 disabled:opacity-40"
+                        className="px-6 py-2.5 rounded-xl bg-holo-1 text-void text-sm font-extrabold cursor-pointer hover:opacity-90 disabled:opacity-40"
                     >
                         {salvandoGosto ? 'Salvando...' : 'Salvar preferências de gosto'}
                     </button>
@@ -1046,7 +1046,7 @@ export default function Configuracoes() {
                                     type="button"
                                     onClick={confirmarImportacaoMal}
                                     disabled={importandoMal}
-                                    className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-holo-1 to-holo-2 text-void text-xs font-extrabold uppercase tracking-wider cursor-pointer hover:opacity-95 disabled:opacity-40"
+                                    className="px-6 py-2.5 rounded-xl bg-holo-1 text-void text-xs font-extrabold uppercase tracking-wider cursor-pointer hover:opacity-95 disabled:opacity-40"
                                 >
                                     {importandoMal ? 'Importando sua lista...' : `Confirmar Importação (${previaMal.total} animes)`}
                                 </button>
@@ -1190,7 +1190,7 @@ export default function Configuracoes() {
                             type="button"
                             onClick={atualizarSenha}
                             disabled={!podeTrocarSenha}
-                            className="mt-3.5 px-6 py-2.5 rounded-xl bg-gradient-to-r from-holo-1 to-holo-2 text-void text-sm font-extrabold disabled:opacity-40 disabled:cursor-not-allowed"
+                            className="mt-3.5 px-6 py-2.5 rounded-xl bg-holo-1 text-void text-sm font-extrabold disabled:opacity-40 disabled:cursor-not-allowed"
                         >
                             {salvandoSenha ? 'Salvando...' : 'Atualizar senha'}
                         </button>

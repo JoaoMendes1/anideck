@@ -90,7 +90,7 @@ export default function SecaoClimaTemporada() {
               onClick={() => setReacaoAtiva(r.id)}
               className={`shrink-0 flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer border ${
                 selecionado
-                  ? 'bg-gradient-to-r from-holo-1 to-holo-2 text-void border-transparent shadow-md scale-105'
+                  ? 'bg-holo-1 text-void border-transparent shadow-md scale-105'
                   : 'bg-panel-2 border-line text-muted hover:text-text hover:border-holo-3/40'
               }`}
             >
@@ -134,15 +134,15 @@ export default function SecaoClimaTemporada() {
                     loading="lazy"
                   />
                 ) : (
-                  <div className="w-full h-full grid place-items-center text-muted-2 font-mono text-xs">
+                  <div className="w-full h-full grid place-items-center text-muted-2 tabular-nums text-xs">
                     Sem capa
                   </div>
                 )}
-                <span className="absolute top-2 left-2 px-1.5 h-6 rounded-lg bg-void/90 font-mono font-bold tabular-nums text-xs text-holo-3 grid place-items-center border border-line">
+                <span className="absolute top-2 left-2 px-1.5 h-6 rounded-lg bg-void/90 font-bold tabular-nums text-xs text-holo-3 grid place-items-center border border-line">
                   #{idx + 1}
                 </span>
 
-                <span className="absolute bottom-2 right-2 flex items-center gap-1 px-2 py-0.5 rounded-full bg-void/85 backdrop-blur font-mono text-xs text-text border border-line">
+                <span className="absolute bottom-2 right-2 flex items-center gap-1 px-2 py-0.5 rounded-full bg-void/85 backdrop-blur tabular-nums text-xs text-text border border-line">
                   <span>{metaReacao.emoji}</span>
                   <span className="font-bold">{item.total_reacoes}</span>
                 </span>
@@ -153,7 +153,7 @@ export default function SecaoClimaTemporada() {
               </h3>
 
               {item.episodio_lider > 0 && (
-                <div className="mt-1.5 flex items-center gap-1.5 text-xs font-mono">
+                <div className="mt-1.5 flex items-center gap-1.5 text-xs tabular-nums">
                   {item.mostrar_spoiler ? (
                     <span className="text-holo-3 flex items-center gap-1">
                       <Flame size={12} className="text-coral" />

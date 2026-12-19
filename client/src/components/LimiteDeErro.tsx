@@ -45,7 +45,7 @@ export default class LimiteDeErro extends Component<Props, Estado> {
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="inline-flex items-center gap-2 h-10 px-5 rounded-full bg-gradient-to-r from-holo-1 to-holo-3 text-sm font-bold text-void cursor-pointer focus-visible:outline-2 focus-visible:outline-holo-3"
+              className="inline-flex items-center gap-2 h-10 px-5 rounded-full bg-holo-1 text-sm font-bold text-void cursor-pointer focus-visible:outline-2 focus-visible:outline-holo-3"
             >
               <RefreshCw size={16} aria-hidden /> Recarregar a página
             </button>

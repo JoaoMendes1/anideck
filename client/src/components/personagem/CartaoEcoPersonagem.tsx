@@ -116,14 +116,14 @@ export default function CartaoEcoPersonagem({
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-1.5">
               <p className="m-0 truncate text-sm font-extrabold text-text">{eco.titulo}</p>
-              <span className="rounded-full border border-gold/50 bg-gold/15 px-2 py-0.5 font-mono text-xs font-bold text-gold">
+              <span className="rounded-full border border-gold/50 bg-gold/15 px-2 py-0.5 tabular-nums text-xs font-bold text-gold">
                 Foil
               </span>
             </div>
-            <p className="m-0 font-mono text-xs text-holo-3">
+            <p className="m-0 tabular-nums text-xs text-holo-3">
               {eco.nome_efeito} · {eco.genero_principal}
             </p>
-            <p className="m-0 mt-0.5 font-mono text-xs text-muted">{eco.resumo}</p>
+            <p className="m-0 mt-0.5 tabular-nums text-xs text-muted">{eco.resumo}</p>
           </div>
         </div>
       ) : (
@@ -207,20 +207,20 @@ export default function CartaoEcoPersonagem({
                           <div className="min-w-0 flex-1">
                             <p className="m-0 truncate text-sm font-bold text-text">{c.titulo}</p>
                             <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs">
-                              <span className={`rounded-full border px-2 py-0.5 font-mono text-xs font-bold ${rar.classe}`}>
+                              <span className={`rounded-full border px-2 py-0.5 tabular-nums text-xs font-bold ${rar.classe}`}>
                                 {rar.texto}
                               </span>
-                              <span className="font-mono text-xs text-holo-3">
+                              <span className="tabular-nums text-xs text-holo-3">
                                 {c.nome_efeito} · {c.genero_principal}
                               </span>
                             </div>
-                            <p className="m-0 mt-1 font-mono text-xs text-muted">{c.resumo}</p>
+                            <p className="m-0 mt-1 tabular-nums text-xs text-muted">{c.resumo}</p>
                           </div>
                           <button
                             type="button"
                             disabled={salvando || equipada}
                             onClick={() => equipar(c.mal_id)}
-                            className="h-9 shrink-0 cursor-pointer rounded-full bg-gradient-to-r from-holo-1 to-holo-3 px-4 text-xs font-extrabold text-void disabled:cursor-default disabled:opacity-50"
+                            className="h-9 shrink-0 cursor-pointer rounded-full bg-holo-1 px-4 text-xs font-extrabold text-void disabled:cursor-default disabled:opacity-50"
                           >
                             {equipada ? 'Equipada' : 'Equipar'}
                           </button>

@@ -54,7 +54,7 @@ function CartaoDaReceita({
 
       <ul className="m-0 flex list-none flex-wrap gap-1.5 p-0" aria-label="Custo">
         <li
-          className={`inline-flex items-center gap-1 rounded-full border px-2 py-1 font-mono text-xs ${falta.ouro > 0 ? 'border-coral/40 text-coral' : 'border-gold/40 text-gold'}`}
+          className={`inline-flex items-center gap-1 rounded-full border px-2 py-1 tabular-nums text-xs ${falta.ouro > 0 ? 'border-coral/40 text-coral' : 'border-gold/40 text-gold'}`}
         >
           <IconeOuro size={12} /> {receita.ouro}
         </li>
@@ -64,7 +64,7 @@ function CartaoDaReceita({
             <li
               key={id}
               title={nomeDoMaterial(id)}
-              className={`inline-flex items-center gap-1 rounded-full border py-0.5 pr-2 pl-0.5 font-mono text-xs ${tem >= qtd ? 'border-green/40 text-green' : 'border-coral/40 text-coral'}`}
+              className={`inline-flex items-center gap-1 rounded-full border py-0.5 pr-2 pl-0.5 tabular-nums text-xs ${tem >= qtd ? 'border-green/40 text-green' : 'border-coral/40 text-coral'}`}
             >
               <span className="h-5 w-5">
                 <IconeDoMaterial id={id} />
@@ -170,7 +170,7 @@ export default function Forja() {
         </p>
         <span className="inline-flex items-center gap-2 font-anton text-xl leading-none text-gold">
           <IconeOuro size={18} /> {estado.ouro.toLocaleString('pt-BR')}
-          <span className="font-mono text-xs font-bold text-muted">de Ouro</span>
+          <span className="tabular-nums text-xs font-bold text-muted">de Ouro</span>
         </span>
       </div>
 
@@ -188,7 +188,7 @@ export default function Forja() {
                 </span>
                 <span className="min-w-0 text-xs leading-tight">
                   <span className="block truncate text-text">{m.nome}</span>
-                  <span className="font-mono font-bold text-gold">×{qtd}</span>
+                  <span className="tabular-nums font-bold text-gold">×{qtd}</span>
                 </span>
               </li>
             )

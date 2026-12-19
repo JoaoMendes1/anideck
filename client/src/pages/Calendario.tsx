@@ -282,7 +282,7 @@ export default function Calendario() {
                     <button
                         onClick={() => setAbaAtiva('meus')}
                         className={`shrink-0 whitespace-nowrap text-xs font-bold px-4 py-2 rounded-xl transition-all cursor-pointer ${abaAtiva === 'meus'
-                                ? 'bg-gradient-to-r from-holo-1 via-holo-2 to-holo-3 text-void font-extrabold shadow-[0_6px_16px_-6px_rgba(123,92,255,0.55)]'
+                                ? 'bg-holo-1 text-void font-extrabold shadow-[0_6px_16px_-6px_rgba(155,140,255,0.55)]'
                                 : 'text-muted hover:text-text hover:bg-panel-2/70'
                             }`}
                     >
@@ -302,10 +302,10 @@ export default function Calendario() {
                 {loading ? (
                     <div className="min-h-[40vh] flex flex-col items-center justify-center">
                         <div className="w-12 h-12 rounded-full border-4 border-line border-t-holo-1 animate-spin mb-4"></div>
-                        <p className="font-mono text-muted text-sm tracking-widest">// CALCULANDO TEMPORIZADORES...</p>
+                        <p className="tabular-nums text-muted text-sm tracking-widest">// CALCULANDO TEMPORIZADORES...</p>
                     </div>
                 ) : error ? (
-                    <div className="p-10 text-center text-coral font-mono text-sm">{error}</div>
+                    <div className="p-10 text-center text-coral tabular-nums text-sm">{error}</div>
                 ) : groups.length === 0 ? (
                     <div className="text-center py-16 surface-glass rounded-2xl select-none">
                         <CalendarIcon className="mx-auto mb-4 text-muted-2" size={32} />
@@ -330,7 +330,7 @@ export default function Calendario() {
                                             <span className="w-2 h-2 rounded-full bg-coral animate-pulse" title="Lançamento hoje!"></span>
                                         )}
                                     </h2>
-                                    <span className={`font-mono text-xs font-bold tabular-nums px-2.5 py-0.5 rounded-full border ${badgeColor}`}>
+                                    <span className={` text-xs font-bold tabular-nums px-2.5 py-0.5 rounded-full border ${badgeColor}`}>
                                         {group.dateStr}
                                     </span>
                                     <div className="flex-1 h-[1px] bg-line"></div>
@@ -429,7 +429,7 @@ export default function Calendario() {
                                                         </Link>
 
                                                         {diaSemanal && (
-                                                            <div className="font-mono text-xs text-holo-3/90 font-semibold mt-1 select-none">
+                                                            <div className="tabular-nums text-xs text-holo-3/90 font-semibold mt-1 select-none">
                                                                 📅 {diaSemanal}
                                                             </div>
                                                         )}
@@ -449,17 +449,17 @@ export default function Calendario() {
                                                     </div>
 
                                                     <div className="flex items-center justify-between gap-2 pt-3 mt-3 border-t border-line/60 select-none">
-                                                        <span className={`inline-flex items-center justify-center font-mono text-xs font-extrabold px-2.5 py-1 rounded-full border ${isLancado ? 'bg-green/15 text-green border-green/30' : 'bg-holo-3/15 text-holo-3 border-holo-3/30'}`}>
+                                                        <span className={`inline-flex items-center justify-center tabular-nums text-xs font-extrabold px-2.5 py-1 rounded-full border ${isLancado ? 'bg-green/15 text-green border-green/30' : 'bg-holo-3/15 text-holo-3 border-holo-3/30'}`}>
                                                             {remainingText}
                                                         </span>
                                                         {anime.nextAiringEpisode?.adiado_de && !isLancado && (
-                                                            <span className="inline-flex items-center font-mono text-xs font-extrabold px-2 py-1 rounded-full border bg-coral/15 text-coral border-coral/35" title="Este episódio foi adiado">
+                                                            <span className="inline-flex items-center tabular-nums text-xs font-extrabold px-2 py-1 rounded-full border bg-coral/15 text-coral border-coral/35" title="Este episódio foi adiado">
                                                                 Adiado
                                                             </span>
                                                         )}
 
                                                         <div className="flex items-center gap-2.5">
-                                                            <span className="font-mono text-[12px] sm:text-[13px] font-bold text-muted tabular-nums">
+                                                            <span className=" text-[12px] sm:text-[13px] font-bold text-muted tabular-nums">
                                                                 {formatClock(anime.nextAiringEpisode!.airingAt)}
                                                             </span>
                                                             {streamUrl && (

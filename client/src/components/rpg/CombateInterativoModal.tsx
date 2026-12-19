@@ -315,7 +315,7 @@ export default function CombateInterativoModal({ estadoInicial, aoFechar }: Prop
             <button
               type="button"
               onClick={fechar}
-              className="h-11 w-full cursor-pointer rounded-full bg-gradient-to-r from-holo-1 via-holo-2 to-holo-3 px-5 text-xs font-extrabold text-void shadow-lg sm:w-auto"
+              className="h-11 w-full cursor-pointer rounded-full bg-holo-1 px-5 text-xs font-extrabold text-void shadow-lg sm:w-auto"
             >
               Concluir e atualizar
             </button>

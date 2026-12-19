@@ -142,7 +142,7 @@ export default function ModalApoiador({ aberto, onFechar }: ModalApoiadorProps) 
               href={config.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full py-3 px-5 rounded-2xl font-anton text-base uppercase tracking-wider text-void bg-gradient-to-r from-holo-1 to-holo-2 hover:opacity-90 transition-opacity flex items-center justify-center gap-2 shadow-lg cursor-pointer"
+              className="w-full py-3 px-5 rounded-2xl font-anton text-base uppercase tracking-wider text-void bg-holo-1 hover:opacity-90 transition-opacity flex items-center justify-center gap-2 shadow-lg cursor-pointer"
             >
               <span>Apoiar na plataforma externa</span>
               <ExternalLink size={18} />
@@ -153,7 +153,7 @@ export default function ModalApoiador({ aberto, onFechar }: ModalApoiadorProps) 
             <div className="p-3 rounded-2xl bg-panel-2 border border-line flex items-center justify-between gap-3">
               <div className="min-w-0 flex-1">
                 <span className="block text-xs text-muted-2">Chave Pix de Apoio:</span>
-                <span className="block font-mono text-xs text-text truncate">{config.chave_pix}</span>
+                <span className="block tabular-nums text-xs text-text truncate">{config.chave_pix}</span>
               </div>
               <button
                 type="button"

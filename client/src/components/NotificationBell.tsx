@@ -431,7 +431,7 @@ export default function NotificationBell() {
                             <span className="px-2 py-0.5 rounded-full bg-gold/15 border border-gold/40 text-gold text-xs font-bold tracking-wider uppercase">
                               Convite Beta
                             </span>
-                            <span className="text-xs text-muted-2 font-mono">
+                            <span className="text-xs text-muted-2 tabular-nums">
                               • {tempoRelativo(n.created_at)}
                             </span>
                           </div>
@@ -439,7 +439,7 @@ export default function NotificationBell() {
                             {nome} solicitou acesso ao AniDeck
                           </p>
                           {email && (
-                            <p className="text-xs text-holo-3 font-mono truncate mt-0.5">
+                            <p className="text-xs text-holo-3 tabular-nums truncate mt-0.5">
                               {email}
                             </p>
                           )}
@@ -510,10 +510,10 @@ export default function NotificationBell() {
                           className="block group"
                         >
                           <div className="flex items-center gap-1.5 mb-1 flex-wrap">
-                            <span className="font-mono text-xs font-bold text-holo-3 tabular-nums">
+                            <span className=" text-xs font-bold text-holo-3 tabular-nums">
                               EP. {n.episode_number}
                             </span>
-                            <span className="text-xs text-muted-2 font-mono">
+                            <span className="text-xs text-muted-2 tabular-nums">
                               • {tempoRelativo(n.created_at)}
                             </span>
                           </div>

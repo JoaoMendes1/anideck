@@ -107,7 +107,7 @@ export default function CardContratosSemanais({ aoResgatar }: Props) {
               <div className="flex flex-col gap-2">
                 <div className="h-1.5 overflow-hidden rounded-full border border-line/50 bg-void/70">
                   <div
-                    className={`h-full rounded-full ${c.concluido ? 'bg-gold' : 'bg-gradient-to-r from-holo-1 to-holo-3'}`}
+                    className={`h-full rounded-full ${c.concluido ? 'bg-gold' : 'bg-holo-1'}`}
                     style={{ width: `${pct}%` }}
                   />
                 </div>

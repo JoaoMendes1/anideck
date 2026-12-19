@@ -13,7 +13,7 @@ function Numero({ icone, rotulo, valor }: { icone: React.ReactNode; rotulo: stri
         {icone}
         {rotulo}
       </span>
-      <span className="font-mono text-base font-extrabold tabular-nums leading-none text-text">{valor}</span>
+      <span className=" text-base font-extrabold tabular-nums leading-none text-text">{valor}</span>
     </div>
   )
 }
@@ -38,7 +38,7 @@ export default function ResumoDeCombate({ estado, aoAbrirAtributos }: { estado: 
         <Numero icone={<Shield size={12} className="text-holo-3" aria-hidden="true" />} rotulo="Defesa" valor={a.defesa} />
       </div>
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-        <span className="inline-flex items-center gap-1.5 font-mono font-semibold text-gold">
+        <span className="inline-flex items-center gap-1.5 tabular-nums font-semibold text-gold">
           <IconeOuro size={13} /> {(estado.ouro ?? 0).toLocaleString('pt-BR')} de Ouro
         </span>
         {livres > 0 && (
@@ -52,7 +52,7 @@ export default function ResumoDeCombate({ estado, aoAbrirAtributos }: { estado: 
         )}
       </div>
       <div className="grid grid-cols-2 gap-2">
-        <Link to="/expedicoes" className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-holo-1 via-holo-2 to-holo-3 text-sm font-extrabold text-void">
+        <Link to="/expedicoes" className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl bg-holo-1 text-sm font-extrabold text-void">
           <Swords size={15} aria-hidden="true" /> Expedições
         </Link>
         <Link to="/masmorras" className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl border border-holo-2/50 bg-holo-2/10 text-sm font-bold text-text">

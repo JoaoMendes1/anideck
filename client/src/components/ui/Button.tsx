@@ -6,7 +6,7 @@ export type ButtonSize = 'sm' | 'md' | 'lg'
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    'bg-gradient-to-r from-holo-1 via-holo-2 to-holo-3 text-void font-extrabold shadow-[0_8px_24px_-8px_rgba(255,79,216,0.45)] hover:brightness-110 hover:shadow-[0_12px_30px_-8px_rgba(255,79,216,0.6)] motion-safe:hover:scale-[1.02] active:scale-[0.97]',
+    'bg-holo-1 text-void font-extrabold shadow-[0_8px_24px_-8px_rgba(255,138,179,0.45)] hover:brightness-110 hover:shadow-[0_12px_30px_-8px_rgba(255,138,179,0.6)] motion-safe:hover:scale-[1.02] active:scale-[0.97]',
   secondary:
     'bg-panel-2 border border-line text-text font-bold shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] hover:border-holo-3/60 hover:bg-panel-3 active:scale-[0.97]',
   ghost:

@@ -366,7 +366,7 @@ export default function Busca() {
                 >
                     <SlidersHorizontal size={16} />
                     {activeFilterCount > 0 && (
-                        <span className="flex items-center justify-center w-5 h-5 rounded-full bg-gradient-to-r from-holo-1 to-holo-2 text-void text-xs font-black">
+                        <span className="flex items-center justify-center w-5 h-5 rounded-full bg-holo-1 text-void text-xs font-black">
                             {activeFilterCount}
                         </span>
                     )}
@@ -494,12 +494,12 @@ export default function Busca() {
                                             key={r.nome}
                                             onClick={() => toggleRotulo(r.nome)}
                                             className={`px-3 py-1.5 rounded-full text-xs font-bold transition-all duration-150 cursor-pointer ${isActive
-                                                ? 'bg-gradient-to-r from-holo-1 to-holo-2 text-void shadow-[0_0_12px_rgba(123,92,255,0.4)]'
+                                                ? 'bg-holo-1 text-void shadow-[0_0_12px_rgba(155,140,255,0.4)]'
                                                 : 'bg-panel-2 border border-line text-muted hover:border-holo-2 hover:text-text'
                                                 }`}
                                         >
                                             {r.nome}
-                                            {r.curados > 0 && <span className="ml-1.5 opacity-60 font-mono">{r.curados}</span>}
+                                            {r.curados > 0 && <span className="ml-1.5 opacity-60 tabular-nums">{r.curados}</span>}
                                         </button>
                                     )
                                 })}
@@ -519,7 +519,7 @@ export default function Busca() {
 
             {loading && page === 1 && (
                 <>
-                    <p className="font-mono text-xs text-holo-3 tracking-widest mb-4 select-none">// CARREGANDO CATÁLOGO...</p>
+                    <p className="tabular-nums text-xs text-holo-3 tracking-widest mb-4 select-none">// CARREGANDO CATÁLOGO...</p>
                     <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-3 md:gap-4">
                         {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => (
                             <div key={n} className="aspect-[3/4.2] rounded-[14px] shimmer border border-line" />
@@ -538,7 +538,7 @@ export default function Busca() {
 
             {!error && hasSearched && resultados.length > 0 && (
                 <>
-                    {page === 1 && <p className="font-mono text-xs text-holo-3 tracking-widest mb-4 select-none">// RESULTADOS DA BUSCA</p>}
+                    {page === 1 && <p className="tabular-nums text-xs text-holo-3 tracking-widest mb-4 select-none">// RESULTADOS DA BUSCA</p>}
                     <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-3 md:gap-4">
                         {resultados.map((anime, index) => (
                             <SearchResultCard

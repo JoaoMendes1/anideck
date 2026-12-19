@@ -191,21 +191,21 @@ export default function EpisodeGrid({ malId, totalEpisodes, streamingEpisodes = 
       <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
         <div className="flex flex-wrap items-center gap-2.5 select-none">
           <h2 className="font-anton text-base uppercase flex items-center gap-2 m-0">
-            <span className="font-mono text-xs text-holo-3">EP</span> Progresso
+            <span className="tabular-nums text-xs text-holo-3">EP</span> Progresso
           </h2>
           {diaLancamentoSemanal && (
-            <span className="font-mono text-xs font-bold px-2.5 py-0.5 rounded-full bg-holo-3/15 border border-holo-3/35 text-holo-3">
+            <span className="tabular-nums text-xs font-bold px-2.5 py-0.5 rounded-full bg-holo-3/15 border border-holo-3/35 text-holo-3">
               📅 {diaLancamentoSemanal}
             </span>
           )}
         </div>
-        <span className="font-mono text-xs text-muted-2 font-bold bg-panel border border-line px-2 py-1 rounded-md">
+        <span className="tabular-nums text-xs text-muted-2 font-bold bg-panel border border-line px-2 py-1 rounded-md">
           {watched.length} / {allEpisodes.length}
         </span>
       </div>
 
       {episodesCount === 0 && (status === 'NOT_YET_RELEASED' || status === 'Not yet aired' || status === 'Em breve' || status === 'Ainda não lançado' || status === 'ANUNCIADO') ? (
-        <div className="p-6 rounded-2xl bg-holo-3/5 border border-holo-3/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-[0_0_24px_rgba(63,224,240,0.08)] select-none">
+        <div className="p-6 rounded-2xl bg-holo-3/5 border border-holo-3/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-[0_0_24px_rgba(111,214,232,0.08)] select-none">
           <div className="flex items-start gap-3.5">
             <div className="w-10 h-10 rounded-xl bg-holo-3/15 border border-holo-3/30 text-holo-3 flex items-center justify-center shrink-0 mt-0.5">
               <Clock size={20} />
@@ -222,7 +222,7 @@ export default function EpisodeGrid({ malId, totalEpisodes, streamingEpisodes = 
               </p>
             </div>
           </div>
-          <span className="shrink-0 px-3.5 py-1.5 rounded-full bg-holo-3/15 text-holo-3 font-mono font-bold text-xs border border-holo-3/30">
+          <span className="shrink-0 px-3.5 py-1.5 rounded-full bg-holo-3/15 text-holo-3 tabular-nums font-bold text-xs border border-holo-3/30">
             Em Breve
           </span>
         </div>
@@ -309,9 +309,9 @@ export default function EpisodeGrid({ malId, totalEpisodes, streamingEpisodes = 
               <div className={isCompact ? 'min-w-0 flex-1' : 'p-2.5 sm:p-3'}>
                 <div className="flex justify-between items-start gap-2">
                   <div className="flex flex-col">
-                     <div className="font-mono text-xs text-holo-3 font-bold leading-none mb-1">EP {ep.number}</div>
+                     <div className="tabular-nums text-xs text-holo-3 font-bold leading-none mb-1">EP {ep.number}</div>
                      {getEpisodeDate(ep.number, ep.airedAt) && (
-                        <div className="font-mono text-xs text-muted-2 leading-none">
+                        <div className="tabular-nums text-xs text-muted-2 leading-none">
                           {getEpisodeDate(ep.number, ep.airedAt)}
                           {ep.adiado && (
                             <span className="ml-1.5 px-1.5 py-0.5 rounded bg-coral/15 border border-coral/35 text-coral font-bold" title="Este episódio foi adiado">Adiado</span>
@@ -353,7 +353,7 @@ export default function EpisodeGrid({ malId, totalEpisodes, streamingEpisodes = 
       )}
 
       {isLoggedIn && episodesCount > 0 && (
-        <p className="font-mono text-xs text-muted-2 mt-3 mb-0">
+        <p className="tabular-nums text-xs text-muted-2 mt-3 mb-0">
           Marcar episódio rende <b className="text-text">XP na Guilda</b>, com bônus para quem assiste no lançamento; a partir do 3º do dia, o ganho diminui.
         </p>
       )}

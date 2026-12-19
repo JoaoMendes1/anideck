@@ -177,19 +177,19 @@ export default function SecaoColecaoCartas({
 
         {/* CONTADORES RESUMO */}
         <div className="flex items-center gap-2 flex-wrap">
-          <div className="px-3 py-1.5 rounded-xl bg-panel-2 border border-line flex items-center gap-1.5 font-mono text-xs">
+          <div className="px-3 py-1.5 rounded-xl bg-panel-2 border border-line flex items-center gap-1.5 tabular-nums text-xs">
             <Layers size={13} className="text-holo-3" />
             <span className="font-bold text-text">{cartas.length}</span>
             <span className="text-muted-2 text-xs">cartas</span>
           </div>
 
-          <div className="px-3 py-1.5 rounded-xl bg-panel-2 border border-line flex items-center gap-1.5 font-mono text-xs">
+          <div className="px-3 py-1.5 rounded-xl bg-panel-2 border border-line flex items-center gap-1.5 tabular-nums text-xs">
             <Star size={13} className="text-amber-400 fill-amber-400/30" />
             <span className="font-bold text-amber-300">{totalFoil}</span>
             <span className="text-muted-2 text-xs">Foil</span>
           </div>
 
-          <div className="px-3 py-1.5 rounded-xl bg-panel-2 border border-line flex items-center gap-1.5 font-mono text-xs">
+          <div className="px-3 py-1.5 rounded-xl bg-panel-2 border border-line flex items-center gap-1.5 tabular-nums text-xs">
             <Flame size={13} className="text-rose-400 fill-rose-400/30" />
             <span className="font-bold text-rose-300">{totalEstreia}</span>
             <span className="text-muted-2 text-xs">Estreia</span>
@@ -207,7 +207,7 @@ export default function SecaoColecaoCartas({
               setFiltro('todas')
               mudarPagina(1)
             }}
-            className={`px-3 py-1 rounded-lg font-mono text-xs font-bold transition-colors cursor-pointer shrink-0 ${
+            className={`px-3 py-1 rounded-lg tabular-nums text-xs font-bold transition-colors cursor-pointer shrink-0 ${
               filtro === 'todas'
                 ? 'bg-holo-1 text-void'
                 : 'text-muted hover:text-text'
@@ -222,7 +222,7 @@ export default function SecaoColecaoCartas({
               setFiltro('foil')
               mudarPagina(1)
             }}
-            className={`inline-flex items-center gap-1 px-3 py-1 rounded-lg font-mono text-xs font-bold transition-colors cursor-pointer shrink-0 ${
+            className={`inline-flex items-center gap-1 px-3 py-1 rounded-lg tabular-nums text-xs font-bold transition-colors cursor-pointer shrink-0 ${
               filtro === 'foil'
                 ? 'bg-amber-400 text-void'
                 : 'text-muted hover:text-text'
@@ -238,7 +238,7 @@ export default function SecaoColecaoCartas({
               setFiltro('estreia')
               mudarPagina(1)
             }}
-            className={`inline-flex items-center gap-1 px-3 py-1 rounded-lg font-mono text-xs font-bold transition-colors cursor-pointer shrink-0 ${
+            className={`inline-flex items-center gap-1 px-3 py-1 rounded-lg tabular-nums text-xs font-bold transition-colors cursor-pointer shrink-0 ${
               filtro === 'estreia'
                 ? 'bg-rose-500 text-void'
                 : 'text-muted hover:text-text'
@@ -254,7 +254,7 @@ export default function SecaoColecaoCartas({
               setFiltro('rarissima')
               mudarPagina(1)
             }}
-            className={`inline-flex items-center gap-1 px-3 py-1 rounded-lg font-mono text-xs font-bold transition-colors cursor-pointer shrink-0 ${
+            className={`inline-flex items-center gap-1 px-3 py-1 rounded-lg tabular-nums text-xs font-bold transition-colors cursor-pointer shrink-0 ${
               filtro === 'rarissima'
                 ? 'bg-purple-500 text-void'
                 : 'text-muted hover:text-text'
@@ -269,7 +269,7 @@ export default function SecaoColecaoCartas({
           {/* Seletor de ordenação */}
           <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-panel-2 border border-line">
             <ArrowUpDown size={13} className="text-muted shrink-0" aria-hidden="true" />
-            <label htmlFor="ordem-cartas-colecao" className="font-mono text-xs text-muted shrink-0">
+            <label htmlFor="ordem-cartas-colecao" className="tabular-nums text-xs text-muted shrink-0">
               Ordenar:
             </label>
             <select
@@ -280,7 +280,7 @@ export default function SecaoColecaoCartas({
                 setOrdem(e.target.value as OrdemCarta)
                 mudarPagina(1)
               }}
-              className="bg-transparent font-mono text-xs font-bold text-text focus:outline-none cursor-pointer"
+              className="bg-transparent tabular-nums text-xs font-bold text-text focus:outline-none cursor-pointer"
             >
               <option value="recentes" className="bg-panel text-text">Recentes</option>
               <option value="nota" className="bg-panel text-text">Nota</option>

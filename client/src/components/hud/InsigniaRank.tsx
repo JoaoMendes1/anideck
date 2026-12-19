@@ -154,10 +154,10 @@ function desenho(rank: RankConhecido, p: string, completa: boolean, animar: bool
       return {
         defs: (
           <>
-            <Gradiente id={id('aro')} horizontal cores={[[0, '#B8AED8'], [50, '#6B5F94'], [100, '#393056']]} />
+            <Gradiente id={id('aro')} horizontal cores={[[0, '#B8AED8'], [50, '#7D86A1'], [100, '#393056']]} />
             <Gradiente id={id('placa')} cores={[[0, '#332A54'], [100, '#1A1530']]} />
-            <Gradiente id={id('nucleo')} cores={[[0, '#17122B'], [100, '#0C0919']]} />
-            <Gradiente id={id('letra')} cores={[[0, '#F1EEFA'], [100, '#8B80B0']]} />
+            <Gradiente id={id('nucleo')} cores={[[0, '#17223A'], [100, '#0C0919']]} />
+            <Gradiente id={id('letra')} cores={[[0, '#F2F1F6'], [100, '#8B80B0']]} />
           </>
         ),
         corpo: (
@@ -168,9 +168,9 @@ function desenho(rank: RankConhecido, p: string, completa: boolean, animar: bool
                 <circle cx="70" cy="16" r="2" fill="#A79BC9" />
                 <circle cx="36" cy="31" r="1.8" />
                 <circle cx="104" cy="31" r="1.8" />
-                <circle cx="36" cy="62" r="1.8" fill="#6B5F94" />
-                <circle cx="104" cy="62" r="1.8" fill="#6B5F94" />
-                <circle cx="70" cy="112" r="2" fill="#6B5F94" />
+                <circle cx="36" cy="62" r="1.8" fill="#7D86A1" />
+                <circle cx="104" cy="62" r="1.8" fill="#7D86A1" />
+                <circle cx="70" cy="112" r="2" fill="#7D86A1" />
               </g>
             )}
             <Letra texto="F" y={76} cor={u('letra')} />
@@ -195,7 +195,7 @@ function desenho(rank: RankConhecido, p: string, completa: boolean, animar: bool
             </Espelhado>
             <Placa forma={ESCUDO} chanfro={ESCUDO_CHANFRO} nucleo={ESCUDO_NUCLEO} placa={u('placa')} aro={u('aro')} nucleoCor={u('nucleo')} bordaNucleo="#1E7B8C" chanfroCor="rgba(191,248,255,0.35)" completa={completa} />
             <polygon points="70,12 75,18 70,24 65,18" fill="#3FE0F0" stroke="#BFF8FF" strokeWidth="1" />
-            <Letra texto="E" y={75} cor={u('letra')} brilho={completa ? 'rgba(63,224,240,0.45)' : undefined} />
+            <Letra texto="E" y={75} cor={u('letra')} brilho={completa ? 'rgba(111,214,232,0.45)' : undefined} />
             <Divisas cores={['#3FE0F0']} inicio={89} passo={0} largura={3} />
           </>
         ),
@@ -216,7 +216,7 @@ function desenho(rank: RankConhecido, p: string, completa: boolean, animar: bool
             </Espelhado>
             <Placa forma={ESCUDO} chanfro={ESCUDO_CHANFRO} nucleo={ESCUDO_NUCLEO} placa={u('placa')} aro={u('aro')} nucleoCor={u('nucleo')} bordaNucleo="#7FF0FA" chanfroCor="rgba(255,255,255,0.65)" completa={completa} />
             <polygon points="70,10 76,18 70,26 64,18" fill="#FFFFFF" stroke="#3FE0F0" strokeWidth="1.2" />
-            <Letra texto="D" y={73} tamanho={43} cor="#F1EEFA" brilho={completa ? 'rgba(63,224,240,0.65)' : undefined} />
+            <Letra texto="D" y={73} tamanho={43} cor="#F2F1F6" brilho={completa ? 'rgba(111,214,232,0.65)' : undefined} />
             <Divisas cores={['#7FF0FA', '#3FE0F0']} inicio={85} passo={8} largura={2.8} />
           </>
         ),
@@ -239,7 +239,7 @@ function desenho(rank: RankConhecido, p: string, completa: boolean, animar: bool
               <polygon points="18,76 28,66 28,86" fill="#8E98B0" />
             </Espelhado>
             <Placa forma={HEXA} chanfro={HEXA_CHANFRO} nucleo={HEXA_NUCLEO} placa={u('placa')} aro={u('aro')} nucleoCor={u('nucleo')} bordaNucleo="#C9D2E6" chanfroCor="rgba(255,255,255,0.8)" completa={completa} />
-            <Letra texto="C" y={72} tamanho={42} cor="#F1EEFA" brilho={completa ? 'rgba(201,210,230,0.5)' : undefined} />
+            <Letra texto="C" y={72} tamanho={42} cor="#F2F1F6" brilho={completa ? 'rgba(201,210,230,0.5)' : undefined} />
             <Divisas cores={['#FFFFFF', '#C9D2E6', '#8E98B0']} inicio={80} passo={6.5} largura={2.4} />
           </>
         ),
@@ -287,7 +287,7 @@ function desenho(rank: RankConhecido, p: string, completa: boolean, animar: bool
             <Placa forma={HEXA} chanfro={HEXA_CHANFRO} nucleo={HEXA_NUCLEO} placa={u('placa')} aro={u('aro')} nucleoCor={u('nucleo')} bordaNucleo="#FF4FD8" chanfroCor="rgba(255,255,255,0.75)" completa={completa} />
             <polygon points="70,6 78,20 70,27 62,20" fill="#FF4FD8" stroke="#FFE0F9" strokeWidth="1.5" />
             <polygon points="70,11 74,19 70,23 66,19" fill="#3FE0F0" />
-            <Letra texto="A" y={77} cor="#FFE6FA" brilho={completa ? 'rgba(255,79,216,0.8)' : undefined} />
+            <Letra texto="A" y={77} cor="#FFE6FA" brilho={completa ? 'rgba(255,138,179,0.8)' : undefined} />
             <polygon points="70,88 75,94 70,100 65,94" fill="#3FE0F0" stroke="#FFFFFF" strokeWidth="0.8" />
             {completa && (
               <>

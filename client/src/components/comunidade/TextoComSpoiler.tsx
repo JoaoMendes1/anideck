@@ -44,7 +44,7 @@ export default function TextoComSpoiler({
             <EyeOff size={14} aria-hidden />
             Contém spoiler
           </span>
-          <span className="inline-flex items-center gap-1 font-mono text-xs text-muted hover:text-text">
+          <span className="inline-flex items-center gap-1 tabular-nums text-xs text-muted hover:text-text">
             <Eye size={12} aria-hidden />
             Clique para revelar
           </span>
@@ -62,7 +62,7 @@ export default function TextoComSpoiler({
             type="button"
             onClick={() => setReveladoTudo(false)}
             aria-expanded={true}
-            className="inline-flex items-center gap-1 font-mono text-xs text-muted-2 hover:text-text cursor-pointer"
+            className="inline-flex items-center gap-1 tabular-nums text-xs text-muted-2 hover:text-text cursor-pointer"
           >
             <EyeOff size={11} aria-hidden /> Ocultar
           </button>

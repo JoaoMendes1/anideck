@@ -18,7 +18,7 @@ export default function SintoniaElemental({ estado }: { estado: EstadoEquipament
     >
       <h2 id="titulo-da-sintonia" className="m-0 inline-flex items-center gap-1.5 text-sm font-bold text-gold">
         <Sparkles size={14} aria-hidden="true" /> Sintonia de {elemento}
-        <span className="ml-auto font-mono text-xs text-muted">
+        <span className="ml-auto tabular-nums text-xs text-muted">
           {pecas}/{SINTONIA.pecasRessonancia} peças
         </span>
       </h2>

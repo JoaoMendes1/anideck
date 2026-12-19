@@ -75,7 +75,7 @@ export default function RankingClasLiga() {
             onClick={() => setAbaExibicao('ranking')}
             className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-2 ${
               abaExibicao === 'ranking'
-                ? 'bg-gradient-to-r from-holo-1 to-holo-2 text-void shadow'
+                ? 'bg-holo-1 text-void shadow'
                 : 'text-muted hover:text-text'
             }`}
           >
@@ -87,7 +87,7 @@ export default function RankingClasLiga() {
             onClick={() => setAbaExibicao('historico')}
             className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-2 ${
               abaExibicao === 'historico'
-                ? 'bg-gradient-to-r from-holo-1 to-holo-2 text-void shadow'
+                ? 'bg-holo-1 text-void shadow'
                 : 'text-muted hover:text-text'
             }`}
           >
@@ -98,7 +98,7 @@ export default function RankingClasLiga() {
 
         {dados && abaExibicao === 'ranking' && (
           <div className="flex items-center gap-2 text-xs">
-            <span className="font-mono text-muted-2">Status:</span>
+            <span className="tabular-nums text-muted-2">Status:</span>
             {dados.fechada ? (
               <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-muted-2/20 text-muted border border-muted-2/30">
                 Encerrada
@@ -108,7 +108,7 @@ export default function RankingClasLiga() {
                 Em Andamento
               </span>
             )}
-            <span className="font-mono text-xs text-text font-bold bg-panel-2 px-2.5 py-1 rounded-lg border border-line" title={`Código: ${dados.temporada}`}>
+            <span className="tabular-nums text-xs text-text font-bold bg-panel-2 px-2.5 py-1 rounded-lg border border-line" title={`Código: ${dados.temporada}`}>
               {formatarTemporada(dados.temporada)}
             </span>
           </div>
@@ -153,7 +153,7 @@ export default function RankingClasLiga() {
                     <Trophy size={18} className="text-gold" />
                     <span className="font-anton text-lg tracking-wide uppercase">{formatarTemporada(h.temporada)}</span>
                   </div>
-                  <span className="font-mono text-xs text-muted-2">
+                  <span className="tabular-nums text-xs text-muted-2">
                     Encerrada em {new Date(h.fechado_em).toLocaleDateString('pt-BR')}
                   </span>
                 </div>
@@ -178,10 +178,10 @@ export default function RankingClasLiga() {
                               {c.nome}
                             </Link>
                           </div>
-                          <p className="font-mono text-xs text-muted mt-1 m-0">
+                          <p className="tabular-nums text-xs text-muted mt-1 m-0">
                             Pontos: <b className="text-text">{c.pontuacao.toLocaleString('pt-BR')}</b> · XP: {c.xp_total.toLocaleString('pt-BR')}
                           </p>
-                          <p className="font-mono text-xs text-holo-2 mt-0.5 m-0 flex items-center gap-1">
+                          <p className="tabular-nums text-xs text-holo-2 mt-0.5 m-0 flex items-center gap-1">
                             <Sparkles size={10} /> +{c.recompensa_anicoins} ₳ por membro
                           </p>
                         </div>
@@ -256,23 +256,23 @@ export default function RankingClasLiga() {
                         <div className="p-2.5 rounded-xl bg-panel/70 border border-line space-y-1 mb-3">
                           <div className="flex items-center justify-between text-xs">
                             <span className="text-muted">Pontuação Liga:</span>
-                            <span className="font-mono font-bold tabular-nums text-sm sm:text-base text-text">{c.pontuacao.toLocaleString('pt-BR')} pts</span>
+                            <span className=" font-bold tabular-nums text-sm sm:text-base text-text">{c.pontuacao.toLocaleString('pt-BR')} pts</span>
                           </div>
                           <div className="flex items-center justify-between text-xs text-muted-2">
                             <span>XP Total Acumulado:</span>
-                            <span className="font-mono">{c.xp_total.toLocaleString('pt-BR')} XP</span>
+                            <span className="tabular-nums">{c.xp_total.toLocaleString('pt-BR')} XP</span>
                           </div>
                           <div className="flex items-center justify-between text-xs text-muted-2">
                             <span>Membros Ativos:</span>
-                            <span className="font-mono">{c.total_membros} membros</span>
+                            <span className="tabular-nums">{c.total_membros} membros</span>
                           </div>
                         </div>
 
                         <div className="flex items-center justify-between text-xs pt-1 border-t border-line/60">
-                          <span className="text-holo-2 font-mono flex items-center gap-1 font-bold">
+                          <span className="text-holo-2 tabular-nums flex items-center gap-1 font-bold">
                             <Sparkles size={12} /> +{recompensaAniCoins} ₳ / membro
                           </span>
-                          <span className="font-mono text-muted-2">{rotuloCosmetico}</span>
+                          <span className="tabular-nums text-muted-2">{rotuloCosmetico}</span>
                         </div>
                       </div>
                     )
@@ -285,7 +285,7 @@ export default function RankingClasLiga() {
           <div className="space-y-3">
             <div className="flex items-center justify-between">
               <p className="text-xs text-muted-2 m-0 select-none">// classificação geral</p>
-              <span className="text-xs text-muted-2 font-mono">
+              <span className="text-xs text-muted-2 tabular-nums">
                 {dados.ranking.length} clã{dados.ranking.length === 1 ? '' : 's'} ranqueado{dados.ranking.length === 1 ? '' : 's'}
               </span>
             </div>
@@ -326,7 +326,7 @@ export default function RankingClasLiga() {
                           {item.elegivel_liga && item.posicao !== null ? (
                             item.posicao === 1 ? <Crown size={20} className="mx-auto" /> : item.posicao
                           ) : (
-                            <span className="text-xs font-mono text-muted-2">—</span>
+                            <span className="text-xs tabular-nums text-muted-2">—</span>
                           )}
                         </span>
 
@@ -363,7 +363,7 @@ export default function RankingClasLiga() {
 
                         {/* Pontuação da Liga */}
                         <div className="text-right shrink-0">
-                          <span className="block font-mono font-bold tabular-nums text-base sm:text-lg leading-none text-text">
+                          <span className="block font-bold tabular-nums text-base sm:text-lg leading-none text-text">
                             {item.pontuacao.toLocaleString('pt-BR')}
                           </span>
                           <span className="block text-xs text-muted-2 mt-0.5">
@@ -388,7 +388,7 @@ export default function RankingClasLiga() {
                             <p className="text-xs text-muted-2 m-0">
                               Top 10 Membros Pontuadores da Temporada
                             </p>
-                            <span className="font-mono text-xs text-holo-2">
+                            <span className="tabular-nums text-xs text-holo-2">
                               {item.top10_membros?.length || 0} contribuintes
                             </span>
                           </div>
@@ -403,7 +403,7 @@ export default function RankingClasLiga() {
                                   to={`/u/${m.handle}`}
                                   className="flex items-center gap-2.5 p-2 rounded-xl bg-panel border border-line/60 hover:border-holo-3/50 transition-colors"
                                 >
-                                  <span className="w-5 text-center font-mono text-xs font-bold text-muted-2">
+                                  <span className="w-5 text-center tabular-nums text-xs font-bold text-muted-2">
                                     {m.posicao}º
                                   </span>
                                   <span className="w-7 h-7 rounded-full shrink-0 grid place-items-center font-manrope font-extrabold text-xs text-void bg-gradient-to-br from-holo-2 to-holo-3">
@@ -411,9 +411,9 @@ export default function RankingClasLiga() {
                                   </span>
                                   <div className="min-w-0 flex-1">
                                     <span className="block font-bold text-xs truncate text-text">{m.nome}</span>
-                                    <span className="block font-mono text-xs text-muted-2 truncate">@{m.handle}</span>
+                                    <span className="block tabular-nums text-xs text-muted-2 truncate">@{m.handle}</span>
                                   </div>
-                                  <span className="font-mono text-xs font-bold text-holo-2 shrink-0">
+                                  <span className="tabular-nums text-xs font-bold text-holo-2 shrink-0">
                                     +{m.xp.toLocaleString('pt-BR')} XP
                                   </span>
                                 </Link>

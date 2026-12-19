@@ -784,5 +784,17 @@
         "caminho": "/"
       }
     ]
+  },
+  {
+    "chave": "2026-12-19-visual-noite",
+    "titulo": "AniDeck de cara nova",
+    "categoria": "layout",
+    "resumo": "O visual padrão mudou: fundo azul-índigo, botões em rosa sakura e textos mais fáceis de ler, sem a fonte de terminal nos números e rótulos. As telas também entram com um movimento curto ao trocar de página.\n\nSe preferir outro clima, os temas Terminal, Arquivo e Estúdio continuam em Configurações, na seção Aparência.",
+    "links": [
+      {
+        "rotulo": "Escolher o tema",
+        "caminho": "/configuracoes#aparencia"
+      }
+    ]
   }
 ]

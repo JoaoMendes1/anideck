@@ -159,7 +159,7 @@ export default function HeroProximoEpisodio({
                 <span className="sm:hidden">Próximo ep.</span>
               </span>
               {anime.genres?.slice(0, 3).map((g) => (
-                <span key={g} className="hidden sm:inline-block px-2 py-0.5 rounded-full bg-panel-2/90 border border-line text-muted font-mono text-xs whitespace-nowrap shrink-0">
+                <span key={g} className="hidden sm:inline-block px-2 py-0.5 rounded-full bg-panel-2/90 border border-line text-muted tabular-nums text-xs whitespace-nowrap shrink-0">
                   {g}
                 </span>
               ))}
@@ -189,7 +189,7 @@ export default function HeroProximoEpisodio({
                     />
                   ))}
                 </div>
-                <span className="sm:hidden font-mono text-xs text-muted font-bold px-2 py-0.5 rounded-full bg-void/80 border border-line tabular-nums">
+                <span className="sm:hidden text-xs text-muted font-bold px-2 py-0.5 rounded-full bg-void/80 border border-line tabular-nums">
                   {indice + 1}/{listaItens.length}
                 </span>
                 <button
@@ -209,7 +209,7 @@ export default function HeroProximoEpisodio({
           {anime.genres && anime.genres.length > 0 && (
             <div className="flex sm:hidden flex-wrap gap-1.5 mb-2">
               {anime.genres.slice(0, 3).map((g) => (
-                <span key={g} className="px-2 py-0.5 rounded-full bg-panel-2/90 border border-line text-muted font-mono text-xs">
+                <span key={g} className="px-2 py-0.5 rounded-full bg-panel-2/90 border border-line text-muted tabular-nums text-xs">
                   {g}
                 </span>
               ))}
@@ -230,7 +230,7 @@ export default function HeroProximoEpisodio({
           )}
 
           <div className="flex flex-wrap items-center gap-2 mt-2 mb-3">
-            <span className="inline-flex items-center px-2.5 py-0.5 rounded-lg bg-holo-3/15 border border-holo-3/35 font-mono font-bold tabular-nums text-sm sm:text-base text-holo-3">
+            <span className="inline-flex items-center px-2.5 py-0.5 rounded-lg bg-holo-3/15 border border-holo-3/35 font-bold tabular-nums text-sm sm:text-base text-holo-3">
               Ep. {episodio}
             </span>
             {epTitulo && (
@@ -239,22 +239,22 @@ export default function HeroProximoEpisodio({
               </span>
             )}
             {total > 0 ? (
-              <span className="font-mono text-xs text-muted tabular-nums">
+              <span className=" text-xs text-muted tabular-nums">
                 {vistos} de {total} vistos · {pct}%
               </span>
             ) : vistos > 0 ? (
-              <span className="font-mono text-xs text-muted tabular-nums">{vistos} assistidos</span>
+              <span className=" text-xs text-muted tabular-nums">{vistos} assistidos</span>
             ) : null}
           </div>
 
           {total > 0 && (
             <div className={`h-1.5 max-w-md rounded-full bg-void/70 overflow-hidden border border-white/10 ${maratonaAtiva && !bloqueado ? 'mb-2' : 'mb-5'}`}>
-              <div className="h-full rounded-full bg-gradient-to-r from-holo-1 via-holo-2 to-holo-3" style={{ width: `${pct}%` }} />
+              <div className="h-full rounded-full bg-holo-1" style={{ width: `${pct}%` }} />
             </div>
           )}
 
           {maratonaAtiva && !bloqueado && (
-            <div className="mb-4 flex max-w-md flex-wrap items-center justify-between gap-x-3 gap-y-1 font-mono text-xs tabular-nums">
+            <div className="mb-4 flex max-w-md flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs tabular-nums">
               <span aria-label="Cronômetro da maratona" className="inline-flex items-center gap-1.5 font-semibold text-gold">
                 <Timer size={12} aria-hidden="true" />
                 <span>{cronometro(decorridoMaratona)}</span>
@@ -292,7 +292,7 @@ export default function HeroProximoEpisodio({
                 <Lock size={14} className="text-gold" />
                 Ep. {episodio} ainda não saiu
                 {previsao && (
-                  <span className="inline-flex items-center gap-1 font-mono text-xs text-gold bg-gold/10 px-2 py-0.5 rounded-full">
+                  <span className="inline-flex items-center gap-1 tabular-nums text-xs text-gold bg-gold/10 px-2 py-0.5 rounded-full">
                     <Clock size={11} /> {previsao}
                   </span>
                 )}
@@ -302,7 +302,7 @@ export default function HeroProximoEpisodio({
                 type="button"
                 disabled={marcando}
                 onClick={handleMarcar}
-                className="inline-flex items-center gap-1.5 h-10 px-4 rounded-full bg-gradient-to-r from-holo-1 via-holo-2 to-holo-3 text-void font-extrabold text-xs uppercase tracking-wide whitespace-nowrap shadow-[0_8px_24px_-8px_rgba(255,79,216,0.5)] hover:brightness-110 transition-all cursor-pointer disabled:opacity-60"
+                className="inline-flex items-center gap-1.5 h-10 px-4 rounded-full bg-holo-1 text-void font-extrabold text-xs uppercase tracking-wide whitespace-nowrap shadow-[0_8px_24px_-8px_rgba(255,138,179,0.5)] hover:brightness-110 transition-all cursor-pointer disabled:opacity-60"
               >
                 {jaMarcado ? <Check size={14} /> : <Plus size={14} />} Marcar ep. {episodio} visto
               </button>

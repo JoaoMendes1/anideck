@@ -205,7 +205,7 @@ export default function Auth() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full mt-2 py-3 rounded-xl font-extrabold text-sm text-void bg-gradient-to-r from-holo-1 via-holo-2 to-holo-3 hover:opacity-90 transition-opacity disabled:opacity-50"
+              className="w-full mt-2 py-3 rounded-xl font-extrabold text-sm text-void bg-holo-1 hover:opacity-90 transition-opacity disabled:opacity-50"
             >
               {loading ? 'Processando...' : (isLogin ? 'Entrar' : 'Criar conta')}
             </button>

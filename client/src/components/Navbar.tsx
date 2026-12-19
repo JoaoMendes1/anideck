@@ -80,7 +80,7 @@ export default function Navbar() {
 
           {/* Logo */}
           <Link to="/" className={`flex items-center gap-2.5 z-50 group ${soSemMenuLateral}`}>
-            <span className="inline-flex rounded-xl bg-panel/90 border border-holo-2/35 p-0.5 shadow-[0_0_16px_rgba(123,92,255,0.28)] group-hover:border-holo-3/60 transition-colors">
+            <span className="inline-flex rounded-xl bg-panel/90 border border-holo-2/35 p-0.5 shadow-[0_0_16px_rgba(155,140,255,0.28)] group-hover:border-holo-3/60 transition-colors">
               <LogoMark className="w-8 h-8" />
             </span>
             <div className={`font-anton text-lg tracking-wide group-hover:opacity-80 transition-opacity ${session ? 'max-[419px]:hidden' : ''}`}>
@@ -127,7 +127,7 @@ export default function Navbar() {
             >
               <Search size={16} aria-hidden />
               <span>Buscar anime, membro ou item…</span>
-              <kbd className="ml-auto rounded-md border border-line bg-panel-2 px-1.5 py-0.5 font-mono text-xs text-muted-2">Ctrl K</kbd>
+              <kbd className="ml-auto rounded-md border border-line bg-panel-2 px-1.5 py-0.5 tabular-nums text-xs text-muted-2">Ctrl K</kbd>
             </button>
           )}
           <div className={`hidden md:flex items-center gap-3.5 lg:gap-5 xl:gap-6 ${soSemMenuLateral}`}>
@@ -157,7 +157,7 @@ export default function Navbar() {
             {session ? (
               <MenuPerfil />
             ) : (
-              <Link to="/login" className="px-5 py-2.5 rounded-full font-bold text-sm text-void bg-gradient-to-r from-holo-1 to-holo-3 hover:opacity-90 transition-opacity">
+              <Link to="/login" className="px-5 py-2.5 rounded-full font-bold text-sm text-void bg-holo-1 hover:opacity-90 transition-opacity">
                 Entrar
               </Link>
             )}

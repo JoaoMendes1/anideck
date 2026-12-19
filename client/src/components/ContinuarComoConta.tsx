@@ -34,7 +34,7 @@ export default function ContinuarComoConta() {
           className="flex w-full cursor-pointer flex-col items-start rounded-xl border border-line bg-panel-2 px-3.5 py-2.5 text-left hover:border-holo-3 disabled:opacity-60"
         >
           <span className="text-sm font-bold text-text">{trocando === c.user_id ? 'Entrando…' : `Continuar como ${c.nome || c.email}`}</span>
-          {c.nome && c.email && <span className="font-mono text-xs text-muted">{c.email}</span>}
+          {c.nome && c.email && <span className="tabular-nums text-xs text-muted">{c.email}</span>}
         </button>
       ))}
       {erro && <p role="alert" className="m-0 text-xs font-bold text-coral">{erro}</p>}

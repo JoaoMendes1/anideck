@@ -66,7 +66,7 @@ export default function GraficoArea({ pontos, desenhado, unidade, rotuloDoGrafic
                     x={p.x}
                     y={p.y - 11}
                     textAnchor="middle"
-                    className={`font-mono text-xs tabular-nums transition-opacity ${ehMaior ? 'fill-holo-3 font-bold' : 'fill-muted'} ${valoresSempre || ehMaior ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}
+                    className={` text-xs tabular-nums transition-opacity ${ehMaior ? 'fill-holo-3 font-bold' : 'fill-muted'} ${valoresSempre || ehMaior ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}
                   >
                     {pontos[i].valor}
                   </text>
@@ -79,7 +79,7 @@ export default function GraficoArea({ pontos, desenhado, unidade, rotuloDoGrafic
       <div aria-hidden className="relative h-4 mt-2">
         {largura > 0 && xy.map((p, i) => (
           i % passo === 0 && (
-            <span key={pontos[i].rotulo + i} className="absolute -translate-x-1/2 font-mono text-xs text-muted-2 whitespace-nowrap" style={{ left: Math.min(Math.max(p.x, 22), largura - 22) }}>
+            <span key={pontos[i].rotulo + i} className="absolute -translate-x-1/2 tabular-nums text-xs text-muted-2 whitespace-nowrap" style={{ left: Math.min(Math.max(p.x, 22), largura - 22) }}>
               {pontos[i].rotulo}
             </span>
           )

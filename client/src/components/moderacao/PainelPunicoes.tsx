@@ -120,7 +120,7 @@ export default function PainelPunicoes() {
           <ul className="m-0 p-0 list-none space-y-3">
             {denuncias.map(d => (
               <li key={d.id} className="rounded-xl border border-line bg-panel-2 p-3">
-                <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-muted mb-1">
+                <div className="flex flex-wrap items-center gap-2 text-xs tabular-nums text-muted mb-1">
                   <span className="px-2 py-0.5 rounded-full bg-coral/15 text-coral font-bold">{rotuloMotivo(d.motivo)}</span>
                   <span>{d.alvo_tipo === 'perfil' ? 'Perfil' : 'Avaliação'}</span>
                   <span>· de @{d.denunciante?.handle ?? '?'}</span>

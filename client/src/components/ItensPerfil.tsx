@@ -75,7 +75,7 @@ function TrocaDeConta({ onNavegar }: { onNavegar: () => void }) {
 
     return (
         <div className="px-1">
-            <div className="px-3 pt-1.5 pb-1 font-mono text-xs font-bold tracking-[0.16em] text-muted-2">CONTAS</div>
+            <div className="px-3 pt-1.5 pb-1 tabular-nums text-xs font-bold tracking-[0.16em] text-muted-2">CONTAS</div>
             {outras.map((c) => (
                 <button
                     key={c.user_id}
@@ -87,7 +87,7 @@ function TrocaDeConta({ onNavegar }: { onNavegar: () => void }) {
                     <Users size={16} className="text-holo-3" aria-hidden />
                     <span className="min-w-0 flex-1 truncate">
                         {trocando === c.user_id ? 'Trocando…' : `Trocar para ${c.nome || c.email}`}
-                        {c.nome && c.email && <span className="block truncate font-mono text-xs font-normal text-muted">{c.email}</span>}
+                        {c.nome && c.email && <span className="block truncate tabular-nums text-xs font-normal text-muted">{c.email}</span>}
                     </span>
                 </button>
             ))}

@@ -12,7 +12,7 @@ const VARIANT_CLASSES: Record<CardVariant, string> = {
   elevated:
     'bg-panel-2 border border-line shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_14px_32px_-12px_rgba(0,0,0,0.65)]',
   accent:
-    'bg-panel border border-holo-3/35 shadow-[inset_0_1px_0_rgba(63,224,240,0.08),0_16px_36px_-14px_rgba(0,0,0,0.7)]',
+    'bg-panel border border-holo-3/35 shadow-[inset_0_1px_0_rgba(111,214,232,0.08),0_16px_36px_-14px_rgba(0,0,0,0.7)]',
   danger:
     'bg-panel border border-coral/40 shadow-[inset_0_1px_0_rgba(255,92,108,0.08)]',
 }

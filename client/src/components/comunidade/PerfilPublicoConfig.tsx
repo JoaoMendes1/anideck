@@ -239,7 +239,7 @@ function Formulario({ estado, token, nomeSugerido, daEquipe }: { estado: EstadoC
           placeholder="Shonen de manhã, slice of life à noite."
           className={`${campo} resize-none`}
         />
-        <p className="text-xs text-muted-2 mt-1 mb-0 text-right font-mono">{MAX_BIO - bio.length}</p>
+        <p className="text-xs text-muted-2 mt-1 mb-0 text-right tabular-nums">{MAX_BIO - bio.length}</p>
 
         <div className="mt-3">
           <div className="flex items-center justify-between gap-2 mb-2">
@@ -322,7 +322,7 @@ function Formulario({ estado, token, nomeSugerido, daEquipe }: { estado: EstadoC
               </span>
             </span>
           </span>
-          <span className={`relative w-[42px] h-6 rounded-full shrink-0 border ${publico ? 'bg-gradient-to-r from-holo-1 to-holo-2 border-transparent' : 'bg-panel border-line'}`}>
+          <span className={`relative w-[42px] h-6 rounded-full shrink-0 border ${publico ? 'bg-holo-1 border-transparent' : 'bg-panel border-line'}`}>
             <span className={`absolute top-[2px] w-[18px] h-[18px] rounded-full bg-white transition-transform ${publico ? 'translate-x-[20px]' : 'translate-x-[2px]'}`} />
           </span>
         </button>
@@ -346,7 +346,7 @@ function Formulario({ estado, token, nomeSugerido, daEquipe }: { estado: EstadoC
                 </span>
               </span>
             </span>
-            <span className={`relative w-[42px] h-6 rounded-full shrink-0 border ${mostrarAtividade ? 'bg-gradient-to-r from-holo-1 to-holo-2 border-transparent' : 'bg-panel border-line'}`}>
+            <span className={`relative w-[42px] h-6 rounded-full shrink-0 border ${mostrarAtividade ? 'bg-holo-1 border-transparent' : 'bg-panel border-line'}`}>
               <span className={`absolute top-[2px] w-[18px] h-[18px] rounded-full bg-white transition-transform ${mostrarAtividade ? 'translate-x-[20px]' : 'translate-x-[2px]'}`} />
             </span>
           </button>
@@ -359,7 +359,7 @@ function Formulario({ estado, token, nomeSugerido, daEquipe }: { estado: EstadoC
             type="button"
             onClick={salvar}
             disabled={salvando || !mudou}
-            className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-holo-1 to-holo-2 text-void text-sm font-extrabold cursor-pointer hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed min-w-[160px]"
+            className="px-6 py-2.5 rounded-xl bg-holo-1 text-void text-sm font-extrabold cursor-pointer hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed min-w-[160px]"
           >
             {salvando ? 'Salvando…' : perfil.existe ? 'Salvar perfil' : 'Criar perfil público'}
           </button>
