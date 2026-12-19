@@ -602,6 +602,10 @@ func (c *Client) GetAnimeStatistics(ctx context.Context, id string) (*AnimeStati
 		return nil, fmt.Errorf("ID inválido")
 	}
 
+	if guardadas, ok := estatisticasEmCache.obter(malID); ok {
+		return &AnimeStatisticsResponse{Data: guardadas}, nil
+	}
+
 	var resultado struct {
 		Media struct {
 			Stats struct {
@@ -638,7 +642,9 @@ func (c *Client) GetAnimeStatistics(ctx context.Context, id string) (*AnimeStati
 		statuses = append(statuses, StatusDistribution{Status: s.Status, Amount: s.Amount})
 	}
 
-	return &AnimeStatisticsResponse{Data: AnimeStatistics{Scores: scores, Statuses: statuses}}, nil
+	dados := AnimeStatistics{Scores: scores, Statuses: statuses}
+	estatisticasEmCache.guardar(malID, dados)
+	return &AnimeStatisticsResponse{Data: dados}, nil
 }
 
 const topAnimeQuery = `
