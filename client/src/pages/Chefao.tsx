@@ -65,7 +65,7 @@ export default function Chefao() {
         <ChevronLeft size={16} aria-hidden="true" />
         <span>Voltar</span>
       </Link>
-      <p className="font-mono text-xs font-semibold uppercase tracking-widest text-muted m-0">
+      <p className="text-xs font-semibold text-muted m-0">
         Guilda · Chefão da temporada
       </p>
     </header>
@@ -77,7 +77,7 @@ export default function Chefao() {
         {cabecalhoVoltar}
         <div className="min-h-[320px] flex flex-col items-center justify-center">
           <div className="w-10 h-10 rounded-full border-2 border-coral border-t-transparent animate-spin mb-4" />
-          <p className="text-muted text-sm font-mono tracking-wider uppercase">Conectando à Raid da Temporada...</p>
+          <p className="text-muted text-sm">Conectando à Raid da Temporada...</p>
         </div>
       </div>
     )
@@ -126,19 +126,19 @@ export default function Chefao() {
         <div className="relative z-10">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="font-mono text-xs font-bold uppercase tracking-widest text-coral bg-coral/15 px-3 py-1 rounded-full border border-coral/30">
+              <span className="text-xs font-bold text-coral bg-coral/15 px-3 py-1 rounded-full border border-coral/30">
                 Raid da Temporada · {formatarTemporada(chefao.temporada)}
               </span>
               {chefao.derrotado ? (
-                <span className="inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase px-3 py-1 rounded-full bg-green/20 border border-green/40 text-green">
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full bg-green/20 border border-green/40 text-green">
                   <Trophy size={13} /> Derrotado pela Comunidade!
                 </span>
               ) : chefao.status === 'escapou' ? (
-                <span className="inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase px-3 py-1 rounded-full bg-panel-2 border border-line text-muted">
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full bg-panel-2 border border-line text-muted">
                   O Chefão Escapou
                 </span>
               ) : (
-                <span className="inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase px-3 py-1 rounded-full bg-coral/20 border border-coral/40 text-coral animate-pulse">
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full bg-coral/20 border border-coral/40 text-coral animate-pulse">
                   <Swords size={13} /> Batalha em Andamento
                 </span>
               )}
@@ -157,7 +157,7 @@ export default function Chefao() {
             </div>
 
             <div className="min-w-0 flex-1">
-              <p className="font-mono text-xs text-coral tracking-widest uppercase mb-1">
+              <p className="text-xs text-coral mb-1">
                 {chefao.titulo || '// Inimigo Mundial'}
               </p>
               <h1 className="font-anton text-3xl sm:text-4xl lg:text-5xl uppercase tracking-wide text-text m-0 mb-3 drop-shadow-md">
@@ -384,7 +384,7 @@ export default function Chefao() {
                   <span className="font-mono text-sm sm:text-base font-black text-coral">
                     {atacante.dano.toLocaleString('pt-BR')}
                   </span>
-                  <span className="block text-xs font-mono text-muted uppercase">Dano Causado</span>
+                  <span className="block text-xs text-muted">Dano Causado</span>
                 </div>
               </div>
             ))}

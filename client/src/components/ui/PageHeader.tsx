@@ -41,7 +41,7 @@ export default function PageHeader({
               </Link>
             )}
             {eyebrow && (
-              <p className="font-mono text-xs font-semibold uppercase tracking-widest text-holo-3 m-0">
+              <p className="text-xs font-semibold text-holo-3 m-0">
                 {eyebrow}
               </p>
             )}

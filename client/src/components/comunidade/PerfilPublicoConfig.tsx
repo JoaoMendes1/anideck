@@ -248,7 +248,7 @@ function Formulario({ estado, token, nomeSugerido, daEquipe }: { estado: EstadoC
                 Sua mão · {vitrine.length}/{limiteVitrine} cartas
               </span>
               {temExpansaoVitrine && (
-                <span className="font-mono text-xs uppercase px-1.5 py-0.5 rounded bg-holo-3/20 border border-holo-3/40 text-holo-3 font-bold">
+                <span className="text-xs px-1.5 py-0.5 rounded bg-holo-3/20 border border-holo-3/40 text-holo-3 font-bold">
                   +2 Loja
                 </span>
               )}

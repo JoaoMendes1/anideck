@@ -16,7 +16,7 @@ export default function BarraATB({
       className="flex flex-col gap-2 rounded-2xl border border-line bg-void/50 p-3 text-xs"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="inline-flex items-center gap-1.5 font-mono font-bold uppercase tracking-wider text-holo-3">
+        <span className="inline-flex items-center gap-1.5 font-bold text-holo-3">
           <Gauge size={14} aria-hidden="true" />
           Iniciativa ATB
         </span>

@@ -232,7 +232,7 @@ export default function Loja() {
               }`}
             >
               <span className="text-sm font-extrabold leading-tight">{s.rotulo}</span>
-              <span className={`font-mono text-[11px] leading-tight ${ativa ? 'opacity-80' : 'text-muted-2'}`}>{s.detalhe}</span>
+              <span className={`font-mono text-xs leading-tight ${ativa ? 'opacity-80' : 'text-muted-2'}`}>{s.detalhe}</span>
             </button>
           )
         })}
@@ -317,16 +317,16 @@ export default function Loja() {
                   {/* Topo do Card: Tipo & Raridade */}
                   <div className="flex items-center justify-between gap-2 mb-2">
                     <div className="flex items-center gap-1.5 flex-wrap">
-                      <span className="font-mono text-xs text-muted-2 uppercase tracking-widest">
+                      <span className="text-xs text-muted-2">
                         // {item.tipo.replace('_', ' ')}
                       </span>
                       {item.temporada && (
-                        <span className="px-2 py-0.5 rounded-full font-mono text-xs font-bold uppercase bg-gradient-to-r from-red-600 to-amber-600 text-void flex items-center gap-1 shadow-sm">
+                        <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-gradient-to-r from-red-600 to-amber-600 text-void flex items-center gap-1 shadow-sm">
                           <Zap size={10} fill="currentColor" /> S{item.temporada}
                         </span>
                       )}
                     </div>
-                    <span className={`px-2 py-0.5 rounded-full font-mono text-xs font-bold uppercase border ${corRaridade.badge}`}>
+                    <span className={`px-2 py-0.5 rounded-full text-xs font-bold border ${corRaridade.badge}`}>
                       {item.raridade}
                     </span>
                   </div>

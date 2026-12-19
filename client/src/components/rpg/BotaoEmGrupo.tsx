@@ -80,7 +80,7 @@ export default function BotaoEmGrupo({
             <div className="flex w-full max-w-md flex-col gap-4 rounded-3xl border border-line bg-panel p-5 shadow-2xl">
               <header className="flex items-center justify-between gap-2">
                 <div>
-                  <p className="m-0 font-mono text-xs uppercase tracking-widest text-muted">Configurar sala</p>
+                  <p className="m-0 text-xs text-muted">Configurar sala</p>
                   <h2 id="titulo-abrir-grupo" className="m-0 text-lg font-bold">
                     Grupo para {nome}
                   </h2>

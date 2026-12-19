@@ -62,7 +62,7 @@ export default function SecaoClimaTemporada() {
 
       <div className="relative z-10 mb-5">
         <div className="flex items-center gap-2 mb-1.5">
-          <span className="font-mono text-xs uppercase tracking-widest text-holo-3 select-none flex items-center gap-1.5 font-bold">
+          <span className="text-xs text-holo-3 select-none flex items-center gap-1.5 font-bold">
             <Sparkles size={13} className="text-holo-3" />
             Clima da Temporada
           </span>

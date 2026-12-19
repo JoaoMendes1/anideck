@@ -165,7 +165,7 @@ export default function PalcoDestaques({
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between mb-4 select-none">
         <div>
-          <p className="font-mono text-xs uppercase tracking-[0.25em] text-holo-1 m-0 mb-1">
+          <p className="text-xs text-holo-1 m-0 mb-1">
             {infoFonte.subtitulo}
           </p>
           <h2 className="font-anton text-xl sm:text-2xl uppercase m-0 flex items-center gap-2 tracking-wide">
@@ -261,7 +261,7 @@ export default function PalcoDestaques({
             <button
               type="button"
               onClick={() => aoMudarFonte('curadoria')}
-              className="px-4 py-2 rounded-full bg-holo-1/15 border border-holo-1/40 text-holo-1 font-mono text-xs font-bold uppercase cursor-pointer self-start"
+              className="px-4 py-2 rounded-full bg-holo-1/15 border border-holo-1/40 text-holo-1 text-xs font-bold cursor-pointer self-start"
             >
               Voltar para Curadoria
             </button>
@@ -289,7 +289,7 @@ export default function PalcoDestaques({
               <div className="min-w-0 max-w-2xl">
                 <div className="flex flex-wrap items-center gap-2 mb-3">
                   {atual.formato && (
-                    <span className="px-2 py-0.5 rounded-md bg-holo-1/15 border border-holo-1/40 font-mono text-xs font-bold uppercase tracking-widest text-holo-1">
+                    <span className="px-2 py-0.5 rounded-md bg-holo-1/15 border border-holo-1/40 text-xs font-bold text-holo-1">
                       {atual.formato}
                     </span>
                   )}
@@ -340,7 +340,7 @@ export default function PalcoDestaques({
                         <span className="w-11 h-16 shrink-0 rounded-lg bg-panel-2" />
                       )}
                       <span className="min-w-0 flex-1">
-                        <span className="block font-mono text-xs text-muted-2 uppercase tracking-widest">
+                        <span className="block text-xs text-muted-2">
                           {k === 0 ? 'A seguir' : obra.formato || 'Destaque'}
                         </span>
                         <span className="block text-sm font-bold leading-snug line-clamp-2 group-hover:text-holo-3 transition-colors">

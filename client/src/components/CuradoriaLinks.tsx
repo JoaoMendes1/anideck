@@ -93,7 +93,7 @@ export default function CuradoriaLinks({
 
       <div className={`flex flex-col gap-3 mb-4 p-3 rounded-lg border transition-colors ${emEdicao ? 'bg-holo-3/5 border-holo-3' : 'bg-panel border-line'}`}>
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="font-mono text-xs uppercase tracking-wider text-muted-2 mr-1">Atalhos:</span>
+          <span className="text-xs text-muted-2 mr-1">Atalhos:</span>
           {PLATAFORMAS_SUGERIDAS.map((p) => {
             const ativa = plataforma.trim().toLowerCase() === p.toLowerCase()
             return (

@@ -211,7 +211,7 @@ export default function EpisodeGrid({ malId, totalEpisodes, streamingEpisodes = 
               <Clock size={20} />
             </div>
             <div>
-              <span className="inline-block font-mono text-xs font-bold uppercase tracking-widest text-holo-3 mb-1">
+              <span className="inline-block text-xs font-bold text-holo-3 mb-1">
                 ✨ Obra Anunciada · Em Breve
               </span>
               <h3 className="font-bold text-sm text-text leading-snug">
@@ -233,7 +233,7 @@ export default function EpisodeGrid({ malId, totalEpisodes, streamingEpisodes = 
               <AlertTriangle size={20} />
             </div>
             <div>
-              <span className="inline-block font-mono text-xs font-bold uppercase tracking-widest text-coral mb-1">
+              <span className="inline-block text-xs font-bold text-coral mb-1">
                 🚨 Aviso de Emergência · Obra sem Episódios
               </span>
               <h3 className="font-bold text-sm text-text leading-snug">
@@ -289,7 +289,7 @@ export default function EpisodeGrid({ malId, totalEpisodes, streamingEpisodes = 
                     loading="lazy"
                   />
                 ) : (
-                  <span className="text-muted-2 font-mono text-xs uppercase tracking-widest">Sem miniatura</span>
+                  <span className="text-muted-2 text-xs">Sem miniatura</span>
                 )}
                 
                 {isWatched && (

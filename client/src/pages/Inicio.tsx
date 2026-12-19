@@ -128,7 +128,7 @@ function Secao({
             {link && (
               <Link
                 to={link.para}
-                className="font-mono text-xs text-muted-2 uppercase tracking-widest hover:text-holo-3 transition-colors whitespace-nowrap"
+                className="text-xs text-muted-2 hover:text-holo-3 transition-colors whitespace-nowrap"
               >
                 {link.texto} →
               </Link>
@@ -231,7 +231,7 @@ function Trilho({ cartazes }: { cartazes: Cartaz[] }) {
             )}
             <div className="absolute inset-0 bg-gradient-to-t from-void/80 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity" />
             {c.legenda && (
-              <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-void/85 backdrop-blur-md border border-white/10 font-mono text-xs font-bold text-holo-3 uppercase tracking-wider">
+              <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-void/85 backdrop-blur-md border border-white/10 text-xs font-bold text-holo-3">
                 {c.legenda}
               </span>
             )}
@@ -770,11 +770,11 @@ export default function Inicio() {
                     <div className="absolute inset-0 bg-gradient-to-t from-void via-void/25 to-transparent" />
 
                     {semEpisodios ? (
-                      <span className="absolute top-2.5 left-2.5 right-2.5 inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-coral/90 backdrop-blur-md text-void font-mono text-xs font-extrabold uppercase tracking-wider shadow-md">
+                      <span className="absolute top-2.5 left-2.5 right-2.5 inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-coral/90 backdrop-blur-md text-void text-xs font-extrabold shadow-md">
                         <AlertTriangle size={11} className="shrink-0" /> Sem episódios (Curar)
                       </span>
                     ) : diaSemana ? (
-                      <span className="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-void/85 backdrop-blur-md border border-holo-3/40 font-mono text-xs font-bold uppercase tracking-wider text-holo-3 shadow-md">
+                      <span className="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-void/85 backdrop-blur-md border border-holo-3/40 text-xs font-bold text-holo-3 shadow-md">
                         📅 {diaSemana}
                       </span>
                     ) : null}
@@ -887,7 +887,7 @@ export default function Inicio() {
               <button
                 type="button"
                 onClick={() => setModalGostoAberto(true)}
-                className="font-mono text-xs text-holo-2 uppercase tracking-widest hover:underline cursor-pointer"
+                className="text-xs text-holo-2 hover:underline cursor-pointer"
               >
                 Personalizar
               </button>
@@ -965,7 +965,7 @@ export default function Inicio() {
                 <div className="flex items-center gap-2">
                   <Link
                     to="/calendario"
-                    className="font-mono text-xs text-muted-2 uppercase tracking-widest hover:text-holo-3"
+                    className="text-xs text-muted-2 hover:text-holo-3"
                   >
                     Agenda →
                   </Link>

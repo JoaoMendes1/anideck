@@ -370,7 +370,7 @@ export default function AbaModeracao() {
           { rotulo: 'Denúncias abertas', valor: resumo?.denuncias_pendentes, alerta: (resumo?.denuncias_pendentes ?? 0) > 0 },
         ].map(c => (
           <div key={c.rotulo} className={`p-4 rounded-2xl bg-panel border ${c.alerta ? 'border-coral/50' : 'border-line'}`}>
-            <div className="font-mono text-xs text-muted-2 uppercase tracking-wider">{c.rotulo}</div>
+            <div className="text-xs text-muted-2">{c.rotulo}</div>
             <div className={`font-anton text-2xl mt-1 ${c.alerta ? 'text-coral' : 'text-text'}`}>{c.valor ?? '—'}</div>
           </div>
         ))}
@@ -692,7 +692,7 @@ export default function AbaModeracao() {
               value={novaTag}
               onChange={e => setNovaTag(e.target.value.toUpperCase())}
               maxLength={4}
-              className="bg-panel-2 border border-line rounded-xl px-3 py-2.5 text-sm text-text font-mono uppercase outline-none focus:border-holo-3"
+              className="bg-panel-2 border border-line rounded-xl px-3 py-2.5 text-sm text-text outline-none focus:border-holo-3"
             />
           </label>
           <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-2.5 mt-2">

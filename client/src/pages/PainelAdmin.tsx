@@ -1006,7 +1006,7 @@ export default function PainelAdmin() {
         <aside aria-label="Seções do painel" className="hidden xl:block w-60 shrink-0 sticky top-24 self-start rounded-2xl border border-line bg-panel/80 p-3 select-none">
           {GRUPOS_ADMIN.map(grupo => (
             <div key={grupo.titulo} className="mb-4 last:mb-0">
-              <p className="px-3 mb-1.5 font-mono text-xs uppercase tracking-[0.2em] text-muted-2">{grupo.titulo}</p>
+              <p className="px-3 mb-1.5 text-xs text-muted-2">{grupo.titulo}</p>
               <ul className="m-0 p-0 list-none flex flex-col gap-0.5">
                 {grupo.itens.map(item => {
                   const ativo = itemAtivo === item.id
@@ -1062,7 +1062,7 @@ export default function PainelAdmin() {
               </div>
 
               <div className="flex flex-wrap items-center gap-1.5 px-0.5">
-                <span className="font-mono text-xs uppercase tracking-widest text-muted-2 mr-1.5 hidden sm:inline">
+                <span className="text-xs text-muted-2 mr-1.5 hidden sm:inline">
                   {grupoAtivo.titulo}:
                 </span>
                 {grupoAtivo.itens.map(item => {

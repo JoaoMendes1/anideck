@@ -173,7 +173,7 @@ export default function AbaGuilda() {
         <section className="p-5 sm:p-6 rounded-2xl bg-panel border border-line">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
             <div>
-              <p className="font-mono text-xs text-muted-2 uppercase tracking-widest m-0">
+              <p className="text-xs text-muted-2 m-0">
                 // economia de xp · app_settings
               </p>
               <h2 className="font-anton text-xl uppercase m-0 mt-0.5">Pesos, Teto Diário e Eventos</h2>
@@ -376,7 +376,7 @@ export default function AbaGuilda() {
         <section className="p-5 sm:p-6 rounded-2xl bg-panel border border-line">
           <div className="flex items-center justify-between gap-2 mb-3">
             <div>
-              <p className="font-mono text-xs text-muted-2 uppercase tracking-widest m-0">
+              <p className="text-xs text-muted-2 m-0">
                 // escada de classes
               </p>
               <h2 className="font-anton text-xl uppercase m-0 mt-0.5">Faixas F → SS</h2>
@@ -443,7 +443,7 @@ export default function AbaGuilda() {
         <section className="p-5 sm:p-6 rounded-2xl bg-panel border border-line">
           <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
             <div>
-              <p className="font-mono text-xs text-muted-2 uppercase tracking-widest m-0">
+              <p className="text-xs text-muted-2 m-0">
                 // cartas colecionáveis
               </p>
               <h2 className="font-anton text-xl uppercase m-0 mt-0.5">Catálogo de Insígnias</h2>
@@ -613,7 +613,7 @@ export default function AbaGuilda() {
           <div className="flex items-center gap-2 mb-3">
             <ShieldAlert size={16} className="text-gold" />
             <div>
-              <p className="font-mono text-xs text-muted-2 uppercase tracking-widest m-0">
+              <p className="text-xs text-muted-2 m-0">
                 // auditoria de ritmo
               </p>
               <h3 className="font-manrope font-extrabold text-base tracking-tight m-0">Atividade no Ledger</h3>

@@ -87,7 +87,7 @@ type Situacao = 'todas' | 'sem_arte' | 'mercado' | 'forja' | 'so_drop'
 const CHIP = 'shrink-0 cursor-pointer whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-bold transition-colors'
 const CHIP_INATIVO = 'border-line bg-panel-2 text-muted hover:text-text'
 const LINHA_DE_CHIPS = '-mx-4 flex gap-1.5 overflow-x-auto px-4 pb-0.5 scrollbar-hide sm:mx-0 sm:flex-wrap sm:px-0'
-const ROTULO_DA_LINHA = 'm-0 font-mono text-[11px] uppercase tracking-widest text-muted-2'
+const ROTULO_DA_LINHA = 'm-0 text-xs text-muted-2'
 
 function Chip({ ativo, cor, onClick, children }: { ativo: boolean; cor: string; onClick: () => void; children: ReactNode }) {
   return (
@@ -100,9 +100,9 @@ function Chip({ ativo, cor, onClick, children }: { ativo: boolean; cor: string; 
 function Numero({ rotulo, valor, cor, detalhe, ativo, onClick }: { rotulo: string; valor: number; cor: string; detalhe?: string; ativo?: boolean; onClick?: () => void }) {
   const conteudo = (
     <>
-      <span className="block font-mono text-[10px] uppercase tracking-wider text-muted-2">{rotulo}</span>
+      <span className="block text-xs text-muted-2">{rotulo}</span>
       <span className={`block font-anton text-xl leading-tight ${cor}`}>{valor}</span>
-      {detalhe && <span className="block text-[11px] text-muted">{detalhe}</span>}
+      {detalhe && <span className="block text-xs text-muted">{detalhe}</span>}
     </>
   )
   const base = 'min-w-[96px] shrink-0 rounded-xl border px-3 py-2 text-left sm:min-w-0 sm:flex-1'
@@ -245,7 +245,7 @@ export default function AbaCatalogoRPG() {
       <details className="group rounded-2xl border border-line bg-panel p-3 sm:p-4">
         <summary className="flex min-h-9 cursor-pointer list-none items-center justify-between font-anton text-sm uppercase tracking-wide text-text">
           Cobertura por slot e raridade
-          <span className="font-mono text-[11px] normal-case text-muted group-open:hidden">abrir</span>
+          <span className="font-mono text-xs normal-case text-muted group-open:hidden">abrir</span>
         </summary>
         <div className="mt-3 overflow-x-auto">
           <table className="w-full min-w-[420px] border-collapse font-mono text-xs">
@@ -283,7 +283,7 @@ export default function AbaCatalogoRPG() {
               ))}
             </tbody>
           </table>
-          <p className="m-0 mt-2 text-[11px] text-muted">Zero em vermelho: falta item nessa faixa. Toque num número para filtrar a lista.</p>
+          <p className="m-0 mt-2 text-xs text-muted">Zero em vermelho: falta item nessa faixa. Toque num número para filtrar a lista.</p>
         </div>
       </details>
 
@@ -398,19 +398,19 @@ export default function AbaCatalogoRPG() {
                     <div className="flex items-start justify-between gap-2">
                       <p className={`m-0 truncate text-sm font-bold leading-tight ${est.texto}`}>{it.nome}</p>
                       {it.possui && (
-                        <span className="inline-flex shrink-0 items-center gap-0.5 rounded-full border border-green/45 bg-green/15 px-1.5 font-mono text-[11px] font-bold text-green">
+                        <span className="inline-flex shrink-0 items-center gap-0.5 rounded-full border border-green/45 bg-green/15 px-1.5 font-mono text-xs font-bold text-green">
                           <Check size={10} aria-hidden="true" /> ×{it.quantidade}
                         </span>
                       )}
                     </div>
-                    <p className="m-0 text-[11px] text-muted">
+                    <p className="m-0 text-xs text-muted">
                       {est.rotulo} · {rotuloSlot} · Nv {it.nivel_minimo} · <span className="text-text">{rotuloElemento(it.elemento)}</span>
                     </p>
-                    <p className="m-0 font-mono text-[11px] text-text">{resumoDoItem(it)}</p>
+                    <p className="m-0 font-mono text-xs text-text">{resumoDoItem(it)}</p>
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-1 text-[11px]">
+                <div className="flex flex-wrap items-center gap-1 text-xs">
                   {it.generico ? (
                     <span className="rounded-full border border-line bg-void/50 px-2 py-0.5 text-muted">Todas as classes</span>
                   ) : (it.classes ?? []).length === 0 ? (

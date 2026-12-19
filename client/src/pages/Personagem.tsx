@@ -69,7 +69,7 @@ const ANEL_DO_ESTAGIO: Record<string, string> = {
 
 
 const CONTAINER = 'w-full min-w-0 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 pt-3 sm:pt-6 pb-24'
-const ROTULO_DE_SECAO = 'font-mono text-xs font-semibold uppercase tracking-widest text-muted m-0'
+const ROTULO_DE_SECAO = 'text-xs font-semibold text-muted m-0'
 
 function Cabecalho() {
   return (
@@ -145,7 +145,7 @@ export function TelaDespertar({ aoDespertar }: { aoDespertar: (dados: RespostaPe
         </div>
 
         <form onSubmit={enviar} className="flex flex-col gap-4" noValidate>
-          <p className="font-mono text-xs font-semibold uppercase tracking-widest text-holo-3 m-0">O Despertar</p>
+          <p className="text-xs font-semibold text-holo-3 m-0">O Despertar</p>
           <h1 className="font-anton text-[1.75rem] sm:text-[2.6rem] uppercase leading-[1.05] m-0">
             Um novo mundo te espera
           </h1>
@@ -472,8 +472,8 @@ function FichaDoPersonagem({
             RANK {progressao.rank}
           </span>
           <span
-            className={`absolute right-4 top-4 rounded-full border bg-void/70 px-3 py-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-text ${
-              emPrevia ? 'border-holo-3' : 'border-holo-2'
+            className={`absolute right-4 top-4 rounded-full border bg-void/70 px-3 py-1.5 text-xs font-semibold text-text ${
+              emPrevia ? 'border-holo-3': 'border-holo-2'
             }`}
           >
             {emPrevia ? `Prévia · ${nomeDoMostrado}` : estagio.nome}
@@ -498,7 +498,7 @@ function FichaDoPersonagem({
             />
           )}
           <div className="flex flex-col gap-2.5">
-            <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted-2 m-0">
+            <p className="text-xs text-muted-2 m-0">
               Nome do personagem (RPG)
             </p>
             <h1 className="font-anton text-[1.8rem] sm:text-[2.8rem] uppercase leading-none m-0 break-words">
@@ -631,7 +631,7 @@ function FichaDoPersonagem({
 
             {skins.length > 0 && (
               <div className="flex flex-col gap-2">
-                <p className="m-0 font-mono text-xs font-semibold uppercase tracking-widest text-muted">Trajes</p>
+                <p className="m-0 text-xs font-semibold text-muted">Trajes</p>
                 <ul className="m-0 grid list-none grid-cols-4 gap-2.5 p-0">
                   {skins.map((skin) => {
                     const arteDaSkin = arteDoEstagio(base, skin.id)
@@ -907,7 +907,7 @@ function FichaDoPersonagem({
         >
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <div>
-              <p className="m-0 font-mono text-xs uppercase tracking-widest text-muted-2">// afinidade de acervo</p>
+              <p className="m-0 text-xs text-muted-2">// afinidade de acervo</p>
               <h2 id="titulo-especialidade-personagem" className="m-0 mt-0.5 font-anton text-lg uppercase">
                 Especialidade
               </h2>
@@ -930,7 +930,7 @@ function FichaDoPersonagem({
         >
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <div>
-              <p className="m-0 font-mono text-xs uppercase tracking-widest text-muted-2">// coleção de cartas</p>
+              <p className="m-0 text-xs text-muted-2">// coleção de cartas</p>
               <h2 id="titulo-insignias-personagem" className="m-0 mt-0.5 font-anton text-lg uppercase">
                 Insígnias
               </h2>

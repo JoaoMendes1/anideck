@@ -16,7 +16,7 @@ export default function CartaoVitais() {
     <section className="p-5 rounded-2xl surface-glass">
       <div className="flex items-center justify-between gap-2 mb-4">
         <div>
-          <p className="font-mono text-xs text-holo-3 uppercase tracking-widest m-0">Comunidade</p>
+          <p className="text-xs text-holo-3 m-0">Comunidade</p>
           <h3 className="font-manrope font-extrabold text-lg tracking-tight text-text m-0 mt-0.5">Vitalidade &amp; Mana</h3>
         </div>
         {perfil.existe && (

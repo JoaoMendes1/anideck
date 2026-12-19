@@ -1000,23 +1000,23 @@ export default function Configuracoes() {
                             <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center">
                                 <div className="bg-panel border border-line rounded-lg p-2.5">
                                     <div className="font-anton text-lg text-gold tabular-nums">{previaMal.completo}</div>
-                                    <div className="text-xs font-mono text-muted-2 uppercase">Completo</div>
+                                    <div className="text-xs text-muted-2">Completo</div>
                                 </div>
                                 <div className="bg-panel border border-line rounded-lg p-2.5">
                                     <div className="font-anton text-lg text-holo-3 tabular-nums">{previaMal.assistindo}</div>
-                                    <div className="text-xs font-mono text-muted-2 uppercase">Assistindo</div>
+                                    <div className="text-xs text-muted-2">Assistindo</div>
                                 </div>
                                 <div className="bg-panel border border-line rounded-lg p-2.5">
                                     <div className="font-anton text-lg text-holo-1 tabular-nums">{previaMal.queroAssistir}</div>
-                                    <div className="text-xs font-mono text-muted-2 uppercase">Quero Assistir</div>
+                                    <div className="text-xs text-muted-2">Quero Assistir</div>
                                 </div>
                                 <div className="bg-panel border border-line rounded-lg p-2.5">
                                     <div className="font-anton text-lg text-muted tabular-nums">{previaMal.dropado}</div>
-                                    <div className="text-xs font-mono text-muted-2 uppercase">Dropado</div>
+                                    <div className="text-xs text-muted-2">Dropado</div>
                                 </div>
                                 <div className="bg-panel border border-line rounded-lg p-2.5 col-span-2 sm:col-span-1">
                                     <div className="font-anton text-lg text-green tabular-nums">{previaMal.episodios}</div>
-                                    <div className="text-xs font-mono text-muted-2 uppercase">Episódios</div>
+                                    <div className="text-xs text-muted-2">Episódios</div>
                                 </div>
                             </div>
 

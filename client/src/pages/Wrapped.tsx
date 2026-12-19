@@ -163,7 +163,7 @@ export default function Wrapped() {
           {/* SLIDE 0: CAPA */}
           {slideAtual === 0 && (
             <div className="flex-1 flex flex-col justify-center items-center text-center animate-fade-in">
-              <div className="px-3.5 py-1 rounded-full bg-holo-1/15 border border-holo-1/40 text-holo-1 text-xs font-mono font-bold uppercase tracking-wider mb-4 flex items-center gap-1.5">
+              <div className="px-3.5 py-1 rounded-full bg-holo-1/15 border border-holo-1/40 text-holo-1 text-xs font-bold mb-4 flex items-center gap-1.5">
                 <Sparkles size={13} /> Retrospectiva Anual
               </div>
               <h1 className="font-anton text-5xl sm:text-6xl uppercase tracking-wide leading-tight bg-gradient-to-r from-holo-1 via-holo-2 to-holo-3 bg-clip-text text-transparent">
@@ -184,7 +184,7 @@ export default function Wrapped() {
           {/* SLIDE 1: TEMPO E MARATONA */}
           {slideAtual === 1 && (
             <div className="flex-1 flex flex-col justify-center animate-fade-in">
-              <span className="font-mono text-xs uppercase tracking-widest text-holo-3 mb-2 flex items-center gap-1.5">
+              <span className="text-xs text-holo-3 mb-2 flex items-center gap-1.5">
                 <Clock size={14} /> Dedicação às Telas
               </span>
               <h2 className="font-anton text-3xl uppercase leading-none mb-6">
@@ -193,7 +193,7 @@ export default function Wrapped() {
 
               <div className="space-y-4">
                 <div className="p-5 rounded-2xl bg-panel border border-line shadow-lg">
-                  <div className="flex items-center gap-2 text-muted text-xs font-mono uppercase">
+                  <div className="flex items-center gap-2 text-muted text-xs">
                     <Film size={15} className="text-holo-2" /> Episódios marcados
                   </div>
                   <div className="font-anton text-5xl text-holo-2 mt-1">
@@ -203,7 +203,7 @@ export default function Wrapped() {
                 </div>
 
                 <div className="p-5 rounded-2xl bg-panel border border-line shadow-lg">
-                  <div className="flex items-center gap-2 text-muted text-xs font-mono uppercase">
+                  <div className="flex items-center gap-2 text-muted text-xs">
                     <Clock size={15} className="text-holo-3" /> Tempo de tela estimado
                   </div>
                   <div className="font-anton text-4xl text-holo-3 mt-1">
@@ -227,7 +227,7 @@ export default function Wrapped() {
           {/* SLIDE 2: TOP 5 ANIMES */}
           {slideAtual === 2 && (
             <div className="flex-1 flex flex-col justify-center animate-fade-in">
-              <span className="font-mono text-xs uppercase tracking-widest text-gold mb-2 flex items-center gap-1.5">
+              <span className="text-xs text-gold mb-2 flex items-center gap-1.5">
                 <Star size={14} /> Obras Marcantes
               </span>
               <h2 className="font-anton text-3xl uppercase leading-none mb-5">
@@ -277,7 +277,7 @@ export default function Wrapped() {
           {/* SLIDE 3: GÊNEROS FAVORITOS */}
           {slideAtual === 3 && (
             <div className="flex-1 flex flex-col justify-center animate-fade-in">
-              <span className="font-mono text-xs uppercase tracking-widest text-holo-1 mb-2 flex items-center gap-1.5">
+              <span className="text-xs text-holo-1 mb-2 flex items-center gap-1.5">
                 <Sparkles size={14} /> Seu Gosto Pessoal
               </span>
               <h2 className="font-anton text-3xl uppercase leading-none mb-6">
@@ -325,7 +325,7 @@ export default function Wrapped() {
           {/* SLIDE 4: GUILDA E COMUNIDADE */}
           {slideAtual === 4 && (
             <div className="flex-1 flex flex-col justify-center animate-fade-in">
-              <span className="font-mono text-xs uppercase tracking-widest text-green mb-2 flex items-center gap-1.5">
+              <span className="text-xs text-green mb-2 flex items-center gap-1.5">
                 <Award size={14} /> Presença na Comunidade
               </span>
               <h2 className="font-anton text-3xl uppercase leading-none mb-6">
@@ -336,19 +336,19 @@ export default function Wrapped() {
                 <div className="p-4 rounded-2xl bg-panel border border-line text-center">
                   <MessageSquare size={20} className="mx-auto text-holo-3 mb-1" />
                   <div className="font-anton text-3xl text-text mt-1">{dados.total_comentarios}</div>
-                  <span className="text-xs text-muted uppercase font-mono">Comentários</span>
+                  <span className="text-xs text-muted">Comentários</span>
                 </div>
 
                 <div className="p-4 rounded-2xl bg-panel border border-line text-center">
                   <Heart size={20} className="mx-auto text-rose-400 mb-1" />
                   <div className="font-anton text-3xl text-text mt-1">{dados.total_reacoes}</div>
-                  <span className="text-xs text-muted uppercase font-mono">Reações</span>
+                  <span className="text-xs text-muted">Reações</span>
                 </div>
 
                 <div className="p-4 rounded-2xl bg-panel border border-line text-center col-span-2">
                   <Award size={22} className="mx-auto text-gold mb-1" />
                   <div className="font-anton text-3xl text-gold mt-1">{dados.total_cartas}</div>
-                  <span className="text-xs text-muted uppercase font-mono">Cartas Colecionadas em {dados.ano}</span>
+                  <span className="text-xs text-muted">Cartas Colecionadas em {dados.ano}</span>
                 </div>
               </div>
 
@@ -377,19 +377,19 @@ export default function Wrapped() {
 
                 <div className="grid grid-cols-2 gap-2.5 text-center my-3">
                   <div className="p-2.5 rounded-xl bg-void/50 border border-line/60">
-                    <span className="text-xs text-muted font-mono uppercase block">Episódios</span>
+                    <span className="text-xs text-muted block">Episódios</span>
                     <strong className="font-anton text-2xl text-holo-2">{dados.total_episodios}</strong>
                   </div>
                   <div className="p-2.5 rounded-xl bg-void/50 border border-line/60">
-                    <span className="text-xs text-muted font-mono uppercase block">Horas</span>
+                    <span className="text-xs text-muted block">Horas</span>
                     <strong className="font-anton text-2xl text-holo-3">~{dados.horas_estimadas}h</strong>
                   </div>
                   <div className="p-2.5 rounded-xl bg-void/50 border border-line/60">
-                    <span className="text-xs text-muted font-mono uppercase block">Dias Ativos</span>
+                    <span className="text-xs text-muted block">Dias Ativos</span>
                     <strong className="font-anton text-xl text-text">{dados.dias_ativos}</strong>
                   </div>
                   <div className="p-2.5 rounded-xl bg-void/50 border border-line/60">
-                    <span className="text-xs text-muted font-mono uppercase block">Cartas</span>
+                    <span className="text-xs text-muted block">Cartas</span>
                     <strong className="font-anton text-xl text-gold">{dados.total_cartas}</strong>
                   </div>
                 </div>

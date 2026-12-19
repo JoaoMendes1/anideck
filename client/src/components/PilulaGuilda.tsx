@@ -1,6 +1,6 @@
 // client/src/components/PilulaGuilda.tsx
-// HUD da Navbar, em todas as páginas: rank, nível, três barras (XP, Vitalidade e Mana) e as
-// duas moedas (AniCoins e Ouro). Quanto mais larga a tela, mais números aparecem na pílula.
+// HUD da Navbar, em todas as páginas: rank, nível e XP; nas rotas do jogo, também Vitalidade,
+// Mana e as duas moedas (AniCoins e Ouro). Quanto mais larga a tela, mais números aparecem na pílula.
 // Quando um valor muda (episódio marcado, comentário publicado), o ganho sobe da pílula
 // por um instante. Tocar abre o painel com os números e o que faz cada barra mudar.
 import { useEffect, useRef, useState } from 'react'
@@ -16,6 +16,7 @@ import { obterHPEscaladoDoEstado, obterMPMaxDoEstado } from '../lib/comunidade'
 import { useResumoGuilda } from '../hooks/useResumoGuilda'
 import { useComunidade } from '../hooks/useComunidade'
 import { useCarteira } from '../hooks/useCarteira'
+import { ehRotaDoJogo } from '../lib/navegacao'
 import { useToast } from '../contexts/ToastContext'
 import { useCelebracao } from '../contexts/CelebracaoContext'
 import BarrasVitais from './comunidade/BarrasVitais'
@@ -152,6 +153,9 @@ export default function PilulaGuilda() {
 
   if (!status) return null
 
+  // Fora do jogo, a pílula mostra só o progresso: HP, Mana e moedas só importam nas lutas e na Loja.
+  const doJogo = ehRotaDoJogo(pathname)
+
   const resumoTitulo = [
     `Rank ${status.rank} · Nível ${status.nivel} (${status.xp_no_nivel}/${status.xp_para_proximo} XP)`,
     hp !== null ? `HP ${hp}/${hpMax}` : '',
@@ -185,7 +189,7 @@ export default function PilulaGuilda() {
           </span>
           <BarraVital tipo="xp" pct={status.progresso_pct} />
           {/* No celular e no tablet não há espaço para os números: Vitalidade e Mana viram barras. */}
-          {estado && (
+          {estado && doJogo && (
             <span className="flex gap-1 lg:hidden">
               <BarraVital tipo="hp" pct={estado.hp} className="h-1 flex-1" />
               <BarraVital tipo="mp" pct={mpMax > 0 ? (estado.mana / mpMax) * 100 : 0} className="h-1 flex-1" />
@@ -193,7 +197,7 @@ export default function PilulaGuilda() {
           )}
         </span>
 
-        {estado && hp !== null && mp !== null && (
+        {doJogo && estado && hp !== null && mp !== null && (
           <span className="hidden lg:flex items-center gap-2.5 2xl:gap-3 pl-2.5 2xl:pl-3 border-l border-line font-mono text-xs font-bold tabular-nums leading-none">
             <IndicadorVital tipo="hp" atual={hp} maximo={hpMax} />
             <IndicadorVital tipo="mp" atual={mp} maximo={mpMax} />
@@ -201,6 +205,7 @@ export default function PilulaGuilda() {
         )}
 
         {/* As duas moedas lado a lado: AniCoins (holográfica) e Ouro (metal), cada uma com o seu ícone. */}
+        {doJogo && (
         <span className="hidden xl:inline-flex items-center gap-2.5 2xl:gap-3 pl-2.5 2xl:pl-3 border-l border-line font-mono text-xs font-bold text-text tabular-nums">
           <span className="inline-flex items-center gap-1" title="AniCoins">
             <IconeAniCoin size={15} /> {saldo.toLocaleString('pt-BR')}
@@ -211,6 +216,7 @@ export default function PilulaGuilda() {
             </span>
           )}
         </span>
+        )}
       </button>
 
       {aberto && (
@@ -222,7 +228,7 @@ export default function PilulaGuilda() {
           <div className="flex items-start gap-3 mb-3">
             <InsigniaRank rank={status.rank} tamanho={44} />
             <div className="min-w-0 flex-1">
-              <p className="font-mono text-xs text-muted-2 uppercase tracking-widest m-0">Rank {status.rank} · Nível {status.nivel}</p>
+              <p className="text-xs text-muted-2 m-0">Rank {status.rank} · Nível {status.nivel}</p>
               <p className="font-anton text-lg uppercase leading-tight m-0 truncate">{status.titulo_rank}</p>
               <AvisoTemporada0 compacto />
             </div>
@@ -242,7 +248,7 @@ export default function PilulaGuilda() {
               </span>
             </div>
             <BarraVital tipo="xp" pct={status.progresso_pct} className="h-2 w-full" />
-            <p className="font-mono text-[11px] text-muted-2 mt-1 mb-0">
+            <p className="font-mono text-xs text-muted-2 mt-1 mb-0">
               {status.xp_hoje > 0 ? `+${status.xp_hoje} XP hoje` : 'Nenhum XP hoje'}
               {status.teto_diario > 0 ? ` · teto ${status.teto_diario}` : ''}
               {status.streak_atual > 0 ? ` · 🔥 ${status.streak_atual} ${status.streak_atual === 1 ? 'dia' : 'dias'} seguidos` : ''}
@@ -255,7 +261,7 @@ export default function PilulaGuilda() {
               title="Abrir a Loja"
               className="flex flex-col gap-0.5 px-2.5 py-2 rounded-xl bg-panel-2/60 border border-line/60 hover:border-holo-3/60 transition-colors group"
             >
-              <span className="inline-flex items-center gap-1.5 font-mono text-xs text-muted group-hover:text-text uppercase tracking-wider">
+              <span className="inline-flex items-center gap-1.5 text-xs text-muted group-hover:text-text">
                 <IconeAniCoin size={15} /> AniCoins
               </span>
               <span className="font-mono text-sm font-bold text-holo-3 tabular-nums">
@@ -267,7 +273,7 @@ export default function PilulaGuilda() {
               title="Abrir as Expedições"
               className="flex flex-col gap-0.5 px-2.5 py-2 rounded-xl bg-panel-2/60 border border-line/60 hover:border-gold/60 transition-colors group"
             >
-              <span className="inline-flex items-center gap-1.5 font-mono text-xs text-muted group-hover:text-text uppercase tracking-wider">
+              <span className="inline-flex items-center gap-1.5 text-xs text-muted group-hover:text-text">
                 <IconeOuro size={15} /> Ouro
               </span>
               <span className="font-mono text-sm font-bold text-gold tabular-nums">

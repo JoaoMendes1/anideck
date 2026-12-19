@@ -240,7 +240,7 @@ export default function OrganizarInicioModal({
           </div>
 
           <div>
-            <p className="font-mono text-xs uppercase tracking-widest text-holo-1 m-0 mb-2">
+            <p className="text-xs text-holo-1 m-0 mb-2">
               Fonte do bloco &ldquo;Em destaque&rdquo;
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -271,7 +271,7 @@ export default function OrganizarInicioModal({
           {ehDesktopLargo ? (
             <>
               <div className="space-y-2">
-                <p className="font-mono text-xs uppercase tracking-widest text-muted-2 m-0">
+                <p className="text-xs text-muted-2 m-0">
                   Coluna principal
                 </p>
                 {idsPrincipaisNaOrdem.map((id, idx) => (
@@ -289,7 +289,7 @@ export default function OrganizarInicioModal({
               </div>
 
               <div className="space-y-2">
-                <p className="font-mono text-xs uppercase tracking-widest text-muted-2 m-0">
+                <p className="text-xs text-muted-2 m-0">
                   Terceira coluna (Missões, semana, chefão e clã)
                 </p>
                 {idsLateraisNaOrdem.map((id, idx) => (
@@ -308,7 +308,7 @@ export default function OrganizarInicioModal({
             </>
           ) : (
             <div className="space-y-2">
-              <p className="font-mono text-xs uppercase tracking-widest text-muted-2 m-0">
+              <p className="text-xs text-muted-2 m-0">
                 Ordem das seções
               </p>
               {config.ordem.map((id, idx) => (

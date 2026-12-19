@@ -164,7 +164,7 @@ export default function Grupo() {
           <ChevronLeft size={22} />
         </Link>
         <div className="min-w-0 flex-1">
-          <p className="m-0 font-mono text-xs uppercase tracking-widest text-muted">
+          <p className="m-0 text-xs text-muted">
             Luta em grupo · até {maxHerois} heróis
           </p>
           <h1 className="m-0 truncate font-anton text-2xl uppercase leading-tight">{grupo.alvo_nome || 'Grupo'}</h1>

@@ -7,11 +7,7 @@ import { useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { ChevronDown, PanelLeftClose, PanelLeftOpen } from 'lucide-react'
 import { LogoMark } from './Brand'
-import InsigniaRank from './hud/InsigniaRank'
-import BarraVital from './hud/BarraVital'
 import { useSessao } from '../contexts/SessaoContext'
-import { useResumoGuilda } from '../hooks/useResumoGuilda'
-import { useComunidade } from '../hooks/useComunidade'
 import { itemAtivo, montarMenu, subitemAtivo, type GrupoDoMenu, type ItemDoMenu } from '../lib/navegacao'
 import { preCarregarRota } from '../lib/rotasPreguicosas'
 
@@ -25,7 +21,6 @@ interface Props {
 function classesDoEstado(aberto: boolean) {
   return {
     soAberto: aberto ? 'hidden 2xl:inline' : 'hidden',
-    soAbertoBloco: aberto ? 'hidden 2xl:flex' : 'hidden',
     soAbertoGrade: aberto ? 'hidden 2xl:grid' : 'hidden',
     soTrilho: aberto ? '2xl:hidden' : '',
     alinhamento: aberto ? '2xl:justify-start 2xl:px-3.5' : '',
@@ -60,13 +55,12 @@ function Item({ item, aberto, expandido, aoExpandir }: ItemProps) {
           aria-current={ativo ? 'page' : undefined}
           {...aoChegar(item.para)}
           className={`relative flex items-center justify-center gap-3 h-9 rounded-xl text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-holo-3 ${alinhamento} ${temSub && aberto ? '2xl:pr-10' : ''} ${
-            ativo
-              ? 'text-text bg-gradient-to-r from-holo-2/35 to-holo-3/10 shadow-[inset_0_0_0_1px_rgba(123,92,255,0.5),0_0_18px_rgba(123,92,255,0.25)]'
-              : 'text-muted hover:text-text hover:bg-panel-2/70'
+            ativo ? 'text-text bg-panel-2' : 'text-muted hover:text-text hover:bg-panel-2/70'
           }`}
         >
           {ativo && <span aria-hidden className="absolute -left-3 top-1.5 bottom-1.5 w-[3px] rounded-full bg-holo-3 shadow-[0_0_8px_var(--color-holo-3)]" />}
-          <span className={`flex shrink-0 ${item.cor}`}><Icone size={20} aria-hidden /></span>
+          {/* Só o item ativo tem cor: o destaque mostra onde se está, não decora a lista. */}
+          <span className={`flex shrink-0 ${ativo ? 'text-holo-3' : ''}`}><Icone size={20} aria-hidden /></span>
           <span className={`truncate ${soAberto}`}>{item.rotulo}</span>
         </Link>
         {temSub && (
@@ -115,7 +109,7 @@ function Grupo({ grupo, aberto, expandidos, aoExpandir }: { grupo: GrupoDoMenu; 
   const { soAberto, soTrilho } = classesDoEstado(aberto)
   return (
     <div className="flex flex-col gap-0.5">
-      <span className={`px-3.5 pt-3 pb-1 font-mono text-xs font-bold tracking-[0.16em] text-muted-2 ${soAberto}`}>{grupo.titulo}</span>
+      <span className={`px-3.5 pt-4 pb-1 text-xs font-semibold text-muted-2 ${soAberto}`}>{grupo.titulo}</span>
       {/* No trilho, um filete separa os grupos no lugar do título. */}
       <span aria-hidden className={`mx-3 my-2 h-px bg-line ${soTrilho}`} />
       {grupo.itens.map((item) => (
@@ -127,15 +121,12 @@ function Grupo({ grupo, aberto, expandidos, aoExpandir }: { grupo: GrupoDoMenu; 
 
 export default function MenuLateral({ aberto, aoAlternar }: Props) {
   const { isAdmin } = useSessao()
-  const status = useResumoGuilda()
-  const { estado } = useComunidade()
   const { pathname } = useLocation()
-  const { soAberto, soAbertoBloco, soTrilho, alinhamento } = classesDoEstado(aberto)
+  const { soAberto, alinhamento } = classesDoEstado(aberto)
   // Escolha manual de abrir ou fechar; sem escolha, abre o submenu da página atual.
   const [escolhas, setEscolhas] = useState<Record<string, boolean>>({})
 
-  const perfil = estado?.perfil
-  const grupos = montarMenu({ handle: perfil?.existe && perfil.publico ? perfil.handle : '', isAdmin })
+  const grupos = montarMenu({ isAdmin })
   const expandidos = (item: ItemDoMenu) => escolhas[item.rotulo] ?? itemAtivo(item, pathname)
   const aoExpandir = (item: ItemDoMenu) => setEscolhas((e) => ({ ...e, [item.rotulo]: !expandidos(item) }))
 
@@ -167,44 +158,14 @@ export default function MenuLateral({ aberto, aoAlternar }: Props) {
         )}
       </div>
 
-      {/* Só a lista rola, com barra fina do tema: logo e cartão do jogador ficam fixos.
+      {/* Só a lista rola, com barra fina do tema: a marca fica fixa.
           O -mx-3 px-3 mantém dentro da área de rolagem o filete do item ativo. */}
       <nav className="flex-1 min-h-0 flex flex-col -mx-3 px-3 pb-3 overflow-y-auto overflow-x-hidden custom-scrollbar">
         {grupos.map((g) => <Grupo key={g.titulo} grupo={g} aberto={aberto} expandidos={expandidos} aoExpandir={aoExpandir} />)}
-        {/* Em tela baixa, a lista some num degradê em vez de ser cortada seco pelo cartão.
+        {/* Em tela baixa, a lista some num degradê em vez de ser cortada seco.
             Grudado no fim da área de rolagem, ele só cobre itens enquanto há mais abaixo. */}
         <span aria-hidden className="sticky bottom-0 shrink-0 h-6 -mt-3 bg-gradient-to-t from-void to-transparent pointer-events-none" />
       </nav>
-
-      {status && (
-        <>
-          <Link
-            to="/guilda"
-            className={`shrink-0 mt-2 flex-col gap-2 p-3 rounded-2xl border border-holo-3/30 bg-gradient-to-br from-holo-3/10 to-panel/90 hover:border-holo-3/60 transition-colors focus-visible:outline-2 focus-visible:outline-holo-3 ${soAbertoBloco}`}
-          >
-            <span className="flex items-center gap-2.5">
-              <InsigniaRank rank={status.rank} tamanho={32} />
-              <span className="flex flex-col min-w-0">
-                <b className="text-sm text-text truncate leading-tight">{status.titulo_rank}</b>
-                <span className="text-xs font-bold text-holo-3">Nível {status.nivel} · Rank {status.rank}</span>
-              </span>
-            </span>
-            <span className="flex items-center gap-2">
-              <span className="flex-1 min-w-0"><BarraVital tipo="xp" pct={status.progresso_pct} /></span>
-              <span className="font-mono text-xs text-muted tabular-nums shrink-0">
-                <b className="text-gold">{status.xp_no_nivel}</b>/{status.xp_para_proximo} XP
-              </span>
-            </span>
-          </Link>
-          <Link
-            to="/guilda"
-            title={`Rank ${status.rank} · Nível ${status.nivel}`}
-            className={`shrink-0 mt-2 flex justify-center py-1 rounded-xl focus-visible:outline-2 focus-visible:outline-holo-3 ${soTrilho}`}
-          >
-            <InsigniaRank rank={status.rank} tamanho={40} />
-          </Link>
-        </>
-      )}
 
       {!aberto && (
         <button

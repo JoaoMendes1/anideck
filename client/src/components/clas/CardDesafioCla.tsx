@@ -100,16 +100,16 @@ export default function CardDesafioCla({ tag, souMembro }: Props) {
             </div>
             <div>
               <div className="flex items-center gap-2 flex-wrap mb-1">
-                <span className="font-mono text-xs font-bold uppercase tracking-widest px-2 py-0.5 rounded-full bg-holo-2/15 border border-holo-2/30 text-holo-2" title={`Código: ${desafio.semana}`}>
+                <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-holo-2/15 border border-holo-2/30 text-holo-2" title={`Código: ${desafio.semana}`}>
                   Desafio da Semana · {formatarSemanaISO(desafio.semana)}
                 </span>
 
                 {bateuMeta ? (
-                  <span className="font-mono text-xs font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-green/15 border border-green/35 text-green flex items-center gap-1 shadow-[0_0_12px_rgba(160,255,120,0.25)]">
+                  <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-green/15 border border-green/35 text-green flex items-center gap-1 shadow-[0_0_12px_rgba(160,255,120,0.25)]">
                     <Trophy size={11} /> Meta Batida!
                   </span>
                 ) : (
-                  <span className="font-mono text-xs font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-holo-3/15 border border-holo-3/30 text-holo-3 flex items-center gap-1">
+                  <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-holo-3/15 border border-holo-3/30 text-holo-3 flex items-center gap-1">
                     <Clock size={11} /> Em andamento
                   </span>
                 )}
@@ -129,7 +129,7 @@ export default function CardDesafioCla({ tag, souMembro }: Props) {
               <IconeAniCoin size={18} />
             </div>
             <div>
-              <span className="font-mono text-xs uppercase font-bold text-muted block">Recompensa</span>
+              <span className="text-xs font-bold text-muted block">Recompensa</span>
               <span className="font-anton text-lg text-gold flex items-center gap-1.5">
                 +{desafio.recompensa_anicoins} <span className="font-sans text-xs font-semibold text-text">AniCoins / membro</span>
               </span>
@@ -210,7 +210,7 @@ export default function CardDesafioCla({ tag, souMembro }: Props) {
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs border-collapse">
             <thead>
-              <tr className="border-b border-line text-muted font-mono text-xs uppercase">
+              <tr className="border-b border-line text-muted text-xs">
                 <th className="pb-2.5 font-bold">Membro</th>
                 <th className="pb-2.5 font-bold text-center">Papel</th>
                 <th className="pb-2.5 font-bold text-right">Contribuição</th>

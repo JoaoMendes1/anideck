@@ -90,7 +90,7 @@ export default function VitrineGuilda({ aoPedirConvite }: { aoPedirConvite: () =
         <div className="absolute left-4 top-4 flex items-center gap-2.5">
           <InsigniaRank rank={momento.rank} tamanho={72} animar />
           <div>
-            <p className="m-0 font-mono text-xs uppercase tracking-[0.18em] text-holo-3">Rank {momento.rank}</p>
+            <p className="m-0 text-xs text-holo-3">Rank {momento.rank}</p>
             <p className="m-0 font-anton text-xl uppercase leading-tight">Nível {momento.nivel}</p>
           </div>
         </div>
@@ -117,7 +117,7 @@ export default function VitrineGuilda({ aoPedirConvite }: { aoPedirConvite: () =
       <div className="p-5 sm:p-7 lg:p-8 flex flex-col gap-6 border-t lg:border-t-0 lg:border-l border-line">
         <div>
           <div className="flex items-end justify-between gap-3 mb-2">
-            <p className="m-0 font-mono text-xs uppercase tracking-[0.16em] text-muted">XP do nível</p>
+            <p className="m-0 text-xs text-muted">XP do nível</p>
             <SeloStreak dias={momento.streak} compacto />
           </div>
           <BarraVital tipo="xp" pct={momento.pctXp} className="h-2.5 w-full" />
@@ -130,7 +130,7 @@ export default function VitrineGuilda({ aoPedirConvite }: { aoPedirConvite: () =
         </div>
 
         <div>
-          <p className="m-0 mb-2 font-mono text-xs uppercase tracking-[0.16em] text-muted">Oito ranks, de F a SS</p>
+          <p className="m-0 mb-2 text-xs text-muted">Oito ranks, de F a SS</p>
           {/* Oito colunas iguais: a insígnia encolhe com a largura em vez de quebrar a linha. */}
           <div className="grid grid-cols-8 gap-1.5 max-w-[440px]">
             {RANKS_CONHECIDOS.map(rank => (

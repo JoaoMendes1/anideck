@@ -109,7 +109,7 @@ export default function VitrineDestaques() {
               // A vitrine continua utilizável quando o navegador bloqueia o storage.
             }
           }}
-          className="font-mono text-xs text-muted-2 uppercase tracking-widest hover:text-holo-3 transition-colors cursor-pointer"
+          className="text-xs text-muted-2 hover:text-holo-3 transition-colors cursor-pointer"
           aria-expanded={!recolhida}
         >
           {recolhida ? 'Expandir seleção' : 'Recolher seleção'}
@@ -156,7 +156,7 @@ export default function VitrineDestaques() {
             </h3>
 
             {anime.custom_format && (
-              <p className="mt-1 font-mono text-xs uppercase tracking-widest text-muted-2">
+              <p className="mt-1 text-xs text-muted-2">
                 {anime.custom_format}
               </p>
             )}

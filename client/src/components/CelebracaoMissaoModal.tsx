@@ -165,7 +165,7 @@ export default function CelebracaoMissaoModal({
 
         <div className="flex flex-col items-center gap-1.5">
           {dados.subtitulo && (
-            <span className="inline-flex items-center gap-1 rounded-full border border-gold/40 bg-gold/12 px-2.5 py-0.5 font-mono text-[11px] font-bold uppercase tracking-wider text-gold">
+            <span className="inline-flex items-center gap-1 rounded-full border border-gold/40 bg-gold/12 px-2.5 py-0.5 text-xs font-bold text-gold">
               <Sparkles size={11} aria-hidden="true" />
               {dados.subtitulo}
             </span>
@@ -201,7 +201,7 @@ export default function CelebracaoMissaoModal({
             initial={movimentoReduzido ? {} : { opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: movimentoReduzido ? 0 : 0.35 }}
-            className="mt-3 inline-flex items-center justify-center gap-1.5 rounded-xl border border-holo-3/30 bg-holo-3/10 px-3 py-1.5 font-mono text-[11px] font-semibold text-holo-3"
+            className="mt-3 inline-flex items-center justify-center gap-1.5 rounded-xl border border-holo-3/30 bg-holo-3/10 px-3 py-1.5 font-mono text-xs font-semibold text-holo-3"
           >
             <Award size={13} className="shrink-0" aria-hidden="true" />
             <span>{dados.notaExtra}</span>

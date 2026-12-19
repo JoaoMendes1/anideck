@@ -77,7 +77,7 @@ import { rotuloDoElemento } from '../lib/personagem'
 import { textoDosMateriais } from '../lib/forja'
 import IconeOuro from '../components/IconeOuro'
 
-const ROTULO_DE_SECAO = 'font-mono text-xs font-semibold uppercase tracking-widest text-muted m-0'
+const ROTULO_DE_SECAO = 'text-xs font-semibold text-muted m-0'
 const CONTAINER = 'w-full min-w-0 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 pt-3 sm:pt-6 pb-24'
 
 function querMovimentoReduzido(): boolean {
@@ -202,17 +202,17 @@ function TelaDeBatalha({
                   </strong>
                 )}
                 {turno.furia && (
-                  <span className="inline-flex items-center gap-0.5 rounded bg-coral/15 px-1.5 py-0.5 font-mono text-[11px] font-bold text-coral">
+                  <span className="inline-flex items-center gap-0.5 rounded bg-coral/15 px-1.5 py-0.5 font-mono text-xs font-bold text-coral">
                     <Flame size={10} aria-hidden="true" /> Fúria
                   </span>
                 )}
                 {(turno.eter_gasto ?? 0) > 0 && (
-                  <span className="rounded bg-mana/15 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-mana">
+                  <span className="rounded bg-mana/15 px-1.5 py-0.5 font-mono text-xs font-semibold text-mana">
                     −{turno.eter_gasto} Éter
                   </span>
                 )}
                 {(turno.contra_ataque ?? 0) > 0 && (
-                  <span className="inline-flex items-center gap-0.5 rounded bg-green/15 px-1.5 py-0.5 font-mono text-[11px] font-bold text-green">
+                  <span className="inline-flex items-center gap-0.5 rounded bg-green/15 px-1.5 py-0.5 font-mono text-xs font-bold text-green">
                     <RotateCcw size={10} aria-hidden="true" /> Contra
                   </span>
                 )}
@@ -837,7 +837,7 @@ export default function Expedicoes() {
                               {m.regiao_nome ? ` · ${m.regiao_nome}` : ''}
                             </p>
                             {m.familia && (
-                              <p className="m-0 mt-0.5 font-mono text-[11px] text-holo-3">
+                              <p className="m-0 mt-0.5 font-mono text-xs text-holo-3">
                                 Família: {m.familia}
                               </p>
                             )}

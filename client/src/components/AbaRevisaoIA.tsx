@@ -342,7 +342,7 @@ export default function AbaRevisaoIA({ curados = [] }: Props) {
                     </div>
 
                     <div className="text-sm bg-panel border border-line/80 rounded-lg p-3">
-                      <div className="text-xs text-muted mb-1 font-mono uppercase">Novo valor sugerido:</div>
+                      <div className="text-xs text-muted mb-1">Novo valor sugerido:</div>
                       <div className="text-text font-medium break-all whitespace-pre-wrap">{s.valor_sugerido}</div>
                     </div>
 
@@ -479,8 +479,8 @@ export default function AbaRevisaoIA({ curados = [] }: Props) {
                       <span>{tituloExibicao}</span>
                       <ExternalLink size={12} className="opacity-60" />
                     </Link>
-                    <span className="font-mono text-xs text-muted-2 uppercase">{NOME_TIPO[item.tipo]}</span>
-                    <span className={`font-mono text-xs uppercase border rounded-full px-2 py-0.5 ${COR_STATUS[item.status]}`}>{item.status}</span>
+                    <span className="text-xs text-muted-2">{NOME_TIPO[item.tipo]}</span>
+                    <span className={`text-xs border rounded-full px-2 py-0.5 ${COR_STATUS[item.status]}`}>{item.status}</span>
                     {item.tentativas > 1 && <span className="font-mono text-xs text-muted-2">{item.tentativas} tentativas</span>}
                   </header>
 
@@ -503,7 +503,7 @@ export default function AbaRevisaoIA({ curados = [] }: Props) {
                       </div>
 
                       <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="font-mono text-xs text-muted uppercase mr-1">Tags:</span>
+                        <span className="text-xs text-muted mr-1">Tags:</span>
                         {(item.resultado.tags ?? []).length > 0 ? (
                           item.resultado.tags!.map(tag => (
                             <span

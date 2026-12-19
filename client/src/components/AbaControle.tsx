@@ -251,7 +251,7 @@ export function AbaControle({
           <span className={`w-2.5 h-2.5 rounded-full mt-2 shrink-0 ${forceOffline || apiHealth === 'OFFLINE' ? 'bg-coral' : apiHealth === 'WARNING' ? 'bg-gold' : 'bg-green'
             }`} />
           <div className="min-w-0">
-            <span className="block font-mono text-xs uppercase tracking-widest text-muted-2 mb-1">Status da Fonte</span>
+            <span className="block text-xs text-muted-2 mb-1">Status da Fonte</span>
             <h3 className="font-anton text-base uppercase">
               {forceOffline ? 'AniList desligada' : apiHealth === 'OFFLINE' ? 'AniList fora do ar' : 'AniList no ar'}
             </h3>
@@ -264,7 +264,7 @@ export function AbaControle({
         <div className="bg-panel border border-line rounded-2xl p-4 sm:p-5 flex gap-3.5 items-start">
           <span className="w-2.5 h-2.5 rounded-full mt-2 shrink-0 bg-holo-3" />
           <div className="min-w-0">
-            <span className="block font-mono text-xs uppercase tracking-widest text-muted-2 mb-1">Motor de Ranking</span>
+            <span className="block text-xs text-muted-2 mb-1">Motor de Ranking</span>
             <h3 className="font-anton text-base uppercase">
               {carregando ? '—' : formatarInstante(ranking?.ultimo_ciclo ?? '')}
             </h3>
@@ -281,7 +281,7 @@ export function AbaControle({
         >
           <span className={`w-2.5 h-2.5 rounded-full mt-2 shrink-0 ${orfaos.length > 0 ? 'bg-gold' : 'bg-green'}`} />
           <div className="min-w-0">
-            <span className="block font-mono text-xs uppercase tracking-widest text-muted-2 mb-1">Taxonomia</span>
+            <span className="block text-xs text-muted-2 mb-1">Taxonomia</span>
             <h3 className="font-anton text-2xl leading-none">{carregando ? '—' : orfaos.length}</h3>
             <p className="text-muted text-[12.5px] mt-1">
               {orfaos.length === 1 ? 'rótulo fora da taxonomia' : 'rótulos fora da taxonomia'}.
@@ -640,7 +640,7 @@ export function AbaControle({
               {/* Só rótulo da taxonomia entra: o raw_name precisa ser o nome exato da
                   AniList, e texto livre cadastrado em português não acharia nada. */}
               <div className="p-3 rounded-xl border border-line bg-panel-2 space-y-2">
-                <p className="font-mono text-xs uppercase tracking-wider text-muted-2">
+                <p className="text-xs text-muted-2">
                   Adicionar rótulo
                 </p>
                 <div className="flex flex-wrap gap-2">
@@ -956,7 +956,7 @@ export function AbaControle({
                           <div className="min-w-0 flex-1">
                             <div className="flex flex-wrap items-center gap-2 mb-1">
                               <strong className="text-[13.5px] font-bold text-text">{t.titulo}</strong>
-                              <span className="font-mono text-xs uppercase tracking-wider px-2 py-0.5 rounded-full bg-panel border border-line text-muted-2">
+                              <span className="text-xs px-2 py-0.5 rounded-full bg-panel border border-line text-muted-2">
                                 {t.frequencia}
                               </span>
                               <span className="font-mono text-xs px-2 py-0.5 rounded-full bg-holo-3/10 border border-holo-3/30 text-holo-3">

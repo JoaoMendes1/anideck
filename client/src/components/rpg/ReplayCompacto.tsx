@@ -65,17 +65,17 @@ export default function ReplayCompacto({
                   </strong>
                 )}
                 {t.furia && (
-                  <span className="inline-flex items-center gap-0.5 rounded bg-coral/15 px-1.5 py-0.5 font-mono text-[11px] font-bold text-coral">
+                  <span className="inline-flex items-center gap-0.5 rounded bg-coral/15 px-1.5 py-0.5 font-mono text-xs font-bold text-coral">
                     <Flame size={10} aria-hidden="true" /> Fúria
                   </span>
                 )}
                 {(t.eter_gasto ?? 0) > 0 && (
-                  <span className="rounded bg-mana/15 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-mana">
+                  <span className="rounded bg-mana/15 px-1.5 py-0.5 font-mono text-xs font-semibold text-mana">
                     −{t.eter_gasto} Éter
                   </span>
                 )}
                 {(t.contra_ataque ?? 0) > 0 && (
-                  <span className="inline-flex items-center gap-0.5 rounded bg-green/15 px-1.5 py-0.5 font-mono text-[11px] font-bold text-green">
+                  <span className="inline-flex items-center gap-0.5 rounded bg-green/15 px-1.5 py-0.5 font-mono text-xs font-bold text-green">
                     <RotateCcw size={10} aria-hidden="true" /> Contra
                   </span>
                 )}

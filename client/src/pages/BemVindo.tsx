@@ -156,7 +156,7 @@ export default function BemVindo() {
     <div className="min-h-[100dvh] w-full max-w-2xl mx-auto px-4 pt-6 pb-56">
       {/* Progresso */}
       <div className="flex items-center justify-between mb-2">
-        <span className="font-mono text-xs text-muted uppercase tracking-widest">Passo {indice + 1} de {PASSOS_BEM_VINDO.length}</span>
+        <span className="text-xs text-muted">Passo {indice + 1} de {PASSOS_BEM_VINDO.length}</span>
         <button type="button" onClick={() => irPara('fim')} className="font-mono text-xs text-muted hover:text-text cursor-pointer">
           Pular tudo
         </button>
@@ -233,7 +233,7 @@ export default function BemVindo() {
                   className={`relative text-left rounded-xl overflow-hidden border-2 transition-all cursor-pointer ${marcado ? 'border-holo-3 scale-[0.97]' : 'border-transparent'}`}
                 >
                   <img src={a.images?.jpg?.image_url} alt="" loading="lazy" className="w-full aspect-[2/3] object-cover bg-panel-2" />
-                  <span className="absolute inset-x-0 bottom-0 p-1.5 bg-gradient-to-t from-void to-transparent text-[11px] font-bold leading-tight line-clamp-2">{a.title}</span>
+                  <span className="absolute inset-x-0 bottom-0 p-1.5 bg-gradient-to-t from-void to-transparent text-xs font-bold leading-tight line-clamp-2">{a.title}</span>
                   {marcado && (
                     <span className="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-holo-3 text-void grid place-items-center"><Check size={14} /></span>
                   )}

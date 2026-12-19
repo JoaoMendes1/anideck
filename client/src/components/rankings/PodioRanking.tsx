@@ -46,7 +46,7 @@ export default function PodioRanking({ animes }: { animes: AnimeDoPodio[] }) {
             </div>
             <h3 className="mt-3 text-xs sm:text-base font-bold leading-snug line-clamp-2 group-hover:text-holo-3 transition-colors">{anime.title}</h3>
             {anime.genres && anime.genres.length > 0 && (
-              <p className={`hidden sm:block font-mono text-xs uppercase tracking-widest mt-1 truncate ${e.texto}`}>{anime.genres.slice(0, 2).map(g => g.name).join(' · ')}</p>
+              <p className={`hidden sm:block text-xs mt-1 truncate ${e.texto}`}>{anime.genres.slice(0, 2).map(g => g.name).join(' · ')}</p>
             )}
           </Link>
         )

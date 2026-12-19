@@ -106,13 +106,13 @@ export default function PlayerHudInicio({
                 <h1 className="m-0 truncate font-manrope font-extrabold text-base sm:text-lg tracking-tight leading-tight text-text">
                   {nome ?? 'Sua central'}
                 </h1>
-                <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-holo-3">
+                <span className="text-xs font-bold text-holo-3">
                   Rank {status.rank} · Nv {status.nivel}
                 </span>
               </div>
               <div className="mt-1 flex items-center gap-2">
                 <BarraVital tipo="xp" pct={status.progresso_pct} className="h-1.5 max-w-[160px] flex-1" />
-                <span className="font-mono text-[11px] text-muted tabular-nums">
+                <span className="font-mono text-xs text-muted tabular-nums">
                   {status.xp_no_nivel}/{status.xp_para_proximo} XP
                 </span>
               </div>
@@ -157,20 +157,20 @@ export default function PlayerHudInicio({
             <button
               type="button"
               onClick={rolarParaMissoes}
-              className="inline-flex h-7 cursor-pointer items-center gap-1 rounded-lg border border-gold/35 bg-gold/10 px-2 text-[11px] font-bold text-gold hover:bg-gold/20"
+              className="inline-flex h-7 cursor-pointer items-center gap-1 rounded-lg border border-gold/35 bg-gold/10 px-2 text-xs font-bold text-gold hover:bg-gold/20"
             >
               Missões <span className="font-mono tabular-nums">{concluidas}/{total}</span>
             </button>
             <Link
               to="/meu-gosto"
-              className="inline-flex h-7 items-center rounded-lg border border-holo-2/40 bg-holo-2/15 px-2 text-[11px] font-bold text-[#c7b8ff] hover:bg-holo-2/25"
+              className="inline-flex h-7 items-center rounded-lg border border-holo-2/40 bg-holo-2/15 px-2 text-xs font-bold text-[#c7b8ff] hover:bg-holo-2/25"
             >
               Meu Gosto
             </Link>
             <button
               type="button"
               onClick={aoAbrirGosto}
-              className="inline-flex h-7 cursor-pointer items-center rounded-lg border border-line bg-panel-2 px-2 text-[11px] font-bold text-text hover:border-holo-2"
+              className="inline-flex h-7 cursor-pointer items-center rounded-lg border border-line bg-panel-2 px-2 text-xs font-bold text-text hover:border-holo-2"
             >
               Ajustar
             </button>
@@ -239,7 +239,7 @@ export default function PlayerHudInicio({
               </div>
             )}
             {heroi?.estagio && (
-              <span className="hidden lg:block absolute left-4 bottom-3 font-mono text-xs tracking-[0.14em] text-muted uppercase">
+              <span className="hidden lg:block absolute left-4 bottom-3 text-xs text-muted">
                 Estágio · {heroi.estagio.nome}
               </span>
             )}
@@ -255,7 +255,7 @@ export default function PlayerHudInicio({
                 <Link to="/guilda" className="lg:hidden rounded-lg focus-visible:outline-2 focus-visible:outline-holo-3" aria-label={`Rank ${status.rank}: ${status.titulo_rank}. Abrir a Guilda`}>
                   <FlamulaRank rank={status.rank} titulo={status.titulo_rank} tamanho={46} />
                 </Link>
-                <p className="font-mono text-xs text-muted uppercase tracking-[0.12em] m-0">{dataHoje}</p>
+                <p className="text-xs text-muted m-0">{dataHoje}</p>
                 {/* leading folgado: com leading-none, o corte do texto apaga os acentos da Anton. */}
                 <h1 className="font-anton text-3xl lg:text-[44px] uppercase leading-tight m-0 text-text max-w-full truncate">
                   {nome ?? 'Sua central'}
@@ -303,7 +303,7 @@ export default function PlayerHudInicio({
               </span>
               <div className="flex-1 flex flex-col gap-2 pb-1 min-w-0">
                 <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-                  <span className="font-mono text-xs font-bold tracking-[0.14em] text-muted uppercase tabular-nums">
+                  <span className="text-xs font-bold text-muted tabular-nums">
                     Nível · <b className="text-gold">{status.xp_no_nivel}</b>/{status.xp_para_proximo} XP
                   </span>
                   <span className={`text-xs font-extrabold ${status.progresso_pct >= 90 ? 'rounded-full px-2.5 py-0.5 bg-gold text-void' : 'text-muted'}`}>

@@ -151,7 +151,7 @@ export default function ModalTransferirAniCoins({
           <div className="flex items-center gap-2.5">
             <IconeAniCoin size={22} animar />
             <div>
-              <span className="font-mono text-xs text-muted-2 uppercase tracking-wider block">
+              <span className="text-xs text-muted-2 block">
                 Seu Saldo Disponível
               </span>
               <span className="font-anton text-lg text-holo-3">
@@ -164,7 +164,7 @@ export default function ModalTransferirAniCoins({
 
         {/* Campo de busca do destinatário */}
         <div className="relative">
-          <label className="block font-mono text-xs text-muted uppercase tracking-wider mb-1.5">
+          <label className="block text-xs text-muted mb-1.5">
             Destinatário (@handle)
           </label>
           <div className="relative">
@@ -223,7 +223,7 @@ export default function ModalTransferirAniCoins({
                 </span>
                 <span className="text-xs text-muted block">{selecionado.nome}</span>
               </div>
-              <span className="text-xs font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-holo-3/20 text-holo-3">
+              <span className="text-xs font-bold px-2 py-0.5 rounded bg-holo-3/20 text-holo-3">
                 Confirmado
               </span>
             </div>
@@ -233,7 +233,7 @@ export default function ModalTransferirAniCoins({
         {/* Quantidade a transferir */}
         <div>
           <div className="flex items-center justify-between mb-1.5">
-            <label className="font-mono text-xs text-muted uppercase tracking-wider">
+            <label className="text-xs text-muted">
               Quantidade de AniCoins
             </label>
             <div className="flex items-center gap-1 font-mono text-xs">

@@ -34,7 +34,7 @@ import {
 import { calcularEscalaAtributo, LIMIAR_PONTOS_RETORNO_DECRESCENTE } from '../../lib/combate'
 import { membroDoElenco, rotuloDaClasse, rotuloDoElemento } from '../../lib/personagem'
 
-const ROTULO_DE_SECAO = 'font-mono text-xs font-semibold uppercase tracking-widest text-muted m-0'
+const ROTULO_DE_SECAO = 'text-xs font-semibold text-muted m-0'
 
 const ICONE: Record<PrimarioId, { Icone: LucideIcon; cor: string; borda: string; fundo: string }> = {
   forca: { Icone: Dumbbell, cor: 'text-gold', borda: 'border-gold/35', fundo: 'bg-gold/10' },
@@ -195,7 +195,7 @@ export default function PainelAtributos({
 
       {listaHerois.length > 1 && (
         <div className="flex flex-col gap-2 rounded-2xl border border-line bg-panel p-3 sm:p-3.5">
-          <p className="m-0 font-mono text-xs font-semibold uppercase tracking-wider text-muted">
+          <p className="m-0 text-xs font-semibold text-muted">
             Escolha qual herói configurar (cada um tem build própria):
           </p>
           <div className="flex flex-wrap gap-2">
@@ -248,7 +248,7 @@ export default function PainelAtributos({
       <div className="flex flex-col gap-3 rounded-2xl border border-holo-2/40 bg-gradient-to-br from-holo-2/12 via-panel to-panel-2 p-3.5 sm:p-4">
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div className="min-w-0 flex-1">
-            <p className="m-0 inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider text-holo-3">
+            <p className="m-0 inline-flex items-center gap-1.5 text-xs font-bold text-holo-3">
               <Compass size={14} aria-hidden="true" />
               Guia da Classe · {guia.titulo} ({guia.arquetipo})
             </p>
@@ -378,7 +378,7 @@ export default function PainelAtributos({
 
         <aside className="flex flex-col gap-3 rounded-2xl border border-line bg-panel p-4">
           <div className="flex items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider text-text">
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-text">
               <Sparkles size={13} className="text-gold" aria-hidden="true" /> Distribuição
             </span>
             <span className="font-mono text-xs font-semibold text-muted">

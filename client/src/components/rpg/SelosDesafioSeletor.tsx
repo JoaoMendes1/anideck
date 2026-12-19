@@ -29,7 +29,7 @@ export default function SelosDesafioSeletor({ catalogo, selecionados, aoAlterar 
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <Flame size={16} className="text-gold" aria-hidden="true" />
-          <h2 className="m-0 font-mono text-xs font-bold uppercase tracking-widest text-gold">
+          <h2 className="m-0 text-xs font-bold text-gold">
             Selos de Desafio ({selecionados.length} ativos)
           </h2>
         </div>

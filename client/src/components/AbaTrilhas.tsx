@@ -121,7 +121,7 @@ export default function AbaTrilhas() {
         return (
           <section key={t.id} className="bg-panel border border-line rounded-2xl p-4 sm:p-5 flex flex-col gap-3">
             <div className="flex items-center justify-between gap-2">
-              <span className="font-mono text-xs text-muted-2 uppercase tracking-widest">Trilha {indice + 1}</span>
+              <span className="text-xs text-muted-2">Trilha {indice + 1}</span>
               <div className="flex gap-1">
                 <button type="button" aria-label="Subir trilha" onClick={() => setTrilhas(prev => mover(prev, indice, indice - 1))} className="p-1.5 rounded-lg text-muted hover:text-text cursor-pointer"><ArrowUp size={16} /></button>
                 <button type="button" aria-label="Descer trilha" onClick={() => setTrilhas(prev => mover(prev, indice, indice + 1))} className="p-1.5 rounded-lg text-muted hover:text-text cursor-pointer"><ArrowDown size={16} /></button>
