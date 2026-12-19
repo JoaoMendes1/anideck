@@ -337,7 +337,7 @@ export default function Rankings() {
                 <div className="mb-3 sm:mb-6">
                     {modoRanking === 'top_global' && (
                         <>
-                            <p className="tabular-nums text-xs text-holo-3 tracking-widest mb-1.5 select-none hidden sm:block">// ranking global bayesiano</p>
+                            <p className="tabular-nums text-xs text-holo-3 mb-1.5 select-none hidden sm:block">Ranking global bayesiano</p>
                             <div className="flex items-center gap-3 mb-1.5">
                                 <h1 className="font-anton text-xl sm:text-3xl md:text-4xl uppercase text-text select-none m-0">Os Mais Aclamados</h1>
                                 <button
@@ -377,7 +377,7 @@ export default function Rankings() {
 
                     {modoRanking === 'em_alta' && (
                         <>
-                            <p className="tabular-nums text-xs text-coral tracking-widest mb-1.5 select-none hidden sm:block">// animes em lançamento</p>
+                            <p className="tabular-nums text-xs text-coral mb-1.5 select-none hidden sm:block">Animes em lançamento</p>
                             <h1 className="font-anton text-xl sm:text-3xl md:text-4xl uppercase text-text select-none m-0 mb-1.5">Em Alta na Temporada</h1>
                             <p className="text-muted text-sm select-none m-0 line-clamp-2 sm:line-clamp-none">
                                 As obras que estão sendo lançadas neste trimestre com maior volume de discussão e acompanhamento.
@@ -387,7 +387,7 @@ export default function Rankings() {
 
                     {modoRanking === 'clima' && (
                         <>
-                            <p className="tabular-nums text-xs text-holo-2 tracking-widest mb-1.5 select-none hidden sm:block">// termômetro da comunidade</p>
+                            <p className="tabular-nums text-xs text-holo-2 mb-1.5 select-none hidden sm:block">Termômetro da comunidade</p>
                             <h1 className="font-anton text-xl sm:text-3xl md:text-4xl uppercase text-text select-none m-0 mb-1.5">Clima da Temporada</h1>
                             <p className="text-muted text-sm select-none m-0 line-clamp-2 sm:line-clamp-none">
                                 Rankings de sentimentos e reações reais marcados episódio a episódio pela comunidade.
@@ -446,7 +446,7 @@ export default function Rankings() {
                             />
 
                             <div className="flex flex-wrap gap-2 p-3 mt-3 bg-panel-2 border border-line rounded-xl">
-                                <span className="text-xs font-bold text-muted uppercase w-full mb-1">
+                                <span className="text-xs font-bold text-muted w-full mb-1">
                                     Ano de lançamento (opcional com ou sem temporada):
                                 </span>
                                 {YEAR_OPTIONS.map(y => (

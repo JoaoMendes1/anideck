@@ -55,7 +55,7 @@ function IndicadorVariacao({ atual, anterior }: { atual?: number; anterior?: num
 
     return (
         <span
-            className={`flex items-center  text-xs font-extrabold tabular-nums leading-none select-none ${subiu ? 'text-green' : 'text-coral'
+            className={`flex items-center text-xs font-extrabold tabular-nums leading-none select-none ${subiu ? 'text-green' : 'text-coral'
                 }`}
             title={`${subiu ? 'Subiu' : 'Caiu'} ${Math.abs(diferenca)} ${Math.abs(diferenca) === 1 ? 'posição' : 'posições'} desde o mês passado`}
         >
@@ -91,7 +91,7 @@ export default function RankingCard({ anime, rank, mostrarVariacao, isSaved, isF
                         className={`${rank <= 3 ? 'w-[72px] sm:w-20' : 'w-[62px] sm:w-[70px]'} aspect-[2/3] rounded-xl object-cover bg-panel-2 border border-line`}
                     />
                     <span
-                        className={`absolute -top-1.5 -left-1.5 flex items-center justify-center w-[22px] h-[22px] rounded-full  text-xs font-extrabold tabular-nums select-none ${rankBadgeClass}`}
+                        className={`absolute -top-1.5 -left-1.5 flex items-center justify-center w-[22px] h-[22px] rounded-full text-xs font-extrabold tabular-nums select-none ${rankBadgeClass}`}
                     >
                         {rank}
                     </span>

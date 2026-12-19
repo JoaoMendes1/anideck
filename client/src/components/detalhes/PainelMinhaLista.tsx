@@ -643,7 +643,7 @@ function ReguaDeNota({ nota, onSalvar }: { nota: number | null; onSalvar: (nota:
       <div className="flex items-center justify-between tabular-nums text-xs text-muted-2 px-0.5 select-none">
         <span aria-hidden>0</span>
         {valor !== null ? (
-          <button type="button" onClick={() => agendar(null, 0)} className="text-xs uppercase tracking-wider hover:text-coral cursor-pointer">
+          <button type="button" onClick={() => agendar(null, 0)} className="text-xs hover:text-coral cursor-pointer">
             Limpar nota
           </button>
         ) : (

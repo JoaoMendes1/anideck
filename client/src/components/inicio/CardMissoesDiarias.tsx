@@ -116,7 +116,7 @@ function CartaoMissao({ m, emResgate, compacto = false, onResgatar }: CartaoProp
             type="button"
             disabled={emResgate}
             onClick={() => onResgatar(m.id)}
-            className="w-full py-1.5 px-3 rounded-lg bg-gradient-to-r from-gold via-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-void font-extrabold text-xs uppercase tracking-wider shadow-[0_0_12px_rgba(245,158,11,0.35)] active:scale-95 transition-all flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
+            className="w-full py-1.5 px-3 rounded-lg bg-gradient-to-r from-gold via-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-void font-extrabold text-xs shadow-[0_0_12px_rgba(245,158,11,0.35)] active:scale-95 transition-all flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
           >
             <Sparkles size={13} fill="currentColor" />
             {emResgate ? 'Resgatando...' : 'Resgatar'}

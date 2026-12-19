@@ -681,13 +681,13 @@ export default function Inicio() {
           <div className="flex flex-wrap gap-2.5 shrink-0">
             <Link
               to="/descobrir"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-holo-1 text-void font-bold text-xs uppercase tracking-wider"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-holo-1 text-void font-bold text-xs"
             >
               <Compass size={15} /> Descobrir animes
             </Link>
             <Link
               to="/configuracoes#importar"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-panel border border-line hover:border-holo-3 text-text font-bold text-xs uppercase tracking-wider"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-panel border border-line hover:border-holo-3 text-text font-bold text-xs"
             >
               <Upload size={14} /> Importar do MAL
             </Link>

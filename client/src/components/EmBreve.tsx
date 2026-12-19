@@ -11,33 +11,23 @@ interface Props {
 
 export default function EmBreve({ children, nota }: Props) {
     return (
-        <div className="relative">
+        <div>
             {/*
-              inert tira o conteúdo da navegação por teclado E da árvore de
-              acessibilidade de uma vez. Só ofuscar com opacity deixaria o botão
-              clicável, alcançável por Tab e anunciado como funcional por leitor
-              de tela — ou seja, ofuscado para quem enxerga e normal para todo o
-              resto. O pointer-events-none é redundante em navegador moderno,
-              mas custa nada e cobre quem não suporta inert.
+              O selo fica no fluxo, acima do bloco, e fora da parte inerte: sobreposto ao
+              conteúdo, ele cobria os interruptores no celular; dentro do inert, sumiria
+              justamente para quem usa leitor de tela.
             */}
-            <div inert className="opacity-40 pointer-events-none select-none">
-                {children}
-            </div>
-
-            {/*
-              O selo fica FORA do bloco inerte de propósito: se estivesse dentro,
-              o inert o esconderia justamente de quem mais precisa ler o aviso.
-            */}
-            <div className="absolute top-4 right-4 z-10 flex flex-col items-end gap-1.5 max-w-[60%]">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/40 bg-gold/10 px-2.5 py-1 text-xs font-bold uppercase tracking-wide text-gold whitespace-nowrap">
-                    <Clock size={11} />
+            <div className="mb-2.5 flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/40 bg-gold/10 px-2.5 py-1 text-xs font-bold text-gold whitespace-nowrap">
+                    <Clock size={11} aria-hidden />
                     Em breve
                 </span>
-                {nota && (
-                    <span className="text-right text-xs leading-snug text-muted-2">
-                        {nota}
-                    </span>
-                )}
+                {nota && <span className="text-xs leading-snug text-muted-2">{nota}</span>}
+            </div>
+
+            {/* inert tira o conteúdo do teclado, do clique e do leitor de tela de uma vez. */}
+            <div inert className="opacity-40 pointer-events-none select-none">
+                {children}
             </div>
         </div>
     )

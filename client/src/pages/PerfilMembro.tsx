@@ -435,7 +435,7 @@ export default function PerfilMembro() {
       {personagensMembro.length > 0 && (
         <section className="mt-6 rounded-2xl bg-panel border border-line p-5">
           <span className="text-xs text-muted-2 block mb-1">
-            // favoritos de @{perfil.handle}
+            Favoritos de @{perfil.handle}
           </span>
           <h2 className="font-anton text-base uppercase m-0 mb-4">Personagens Favoritos</h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">

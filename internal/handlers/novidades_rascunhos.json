@@ -856,5 +856,17 @@
         "caminho": "/configuracoes#aparencia"
       }
     ]
+  },
+  {
+    "chave": "2026-12-19-celular-sem-tropecos",
+    "titulo": "Celular mais redondo",
+    "categoria": "correcao",
+    "resumo": "Os filtros do Explorar voltaram a abrir no celular, sem a tela ficar escura e borrada. As listas de escolha, como a de ordenar o Deck, agora abrem com o visual do AniDeck, e não mais o painel cinza do sistema. A moldura do avatar no ranking parou de cobrir o nome, e os rótulos saíram da caixa alta para ficarem mais fáceis de ler.",
+    "links": [
+      {
+        "rotulo": "Abrir o Explorar",
+        "caminho": "/descobrir"
+      }
+    ]
   }
 ]

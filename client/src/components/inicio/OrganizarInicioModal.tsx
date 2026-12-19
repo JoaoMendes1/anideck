@@ -339,7 +339,7 @@ export default function OrganizarInicioModal({
           <button
             type="button"
             onClick={aoFechar}
-            className="px-5 py-2 rounded-full bg-holo-1 text-void font-extrabold text-xs uppercase tracking-wider cursor-pointer"
+            className="px-5 py-2 rounded-full bg-holo-1 text-void font-extrabold text-xs cursor-pointer"
           >
             Concluir
           </button>
