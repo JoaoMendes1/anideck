@@ -285,3 +285,49 @@ func TestGqlRequest_404ParcialSoNaConsultaPorApelidos(t *testing.T) {
 		t.Error("gqlRequest aceitou 404")
 	}
 }
+
+func TestCacheDeEstatisticas_GuardaCopiaEVence(t *testing.T) {
+	r := &relogio{t: time.Unix(1_800_000_000, 0)}
+	c := &cacheDeEstatisticas{itens: make(map[int]estatisticasGuardadas), teto: 10, agora: r.agora}
+	original := AnimeStatistics{Scores: []ScoreDistribution{{Score: 10, Votes: 5}}}
+	c.guardar(1, original)
+	original.Scores[0].Votes = 999 // quem guardou altera depois
+
+	e, ok := c.obter(1)
+	if !ok || e.Scores[0].Votes != 5 {
+		t.Fatalf("obter = %+v, %v; esperado 5 votos", e, ok)
+	}
+	e.Scores[0].Votes = 1 // quem leu altera
+	if e2, _ := c.obter(1); e2.Scores[0].Votes != 5 {
+		t.Error("alteração de quem leu vazou para o cache")
+	}
+
+	r.t = r.t.Add(validadeDaFicha)
+	if _, ok := c.obter(1); ok {
+		t.Error("estatísticas deveriam vencer ao fim da validade")
+	}
+}
+
+func TestGetAnimeStatistics_SegundaChamadaNaoVaiAAniList(t *testing.T) {
+	antigo := estatisticasEmCache
+	estatisticasEmCache = &cacheDeEstatisticas{itens: make(map[int]estatisticasGuardadas), teto: 10, agora: time.Now}
+	defer func() { estatisticasEmCache = antigo }()
+
+	var chamadas int32
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		atomic.AddInt32(&chamadas, 1)
+		fmt.Fprint(w, `{"data":{"Media":{"stats":{"scoreDistribution":[{"score":100,"amount":4}],"statusDistribution":[{"status":"COMPLETED","amount":4}]}}}}`)
+	}))
+	defer srv.Close()
+	c := &Client{httpClient: srv.Client(), ritmo: novoRitmo(), baseURL: srv.URL}
+
+	for i := 0; i < 2; i++ {
+		res, err := c.GetAnimeStatistics(context.Background(), "5114")
+		if err != nil || len(res.Data.Scores) != 1 || res.Data.Scores[0].Score != 10 {
+			t.Fatalf("chamada %d: %+v, %v", i+1, res, err)
+		}
+	}
+	if n := atomic.LoadInt32(&chamadas); n != 1 {
+		t.Errorf("foram %d chamadas à AniList, esperado 1", n)
+	}
+}
