@@ -856,5 +856,17 @@
         "caminho": "/configuracoes#aparencia"
       }
     ]
+  },
+  {
+    "chave": "2026-12-19-invocacao-cartas",
+    "titulo": "Invocação com revelação carta a carta",
+    "categoria": "layout",
+    "resumo": "Ao invocar, as cartas agora chegam viradas e giram uma por uma. Quando vem Raro, Épico ou Lendário, a carta brilha na cor da raridade antes de virar, e o Lendário ganha raios dourados. Cada item mostra o nome inteiro, o tipo de peça, os atributos e o nível pedido; o Ouro das tentativas sem item aparece em fichas menores.\n\nQuer pular a espera? Toque em \"Revelar tudo\" ou numa carta. Com \"reduzir movimento\" ligado no aparelho, tudo aparece de uma vez.",
+    "links": [
+      {
+        "rotulo": "Ir para a Invocação",
+        "caminho": "/invocacao"
+      }
+    ]
   }
 ]

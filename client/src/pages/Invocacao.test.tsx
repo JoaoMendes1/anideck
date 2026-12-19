@@ -63,8 +63,8 @@ describe('Invocação', () => {
     fireEvent.click(await screen.findByRole('button', { name: /Invocar 1 1 bilhete/ }))
     await screen.findByText('Selo do Guardião')
     expect(invocar).toHaveBeenCalledWith(1)
-    expect(screen.getByText('garantido')).toBeTruthy()
-    expect(screen.getByText('Sem item desta vez')).toBeTruthy()
+    expect(screen.getByText('Garantido')).toBeTruthy()
+    expect(screen.getByText('Tentativas sem item viram Ouro.')).toBeTruthy()
     expect(screen.getByText('2 bilhetes')).toBeTruthy()
   })
 
