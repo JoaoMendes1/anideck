@@ -784,5 +784,17 @@
         "caminho": "/"
       }
     ]
+  },
+  {
+    "chave": "2026-12-19-previa-de-link",
+    "titulo": "Links com a cara do anime",
+    "categoria": "novidade",
+    "resumo": "Ao mandar o link de um anime, do seu perfil público ou da sua retrospectiva no WhatsApp ou no Discord, a prévia agora mostra o título, a sinopse e a capa certos, em vez da imagem genérica do AniDeck.",
+    "links": [
+      {
+        "rotulo": "Ver meu perfil",
+        "caminho": "/configuracoes#comunidade"
+      }
+    ]
   }
 ]

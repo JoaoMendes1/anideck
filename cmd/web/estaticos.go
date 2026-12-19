@@ -27,7 +27,11 @@ import (
 //
 // Pasta também cai no fallback. Antes, http.ServeFile num caminho como /assets/
 // listava o conteúdo da pasta para quem pedisse.
-func servirEstaticos(dir string) http.HandlerFunc {
+//
+// Nas rotas públicas de anime, perfil e retrospectiva, o fallback troca título e metatags
+// do index.html (previa.go): o robô do WhatsApp e do Discord não roda JavaScript, então só
+// enxerga a prévia que vem no HTML. fonte nil desliga a troca.
+func servirEstaticos(dir string, fonte fontePrevia) http.HandlerFunc {
 	indice := filepath.Join(dir, "index.html")
 
 	return func(w http.ResponseWriter, r *http.Request) {
@@ -36,6 +40,13 @@ func servirEstaticos(dir string) http.HandlerFunc {
 		info, err := os.Stat(caminho)
 		if err != nil || info.IsDir() {
 			w.Header().Set("Cache-Control", "no-cache")
+			if previa, ok := previaDoCaminho(r.URL.Path, fonte); ok {
+				if conteudo, errLeitura := os.ReadFile(indice); errLeitura == nil {
+					w.Header().Set("Content-Type", "text/html; charset=utf-8")
+					_, _ = w.Write([]byte(aplicarPrevia(string(conteudo), previa)))
+					return
+				}
+			}
 			http.ServeFile(w, r, indice)
 			return
 		}

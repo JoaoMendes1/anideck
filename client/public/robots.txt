@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /api/
+Disallow: /admin
+Disallow: /configuracoes
+
+Sitemap: https://anideck.joaomendes.dev.br/sitemap.xml

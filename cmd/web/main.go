@@ -457,7 +457,8 @@ func main() {
 
 	// Build do Vite + fallback da SPA, com cabeçalho de cache por tipo de arquivo.
 	// Ver estaticos.go para o porquê de cada caso.
-	r.Get("/*", servirEstaticos(filesDir))
+	r.Get("/sitemap.xml", servirSitemap(fonteSitemapBanco{}))
+	r.Get("/*", servirEstaticos(filesDir, fonteBanco{}))
 
 	port := os.Getenv("PORT")
 	log.Printf("Servidor rodando na porta %s...", port)

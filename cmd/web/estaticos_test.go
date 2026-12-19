@@ -31,7 +31,7 @@ func montarDist(t *testing.T) string {
 }
 
 func TestServirEstaticos(t *testing.T) {
-	handler := servirEstaticos(montarDist(t))
+	handler := servirEstaticos(montarDist(t), nil)
 
 	casos := []struct {
 		nome          string
