@@ -175,6 +175,7 @@ func main() {
 		protegido.Get("/api/entries/progresso", entriesHandler.HandleResumoProgresso)
 		protegido.Post("/api/entries", entriesHandler.HandleCreate)
 		protegido.Post("/api/entries/import/mal", entriesHandler.HandleImportMAL)
+		protegido.Get("/api/entries/exportar", entriesHandler.HandleExportar)
 		protegido.Put("/api/entries/{id}", entriesHandler.HandleUpdate)
 		protegido.Delete("/api/entries/{id}", entriesHandler.HandleDelete)
 
