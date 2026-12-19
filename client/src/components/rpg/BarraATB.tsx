@@ -20,7 +20,7 @@ export default function BarraATB({
           <Gauge size={14} aria-hidden="true" />
           Iniciativa ATB
         </span>
-        <span className="font-mono text-muted">
+        <span className="tabular-nums text-muted">
           Abre a rodada:{' '}
           <strong className={atb.primeiro === 'jogador' ? 'text-holo-3' : 'text-coral'}>
             {atb.primeiro === 'jogador' ? 'Você' : nomeMonstro}
@@ -30,7 +30,7 @@ export default function BarraATB({
 
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
         <div className="flex flex-col gap-1">
-          <div className="flex items-center justify-between font-mono text-xs">
+          <div className="flex items-center justify-between tabular-nums text-xs">
             <span className="font-bold text-holo-3">Você (Vel {atb.velocidade_jogador})</span>
             <span className="text-muted">Ritmo {atb.ritmo_jogador}</span>
           </div>
@@ -43,7 +43,7 @@ export default function BarraATB({
         </div>
 
         <div className="flex flex-col gap-1">
-          <div className="flex items-center justify-between font-mono text-xs">
+          <div className="flex items-center justify-between tabular-nums text-xs">
             <span className="truncate font-bold text-coral">{nomeMonstro} (Vel {atb.velocidade_monstro})</span>
             <span className="text-muted">Ritmo {atb.ritmo_monstro}</span>
           </div>
@@ -57,14 +57,14 @@ export default function BarraATB({
       </div>
 
       <div className="flex flex-wrap items-center gap-1.5">
-        <span className="inline-flex items-center gap-1 font-mono text-xs text-muted">
+        <span className="inline-flex items-center gap-1 tabular-nums text-xs text-muted">
           <Wind size={12} className="text-holo-3" aria-hidden="true" />
           Ordem:
         </span>
         {atb.proxima_ordem.map((lado, idx) => (
           <span
             key={idx}
-            className={`rounded-full border px-2 py-0.5 font-mono text-xs font-bold ${
+            className={`rounded-full border px-2 py-0.5 tabular-nums text-xs font-bold ${
               lado === 'jogador'
                 ? 'border-holo-3/45 bg-holo-3/12 text-holo-3'
                 : 'border-coral/45 bg-coral/12 text-coral'

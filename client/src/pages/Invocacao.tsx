@@ -53,7 +53,7 @@ function CartaoDoItem({ item, indice }: { item: ItemInvocado; indice: number }) 
       <span className={`truncate text-sm font-bold ${estilo.texto}`}>{item.nome}</span>
       <span className="text-xs text-muted">{estilo.rotulo}</span>
       <span className="text-xs text-muted">{resumoDoItem(item)}</span>
-      {item.garantida && <span className="font-mono text-xs text-gold">garantido</span>}
+      {item.garantida && <span className="tabular-nums text-xs text-gold">garantido</span>}
     </li>
   )
 }
@@ -136,7 +136,7 @@ export default function Invocacao() {
               <p className="m-0 max-w-md text-xs sm:text-sm leading-relaxed text-muted">
                 Troque bilhetes de expedição por uma chance de equipamento. Quando não vem item, vem Ouro. Repetidos se acumulam no inventário.
               </p>
-              <p className="m-0 inline-flex items-center gap-2 rounded-full border border-gold/50 bg-void/70 px-4 py-1.5 font-mono text-sm font-bold text-gold tabular-nums">
+              <p className="m-0 inline-flex items-center gap-2 rounded-full border border-gold/50 bg-void/70 px-4 py-1.5 text-sm font-bold text-gold tabular-nums">
                 <Ticket size={16} aria-hidden="true" /> {estado.bilhetes} {estado.bilhetes === 1 ? 'bilhete' : 'bilhetes'}
               </p>
             </div>
@@ -148,7 +148,7 @@ export default function Invocacao() {
                 disabled={invocando || estado.bilhetes < 1}
                 className="min-h-13 cursor-pointer rounded-full border border-holo-3/50 surface-glass px-4 text-sm font-extrabold text-text hover:border-holo-3 disabled:cursor-not-allowed disabled:opacity-50"
               >
-                Invocar 1 <span className="block font-mono text-xs font-semibold text-muted">1 bilhete</span>
+                Invocar 1 <span className="block tabular-nums text-xs font-semibold text-muted">1 bilhete</span>
               </button>
               <button
                 type="button"
@@ -156,7 +156,7 @@ export default function Invocacao() {
                 disabled={invocando || estado.bilhetes < 10}
                 className="min-h-13 cursor-pointer rounded-full bg-gradient-to-r from-holo-1 via-holo-2 to-holo-3 px-4 text-sm font-extrabold text-void shadow-md disabled:cursor-not-allowed disabled:opacity-50"
               >
-                Invocar 10 <span className="block font-mono text-xs font-semibold">10 bilhetes</span>
+                Invocar 10 <span className="block tabular-nums text-xs font-semibold">10 bilhetes</span>
               </button>
             </div>
 
@@ -198,13 +198,13 @@ export default function Invocacao() {
                 return (
                   <li key={r} className="flex items-center justify-between gap-2 text-sm">
                     <span className={`font-bold ${estilo.texto}`}>{estilo.rotulo}</span>
-                    <span className="font-mono text-muted">{porcentagem(estado.chances[r])}</span>
+                    <span className="tabular-nums text-muted">{porcentagem(estado.chances[r])}</span>
                   </li>
                 )
               })}
               <li className="flex items-center justify-between gap-2 text-sm">
                 <span className="font-bold text-gold">{estado.chances.ouro_por_tentativa} de Ouro</span>
-                <span className="font-mono text-muted">{porcentagem(estado.chances.ouro)}</span>
+                <span className="tabular-nums text-muted">{porcentagem(estado.chances.ouro)}</span>
               </li>
             </ul>
             <p className="m-0 flex items-start gap-2 rounded-xl border border-gold/40 bg-gold/10 p-2.5 text-xs text-text">

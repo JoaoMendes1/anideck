@@ -70,7 +70,7 @@ export default function ComprarLutaExtra({ tipo, aoComprar }: { tipo: TipoLutaEx
           >
             <Plus size={14} aria-hidden="true" />
             {comprando ? 'Comprando…' : texto.botao}
-            <span className="inline-flex items-center gap-0.5 font-mono">
+            <span className="inline-flex items-center gap-0.5 tabular-nums">
               · <IconeOuro size={12} /> {dados.preco}
             </span>
           </button>

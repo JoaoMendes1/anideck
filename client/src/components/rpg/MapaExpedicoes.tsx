@@ -6,6 +6,7 @@ import {
   ArrowRight,
   Brain,
   Check,
+  ChevronDown,
   Compass,
   Crown,
   Flame,
@@ -354,23 +355,23 @@ export function FolhaInspecaoMonstro({
                 Destaque do dia
               </span>
             )}
-            <span className={`rounded-full border px-2 py-0.5 font-mono text-xs ${dificuldade.classe}`}>{dificuldade.rotulo}</span>
+            <span className={`rounded-full border px-2 py-0.5 tabular-nums text-xs ${dificuldade.classe}`}>{dificuldade.rotulo}</span>
           </div>
 
           <h2 className="m-0 font-anton text-xl uppercase leading-tight tracking-wide text-text sm:text-2xl">{monstro.nome}</h2>
 
-          <p className="m-0 font-mono text-xs text-muted">
+          <p className="m-0 tabular-nums text-xs text-muted">
             {tipo.rotulo} · nível {monstro.nivel} · poder {monstro.poder}
           </p>
 
           <div className="flex flex-wrap items-center gap-1.5">
             {monstro.elemento && (
-              <span className={`rounded-full border px-2 py-0.5 font-mono text-xs ${estiloEl.classe}`}>
+              <span className={`rounded-full border px-2 py-0.5 tabular-nums text-xs ${estiloEl.classe}`}>
                 {estiloEl.simbolo} {rotuloDoElemento(monstro.elemento)}
               </span>
             )}
             {monstro.comportamento && (
-              <span className="inline-flex items-center gap-1 rounded-full border border-holo-2/40 bg-holo-2/10 px-2 py-0.5 font-mono text-xs text-holo-2">
+              <span className="inline-flex items-center gap-1 rounded-full border border-holo-2/40 bg-holo-2/10 px-2 py-0.5 tabular-nums text-xs text-holo-2">
                 <Brain size={11} aria-hidden="true" />
                 IA: {monstro.comportamento}
               </span>
@@ -379,7 +380,7 @@ export function FolhaInspecaoMonstro({
         </div>
       </div>
 
-      <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-line bg-void/40 px-2.5 py-1.5 font-mono text-xs text-muted">
+      <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-line bg-void/40 px-2.5 py-1.5 tabular-nums text-xs text-muted">
         <span className="inline-flex items-center gap-1 text-text">
           <Ticket size={13} className="text-gold" aria-hidden="true" />
           {monstro.bilhetes} {monstro.bilhetes === 1 ? 'bilhete' : 'bilhetes'}
@@ -397,7 +398,8 @@ export function FolhaInspecaoMonstro({
     </>
   )
 
-  const corpoDaFicha = (
+  // O essencial fica à vista; postura, elementos, atributos e evoluções ficam a um clique.
+  const detalhesDaLuta = (
     <>
       <EscolhaDePostura />
 
@@ -421,7 +423,7 @@ export function FolhaInspecaoMonstro({
                 <linha.Icone size={12} className={`shrink-0 ${linha.classeIcone}`} aria-hidden="true" />
                 <span className="truncate">{linha.rotulo}</span>
               </dt>
-              <dd className="m-0 flex items-baseline justify-between gap-1 font-mono text-xs">
+              <dd className="m-0 flex items-baseline justify-between gap-1 tabular-nums text-xs">
                 <span className={`font-bold ${linha.alerta ? 'text-coral' : 'text-text'}`}>{linha.monstro}</span>
                 <span className={linha.favoravel ? 'text-green' : 'text-muted'}>Você: {linha.jogador}</span>
               </dd>
@@ -439,12 +441,12 @@ export function FolhaInspecaoMonstro({
                 <div className="mb-0.5 flex flex-wrap items-center gap-1.5">
                   <strong className="text-text">{p.nome}</strong>
                   {p.arcano && (
-                    <span className="rounded-full border border-holo-2/50 bg-holo-2/10 px-2 py-0.5 font-mono text-xs text-holo-2">
+                    <span className="rounded-full border border-holo-2/50 bg-holo-2/10 px-2 py-0.5 tabular-nums text-xs text-holo-2">
                       Arcano
                     </span>
                   )}
                   {(p.custo_eter ?? 0) > 0 && (
-                    <span className="rounded-full border border-holo-3/40 bg-holo-3/10 px-2 py-0.5 font-mono text-xs text-holo-3">
+                    <span className="rounded-full border border-holo-3/40 bg-holo-3/10 px-2 py-0.5 tabular-nums text-xs text-holo-3">
                       {p.custo_eter} Éter
                     </span>
                   )}
@@ -464,7 +466,7 @@ export function FolhaInspecaoMonstro({
               Linha de Evolução
             </h3>
             {monstro.familia && (
-              <span className="rounded-full border border-holo-3/40 bg-holo-3/10 px-2 py-0.5 font-mono text-xs text-holo-3">
+              <span className="rounded-full border border-holo-3/40 bg-holo-3/10 px-2 py-0.5 tabular-nums text-xs text-holo-3">
                 {monstro.familia}
               </span>
             )}
@@ -497,7 +499,7 @@ export function FolhaInspecaoMonstro({
                         {romano ? `${romano} · ` : ''}
                         {elo.nome}
                       </span>
-                      <span className="block truncate font-mono text-xs text-muted">
+                      <span className="block truncate tabular-nums text-xs text-muted">
                         Nv {elo.nivel}
                         {relacao ? ` · ${relacao}` : ''}
                       </span>
@@ -510,6 +512,20 @@ export function FolhaInspecaoMonstro({
         </div>
       )}
 
+    </>
+  )
+
+  const corpoDaFicha = (
+    <>
+      <p className="m-0 flex flex-wrap items-baseline gap-x-2 text-sm text-muted">
+        <span>Poder</span>
+        <strong className={` tabular-nums ${atributosJogador.poder >= monstro.poder ? 'text-green' : 'text-coral'}`}>
+          você {atributosJogador.poder}
+        </strong>
+        <span>×</span>
+        <strong className=" tabular-nums text-text">{monstro.poder}</strong>
+      </p>
+
       <div className="flex flex-col gap-1 rounded-xl border border-line bg-panel-2/60 p-2.5">
         <p className="m-0 text-xs leading-relaxed text-text">{monstro.descricao}</p>
         {monstro.habitat && <p className="m-0 text-xs leading-relaxed text-muted">{monstro.habitat}</p>}
@@ -517,7 +533,7 @@ export function FolhaInspecaoMonstro({
 
       {monstro.bestiario && (
         <div className="flex flex-col gap-1.5 rounded-xl border border-line bg-panel-2/40 px-3 py-2">
-          <p className="m-0 inline-flex items-start gap-1.5 font-mono text-xs text-muted">
+          <p className="m-0 inline-flex items-start gap-1.5 tabular-nums text-xs text-muted">
             <Trophy size={13} className="mt-0.5 shrink-0 text-gold" aria-hidden="true" />
             <span>{textoDoBestiario(monstro.bestiario)}</span>
           </p>
@@ -534,6 +550,13 @@ export function FolhaInspecaoMonstro({
           )}
         </div>
       )}
+      <details className="group rounded-xl border border-line bg-panel-2/30">
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-3 py-2 text-xs font-semibold text-muted hover:text-text [&::-webkit-details-marker]:hidden">
+          Detalhes da luta: postura, elementos e atributos
+          <ChevronDown size={14} className="shrink-0 transition-transform group-open:rotate-180" aria-hidden="true" />
+        </summary>
+        <div className="flex flex-col gap-2.5 px-3 pb-3">{detalhesDaLuta}</div>
+      </details>
     </>
   )
 
@@ -563,7 +586,7 @@ export function FolhaInspecaoMonstro({
         >
           {lutando === monstro.id ? 'Batalhando…' : 'Enfrentar'}
           {lutando !== monstro.id && custoMana !== undefined && (
-            <span className="ml-1 font-mono text-xs font-semibold opacity-80">· {custoMana} MP</span>
+            <span className="ml-1 tabular-nums text-xs font-semibold opacity-80">· {custoMana} MP</span>
           )}
         </button>
         <BotaoEmGrupo
@@ -615,16 +638,16 @@ function PainelDaRegiao({
           </span>
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="font-mono text-xs text-muted">0{regiaoAtiva.ordem}</span>
+              <span className="tabular-nums text-xs text-muted">0{regiaoAtiva.ordem}</span>
               <h3 className="m-0 font-anton text-xl uppercase leading-none tracking-wide text-text">{regiaoAtiva.nome}</h3>
-              <span className="rounded-full border border-line bg-void/60 px-2 py-0.5 font-mono text-xs text-muted">
+              <span className="rounded-full border border-line bg-void/60 px-2 py-0.5 tabular-nums text-xs text-muted">
                 {regiaoAtiva.faixa_nivel}
               </span>
-              <span className="rounded-full border border-line bg-void/60 px-2 py-0.5 font-mono text-xs text-muted">
+              <span className="rounded-full border border-line bg-void/60 px-2 py-0.5 tabular-nums text-xs text-muted">
                 {derrotadosAtiva}/{monstrosDaRegiao.length} dominados
               </span>
               {dominadaAtiva && (
-                <span className="inline-flex items-center gap-1 rounded-full border border-green/50 bg-green/15 px-2 py-0.5 font-mono text-xs font-bold text-green">
+                <span className="inline-flex items-center gap-1 rounded-full border border-green/50 bg-green/15 px-2 py-0.5 tabular-nums text-xs font-bold text-green">
                   <Trophy size={11} aria-hidden="true" /> Dominada
                 </span>
               )}
@@ -645,13 +668,13 @@ function PainelDaRegiao({
 
       {conexoesDaAtiva.length > 0 && (
         <div className="flex flex-wrap items-center gap-1.5 text-xs">
-          <span className="font-mono text-muted">Rotas vizinhas:</span>
+          <span className="tabular-nums text-muted">Rotas vizinhas:</span>
           {conexoesDaAtiva.map((vizinha) => (
             <button
               key={vizinha.id}
               type="button"
               onClick={() => aoSelecionarRegiao(vizinha.id)}
-              className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-line bg-void/60 px-2.5 py-0.5 font-mono text-xs text-muted hover:border-holo-3/60 hover:text-text"
+              className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-line bg-void/60 px-2.5 py-0.5 tabular-nums text-xs text-muted hover:border-holo-3/60 hover:text-text"
             >
               <ArrowRight size={11} aria-hidden="true" />
               {vizinha.nome}
@@ -705,13 +728,13 @@ function PainelDaRegiao({
                   <span className={`h-2 w-2 shrink-0 rounded-full ${barraDif}`} aria-hidden="true" />
                   <span className="truncate text-sm font-bold text-text">{m.nome}</span>
                 </div>
-                <div className="flex flex-wrap items-center gap-1.5 font-mono text-xs text-muted">
+                <div className="flex flex-wrap items-center gap-1.5 tabular-nums text-xs text-muted">
                   <span>Nv {m.nivel}</span>
                   <span>·</span>
                   <span>{tipo.rotulo}</span>
                   {m.elemento && <span>{estiloEl.simbolo}</span>}
                 </div>
-                <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-muted">
+                <div className="flex flex-wrap items-center gap-2 tabular-nums text-xs text-muted">
                   <span>Poder {m.poder}</span>
                   <span>·</span>
                   <span className="inline-flex items-center gap-1 text-gold">
@@ -1115,7 +1138,7 @@ export default function MapaExpedicoes({
       >
         <Minus size={13} aria-hidden="true" />
       </button>
-      <span className="min-w-10 text-center font-mono text-xs font-bold text-text">
+      <span className="min-w-10 text-center tabular-nums text-xs font-bold text-text">
         {zoom.toFixed(1).replace('.', ',')}×
       </span>
       <button
@@ -1153,11 +1176,11 @@ export default function MapaExpedicoes({
               <Compass size={16} className="text-holo-3" aria-hidden="true" />
               <h2 className="m-0 font-anton text-base uppercase tracking-wide text-text sm:text-lg">Mapa-Múndi de Éter</h2>
             </div>
-            <span className="font-mono text-xs text-muted">{regioes.length} regiões · {monstros.length} criaturas</span>
+            <span className="tabular-nums text-xs text-muted">{regioes.length} regiões · {monstros.length} criaturas</span>
           </div>
 
           <div className="flex flex-col gap-1 rounded-xl border border-line/70 bg-panel-2/60 px-3 py-1.5 sm:w-64 sm:shrink-0">
-            <div className="flex items-center justify-between gap-2 font-mono text-xs">
+            <div className="flex items-center justify-between gap-2 tabular-nums text-xs">
               <span className="text-muted">Bestiário Global</span>
               <span className="font-bold text-text">
                 {descobertosGlobal} / {totalGlobal} descobertos · {pctGlobal}%
@@ -1182,7 +1205,7 @@ export default function MapaExpedicoes({
               <Zap size={14} className="shrink-0 text-holo-2" aria-hidden="true" />
               Portal Vivo em <strong>{portalVivo.regiao_nome}</strong>: {portalVivo.titulo}
             </span>
-            <span className="font-mono text-xs text-holo-2">
+            <span className="tabular-nums text-xs text-holo-2">
               {portalVivo.bonus_descricao} · {portalVivo.minutos_restantes} min
             </span>
           </button>
@@ -1299,7 +1322,7 @@ export default function MapaExpedicoes({
                     <IconeRegiao size={14} className={`${estilo.cabecalho} sm:hidden`} aria-hidden="true" />
                     <IconeRegiao size={18} className={`${estilo.cabecalho} hidden sm:block`} aria-hidden="true" />
 
-                    <span className="absolute -top-1 -left-1 flex h-3.5 min-w-3.5 items-center justify-center rounded-full border border-line bg-void px-0.5 font-mono text-[8px] font-bold leading-none text-text sm:-top-1.5 sm:-left-1.5 sm:h-4 sm:min-w-4 sm:px-1 sm:text-[10px]">
+                    <span className="absolute -top-1 -left-1 flex h-3.5 min-w-3.5 items-center justify-center rounded-full border border-line bg-void px-0.5 tabular-nums text-[8px] font-bold leading-none text-text sm:-top-1.5 sm:-left-1.5 sm:h-4 sm:min-w-4 sm:px-1 sm:text-[10px]">
                       {regiao.ordem}
                     </span>
 
@@ -1352,7 +1375,7 @@ export default function MapaExpedicoes({
           {!ehMobile && controlesZoom}
 
           {zoomAmpliado && !ehMobile && (
-            <span className="pointer-events-none absolute bottom-2.5 left-2.5 z-20 rounded-full border border-line/80 bg-void/85 px-2.5 py-1 font-mono text-[10px] text-muted backdrop-blur-sm">
+            <span className="pointer-events-none absolute bottom-2.5 left-2.5 z-20 rounded-full border border-line/80 bg-void/85 px-2.5 py-1 tabular-nums text-[10px] text-muted backdrop-blur-sm">
               Arraste para explorar · pinça ou +/− ajusta o zoom
             </span>
           )}
@@ -1375,9 +1398,9 @@ export default function MapaExpedicoes({
                   ativa ? estilo.pilulaAtiva : 'border-line bg-void/60 text-muted hover:text-text'
                 }`}
               >
-                <span className="font-mono text-xs">0{regiao.ordem}</span>
+                <span className="tabular-nums text-xs">0{regiao.ordem}</span>
                 <span>{regiao.nome}</span>
-                <span className="font-mono text-xs opacity-75">({regiao.monstros.filter((id) => (porId.get(id)?.bestiario?.vitorias ?? 0) > 0).length}/{qtd})</span>
+                <span className="tabular-nums text-xs opacity-75">({regiao.monstros.filter((id) => (porId.get(id)?.bestiario?.vitorias ?? 0) > 0).length}/{qtd})</span>
                 {regiao.em_destaque && <Sparkles size={11} className="text-gold" aria-hidden="true" />}
               </button>
             )
@@ -1419,7 +1442,7 @@ export default function MapaExpedicoes({
           <IconeAtiva size={18} className={estiloAtiva.cabecalho} aria-hidden="true" />
           <span className="min-w-0 flex-1">
             <span className="block truncate text-sm font-bold text-text">{regiaoAtiva.nome}</span>
-            <span className="block font-mono text-xs text-muted">
+            <span className="block tabular-nums text-xs text-muted">
               {derrotadosAtiva}/{monstrosDaRegiao.length} dominados · {regiaoAtiva.faixa_nivel}
             </span>
           </span>
@@ -1451,7 +1474,7 @@ export default function MapaExpedicoes({
               <span aria-hidden="true" className="absolute top-1 left-1/2 h-1 w-10 -translate-x-1/2 rounded-full bg-line" />
               <span className="mt-1 min-w-0 truncate text-sm font-bold text-text">
                 {selecionado ? selecionado.nome : regiaoAtiva.nome}
-                <span className="ml-1.5 font-mono text-xs font-normal text-muted">toque numa criatura para trocar</span>
+                <span className="ml-1.5 tabular-nums text-xs font-normal text-muted">toque numa criatura para trocar</span>
               </span>
               <button
                 type="button"
@@ -1488,7 +1511,7 @@ export default function MapaExpedicoes({
                 >
                   {lutando === selecionado.id ? 'Batalhando…' : `Lutar contra ${selecionado.nome}`}
                   {lutando !== selecionado.id && custoMana !== undefined && (
-                    <span className="ml-1 font-mono text-xs font-semibold opacity-80">· {custoMana} MP</span>
+                    <span className="ml-1 tabular-nums text-xs font-semibold opacity-80">· {custoMana} MP</span>
                   )}
                 </button>
                 <BotaoEmGrupo

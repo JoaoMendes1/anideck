@@ -19,6 +19,9 @@ import MapaExpedicoes from '../components/rpg/MapaExpedicoes'
 import ComprarLutaExtra from '../components/rpg/ComprarLutaExtra'
 import SelosDesafioSeletor from '../components/rpg/SelosDesafioSeletor'
 import SeletorEsquadrao from '../components/rpg/SeletorEsquadrao'
+import PrepararBatalha from '../components/rpg/PrepararBatalha'
+import { resumoDaPreparacao } from '../lib/preparacaoBatalha'
+import SeletorModoDeCombate from '../components/rpg/SeletorModoDeCombate'
 import { preverMonstroParaEsquadrao } from '../lib/esquadrao'
 import { intervaloDaVelocidade, lerVelocidade, salvarVelocidade, type Velocidade } from '../lib/velocidadeBatalha'
 import { lerPostura } from '../lib/postura'
@@ -28,8 +31,8 @@ import { Link, useLocation } from 'react-router-dom'
 import {
   BedDouble,
   Brain,
+  ChevronDown,
   ChevronLeft,
-  Compass,
   Flame,
   FlaskConical,
   Hammer,
@@ -92,7 +95,7 @@ function BarraDeVida({ rotulo, atual, maximo, cor }: { rotulo: string; atual: nu
     <div className="flex min-w-0 flex-col gap-1">
       <div className="flex items-baseline justify-between gap-2 text-xs">
         <span className="truncate font-bold text-text">{rotulo}</span>
-        <span className="shrink-0 font-mono text-muted">
+        <span className="shrink-0 tabular-nums text-muted">
           {atual} / {maximo}
         </span>
       </div>
@@ -153,10 +156,10 @@ function TelaDeBatalha({
           {(monstro.regiao_nome || monstro.comportamento) && (
             <div className="flex flex-wrap items-center gap-1.5 text-xs">
               {monstro.regiao_nome && (
-                <span className="rounded-full border border-line bg-panel-2 px-2.5 py-0.5 font-mono text-muted">{monstro.regiao_nome}</span>
+                <span className="rounded-full border border-line bg-panel-2 px-2.5 py-0.5 tabular-nums text-muted">{monstro.regiao_nome}</span>
               )}
               {monstro.comportamento && (
-                <span className="inline-flex items-center gap-1 rounded-full border border-holo-2/40 bg-holo-2/12 px-2.5 py-0.5 font-mono text-holo-2">
+                <span className="inline-flex items-center gap-1 rounded-full border border-holo-2/40 bg-holo-2/12 px-2.5 py-0.5 tabular-nums text-holo-2">
                   <Brain size={11} aria-hidden="true" />
                   {monstro.comportamento}
                 </span>
@@ -202,23 +205,23 @@ function TelaDeBatalha({
                   </strong>
                 )}
                 {turno.furia && (
-                  <span className="inline-flex items-center gap-0.5 rounded bg-coral/15 px-1.5 py-0.5 font-mono text-xs font-bold text-coral">
+                  <span className="inline-flex items-center gap-0.5 rounded bg-coral/15 px-1.5 py-0.5 tabular-nums text-xs font-bold text-coral">
                     <Flame size={10} aria-hidden="true" /> Fúria
                   </span>
                 )}
                 {(turno.eter_gasto ?? 0) > 0 && (
-                  <span className="rounded bg-mana/15 px-1.5 py-0.5 font-mono text-xs font-semibold text-mana">
+                  <span className="rounded bg-mana/15 px-1.5 py-0.5 tabular-nums text-xs font-semibold text-mana">
                     −{turno.eter_gasto} Éter
                   </span>
                 )}
                 {(turno.contra_ataque ?? 0) > 0 && (
-                  <span className="inline-flex items-center gap-0.5 rounded bg-green/15 px-1.5 py-0.5 font-mono text-xs font-bold text-green">
+                  <span className="inline-flex items-center gap-0.5 rounded bg-green/15 px-1.5 py-0.5 tabular-nums text-xs font-bold text-green">
                     <RotateCcw size={10} aria-hidden="true" /> Contra
                   </span>
                 )}
               </span>
               <span
-                className={`shrink-0 font-mono font-bold ${turno.cura && doJogador ? 'text-green' : turno.esquiva ? 'text-muted' : doJogador ? 'text-holo-3' : 'text-coral'}`}
+                className={`shrink-0 tabular-nums font-bold ${turno.cura && doJogador ? 'text-green' : turno.esquiva ? 'text-muted' : doJogador ? 'text-holo-3' : 'text-coral'}`}
               >
                 {valor}
               </span>
@@ -355,11 +358,21 @@ function PainelDaVida({
   if (pocaoMana > 0) opcoes.push({ tipo: 'pocao_mana', nome: 'Poção de Mana', efeito: `+${pctPocaoMana}% da Mana`, Icone: FlaskConical, cor: 'text-mana', preco: `${pocaoMana} de Ouro`, desligado: ouro < pocaoMana, fazendo: 'Bebendo…' })
 
   return (
-    <section id="vida" aria-labelledby="titulo-da-vida" className="flex scroll-mt-20 flex-col gap-2 rounded-2xl border border-line bg-panel p-3 sm:px-4 sm:py-3">
-      <h2 id="titulo-da-vida" className="sr-only">
-        Seu HP
-      </h2>
-      <BarraDeVida rotulo="Seu HP" atual={vida.atual} maximo={vida.maxima} cor={corDaBarra} />
+    // Recolhido por padrão: as quatro compras só importam quando o HP está baixo, e aí abre sozinho.
+    <details id="vida" open={abaixoDaVidaMinima(vida, regras) || undefined} className="group scroll-mt-20 rounded-2xl border border-line bg-panel">
+      <summary className="flex cursor-pointer list-none items-center gap-3 rounded-2xl px-4 py-3 hover:bg-panel-2/40 focus-visible:outline-2 focus-visible:outline-holo-3 [&::-webkit-details-marker]:hidden">
+        <span className="min-w-0 flex-1">
+          <BarraDeVida rotulo="Seu HP" atual={vida.atual} maximo={vida.maxima} cor={corDaBarra} />
+        </span>
+        <span className="inline-flex shrink-0 items-center gap-1 text-xs font-bold text-muted group-hover:text-text">
+          Recuperar
+          <ChevronDown size={14} className="transition-transform group-open:rotate-180" aria-hidden="true" />
+        </span>
+      </summary>
+      <div className="flex flex-col gap-2 border-t border-line p-3">
+      <p className="m-0 inline-flex items-center gap-1.5 text-xs text-muted">
+        <IconeOuro size={13} /> Você tem <strong className=" text-gold tabular-nums">{ouro}</strong> de Ouro
+      </p>
       <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
         {opcoes.map((o) => (
           <button
@@ -374,7 +387,7 @@ function PainelDaVida({
             <span className="min-w-0 flex-1">
               <span className="block truncate text-xs font-bold leading-tight text-text">{recuperando === o.tipo ? o.fazendo : o.nome}</span>
               <span className="block truncate text-xs leading-tight text-muted">{o.efeito}</span>
-              <span className="block truncate font-mono text-xs leading-tight text-gold">{o.preco}</span>
+              <span className="block truncate tabular-nums text-xs leading-tight text-gold">{o.preco}</span>
             </span>
           </button>
         ))}
@@ -388,7 +401,8 @@ function PainelDaVida({
           Três dias sem episódio e o HP começa a cair.
         </p>
       </details>
-    </section>
+      </div>
+    </details>
   )
 }
 
@@ -577,34 +591,26 @@ export default function Expedicoes() {
         <div className="flex flex-col gap-3 sm:gap-4">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
             <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                <h1 className="m-0 font-anton text-[1.75rem] sm:text-[2.15rem] uppercase leading-none">Expedições</h1>
-                <p className="m-0 text-xs sm:text-sm leading-snug text-muted">
-                  Vitórias dão bilhetes, Ouro e, às vezes, um item.{' '}
-                  {estado.custos_mana ? `Cada batalha gasta ${estado.custos_mana.expedicao} de Mana. ` : ''}
-                  XP só vem dos animes.
-                </p>
-              </div>
+              <h1 className="m-0 font-anton text-[1.75rem] sm:text-[2.15rem] uppercase leading-none">Expedições</h1>
+              <p className="m-0 max-w-[62ch] text-sm leading-snug text-muted">
+                Escolha uma região no mapa, depois um monstro, e lute. Vitórias dão Ouro, bilhetes e, às vezes, um item.
+                {estado.custos_mana ? ` Cada luta gasta ${estado.custos_mana.expedicao} de Mana.` : ''}
+              </p>
               {(estado.passiva || regiaoEmDestaque) && (
-                <div className="flex flex-wrap items-center gap-1.5">
-                  {estado.passiva && (
-                    <p className="m-0 inline-flex flex-wrap items-center gap-1.5 rounded-full border border-holo-3/40 bg-holo-3/10 px-2.5 py-0.5 font-mono text-xs text-holo-3">
-                      <Sparkles size={12} aria-hidden="true" />
-                      <span>
-                        Passiva ativa · <strong className="text-text">{estado.passiva.nome}:</strong> {estado.passiva.resumo}
-                      </span>
-                    </p>
-                  )}
+                <p className="m-0 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs text-muted">
+                  <Sparkles size={12} className="shrink-0 text-gold" aria-hidden="true" />
                   {regiaoEmDestaque && (
-                    <p className="m-0 inline-flex flex-wrap items-center gap-1.5 rounded-full border border-gold/50 bg-gold/10 px-2.5 py-0.5 text-xs text-text">
-                      <Compass size={13} className="shrink-0 text-gold" aria-hidden="true" />
-                      <span>
-                        <strong className="text-gold">Destaque de hoje:</strong> {regiaoEmDestaque.nome} ({regiaoEmDestaque.bioma}) ·{' '}
-                        {regiaoEmDestaque.bonus_destaque || '+1 material da Forja garantido na vitória'}
-                      </span>
-                    </p>
+                    <span>
+                      Destaque de hoje em <strong className="text-text">{regiaoEmDestaque.nome}</strong>:{' '}
+                      {regiaoEmDestaque.bonus_destaque || '+1 material da Forja garantido na vitória'}.
+                    </span>
                   )}
-                </div>
+                  {estado.passiva && (
+                    <span>
+                      Passiva {estado.passiva.nome}: {estado.passiva.resumo}.
+                    </span>
+                  )}
+                </p>
               )}
             </div>
 
@@ -614,18 +620,18 @@ export default function Expedicoes() {
                 onClick={() => setModo('mapa')}
                 aria-pressed={modo === 'mapa'}
                 className={`inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-3 text-xs font-bold transition ${
-                  modo === 'mapa' ? 'bg-gradient-to-r from-holo-1 to-holo-3 text-void' : 'text-muted hover:text-text'
+                  modo === 'mapa' ? 'bg-text text-void' : 'text-muted hover:text-text'
                 }`}
               >
                 <MapIcon size={13} aria-hidden="true" />
-                Mapa 2D
+                Mapa
               </button>
               <button
                 type="button"
                 onClick={() => setModo('lista')}
                 aria-pressed={modo === 'lista'}
                 className={`inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-3 text-xs font-bold transition ${
-                  modo === 'lista' ? 'bg-gradient-to-r from-holo-1 to-holo-3 text-void' : 'text-muted hover:text-text'
+                  modo === 'lista' ? 'bg-text text-void' : 'text-muted hover:text-text'
                 }`}
               >
                 <LayoutGrid size={13} aria-hidden="true" />
@@ -634,40 +640,38 @@ export default function Expedicoes() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-2.5 lg:grid-cols-12 lg:items-center">
-            <dl className="m-0 grid grid-cols-2 gap-2 sm:grid-cols-4 lg:col-span-5">
-              <div className="flex min-w-0 flex-col justify-between gap-1.5 rounded-2xl border border-holo-2/35 bg-panel p-2.5 sm:px-3.5 sm:py-3">
-                <dt className="flex min-w-0 items-center gap-1 truncate text-xs font-semibold text-muted sm:gap-1.5">
-                  <Zap size={13} className="shrink-0 text-holo-2" aria-hidden="true" /> Poder
-                </dt>
-                <dd className="m-0 font-anton text-lg leading-none sm:text-2xl">{estado.atributos.poder}</dd>
-              </div>
-              <div className="flex min-w-0 flex-col justify-between gap-1.5 rounded-2xl border border-coral/35 bg-panel p-2.5 sm:px-3.5 sm:py-3">
-                <dt className="flex min-w-0 items-center gap-1 truncate text-xs font-semibold text-muted sm:gap-1.5">
-                  <Swords size={13} className="shrink-0 text-coral" aria-hidden="true" /> Hoje
-                </dt>
-                <dd className="m-0 font-anton text-lg leading-none sm:text-2xl">
-                  {restantes}
-                  <span className="font-mono text-xs text-muted"> de {estado.hoje.limite}</span>
-                </dd>
-              </div>
-              <div className="flex min-w-0 flex-col justify-between gap-1.5 rounded-2xl border border-gold/35 bg-panel p-2.5 sm:px-3.5 sm:py-3">
-                <dt className="flex min-w-0 items-center gap-1 truncate text-xs font-semibold text-muted sm:gap-1.5">
-                  <Ticket size={13} className="shrink-0 text-gold" aria-hidden="true" /> Bilhetes
-                </dt>
-                <dd className="m-0 font-anton text-lg leading-none sm:text-2xl">{estado.hoje.bilhetes}</dd>
-              </div>
-              <div className="flex min-w-0 flex-col justify-between gap-1.5 rounded-2xl border border-gold/35 bg-panel p-2.5 sm:px-3.5 sm:py-3">
-                <dt className="flex min-w-0 items-center gap-1 truncate text-xs font-semibold text-muted sm:gap-1.5">
-                  <IconeOuro size={13} /> Ouro
-                </dt>
-                <dd className="m-0 font-anton text-lg leading-none sm:text-2xl">{estado.hoje.ouro ?? 0}</dd>
-              </div>
-            </dl>
-
-            <div className="lg:col-span-7">
-              <PainelDaVida estado={estado} recuperando={recuperando} aoRecuperar={recuperar} />
-            </div>
+          {/* Só o que limita a jogada agora: lutas do dia, HP e as escolhas opcionais da luta. */}
+          <div className="grid grid-cols-1 items-start gap-2.5 lg:grid-cols-[auto_minmax(0,1fr)_minmax(0,1fr)]">
+            <p className="m-0 flex h-full items-center gap-2 rounded-2xl border border-line bg-panel px-4 py-3 text-sm text-muted">
+              <Swords size={16} className="shrink-0 text-coral" aria-hidden="true" />
+              <span>
+                <strong className=" text-lg text-text tabular-nums">{restantes}</strong> de {estado.hoje.limite} lutas hoje
+              </span>
+            </p>
+            <PainelDaVida estado={estado} recuperando={recuperando} aoRecuperar={recuperar} />
+            <PrepararBatalha
+              resumo={resumoDaPreparacao({
+                aliados: aliadosEsquadrao.length,
+                tatico: combateTatico,
+                selos: estado.selos_catalogo && estado.selos_catalogo.length > 0 ? selosAtivos.length : undefined,
+              })}
+            >
+              {estado.elenco && estado.elenco.length > 0 && (
+                <SeletorEsquadrao
+                  elenco={estado.elenco}
+                  aliadosSelecionados={aliadosEsquadrao}
+                  aoMudarAliados={setAliadosEsquadrao}
+                />
+              )}
+              <SeletorModoDeCombate tatico={combateTatico} aoMudar={setCombateTatico} />
+              {estado.selos_catalogo && estado.selos_catalogo.length > 0 && (
+                <SelosDesafioSeletor
+                  catalogo={estado.selos_catalogo}
+                  selecionados={selosAtivos}
+                  aoAlterar={setSelosAtivos}
+                />
+              )}
+            </PrepararBatalha>
           </div>
 
           {exausto && (
@@ -680,51 +684,6 @@ export default function Expedicoes() {
             <p role="alert" className="m-0 text-xs font-bold text-coral">
               {erroDaLuta}
             </p>
-          )}
-
-          {estado.elenco && estado.elenco.length > 0 && (
-            <SeletorEsquadrao
-              elenco={estado.elenco}
-              aliadosSelecionados={aliadosEsquadrao}
-              aoMudarAliados={setAliadosEsquadrao}
-            />
-          )}
-
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-line bg-panel px-3.5 py-2.5 text-xs">
-            <div className="min-w-0">
-              <span className="font-bold text-text">Modo de combate</span>
-              <span className="ml-2 hidden text-muted sm:inline">Escolha entre simulação rápida ou jogar turno a turno</span>
-            </div>
-            <div role="group" aria-label="Modo de combate" className="inline-flex w-full rounded-xl border border-line bg-panel-2 p-0.5 sm:w-auto">
-              <button
-                type="button"
-                aria-pressed={!combateTatico}
-                onClick={() => setCombateTatico(false)}
-                className={`flex-1 cursor-pointer rounded-lg px-3 py-1.5 text-xs font-bold transition sm:flex-initial ${
-                  !combateTatico ? 'bg-gradient-to-r from-holo-2 to-holo-3 text-void' : 'text-muted hover:text-text'
-                }`}
-              >
-                Automático
-              </button>
-              <button
-                type="button"
-                aria-pressed={combateTatico}
-                onClick={() => setCombateTatico(true)}
-                className={`flex-1 cursor-pointer rounded-lg px-3 py-1.5 text-xs font-bold transition sm:flex-initial ${
-                  combateTatico ? 'bg-gradient-to-r from-holo-1 to-holo-3 text-void' : 'text-muted hover:text-text'
-                }`}
-              >
-                Tático (por rodada)
-              </button>
-            </div>
-          </div>
-
-          {estado.selos_catalogo && estado.selos_catalogo.length > 0 && (
-            <SelosDesafioSeletor
-              catalogo={estado.selos_catalogo}
-              selecionados={selosAtivos}
-              aoAlterar={setSelosAtivos}
-            />
           )}
 
           {modo === 'mapa' ? (
@@ -773,7 +732,7 @@ export default function Expedicoes() {
                       }`}
                     >
                       {r.nome}
-                      {r.faixa_nivel && <span className="ml-1 font-mono font-normal opacity-70">{r.faixa_nivel}</span>}
+                      {r.faixa_nivel && <span className="ml-1 tabular-nums font-normal opacity-70">{r.faixa_nivel}</span>}
                     </button>
                   ))}
                 </div>
@@ -830,14 +789,14 @@ export default function Expedicoes() {
                           <div className="min-w-0 flex-1">
                             <div className="flex flex-wrap items-center gap-2">
                               <h2 className="m-0 text-base font-bold leading-tight">{m.nome}</h2>
-                              <span className={`rounded-full border px-2 py-0.5 font-mono text-xs ${dificuldade.classe}`}>{dificuldade.rotulo}</span>
+                              <span className={`rounded-full border px-2 py-0.5 tabular-nums text-xs ${dificuldade.classe}`}>{dificuldade.rotulo}</span>
                             </div>
-                            <p className="m-0 font-mono text-xs text-muted">
+                            <p className="m-0 tabular-nums text-xs text-muted">
                               {tipo.rotulo} · nível {m.nivel} · poder {m.poder}
                               {m.regiao_nome ? ` · ${m.regiao_nome}` : ''}
                             </p>
                             {m.familia && (
-                              <p className="m-0 mt-0.5 font-mono text-xs text-holo-3">
+                              <p className="m-0 mt-0.5 tabular-nums text-xs text-holo-3">
                                 Família: {m.familia}
                               </p>
                             )}
@@ -848,12 +807,12 @@ export default function Expedicoes() {
                           <div className="flex flex-col gap-1.5">
                             <p className="m-0 flex flex-wrap items-center gap-2 text-xs">
                               {m.elemento && (
-                                <span className={`rounded-full border px-2 py-0.5 font-mono ${(ESTILO_DO_ELEMENTO[m.elemento] ?? ESTILO_DO_ELEMENTO.eter).classe}`}>
+                                <span className={`rounded-full border px-2 py-0.5 tabular-nums ${(ESTILO_DO_ELEMENTO[m.elemento] ?? ESTILO_DO_ELEMENTO.eter).classe}`}>
                                   {(ESTILO_DO_ELEMENTO[m.elemento] ?? ESTILO_DO_ELEMENTO.eter).simbolo} {rotuloDoElemento(m.elemento)}
                                 </span>
                               )}
                               {m.comportamento && (
-                                <span className="inline-flex items-center gap-1 rounded-full border border-holo-2/40 bg-holo-2/10 px-2 py-0.5 font-mono text-holo-2">
+                                <span className="inline-flex items-center gap-1 rounded-full border border-holo-2/40 bg-holo-2/10 px-2 py-0.5 tabular-nums text-holo-2">
                                   <Brain size={11} aria-hidden="true" />
                                   {m.comportamento}
                                 </span>
@@ -869,7 +828,7 @@ export default function Expedicoes() {
                             ))}
                           </div>
                         )}
-                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-muted">
+                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 tabular-nums text-xs text-muted">
                           {(() => {
                             const poderesAtivos = (estado.elenco ?? [])
                               .filter((h) => h.ativo || aliadosEsquadrao.includes(h.id))
@@ -895,7 +854,7 @@ export default function Expedicoes() {
                           )}
                         </div>
                         {m.bestiario && (
-                          <p className="m-0 inline-flex items-start gap-1.5 font-mono text-xs text-muted">
+                          <p className="m-0 inline-flex items-start gap-1.5 tabular-nums text-xs text-muted">
                             <Trophy size={12} className="mt-0.5 shrink-0 text-gold" aria-hidden="true" />
                             {textoDoBestiario(m.bestiario)}
                           </p>
@@ -910,7 +869,7 @@ export default function Expedicoes() {
                           >
                             {lutando === m.id ? 'Batalhando…' : aliadosEsquadrao.length > 0 ? `Lutar (${aliadosEsquadrao.length + 1} heróis)` : 'Enfrentar'}
                             {lutando !== m.id && estado.custos_mana && (
-                              <span className="ml-1 font-mono text-xs font-semibold opacity-80">· {estado.custos_mana.expedicao} MP</span>
+                              <span className="ml-1 tabular-nums text-xs font-semibold opacity-80">· {estado.custos_mana.expedicao} MP</span>
                             )}
                           </button>
                           <BotaoEmGrupo

@@ -240,7 +240,7 @@ describe('Expedições', () => {
     await screen.findByRole('heading', { name: 'Clareira Inicial' })
     expect(screen.getByText('2 / 3 descobertos · 67%')).toBeTruthy()
     expect(screen.getByText(/Golpe Protagonista:/)).toBeTruthy()
-    expect(screen.getByText(/Destaque de hoje:/)).toBeTruthy()
+    expect(screen.getByText(/Destaque de hoje em/)).toBeTruthy()
     expect(screen.getByText(/Vença 1 vez para desbloquear a dica tática/)).toBeTruthy()
 
     fireEvent.click(screen.getByRole('button', { name: /^Explorar Bosque Sombrio \(Nv 10–25, 1 de 1 criaturas derrotadas\)/ }))
