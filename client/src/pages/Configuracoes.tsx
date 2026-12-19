@@ -5,6 +5,7 @@ import { useToast } from '../contexts/ToastContext'
 import { useCatalogoStatus } from '../contexts/CatalogoStatusContext'
 import EmBreve from '../components/EmBreve'
 import PerfilPublicoConfig from '../components/comunidade/PerfilPublicoConfig'
+import ExportarDados from '../components/configuracoes/ExportarDados'
 import { TEMAS, aplicarTema, useTema } from '../lib/temas'
 import { ChevronDown, MessageSquare, Check, AlertTriangle, Sparkles, Ban, Upload, FileText, Palette, RotateCcw } from 'lucide-react'
 import { Link, useNavigate } from 'react-router-dom'
@@ -30,6 +31,7 @@ const ABAS = [
     { id: 'comunidade', label: 'Perfil público' },
     { id: 'gosto', label: 'Preferências de Gosto' },
     { id: 'importar', label: 'Importar Lista' },
+    { id: 'exportar', label: 'Exportar meus dados' },
     { id: 'aparencia', label: 'Aparência' },
     { id: 'notificacoes', label: 'Notificações' },
     { id: 'conta', label: 'Conta' },
@@ -1070,6 +1072,8 @@ export default function Configuracoes() {
                     )}
                 </Card>
             </Secao>
+
+            <ExportarDados />
 
             {/* APARÊNCIA */}
             <Secao id="aparencia" titulo="Aparência">

@@ -798,6 +798,18 @@
     ]
   },
   {
+    "chave": "2026-12-19-exportar-dados",
+    "titulo": "Baixe a sua lista quando quiser",
+    "categoria": "novidade",
+    "resumo": "Em Configurações, a nova seção Exportar meus dados baixa o seu deck inteiro: em planilha, para abrir no Excel ou no Google Planilhas, ou no formato do MyAnimeList, que o MAL e a AniList importam. Sua lista é sua.",
+    "links": [
+      {
+        "rotulo": "Exportar meus dados",
+        "caminho": "/configuracoes#exportar"
+      }
+    ]
+  },
+  {
     "chave": "2026-12-19-deck-mais-rapido",
     "titulo": "Meu Deck abre mais rápido",
     "categoria": "correcao",
