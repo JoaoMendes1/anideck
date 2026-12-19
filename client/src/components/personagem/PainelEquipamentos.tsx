@@ -4,7 +4,7 @@
 import { Shield, Swords, Heart, Zap } from 'lucide-react'
 import { porMilEmPorcento, type EstadoEquipamento } from '../../lib/rpg'
 
-const ROTULO_DE_SECAO = 'font-mono text-xs font-semibold uppercase tracking-widest text-muted m-0'
+const ROTULO_DE_SECAO = 'text-xs font-semibold text-muted m-0'
 
 export default function PainelEquipamentos({
   estado,

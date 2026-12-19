@@ -7,6 +7,7 @@ import PilulaGuilda from './PilulaGuilda'
 import MenuPerfil from './MenuPerfil'
 import { useSessao } from '../contexts/SessaoContext'
 import { LogoMark } from './Brand'
+import { ehRotaDoJogo } from '../lib/navegacao'
 
 // Mesma fronteira do prefixo md: do Tailwind (48rem).
 const CONSULTA_DESKTOP = '(min-width: 48rem)'
@@ -98,7 +99,7 @@ export default function Navbar() {
               >
                 <Search size={16} />
               </button>
-              {session && (
+              {session && ehRotaDoJogo(location.pathname) && (
                 <Link
                   to="/loja"
                   aria-label="Loja Cosmética"

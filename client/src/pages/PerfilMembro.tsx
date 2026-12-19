@@ -207,17 +207,17 @@ export default function PerfilMembro() {
           </span>
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2 mb-1">
-              <span className={`inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider pl-1 pr-2.5 py-0.5 rounded-full border ${estilo.bordaPilula} ${estilo.fundoPilula} ${estilo.seloTexto}`}>
+              <span className={`inline-flex items-center gap-1.5 text-xs font-bold pl-1 pr-2.5 py-0.5 rounded-full border ${estilo.bordaPilula} ${estilo.fundoPilula} ${estilo.seloTexto}`}>
                 <InsigniaRank rank={perfil.rank} tamanho={26} />
                 Rank {perfil.rank} · Nível {perfil.nivel}
               </span>
               {perfil.especialidade && (
-                <span className="font-mono text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border border-holo-1/40 bg-holo-1/15 text-holo-1 inline-flex items-center gap-1">
+                <span className="text-xs font-bold px-2.5 py-0.5 rounded-full border border-holo-1/40 bg-holo-1/15 text-holo-1 inline-flex items-center gap-1">
                   <span aria-hidden>{perfil.especialidade.icone}</span> {perfil.especialidade.epiteto}
                 </span>
               )}
               {perfil.titulo_ativo && (
-                <span className="font-mono text-xs font-bold uppercase px-2.5 py-0.5 rounded-full bg-gold/15 border border-gold/40 text-gold inline-flex items-center gap-1">
+                <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-gold/15 border border-gold/40 text-gold inline-flex items-center gap-1">
                   <Award size={10} /> {perfil.titulo_ativo}
                 </span>
               )}
@@ -244,12 +244,12 @@ export default function PerfilMembro() {
                 </span>
               )}
               {social && !social.sou_eu && !souEu && social.amigos && (
-                <span className="inline-flex items-center gap-1 rounded-full border border-green/45 bg-green/15 px-2 py-0.5 font-mono text-[11px] font-bold text-green">
+                <span className="inline-flex items-center gap-1 rounded-full border border-green/45 bg-green/15 px-2 py-0.5 font-mono text-xs font-bold text-green">
                   Amigos
                 </span>
               )}
               {social && !social.sou_eu && !souEu && !social.amigos && social.ele_me_segue && (
-                <span className="inline-flex items-center gap-1 rounded-full border border-holo-3/45 bg-holo-3/12 px-2 py-0.5 font-mono text-[11px] font-bold text-holo-3">
+                <span className="inline-flex items-center gap-1 rounded-full border border-holo-3/45 bg-holo-3/12 px-2 py-0.5 font-mono text-xs font-bold text-holo-3">
                   Segue você
                 </span>
               )}
@@ -310,7 +310,7 @@ export default function PerfilMembro() {
             ]
           })().map(item => (
             <div key={item.rotulo} className="rounded-xl bg-panel-2 border border-line p-3">
-              <div className="font-mono text-xs text-muted-2 uppercase tracking-wider flex items-center gap-1.5">
+              <div className="text-xs text-muted-2 flex items-center gap-1.5">
                 {item.icone} {item.rotulo}
               </div>
               <div className="font-anton text-xl mt-1 leading-none">{item.valor}</div>
@@ -371,7 +371,7 @@ export default function PerfilMembro() {
                   : []),
               ].map(item => (
                 <div key={item.rotulo} className="rounded-xl bg-panel-2 border border-line p-3">
-                  <div className="font-mono text-xs text-muted-2 uppercase tracking-wider flex items-center gap-1.5">
+                  <div className="text-xs text-muted-2 flex items-center gap-1.5">
                     {item.icone} <span className="truncate">{item.rotulo}</span>
                   </div>
                   <div className="font-anton text-xl mt-1 leading-none">{item.valor.toLocaleString('pt-BR')}</div>
@@ -434,7 +434,7 @@ export default function PerfilMembro() {
       {/* PERSONAGENS FAVORITOS (Fase 16, #174) */}
       {personagensMembro.length > 0 && (
         <section className="mt-6 rounded-2xl bg-panel border border-line p-5">
-          <span className="font-mono text-xs text-muted-2 uppercase tracking-widest block mb-1">
+          <span className="text-xs text-muted-2 block mb-1">
             // favoritos de @{perfil.handle}
           </span>
           <h2 className="font-anton text-base uppercase m-0 mb-4">Personagens Favoritos</h2>

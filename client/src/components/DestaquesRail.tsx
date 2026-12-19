@@ -81,7 +81,7 @@ export default function DestaquesRail({
       {/* Cabeçalho da coluna de catálogo + ação rápida */}
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2 min-w-0">
-          <span className="font-mono text-xs uppercase tracking-widest text-muted-2">
+          <span className="text-xs text-muted-2">
             Catálogo ({destaquesFiltrados.length}/{destaques.length})
           </span>
         </div>
@@ -196,7 +196,7 @@ export default function DestaquesRail({
                     </p>
                     {totalEpisodiosCurado(anime) === 0 && ehObraEmBreve(anime) && (
                       <span
-                        className="text-xs font-mono uppercase tracking-wider px-1.5 py-0.5 rounded border text-holo-3 border-holo-3/40 bg-holo-3/10"
+                        className="text-xs px-1.5 py-0.5 rounded border text-holo-3 border-holo-3/40 bg-holo-3/10"
                         title="Obra anunciada / em breve (ainda sem episódios)"
                       >
                         ✨ em breve
@@ -204,7 +204,7 @@ export default function DestaquesRail({
                     )}
                     {totalEpisodiosCurado(anime) === 0 && !ehObraEmBreve(anime) && (
                       <span
-                        className="text-xs font-mono uppercase tracking-wider px-1.5 py-0.5 rounded border text-gold border-gold/40 bg-gold/10"
+                        className="text-xs px-1.5 py-0.5 rounded border text-gold border-gold/40 bg-gold/10"
                         title="Nenhum episódio encontrado na curadoria nem no cache da AniList"
                       >
                         ⚠ 0 eps
@@ -213,14 +213,14 @@ export default function DestaquesRail({
                     {(() => {
                       const tema = TEMA_STATUS[anime.curation_status || 'parcial']
                       return (
-                        <span className={`text-xs font-mono uppercase tracking-wider px-1.5 py-0.5 rounded border ${tema.classe}`}>
+                        <span className={`text-xs px-1.5 py-0.5 rounded border ${tema.classe}`}>
                           {tema.rotulo}
                         </span>
                       )
                     })()}
                     {anime.is_destaque === false && (
                       <span
-                        className="text-xs font-mono uppercase tracking-wider px-1.5 py-0.5 rounded border text-muted-2 border-line"
+                        className="text-xs px-1.5 py-0.5 rounded border text-muted-2 border-line"
                         title="Curado, mas fora da vitrine de destaques"
                       >
                         oculto

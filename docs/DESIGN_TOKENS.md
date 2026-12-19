@@ -90,8 +90,13 @@ fora da paleta dos temas, por ser cor semântica de "chama".
 - `'Manrope', sans-serif` (pesos 400–800) é a fonte padrão para **títulos de seção (`h2`,
   `h3`), títulos de cards de anime/RPG, botões e corpo de texto**, sempre com `line-height`
   confortável e contraste limpo.
-- `'JetBrains Mono', monospace` (pesos 400–700) com `tabular-nums` é usada em rótulos
-  técnicos, timestamps, notas, contagens, XP, HP, Mana e moedas.
+- `'JetBrains Mono', monospace` (pesos 400–700) com `tabular-nums` é usada só em números:
+  timestamps, notas, contagens, XP, HP, Mana e moedas.
+- **Rótulos** (título de grupo, legenda de campo, cabeçalho de bloco) usam `Manrope` em caixa
+  normal, sem `uppercase` nem `tracking-*` largo (#354): mono em caixa alta em todo rótulo
+  tirava a hierarquia da tela.
+- **Tamanho mínimo de 12 px (`text-xs`)** para texto de leitura. Abaixo disso, só selos sobre
+  capas e mapas e contadores em bolha de tamanho fixo.
 
 No app, as três fontes são servidas pelo próprio site (`client/src/fontes.css`, pacotes
 `@fontsource`), nos pesos 400 da Anton, 400 a 800 da Manrope e 400 a 700 da JetBrains Mono.
@@ -106,6 +111,8 @@ No app, as três fontes são servidas pelo próprio site (`client/src/fontes.css
 - **Superfícies:** hierarquia vem do contraste entre `void` → `panel` → `panel-2` + brilho
   interno sutil (`shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]`), sem colocar contorno
   neon brilhante em todos os blocos.
+- **Cor com função:** no menu lateral só o item ativo tem cor; os ícones dos demais herdam
+  o tom do texto (#354).
 - **Barras de rolagem:** estilizadas globalmente em `index.css` (e `.custom-scrollbar` em áreas
   internas), finas, integradas ao tema e respeitando `scrollbar-width: thin`.
 

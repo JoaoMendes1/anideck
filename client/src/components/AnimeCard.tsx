@@ -75,7 +75,7 @@ export default function AnimeCard({
 
             {semCapa && (
                 <div className="absolute inset-0 z-0 flex items-center justify-center bg-panel-2">
-                    <span className="font-mono text-xs text-muted-2 uppercase tracking-widest text-center px-2">
+                    <span className="text-xs text-muted-2 text-center px-2">
                         Capa indisponível
                     </span>
                 </div>
@@ -135,7 +135,7 @@ export default function AnimeCard({
                     ))}
                 </div>
 
-                <div className={`shrink-0 font-mono text-[10.5px] font-extrabold tabular-nums px-1.5 py-0.5 rounded-md border ${
+                <div className={`shrink-0 font-mono text-xs font-extrabold tabular-nums px-1.5 py-0.5 rounded-md border ${
                     temNota
                         ? 'bg-void/85 text-gold border-gold/45'
                         : 'bg-void/85 text-muted-2 border-line'
@@ -174,7 +174,7 @@ export default function AnimeCard({
                     {title}
                 </Link>
 
-                <div className="flex items-center gap-1.5 font-mono text-[11px] text-muted-2 font-semibold tabular-nums truncate">
+                <div className="flex items-center gap-1.5 font-mono text-xs text-muted-2 font-semibold tabular-nums truncate">
                     {year && <span className={proximoEpTexto ? 'hidden sm:inline' : undefined}>{year}</span>}
                     {year && proximoEpTexto && <span className="hidden sm:inline opacity-40">•</span>}
                     {proximoEpTexto && (

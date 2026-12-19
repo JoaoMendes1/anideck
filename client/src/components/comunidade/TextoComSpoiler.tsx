@@ -57,7 +57,7 @@ export default function TextoComSpoiler({
     <div className={className}>
       {contemSpoiler && reveladoTudo && (
         <div className="mb-1 flex items-center justify-between gap-2">
-          <span className="font-mono text-[11px] uppercase tracking-wider text-coral">Spoiler revelado</span>
+          <span className="text-xs text-coral">Spoiler revelado</span>
           <button
             type="button"
             onClick={() => setReveladoTudo(false)}

@@ -74,7 +74,7 @@ export default function CartaoMaratona({ malId }: { malId: number }) {
 
   return (
     <section aria-label="Missão especial: maratona" className="flex flex-col gap-2.5 rounded-2xl border border-gold/40 bg-gold/[0.06] p-4 text-sm">
-      <h3 className="m-0 flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-gold">
+      <h3 className="m-0 flex items-center gap-2 text-xs font-bold text-gold">
         <Timer size={14} aria-hidden="true" /> Missão especial · Maratona
       </h3>
 
@@ -124,7 +124,7 @@ export default function CartaoMaratona({ malId }: { malId: number }) {
                 </span>
                 <span className="flex flex-wrap gap-1" aria-label={pacoteEmTexto(f)}>
                   {pacoteEmPartes(f).map((parte) => (
-                    <span key={parte} aria-hidden="true" className="whitespace-nowrap rounded-full bg-gold/10 px-2 py-0.5 font-mono text-[11px] text-gold">
+                    <span key={parte} aria-hidden="true" className="whitespace-nowrap rounded-full bg-gold/10 px-2 py-0.5 font-mono text-xs text-gold">
                       {parte}
                     </span>
                   ))}

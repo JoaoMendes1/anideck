@@ -46,7 +46,7 @@ export default function CardCartaColecao({ carta }: Props) {
         <div className="absolute top-2 left-2 right-2 flex items-center justify-between gap-1 pointer-events-none z-20">
           {/* Raridade */}
           <span
-            className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full font-mono text-xs font-bold uppercase tracking-wider backdrop-blur-md border ${estilo.badge}`}
+            className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold backdrop-blur-md border ${estilo.badge}`}
           >
             {carta.raridade === 'rarissima' && <Sparkles size={9} />}
             {estilo.nomeLegivel}
@@ -54,7 +54,7 @@ export default function CardCartaColecao({ carta }: Props) {
 
           {/* Selo Foil */}
           {carta.is_foil && (
-            <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full font-mono text-xs font-black uppercase bg-amber-400 text-void border border-amber-300 shadow-[0_0_10px_rgba(251,191,36,0.6)]">
+            <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-xs font-black bg-amber-400 text-void border border-amber-300 shadow-[0_0_10px_rgba(251,191,36,0.6)]">
               FOIL
             </span>
           )}
@@ -63,7 +63,7 @@ export default function CardCartaColecao({ carta }: Props) {
         {/* SELO DE ESTREIA */}
         {carta.estreia && (
           <div className="absolute top-8 left-2 pointer-events-none z-20">
-            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full font-mono text-xs font-bold uppercase tracking-wider bg-rose-500/20 border border-rose-500/40 text-rose-300 backdrop-blur-md">
+            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-xs font-bold bg-rose-500/20 border border-rose-500/40 text-rose-300 backdrop-blur-md">
               <Flame size={8.5} className="fill-rose-400" /> Estreia
             </span>
           </div>

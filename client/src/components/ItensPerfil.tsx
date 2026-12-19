@@ -10,7 +10,7 @@ import { useToast } from '../contexts/ToastContext'
 import { useSessao } from '../contexts/SessaoContext'
 import { useComunidade } from '../hooks/useComunidade'
 import { TEMAS, aplicarTema, useTema } from '../lib/temas'
-import { ROTULO_MEU_PERFIL, itensDaConta, montarMenu, type ItemDoMenu } from '../lib/navegacao'
+import { itensDaConta, montarMenu, type ItemDoMenu } from '../lib/navegacao'
 import { preCarregarRota } from '../lib/rotasPreguicosas'
 
 interface Props {
@@ -32,7 +32,7 @@ function LinhaDoItem({ item, onNavegar, comSubitens }: { item: ItemDoMenu; onNav
                 onFocus={() => preCarregarRota(item.para)}
                 className={`${base} text-text hover:bg-panel-2`}
             >
-                <Icone size={16} className={item.cor} aria-hidden />
+                <Icone size={16} className="text-muted" aria-hidden />
                 {item.rotulo}
             </Link>
             {comSubitens && (item.subitens?.length ?? 0) > 0 && (
@@ -114,10 +114,7 @@ export default function ItensPerfil({ onNavegar, comMenuLateral = false }: Props
     const perfil = estado?.perfil
     const handle = perfil?.existe && perfil.publico ? perfil.handle : ''
     const conta = itensDaConta({ handle })
-    // Meu Perfil já está na conta, logo acima: sai da lista de navegação.
-    const grupos = montarMenu({ handle, isAdmin })
-        .map((g) => ({ ...g, itens: g.itens.filter((i) => i.rotulo !== ROTULO_MEU_PERFIL) }))
-        .filter((g) => g.itens.length > 0)
+    const grupos = montarMenu({ isAdmin })
 
     return (
         <div className="flex flex-col">
@@ -127,7 +124,7 @@ export default function ItensPerfil({ onNavegar, comMenuLateral = false }: Props
                 {grupos.map((g) => (
                     <div key={g.titulo}>
                         <div className="h-px bg-line my-1.5" />
-                        <div className="px-4 pt-1.5 pb-1 font-mono text-xs font-bold tracking-[0.16em] text-muted-2">{g.titulo}</div>
+                        <div className="px-4 pt-1.5 pb-1 text-xs font-semibold text-muted-2">{g.titulo}</div>
                         {g.itens.map((item) => (
                             <LinhaDoItem key={item.rotulo} item={item} onNavegar={onNavegar} comSubitens={!comMenuLateral} />
                         ))}

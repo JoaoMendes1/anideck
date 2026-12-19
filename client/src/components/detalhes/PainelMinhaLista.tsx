@@ -366,7 +366,7 @@ export default function PainelMinhaLista({ malId, entrada, assistidos, ultimoDis
       className="w-full flex items-center justify-between gap-3 px-4 py-3 rounded-xl bg-holo-3/10 border border-holo-3/40 text-left cursor-pointer hover:bg-holo-3/15 disabled:opacity-60"
     >
       <span className="min-w-0">
-        <span className="block font-mono text-xs text-holo-3 uppercase tracking-widest">Continuar</span>
+        <span className="block text-xs text-holo-3">Continuar</span>
         <span className="block text-[13.5px] font-bold text-text">Marcar o episódio {proximo} como visto</span>
       </span>
       <span className="w-9 h-9 shrink-0 rounded-full bg-holo-3 text-void grid place-items-center">
@@ -527,7 +527,7 @@ export default function PainelMinhaLista({ malId, entrada, assistidos, ultimoDis
       {dialogo}
       <div className="rounded-2xl border border-holo-3/30 bg-gradient-to-br from-panel to-panel-2 p-4 space-y-4">
         <div className="flex items-center justify-between gap-2">
-          <span className="font-mono text-xs text-muted-2 uppercase tracking-widest">Na sua lista</span>
+          <span className="text-xs text-muted-2">Na sua lista</span>
           <div className="flex items-center gap-2">
             {indicadorSalvo}
             {botaoFavorito}

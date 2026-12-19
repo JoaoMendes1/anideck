@@ -740,5 +740,21 @@
         "caminho": "/deck"
       }
     ]
+  },
+  {
+    "chave": "2026-12-19-menu-e-hud-mais-simples",
+    "titulo": "Menu mais curto e tela mais limpa",
+    "categoria": "layout",
+    "resumo": "O menu lateral agora tem três grupos: Animes, Jogo e Comunidade. Todas as áreas do jogo (Expedições, Masmorras, Duelos, Chefão, Personagem, Clãs e Loja) ficam dentro da Guilda, e o seu perfil e as Novidades estão no menu da sua foto, no canto de cima.\n\nFora do jogo, o topo mostra só o seu nível e o XP. HP, Mana, AniCoins e Ouro aparecem quando você está na Guilda. Os rótulos deixaram de ser em letras maiúsculas e os textos pequenos ficaram maiores.",
+    "links": [
+      {
+        "rotulo": "Abrir a Guilda",
+        "caminho": "/guilda"
+      },
+      {
+        "rotulo": "Ver meu Deck",
+        "caminho": "/deck"
+      }
+    ]
   }
 ]

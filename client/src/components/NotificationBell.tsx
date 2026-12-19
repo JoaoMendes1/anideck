@@ -406,7 +406,7 @@ export default function NotificationBell() {
           <div className="-mx-6">
             {agrupadas.map(({ grupo, itens }) => (
               <div key={grupo}>
-                <p className="px-6 pt-4 pb-2 font-mono text-xs uppercase tracking-[0.2em] text-muted-2">
+                <p className="px-6 pt-4 pb-2 text-xs text-muted-2">
                   {grupo}
                 </p>
                 {itens.map(n => {

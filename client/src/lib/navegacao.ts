@@ -1,11 +1,11 @@
 // client/src/lib/navegacao.ts
-// Fonte única do menu: grupos, itens, ícones, cores e subitens. O menu lateral do desktop,
+// Fonte única do menu: grupos, itens, ícones e subitens. O menu lateral do desktop,
 // o menu do avatar e o Sheet do celular leem daqui; antes cada um tinha a sua lista, e
 // elas já tinham divergido em nomes, ícones e itens (o perfil público não estava em nenhuma).
 import type { LucideIcon } from 'lucide-react'
 import {
   BarChart2, CalendarDays, CircleUserRound, Compass, Home, LayoutGrid, Settings, Shield,
-  ShoppingBag, Sparkles, Swords, Trophy, UserRound, Users, Rss, Megaphone } from 'lucide-react'
+  Sparkles, Swords, Trophy, Rss, Megaphone } from 'lucide-react'
 
 export interface SubitemDoMenu {
   para: string
@@ -16,8 +16,6 @@ export interface ItemDoMenu {
   para: string
   rotulo: string
   Icone: LucideIcon
-  /** Classe de cor do ícone, escrita por extenso (o Tailwind não gera classe interpolada). */
-  cor: string
   /** Outras rotas que também acendem o item (ex.: Membros acende Rankings). */
   tambem?: string[]
   subitens?: SubitemDoMenu[]
@@ -28,7 +26,7 @@ export interface GrupoDoMenu {
   itens: ItemDoMenu[]
 }
 
-export const ROTULO_MEU_PERFIL = 'Meu Perfil'
+export const ROTULO_MEU_PERFIL = 'Ver meu perfil'
 
 export interface ContextoDoMenu {
   /** @ do perfil público; vazio quando o perfil não existe ou está fechado. */
@@ -37,90 +35,74 @@ export interface ContextoDoMenu {
   ano?: number
 }
 
-/** Monta o menu do usuário. O item Meu Perfil depende do perfil público existir. */
-export function montarMenu({ handle = '', isAdmin = false, ano = new Date().getFullYear() }: ContextoDoMenu): GrupoDoMenu[] {
-  const perfil = handle ? `/u/${handle}` : '/configuracoes#comunidade'
+/** Rotas do jogo: só nelas a pílula do HUD mostra HP, Mana e moedas. */
+export const ROTAS_DO_JOGO = [
+  '/guilda', '/expedicoes', '/masmorras', '/duelos', '/chefao', '/personagem', '/invocacao',
+  '/clas', '/expedicao-do-cla', '/loja', '/grupo',
+]
+
+/** Diz se o caminho pertence ao jogo (a própria rota ou uma subrota dela). */
+export function ehRotaDoJogo(caminho: string): boolean {
+  return ROTAS_DO_JOGO.some((base) => casaCaminho(base, caminho))
+}
+
+/**
+ * Monta o menu do usuário. O jogo inteiro cabe num item só, a Guilda, para que quem chega
+ * veja primeiro o organizador de animes; as áreas do jogo ficam nos atalhos dela.
+ */
+export function montarMenu({ isAdmin = false }: ContextoDoMenu): GrupoDoMenu[] {
   const grupos: GrupoDoMenu[] = [
     {
-      titulo: 'JORNADA',
+      titulo: 'Animes',
       itens: [
-        { para: '/', rotulo: 'Início', Icone: Home, cor: 'text-holo-3' },
-        { para: '/descobrir', rotulo: 'Descobrir', Icone: Compass, cor: 'text-holo-1', tambem: ['/anime'] },
-        { para: '/deck', rotulo: 'Meu Deck', Icone: LayoutGrid, cor: 'text-holo-2' },
-        { para: '/calendario', rotulo: 'Agenda', Icone: CalendarDays, cor: 'text-green' },
-        { para: '/meu-gosto', rotulo: 'Meu Gosto', Icone: BarChart2, cor: 'text-holo-3' },
+        { para: '/', rotulo: 'Início', Icone: Home },
+        { para: '/descobrir', rotulo: 'Descobrir', Icone: Compass, tambem: ['/anime'] },
+        { para: '/deck', rotulo: 'Meu Deck', Icone: LayoutGrid },
+        { para: '/calendario', rotulo: 'Agenda', Icone: CalendarDays },
+        { para: '/meu-gosto', rotulo: 'Meu Gosto', Icone: BarChart2 },
       ],
     },
     {
-      titulo: 'GUILDA',
+      titulo: 'Jogo',
       itens: [
         {
-          para: '/guilda', rotulo: 'Guilda', Icone: Swords, cor: 'text-holo-2',
+          para: '/guilda', rotulo: 'Guilda', Icone: Swords,
+          tambem: ROTAS_DO_JOGO,
           subitens: [
-            { para: '/guilda#missoes-diarias-card', rotulo: 'Missões' },
             { para: '/expedicoes', rotulo: 'Expedições' },
             { para: '/masmorras', rotulo: 'Masmorras' },
-            { para: '/expedicoes#evento', rotulo: 'Evento da temporada' },
+            { para: '/duelos', rotulo: 'Duelos' },
             { para: '/chefao', rotulo: 'Chefão da temporada' },
-            { para: '/guilda#extrato', rotulo: 'Extrato de XP' },
+            { para: '/personagem', rotulo: 'Personagem' },
+            { para: '/clas', rotulo: 'Clãs' },
+            { para: '/loja', rotulo: 'Loja' },
           ],
         },
-        {
-          para: '/personagem', rotulo: 'Personagem', Icone: UserRound, cor: 'text-gold',
-          subitens: [
-            { para: '/personagem?aba=atributos', rotulo: 'Atributos' },
-            { para: '/personagem?aba=habilidades', rotulo: 'Habilidades' },
-            { para: '/invocacao', rotulo: 'Invocação' },
-            { para: '/personagem#especialidade', rotulo: 'Especialidade' },
-            { para: '/personagem#insignias', rotulo: 'Insígnias' },
-          ],
-        },
-        {
-          para: '/clas', rotulo: 'Clãs', Icone: Users, cor: 'text-holo-1',
-          subitens: [{ para: '/expedicao-do-cla', rotulo: 'Expedição do clã' }],
-        },
-        { para: '/loja', rotulo: 'Loja', Icone: ShoppingBag, cor: 'text-holo-3' },
       ],
     },
     {
-      titulo: 'COMUNIDADE',
+      titulo: 'Comunidade',
       itens: [
-        {
-          para: '/feed', rotulo: 'Feed', Icone: Rss, cor: 'text-mana',
-          subitens: [{ para: '/feed?aba=seguindo', rotulo: 'Seguindo' }],
-        },
-        { para: '/novidades', rotulo: 'Novidades', Icone: Megaphone, cor: 'text-holo-1' },
-        {
-          para: '/rankings', rotulo: 'Rankings', Icone: Trophy, cor: 'text-gold',
-          subitens: [
-            { para: '/membros', rotulo: 'Membros' },
-            { para: '/duelos', rotulo: 'Duelos' },
-          ],
-        },
-        {
-          para: perfil, rotulo: ROTULO_MEU_PERFIL, Icone: CircleUserRound, cor: 'text-coral',
-          subitens: [
-            { para: `/wrapped/${ano}`, rotulo: `Wrapped ${ano}` },
-            { para: '/configuracoes', rotulo: 'Configurações' },
-          ],
-        },
+        { para: '/feed', rotulo: 'Feed', Icone: Rss },
+        { para: '/rankings', rotulo: 'Rankings', Icone: Trophy, tambem: ['/membros'] },
       ],
     },
   ]
   if (isAdmin) {
-    grupos.push({ titulo: 'GESTÃO', itens: [{ para: '/admin', rotulo: 'Painel Admin', Icone: Shield, cor: 'text-muted' }] })
+    grupos.push({ titulo: 'Gestão', itens: [{ para: '/admin', rotulo: 'Painel Admin', Icone: Shield }] })
   }
   return grupos
 }
 
-/** Itens da conta que o menu do avatar mostra mesmo com o menu lateral aberto. */
+/** Itens da conta, no menu do avatar: perfil, novidades, retrospectiva e configurações. */
 export function itensDaConta({ handle = '', ano = new Date().getFullYear() }: ContextoDoMenu): ItemDoMenu[] {
   return [
     handle
-      ? { para: `/u/${handle}`, rotulo: 'Ver meu perfil', Icone: CircleUserRound, cor: 'text-coral' }
-      : { para: '/configuracoes#comunidade', rotulo: 'Criar perfil público', Icone: CircleUserRound, cor: 'text-coral' },
-    { para: `/wrapped/${ano}`, rotulo: `AniDeck Wrapped ${ano}`, Icone: Sparkles, cor: 'text-gold' },
-    { para: '/configuracoes', rotulo: 'Configurações', Icone: Settings, cor: 'text-muted' },
+      ? { para: `/u/${handle}`, rotulo: ROTULO_MEU_PERFIL, Icone: CircleUserRound }
+      : { para: '/configuracoes#comunidade', rotulo: 'Criar perfil público', Icone: CircleUserRound },
+    { para: '/novidades', rotulo: 'Novidades', Icone: Megaphone },
+    { para: `/wrapped/${ano}`, rotulo: `AniDeck Wrapped ${ano}`, Icone: Sparkles },
+    { para: '/configuracoes', rotulo: 'Configurações', Icone: Settings },
   ]
 }
 

@@ -71,7 +71,7 @@ export default function BatalhaEmGrupo({
   return (
     <section aria-label={`Luta em grupo contra ${etapa.monstro.nome}`} className="flex flex-col gap-4">
       {etapa.andar > 0 && (
-        <p className="m-0 font-mono text-xs font-semibold uppercase tracking-widest text-muted">
+        <p className="m-0 text-xs font-semibold text-muted">
           Andar {etapa.andar} de {etapas.length}
         </p>
       )}

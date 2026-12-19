@@ -122,7 +122,7 @@ export default function ModalSaidaCompleto({
                 Vou rever
               </span>
               {sugeriuRever && !carregando && (
-                <span className="px-2 py-0.5 rounded-full bg-holo-3/20 border border-holo-3/40 font-mono text-[11px] font-bold text-holo-3">
+                <span className="px-2 py-0.5 rounded-full bg-holo-3/20 border border-holo-3/40 font-mono text-xs font-bold text-holo-3">
                   Sugerido
                 </span>
               )}
@@ -148,7 +148,7 @@ export default function ModalSaidaCompleto({
                 Desisti ou marquei errado
               </span>
               {sugeriuDescarte && !carregando && (
-                <span className="px-2 py-0.5 rounded-full bg-coral/20 border border-coral/40 font-mono text-[11px] font-bold text-coral">
+                <span className="px-2 py-0.5 rounded-full bg-coral/20 border border-coral/40 font-mono text-xs font-bold text-coral">
                   Sugerido
                 </span>
               )}

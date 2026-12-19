@@ -146,7 +146,7 @@ export default function RankingCard({ anime, rank, mostrarVariacao, isSaved, isF
                     <span className="font-mono text-sm sm:text-[15px] font-extrabold tabular-nums text-gold select-none leading-none">
                         ★ {anime.bayesian_score ? anime.bayesian_score.toFixed(1) : (anime.score > 0 ? anime.score.toFixed(1) : 'N/A')}
                     </span>
-                    <span className={`text-xs font-mono font-bold uppercase mt-1 leading-none tracking-wide select-none ${anime.bayesian_score ? 'text-gold/75' : 'text-muted-2'}`}>
+                    <span className={`text-xs font-bold mt-1 leading-none select-none ${anime.bayesian_score ? 'text-gold/75': 'text-muted-2'}`}>
                         {anime.bayesian_score ? 'ANIDECK' : 'ANILIST'}
                     </span>
                 </div>

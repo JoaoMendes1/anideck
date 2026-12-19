@@ -129,7 +129,7 @@ export default function Auth() {
           </p>
 
           <div className="mb-5 p-3.5 rounded-2xl bg-gold/[0.08] border border-gold/30 text-left space-y-2">
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-gold/15 border border-gold/35 font-mono text-xs font-bold uppercase tracking-wider text-gold">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-gold/15 border border-gold/35 text-xs font-bold text-gold">
               ⚠ Versão Beta · Acesso Limitado
             </div>
             <p className="text-xs text-muted leading-relaxed">

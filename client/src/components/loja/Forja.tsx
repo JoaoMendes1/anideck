@@ -12,7 +12,7 @@ import { arteDoMaterial } from '../../lib/artesRpg'
 import IconeDoItem from '../rpg/IconeDoItem'
 import IconeOuro from '../IconeOuro'
 
-const TITULO = 'm-0 font-mono text-xs font-semibold uppercase tracking-widest text-muted'
+const TITULO = 'm-0 text-xs font-semibold text-muted'
 
 function IconeDoMaterial({ id }: { id: string }) {
   const arte = arteDoMaterial(id)

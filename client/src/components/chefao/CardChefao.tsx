@@ -80,7 +80,7 @@ export default function CardChefao({
 
           <div className="min-w-0">
             <div className="flex items-center gap-1.5 flex-wrap">
-              <span className="font-mono text-xs font-bold uppercase tracking-wider text-coral bg-coral/15 px-2 py-0.5 rounded-full border border-coral/30">
+              <span className="text-xs font-bold text-coral bg-coral/15 px-2 py-0.5 rounded-full border border-coral/30">
                 {compacto ? 'Chefão' : 'Chefão da Temporada'}
               </span>
               {!compacto && (
@@ -99,15 +99,15 @@ export default function CardChefao({
         <div className="shrink-0 flex items-center gap-1.5">
           {!compacto && (
             chefao.derrotado ? (
-              <span className="inline-flex items-center gap-1 font-mono text-xs font-bold uppercase px-2.5 py-1 rounded-full bg-green/20 border border-green/40 text-green">
+              <span className="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full bg-green/20 border border-green/40 text-green">
                 <Trophy size={11} /> Derrotado!
               </span>
             ) : chefao.status === 'escapou' ? (
-              <span className="inline-flex items-center gap-1 font-mono text-xs font-bold uppercase px-2.5 py-1 rounded-full bg-panel-2 border border-line text-muted">
+              <span className="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full bg-panel-2 border border-line text-muted">
                 Escapou
               </span>
             ) : (
-              <span className="inline-flex items-center gap-1 font-mono text-xs font-bold uppercase px-2.5 py-1 rounded-full bg-coral/20 border border-coral/40 text-coral animate-pulse">
+              <span className="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full bg-coral/20 border border-coral/40 text-coral animate-pulse">
                 <Swords size={11} /> Em Batalha
               </span>
             )
@@ -164,7 +164,7 @@ export default function CardChefao({
 
             <Link
               to="/chefao"
-              className="inline-flex items-center justify-center gap-1 text-xs font-bold font-mono uppercase tracking-wider text-coral hover:text-text transition-colors group"
+              className="inline-flex items-center justify-center gap-1 text-xs font-bold text-coral hover:text-text transition-colors group"
             >
               <span>{compacto ? 'Ver batalha' : 'Ver Batalha Completa'}</span>
               <ChevronRight size={14} className="group-hover:translate-x-0.5 transition-transform" />

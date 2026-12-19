@@ -5,7 +5,7 @@
 import { BookOpen, Lock, Sparkles } from 'lucide-react'
 import { textoDaMaestria, type HabilidadeRPG } from '../../lib/rpg'
 
-const ROTULO_DE_SECAO = 'font-mono text-xs font-semibold uppercase tracking-widest text-muted m-0'
+const ROTULO_DE_SECAO = 'text-xs font-semibold text-muted m-0'
 
 function Custo({ h }: { h: HabilidadeRPG }) {
   const partes: string[] = []
@@ -62,7 +62,7 @@ export default function LivroDeHabilidades({ habilidades }: { habilidades: Habil
                 {unica && <Sparkles size={15} className="shrink-0 text-gold" aria-hidden="true" />}
                 <p className={`m-0 min-w-0 flex-1 text-sm font-bold ${unica ? 'text-gold' : 'text-text'}`}>{h.nome}</p>
                 {unica && (
-                  <span className="shrink-0 rounded-full border border-gold/60 px-2 py-0.5 font-mono text-xs font-semibold uppercase tracking-wider text-gold">
+                  <span className="shrink-0 rounded-full border border-gold/60 px-2 py-0.5 text-xs font-semibold text-gold">
                     Única
                   </span>
                 )}

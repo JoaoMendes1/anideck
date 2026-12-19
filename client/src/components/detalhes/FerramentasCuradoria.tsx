@@ -72,7 +72,7 @@ export default function FerramentasCuradoria({ malId, curada, statusCuradoria, s
         <Wrench size={14} className="text-gold shrink-0" aria-hidden />
         <span className="text-[12px] font-bold text-gold">Curadoria</span>
         <span
-          className={`px-2 py-0.5 rounded-full text-xs font-mono uppercase border ${
+          className={`px-2 py-0.5 rounded-full text-xs border ${
             semEpisodios
               ? 'bg-coral/15 text-coral border-coral/50'
               : emBreve

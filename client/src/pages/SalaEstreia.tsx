@@ -274,16 +274,16 @@ export default function SalaEstreia() {
 
             <div className="min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="font-mono text-xs font-bold uppercase tracking-widest px-2 py-0.5 rounded-full bg-holo-2/15 border border-holo-2/30 text-holo-2">
+                <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-holo-2/15 border border-holo-2/30 text-holo-2">
                   Episódio {sala.episodio}
                 </span>
                 {sala.ao_vivo ? (
-                  <span className="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-coral/20 border border-coral/40 text-coral text-xs font-mono font-bold uppercase animate-pulse">
+                  <span className="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-coral/20 border border-coral/40 text-coral text-xs font-bold animate-pulse">
                     <span className="w-1.5 h-1.5 rounded-full bg-coral animate-ping" />
                     Ao Vivo
                   </span>
                 ) : (
-                  <span className="px-2 py-0.5 rounded-full bg-panel-2 border border-line text-muted text-xs font-mono font-bold uppercase">
+                  <span className="px-2 py-0.5 rounded-full bg-panel-2 border border-line text-muted text-xs font-bold">
                     Encerrada
                   </span>
                 )}
@@ -300,7 +300,7 @@ export default function SalaEstreia() {
               <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-panel-2 border border-coral/30 text-coral">
                 <Clock size={14} className="animate-spin text-coral" />
                 <div className="text-right">
-                  <span className="block text-xs font-mono uppercase tracking-wider text-muted">Encerra em</span>
+                  <span className="block text-xs text-muted">Encerra em</span>
                   <span className="font-mono text-xs sm:text-sm font-bold tracking-tight">
                     {formatarContagemRegressiva(segundosRestantes)}
                   </span>

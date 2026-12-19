@@ -342,7 +342,7 @@ export default function Busca() {
 
             {sugestoes.length > 0 && (
                 <div className="flex flex-wrap items-center gap-2 -mt-2 mb-4">
-                    <span className="font-mono text-xs text-muted-2 tracking-widest uppercase select-none">Filtrar por</span>
+                    <span className="text-xs text-muted-2 select-none">Filtrar por</span>
                     {sugestoes.map(r => (
                         <button
                             key={r.nome}
@@ -485,7 +485,7 @@ export default function Busca() {
                     if (doGrupo.length === 0) return null
                     return (
                         <div key={grupo.camada}>
-                            <p className="font-mono text-xs text-muted-2 tracking-widest mb-3 select-none uppercase">{grupo.titulo}</p>
+                            <p className="text-xs text-muted-2 mb-3 select-none">{grupo.titulo}</p>
                             <div className="flex flex-wrap gap-2">
                                 {doGrupo.map(r => {
                                     const isActive = selectedRotulos.includes(r.nome)

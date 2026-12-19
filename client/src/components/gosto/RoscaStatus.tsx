@@ -55,7 +55,7 @@ export default function RoscaStatus({ fatias, desenhado, aoClicar }: Props) {
         <div className="absolute inset-0 grid place-items-center text-center pointer-events-none">
           <div>
             <div className="font-anton text-4xl leading-none tabular-nums">{total}</div>
-            <div className="font-mono text-xs uppercase tracking-widest text-muted-2 mt-1">no deck</div>
+            <div className="text-xs text-muted-2 mt-1">no deck</div>
           </div>
         </div>
       </div>

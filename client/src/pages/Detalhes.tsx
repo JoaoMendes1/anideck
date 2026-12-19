@@ -522,7 +522,7 @@ export default function Detalhes() {
                 <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-panel/90 border border-gold/40 text-[12.5px] font-bold">
                   <Star size={14} className="text-gold fill-gold" aria-hidden />
                   <span className="text-gold">{anime.score.toFixed(1)}</span>
-                  <span className="text-muted-2 font-mono text-xs uppercase">AniList</span>
+                  <span className="text-muted-2 text-xs">AniList</span>
                 </span>
               )}
               {anime.ranking ? (
@@ -582,7 +582,7 @@ export default function Detalhes() {
                   </div>
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
-                      <span className="flex items-center gap-1 text-xs font-mono font-bold uppercase text-coral bg-coral/20 px-2 py-0.5 rounded-full border border-coral/30">
+                      <span className="flex items-center gap-1 text-xs font-bold text-coral bg-coral/20 px-2 py-0.5 rounded-full border border-coral/30">
                         <span className="w-1.5 h-1.5 rounded-full bg-coral animate-ping" />
                         Ao Vivo Agora
                       </span>
@@ -593,7 +593,7 @@ export default function Detalhes() {
                     </p>
                   </div>
                 </div>
-                <span className="px-3.5 py-1.5 rounded-full text-xs font-bold font-mono bg-coral text-void uppercase tracking-wider shrink-0 group-hover:opacity-90">
+                <span className="px-3.5 py-1.5 rounded-full text-xs font-bold bg-coral text-void shrink-0 group-hover:opacity-90">
                   Entrar →
                 </span>
               </Link>
@@ -658,7 +658,7 @@ export default function Detalhes() {
               {aba === 'sobre' && (
                 <div className="space-y-9">
                   <section>
-                    <TituloDeBloco extra={!anime.is_curated && <span className="font-mono text-xs uppercase tracking-wider text-muted-2">Tradução automática</span>}>
+                    <TituloDeBloco extra={!anime.is_curated && <span className="text-xs text-muted-2">Tradução automática</span>}>
                       Sinopse
                     </TituloDeBloco>
                     <div className="relative">
@@ -761,7 +761,7 @@ export default function Detalhes() {
                                 )}
                               </div>
                               <div className="font-bold text-[12px] leading-tight line-clamp-2 text-text">{char.name}</div>
-                              <div className="font-mono text-xs text-muted uppercase tracking-wider truncate mt-0.5">{char.role === 'MAIN' ? 'Principal' : char.role === 'SUPPORTING' ? 'Coadjuvante' : char.role}</div>
+                              <div className="text-xs text-muted truncate mt-0.5">{char.role === 'MAIN' ? 'Principal' : char.role === 'SUPPORTING' ? 'Coadjuvante' : char.role}</div>
                             </div>
                           )
                         })}
@@ -787,11 +787,11 @@ export default function Detalhes() {
                                 ) : (
                                   <div className="w-full h-full flex items-center justify-center text-muted-2 text-xs">Sem capa</div>
                                 )}
-                                <span className="absolute top-2 left-2 bg-void/85 border border-line/50 font-mono text-xs text-holo-3 uppercase px-1.5 py-0.5 rounded">
+                                <span className="absolute top-2 left-2 bg-void/85 border border-line/50 text-xs text-holo-3 px-1.5 py-0.5 rounded">
                                   {traduzirRelacao(rel.relation)}
                                 </span>
                                 {formatoImpresso && (
-                                  <span className="absolute bottom-2 right-2 bg-void/90 border border-line font-mono text-xs text-muted uppercase px-1.5 py-0.5 rounded">
+                                  <span className="absolute bottom-2 right-2 bg-void/90 border border-line text-xs text-muted px-1.5 py-0.5 rounded">
                                     {formatoImpresso}
                                   </span>
                                 )}

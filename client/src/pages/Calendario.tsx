@@ -371,7 +371,7 @@ export default function Calendario() {
                                                             className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
                                                         />
                                                     ) : (
-                                                        <div className="w-full h-full flex items-center justify-center font-mono text-xs text-muted-2 uppercase text-center p-2">
+                                                        <div className="w-full h-full flex items-center justify-center text-xs text-muted-2 text-center p-2">
                                                             S/ Capa
                                                         </div>
                                                     )}
@@ -393,7 +393,7 @@ export default function Calendario() {
                                                     <div>
                                                         <div className="flex flex-wrap items-center justify-between gap-1.5 mb-1.5 select-none">
                                                             <div className="flex flex-wrap items-center gap-1.5">
-                                                                <span className="font-mono text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-void/70 border border-line text-holo-3">
+                                                                <span className="text-xs font-bold px-2 py-0.5 rounded-md bg-void/70 border border-line text-holo-3">
                                                                     EPISÓDIO {anime.nextAiringEpisode!.episode}
                                                                 </span>
                                                                 {(() => {
@@ -402,7 +402,7 @@ export default function Calendario() {
                                                                     return (
                                                                         <Link
                                                                             to={`/sala-estreia/${sala.id}`}
-                                                                            className="inline-flex items-center gap-1 font-mono text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-coral/20 border border-coral/40 text-coral animate-pulse"
+                                                                            className="inline-flex items-center gap-1 text-xs font-bold px-2 py-0.5 rounded-md bg-coral/20 border border-coral/40 text-coral animate-pulse"
                                                                             title="Sala de Estreia Ao Vivo! Clique para entrar no chat"
                                                                         >
                                                                             <span className="w-1.5 h-1.5 rounded-full bg-coral animate-ping" />

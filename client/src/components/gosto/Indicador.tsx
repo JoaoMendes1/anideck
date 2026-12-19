@@ -28,7 +28,7 @@ export default function Indicador({ rotulo, valor, contexto, icone, tom }: Props
       <span aria-hidden className={`pointer-events-none absolute -top-10 -right-8 w-24 h-24 rounded-full blur-2xl opacity-20 ${t.brilho}`} />
       <div className="flex items-center gap-2 mb-2.5">
         <span className={`w-7 h-7 shrink-0 grid place-items-center rounded-lg ${t.icone}`}>{icone}</span>
-        <span className="font-mono text-xs uppercase tracking-widest text-muted-2 truncate">{rotulo}</span>
+        <span className="text-xs text-muted-2 truncate">{rotulo}</span>
       </div>
       <div className={`font-anton text-2xl sm:text-3xl leading-none tabular-nums truncate ${t.valor}`}>{valor}</div>
       {contexto && <div className="text-xs text-muted mt-1.5 truncate">{contexto}</div>}

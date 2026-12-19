@@ -8,7 +8,7 @@ import IconeDoMonstro from '../components/rpg/IconeDoMonstro'
 import { atacarChefeDoCla, obterExpedicaoDoCla, textoDaRelacao, type EstadoExpedicaoDoCla } from '../lib/rpg'
 import IconeOuro from '../components/IconeOuro'
 
-const ROTULO_DE_SECAO = 'font-mono text-xs font-semibold uppercase tracking-widest text-muted m-0'
+const ROTULO_DE_SECAO = 'text-xs font-semibold text-muted m-0'
 const CONTAINER = 'w-full min-w-0 max-w-[1100px] mx-auto px-4 sm:px-6 lg:px-10 pt-3 sm:pt-6 pb-24'
 
 const numero = (n: number) => n.toLocaleString('pt-BR')
