@@ -1422,3 +1422,10 @@ senha rotacionada (26), e o painel do provedor desfaz a configuração com um cl
 - [x] **Retorno decrescente & probabilidades dinâmicas (`rpg_combate_regras.go`, `rpg_atributos.go`):** pontos distribuídos acima de 60 num mesmo atributo aplicam retorno decrescente suave (`EscalarAtributo`), enquanto crítico, esquiva, bloqueio e resistência passam a responder aos atributos de ambos os combatentes (`#347`)
 - [x] **Economia de Éter (MP) e Sobrecarga:** habilidades comuns consomem mais Éter e heróis com reserva abundante e Magia ativam Sobrecarga (`+10%` de potência com custo extra de Éter), com regeneração de `+3` Éter/rodada no combate tático (`#347`)
 - [x] **Barra ATB e novas mecânicas:** adicionadas iniciativa ATB (`GET /api/rpg/atb` e `BarraATB.tsx`), Fúria por Vida baixa, Contra-ataque real ao defender/esquivar, Bloqueio e Resistência a efeitos, com fórmulas compartilhadas em `client/src/lib/combate.ts` e documentadas em `docs/COMBAT.md` (`#347`)
+
+### Desempenho: cache da AniList, ritmo único e lote mais leve ([#366](https://github.com/JoaoMendes1/anideck/issues/366)) — 19/12/2026
+
+- [x] **Fichas da AniList em memória** (`internal/anilist/cache.go`): lote e detalhe respondem do cache por até 1 hora, vencendo antes quando o próximo episódio vai ao ar; ids que a AniList não conhece também são lembrados (`#366`)
+- [x] **Ritmo único por processo** (`internal/anilist/ritmo.go`): todos os clientes dividem um limitador que segue o `X-RateLimit-Limit` e uma pausa compartilhada depois de 429 (`#366`)
+- [x] **`POST /api/anime/bulk` sem a lista de episódios** quando a tela não pede (`"episodios": true`, só o destaque do Início): resposta do deck cerca de 70% menor (`#366`)
+- [x] **Reserva por apelidos aceita o `404` parcial da AniList** (item 40 do `docs/PITFALLS.md`): um id desconhecido no deck deixava de derrubar a consulta inteira (`#366`)

@@ -256,7 +256,8 @@ async function buscarAnimesDoDeck(entradas: EntradaDoDeck[]): Promise<Record<num
   const res = await fetch('/api/anime/bulk', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ ids: entradas.map(e => e.mal_id) }),
+    // episodios: o destaque mostra o título do próximo episódio, que vem da lista curada.
+    body: JSON.stringify({ ids: entradas.map(e => e.mal_id), episodios: true }),
   })
   const media = (await lerJson<{ data?: AnimeDaApi[] }>(res, {})).data ?? []
   for (const m of media) {
