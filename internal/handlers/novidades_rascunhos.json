@@ -808,5 +808,17 @@
         "caminho": "/configuracoes#exportar"
       }
     ]
+  },
+  {
+    "chave": "2026-12-19-deck-mais-rapido",
+    "titulo": "Meu Deck abre mais rápido",
+    "categoria": "correcao",
+    "resumo": "O Meu Deck, o Início e o Calendário deixaram de esperar o catálogo externo de animes toda vez que abrem. As capas e os títulos que você já viu na última hora aparecem na hora, e o site também ficou mais leve para baixar.\n\nA contagem até o próximo episódio continua exata.",
+    "links": [
+      {
+        "rotulo": "Ver meu Deck",
+        "caminho": "/deck"
+      }
+    ]
   }
 ]

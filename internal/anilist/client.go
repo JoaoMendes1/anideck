@@ -14,7 +14,6 @@ import (
 	"time"
 
 	"github.com/microcosm-cc/bluemonday"
-	"golang.org/x/time/rate"
 )
 
 var (
@@ -34,14 +33,14 @@ func SetForceOffline(v bool) {
 
 type Client struct {
 	httpClient *http.Client
-	limiter    *rate.Limiter
+	ritmo      *ritmo
 	baseURL    string
 }
 
 func NewClient() *Client {
 	return &Client{
 		httpClient: &http.Client{Timeout: 15 * time.Second},
-		limiter:    rate.NewLimiter(rate.Limit(1.5), 10),
+		ritmo:      ritmoDoProcesso,
 		baseURL:    "https://graphql.anilist.co",
 	}
 }
@@ -68,6 +67,15 @@ func parseRetryAfter(header string, padrao time.Duration) time.Duration {
 }
 
 func (c *Client) gqlRequest(ctx context.Context, query string, variables map[string]interface{}, out interface{}) error {
+	return c.gqlRequestCom(ctx, query, variables, out, false)
+}
+
+// gqlRequestCom é o gqlRequest com uma opção: aceitaParcial trata o 404 que ainda traz
+// "data" como resposta válida. A AniList responde 404 a uma consulta com vários apelidos
+// quando QUALQUER um deles não existe, mas devolve os encontrados no "data" e null nos
+// demais. Sem isso, um único id desconhecido no deck derrubava a consulta inteira, em
+// toda abertura.
+func (c *Client) gqlRequestCom(ctx context.Context, query string, variables map[string]interface{}, out interface{}, aceitaParcial bool) error {
 	StateMutex.RLock()
 	offline := ForceOffline
 	StateMutex.RUnlock()
@@ -78,7 +86,7 @@ func (c *Client) gqlRequest(ctx context.Context, query string, variables map[str
 	body, _ := json.Marshal(map[string]interface{}{"query": query, "variables": variables})
 
 	for tentativa := 1; ; tentativa++ {
-		if err := c.limiter.Wait(ctx); err != nil {
+		if err := c.ritmo.aguardar(ctx); err != nil {
 			return fmt.Errorf("erro no rate limiter: %w", err)
 		}
 
@@ -97,6 +105,7 @@ func (c *Client) gqlRequest(ctx context.Context, query string, variables map[str
 			StateMutex.Unlock()
 			return fmt.Errorf("erro ao executar requisição HTTP: %w", err)
 		}
+		c.ritmo.ajustarAoLimite(resp.Header.Get("X-RateLimit-Limit"))
 
 		// 429 não é erro do nosso lado: é a AniList pedindo para esperar. Sem tratar isso,
 		// uma sincronização em lote morria silenciosamente no meio — o limite deles cai
@@ -114,13 +123,23 @@ func (c *Client) gqlRequest(ctx context.Context, query string, variables map[str
 				return fmt.Errorf("AniList recusou por excesso de requisições após %d tentativas", tentativa)
 			}
 
-			log.Printf("[ANILIST] Limite de requisições atingido; aguardando %s antes da tentativa %d", espera, tentativa+1)
-			select {
-			case <-time.After(espera):
-				continue
-			case <-ctx.Done():
-				return ctx.Err()
+			// A pausa vale para todas as chamadas do processo: insistir durante ela só
+			// estenderia o bloqueio. O aguardar da próxima volta faz a espera.
+			c.ritmo.pausar(espera)
+			log.Printf("[ANILIST] Limite de requisições atingido; pausa de %s antes da tentativa %d", espera, tentativa+1)
+			continue
+		}
+
+		if resp.StatusCode == http.StatusNotFound && aceitaParcial {
+			var envelope struct {
+				Data json.RawMessage `json:"data"`
 			}
+			err = json.NewDecoder(resp.Body).Decode(&envelope)
+			resp.Body.Close()
+			if err == nil && len(envelope.Data) > 0 && string(envelope.Data) != "null" {
+				return json.Unmarshal(envelope.Data, out)
+			}
+			return fmt.Errorf("erro inesperado da AniList: status %d", resp.StatusCode)
 		}
 
 		if resp.StatusCode != http.StatusOK {
@@ -552,13 +571,19 @@ func (c *Client) GetAnimeById(ctx context.Context, id string) (*AnimeByIdRespons
 		return nil, fmt.Errorf("ID inválido")
 	}
 
+	if anime, existe, emCache := fichasDoDetalhe.obter(malID); emCache && existe {
+		return &AnimeByIdResponse{Data: anime}, nil
+	}
+
 	var resultado struct {
 		Media aniListMedia `json:"Media"`
 	}
 	if err := c.gqlRequest(ctx, byIdQuery, map[string]interface{}{"idMal": malID}, &resultado); err != nil {
 		return nil, err
 	}
-	return &AnimeByIdResponse{Data: resultado.Media.toAnime()}, nil
+	anime := resultado.Media.toAnime()
+	fichasDoDetalhe.guardar(anime)
+	return &AnimeByIdResponse{Data: anime}, nil
 }
 
 const statsQuery = `
@@ -713,7 +738,7 @@ func (c *Client) fetchByAliases(ctx context.Context, missingIDs []int) ([]Anime,
 	sb.WriteString("}\n")
 
 	var rawMap map[string]*aniListMedia
-	if err := c.gqlRequest(ctx, sb.String(), nil, &rawMap); err != nil {
+	if err := c.gqlRequestCom(ctx, sb.String(), nil, &rawMap, true); err != nil {
 		return nil, fmt.Errorf("erro no fallback de aliases: %w", err)
 	}
 
@@ -736,16 +761,25 @@ func (c *Client) GetAnimesByMalIDs(ctx context.Context, malIDs []int) (*AnimeSea
 		return &AnimeSearchResponse{Data: []Anime{}}, nil
 	}
 
+	// Só vai à AniList o que não está no cache. Com o deck já visto na última hora, a
+	// resposta sai sem nenhuma chamada externa.
 	seen := make(map[int]bool)
 	var uniqueIDs []int
+	var allAnimes []Anime
 	for _, id := range malIDs {
-		if id > 0 && !seen[id] {
-			seen[id] = true
-			uniqueIDs = append(uniqueIDs, id)
+		if id <= 0 || seen[id] {
+			continue
 		}
+		seen[id] = true
+		if anime, existe, emCache := fichasDoLote.obter(id); emCache {
+			if existe {
+				allAnimes = append(allAnimes, anime)
+			}
+			continue
+		}
+		uniqueIDs = append(uniqueIDs, id)
 	}
 
-	var allAnimes []Anime
 	chunkSize := 50
 
 	for i := 0; i < len(uniqueIDs); i += chunkSize {
@@ -765,7 +799,9 @@ func (c *Client) GetAnimesByMalIDs(ctx context.Context, malIDs []int) (*AnimeSea
 			for _, m := range resultado.Page.Media {
 				if m.IDMal > 0 {
 					foundMap[m.IDMal] = true
-					allAnimes = append(allAnimes, m.toAnime())
+					anime := m.toAnime()
+					fichasDoLote.guardar(anime)
+					allAnimes = append(allAnimes, anime)
 				}
 			}
 		} else {
@@ -785,6 +821,17 @@ func (c *Client) GetAnimesByMalIDs(ctx context.Context, malIDs []int) (*AnimeSea
 			if err != nil {
 				log.Printf("[ERRO ANILIST] Falha no fallback por Aliases para os IDs %v: %v", missing, err)
 			} else {
+				achados := make(map[int]bool, len(fallbackAnimes))
+				for _, anime := range fallbackAnimes {
+					achados[anime.MalID] = true
+					fichasDoLote.guardar(anime)
+				}
+				// A consulta por apelidos respondeu: o que ficou de fora a AniList não conhece.
+				for _, id := range missing {
+					if !achados[id] {
+						fichasDoLote.guardarAusente(id)
+					}
+				}
 				allAnimes = append(allAnimes, fallbackAnimes...)
 			}
 		}

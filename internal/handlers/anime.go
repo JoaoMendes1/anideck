@@ -229,6 +229,9 @@ func (h *AnimeHandler) HandleGetStats(w http.ResponseWriter, r *http.Request) {
 func (h *AnimeHandler) HandleGetAnimesByIDs(w http.ResponseWriter, r *http.Request) {
 	var payload struct {
 		IDs []int `json:"ids"`
+		// Episodios pede a lista de episódios curados (título e miniatura de cada um). Só o
+		// destaque do Início usa; nas outras telas ela era 70% do peso da resposta.
+		Episodios bool `json:"episodios"`
 	}
 	if err := json.NewDecoder(r.Body).Decode(&payload); err != nil {
 		http.Error(w, "Payload inválido", http.StatusBadRequest)
@@ -299,6 +302,11 @@ func (h *AnimeHandler) HandleGetAnimesByIDs(w http.ResponseWriter, r *http.Reque
 	// Injeta a Curadoria (Capa e Título)
 	if resultados != nil {
 		resultados.Data = ApplyCurationToAnimeList(resultados.Data)
+		if !payload.Episodios {
+			for i := range resultados.Data {
+				resultados.Data[i].StreamingEpisodes = nil
+			}
+		}
 	}
 
 	w.Header().Set("Content-Type", "application/json")
