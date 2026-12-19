@@ -1114,6 +1114,27 @@ visíveis como referência editorial com o selo do formato (`Mangá`, `Light Nov
 
 ---
 
+## 40. 🔎 A AniList responde `404` à consulta com vários apelidos se UM deles não existe — e a reserva por apelidos falhava inteira
+
+**Incidente (19/12/2026, #366):** medindo o `POST /api/anime/bulk`, a consulta de reserva por
+apelidos (`fetchByAliases`) falhava com `status 404` em toda chamada que tinha um id que a
+AniList não conhece. Nenhum erro chegava à tela: os animes da reserva só sumiam, e as duas
+chamadas (lote e apelidos) se repetiam a cada abertura do deck, gastando o limite da AniList.
+
+**Causa:** com apelidos (`a1: Media(...) a2: Media(...)`), a AniList devolve HTTP `404` quando
+**qualquer** apelido não é encontrado, mas manda no `data` os encontrados e `null` nos demais.
+O `gqlRequest` tratava todo status diferente de `200` como falha e descartava o corpo.
+
+**Correção:** `gqlRequestCom(..., aceitaParcial=true)`, usado só por `fetchByAliases`, aceita o
+`404` que traz `data` e lê os encontrados. Os ids que voltam `null` ficam lembrados como ausentes
+no cache de fichas por 1 hora. Nas demais consultas o `404` continua sendo erro, para o detalhe
+cair na reserva do banco.
+
+> **Pergunta obrigatória:** esta consulta à AniList junta vários itens numa só? Se sim, o status
+> HTTP descreve o pior item, não a resposta inteira: leia o `data` antes de descartar.
+
+---
+
 ## 🧭 Como manter este arquivo
 
 - Toda vez que um bug **silencioso** chegar a produção (não quebrou, só devolveu dado errado),

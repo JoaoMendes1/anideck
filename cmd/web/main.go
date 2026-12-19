@@ -175,6 +175,7 @@ func main() {
 		protegido.Get("/api/entries/progresso", entriesHandler.HandleResumoProgresso)
 		protegido.Post("/api/entries", entriesHandler.HandleCreate)
 		protegido.Post("/api/entries/import/mal", entriesHandler.HandleImportMAL)
+		protegido.Get("/api/entries/exportar", entriesHandler.HandleExportar)
 		protegido.Put("/api/entries/{id}", entriesHandler.HandleUpdate)
 		protegido.Delete("/api/entries/{id}", entriesHandler.HandleDelete)
 
@@ -457,7 +458,8 @@ func main() {
 
 	// Build do Vite + fallback da SPA, com cabeçalho de cache por tipo de arquivo.
 	// Ver estaticos.go para o porquê de cada caso.
-	r.Get("/*", servirEstaticos(filesDir))
+	r.Get("/sitemap.xml", servirSitemap(fonteSitemapBanco{}))
+	r.Get("/*", servirEstaticos(filesDir, fonteBanco{}))
 
 	port := os.Getenv("PORT")
 	log.Printf("Servidor rodando na porta %s...", port)
