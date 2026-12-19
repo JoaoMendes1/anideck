@@ -1443,3 +1443,8 @@ senha rotacionada (26), e o painel do provedor desfaz a configuração com um cl
 - [x] **Ritmo único por processo** (`internal/anilist/ritmo.go`): todos os clientes dividem um limitador que segue o `X-RateLimit-Limit` e uma pausa compartilhada depois de 429 (`#366`)
 - [x] **`POST /api/anime/bulk` sem a lista de episódios** quando a tela não pede (`"episodios": true`, só o destaque do Início): resposta do deck cerca de 70% menor (`#366`)
 - [x] **Reserva por apelidos aceita o `404` parcial da AniList** (item 40 do `docs/PITFALLS.md`): um id desconhecido no deck deixava de derrubar a consulta inteira (`#366`)
+
+### Desempenho: detalhe do anime ([#380](https://github.com/JoaoMendes1/anideck/issues/380)) — 19/12/2026
+
+- [x] **`GET /api/anime/{id}` usa a curadoria em memória** (`CarregarCuradoria`) em vez de consultar `curated_animes` a cada abertura (`#380`)
+- [x] **Estatísticas da comunidade em cache por 1 hora** (`estatisticasEmCache` em `internal/anilist/cache.go`): uma chamada à AniList a menos por visita ao detalhe (`#380`)
