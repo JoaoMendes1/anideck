@@ -11,7 +11,7 @@ describe('OrganizarInicioModal', () => {
   it('reordena, alterna visibilidade, minimiza e muda a fonte de destaque', () => {
     const aoAtualizar = vi.fn()
     const aoFechar = vi.fn()
-    const padrao = configInicioPadrao()
+    const padrao = { ...configInicioPadrao(), ocultas: [], minimizadas: [] }
 
     render(
       <OrganizarInicioModal
@@ -53,6 +53,6 @@ describe('OrganizarInicioModal', () => {
     )
 
     fireEvent.click(screen.getByRole('button', { name: 'Restaurar padrão' }))
-    expect(aoAtualizar).toHaveBeenLastCalledWith(padrao)
+    expect(aoAtualizar).toHaveBeenLastCalledWith(configInicioPadrao())
   })
 })
