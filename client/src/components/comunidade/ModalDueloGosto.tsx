@@ -65,13 +65,13 @@ export default function ModalDueloGosto({
 
         {/* CABEÇALHO */}
         <div className="text-center mb-6">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-holo-2/15 border border-holo-2/30 text-holo-2 font-mono text-xs font-bold mb-2">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-holo-2/15 border border-holo-2/30 text-holo-2 tabular-nums text-xs font-bold mb-2">
             <Swords size={13} /> Duelo de Gosto
           </div>
           <h2 className="font-anton text-2xl uppercase tracking-wide m-0">
             Comparador de Afinidade
           </h2>
-          <p className="font-mono text-xs text-muted mt-1">
+          <p className="tabular-nums text-xs text-muted mt-1">
             @{meuHandle} <span className="text-holo-3 font-bold">vs</span> @{alvoHandle} ({alvoNome})
           </p>
         </div>
@@ -79,7 +79,7 @@ export default function ModalDueloGosto({
         {carregando ? (
           <div className="py-12 text-center space-y-3">
             <div className="w-10 h-10 border-2 border-holo-3 border-t-transparent rounded-full animate-spin mx-auto" />
-            <p className="font-mono text-xs text-muted">Analisando histórico de decks e afinidade...</p>
+            <p className="tabular-nums text-xs text-muted">Analisando histórico de decks e afinidade...</p>
           </div>
         ) : !resultado ? (
           <div className="py-8 text-center">
@@ -99,7 +99,7 @@ export default function ModalDueloGosto({
               </div>
               <div className="h-2 w-48 mx-auto rounded-full bg-void/80 overflow-hidden border border-line/40 mt-3">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-holo-1 via-holo-2 to-holo-3 transition-all duration-1000"
+                  className="h-full rounded-full bg-holo-1 transition-all duration-1000"
                   style={{ width: `${resultado.afinidade}%` }}
                 />
               </div>
@@ -147,7 +147,7 @@ export default function ModalDueloGosto({
             <button
               type="button"
               onClick={copiarCompartilhamento}
-              className="w-full py-2.5 rounded-full font-bold text-xs text-void bg-gradient-to-r from-holo-1 to-holo-3 hover:opacity-90 transition-opacity flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full py-2.5 rounded-full font-bold text-xs text-void bg-holo-1 hover:opacity-90 transition-opacity flex items-center justify-center gap-2 cursor-pointer"
             >
               {copiado ? <Check size={14} /> : <Share2 size={14} />}
               {copiado ? 'Resultado copiado para a área de transferência!' : 'Compartilhar Duelo de Gosto'}

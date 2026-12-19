@@ -69,7 +69,7 @@ function ResultadoDoDuelo({ resposta, aoVoltar }: { resposta: RespostaDuelo; aoV
           )
         })}
       </ol>
-      <button type="button" onClick={aoVoltar} className="h-11 w-full cursor-pointer rounded-full bg-gradient-to-r from-holo-1 via-holo-2 to-holo-3 px-5 text-xs font-extrabold text-void sm:w-auto sm:self-start">
+      <button type="button" onClick={aoVoltar} className="h-11 w-full cursor-pointer rounded-full bg-holo-1 px-5 text-xs font-extrabold text-void sm:w-auto sm:self-start">
         Voltar aos duelos
       </button>
     </section>
@@ -140,7 +140,7 @@ export default function Duelos() {
       ) : semPersonagem ? (
         <div className="rounded-2xl border border-line bg-panel p-6 text-center">
           <h1 className="m-0 mb-2 font-anton text-2xl uppercase">Desperte o seu personagem</h1>
-          <Link to="/personagem" className="inline-flex h-10 items-center rounded-full bg-gradient-to-r from-holo-1 to-holo-3 px-5 text-xs font-extrabold text-void">
+          <Link to="/personagem" className="inline-flex h-10 items-center rounded-full bg-holo-1 px-5 text-xs font-extrabold text-void">
             Ir para o despertar
           </Link>
         </div>
@@ -148,7 +148,7 @@ export default function Duelos() {
         <div className="rounded-2xl border border-line bg-panel p-6 text-center">
           <h1 className="m-0 mb-2 font-anton text-2xl uppercase">Duelos indisponíveis</h1>
           <p className="m-0 mb-4 text-sm text-muted">{erro}</p>
-          <button type="button" onClick={carregar} className="h-10 cursor-pointer rounded-full bg-gradient-to-r from-holo-1 to-holo-3 px-5 text-xs font-extrabold text-void">
+          <button type="button" onClick={carregar} className="h-10 cursor-pointer rounded-full bg-holo-1 px-5 text-xs font-extrabold text-void">
             Tentar de novo
           </button>
         </div>
@@ -218,7 +218,7 @@ export default function Duelos() {
                         onClick={() => desafiar(o.handle)}
                         disabled={!estado.tem_perfil || o.duelado_hoje || restantes === 0 || lutando !== null}
                         aria-label={`Desafiar ${o.nome}`}
-                        className="h-10 w-full shrink-0 cursor-pointer rounded-full bg-gradient-to-r from-holo-1 via-holo-2 to-holo-3 px-4 text-xs font-extrabold text-void disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+                        className="h-10 w-full shrink-0 cursor-pointer rounded-full bg-holo-1 px-4 text-xs font-extrabold text-void disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
                       >
                         {lutando === o.handle ? 'Duelando…' : o.duelado_hoje ? 'Feito hoje' : 'Desafiar'}
                       </button>

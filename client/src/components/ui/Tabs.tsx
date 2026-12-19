@@ -47,14 +47,14 @@ export default function Tabs<T extends string>({
             {active && (
               <IndicadorAba
                 grupo={grupo}
-                className="inset-0 rounded-xl bg-gradient-to-r from-holo-1 via-holo-2 to-holo-3 shadow-[0_6px_18px_-6px_rgba(123,92,255,0.55)]"
+                className="inset-0 rounded-xl bg-holo-1 shadow-[0_6px_18px_-6px_rgba(155,140,255,0.55)]"
               />
             )}
             {item.icon}
             <span>{item.label}</span>
             {item.badge !== undefined && (
               <span
-                className={`px-1.5 py-0.5 rounded-full font-mono text-xs tabular-nums leading-none ${
+                className={`px-1.5 py-0.5 rounded-full  text-xs tabular-nums leading-none ${
                   active ? 'bg-void/20 text-void' : 'bg-panel-2 text-muted-2'
                 }`}
               >

@@ -2,33 +2,36 @@
 
 > Fonte única de verdade para cores, tipografia, densidade e componentes base (`client/src/components/ui/`).
 
-## Paleta (Holo Evoluído)
+## Paleta (Noite)
 
-A identidade **gamer cyberpunk** do AniDeck é mantida com superfícies mais profundas, bordas
-translúcidas e contraste elevado para leitura prolongada — deixando os neons (`holo-*`, `gold`,
-`green`, `coral`, `mana`) brilharem apenas onde há ação, status, raridade ou foco.
+Desde a #375 o tema padrão (id `holo`, nome "Noite") é um **índigo de tinta** com uma cor de
+ação só: o **sakura**. Lilás apoia, ciano-lua marca foco e item ativo. As cores semânticas
+(`gold`, `green`, `coral`, `mana`) mantêm o significado e foram suavizadas para não gritar.
 
 ```css
---void:#07050E;                   /* fundo principal profundo */
---panel:#100C1E;                  /* cards/painéis principais */
---panel-2:#17122B;                /* elementos internos, inputs, chips */
---panel-3:#211A3D;                /* estado elevado / hover de superfície */
---line:rgba(167,155,201,0.16);    /* borda translúcida sutil (não compete com a arte) */
---text:#F6F4FF;                   /* texto principal */
---muted:#B6ABD8;                  /* texto secundário legível */
---muted-2:#7C6FA8;                /* texto terciário/desabilitado */
+--void:#0A1020;      /* fundo: índigo de tinta, não preto */
+--panel:#111A2E;     /* cards e painéis */
+--panel-2:#17223A;   /* elementos internos, inputs, chips */
+--panel-3:#1F2C48;   /* estado elevado / hover de superfície */
+--line:#283754;      /* borda */
+--text:#F2F1F6;      /* texto principal (papel ao luar) */
+--muted:#AEB6CC;     /* texto secundário */
+--muted-2:#7D86A1;   /* texto terciário */
 
---holo-1:#FF4FD8;    /* magenta — acento primário */
---holo-2:#7B5CFF;    /* roxo — acento secundário (compõe o gradiente holo) */
---holo-3:#3FE0F0;    /* ciano — telemetria, links ativos, foco e Mana/ações */
---gold:#FFC542;      /* notas, rank, XP e Ouro */
---green:#A0FF78;     /* status "Em Dia" e vitória */
---coral:#FF5C6C;     /* perigo/exclusão e Vitalidade */
---mana:#4DA3FF;      /* Mana */
+--holo-1:#FF8AB3;    /* sakura: a cor da ação principal (botões sólidos, texto escuro) */
+--holo-2:#9B8CFF;    /* lilás: apoio e ação secundária */
+--holo-3:#6FD6E8;    /* ciano-lua: foco, item ativo e links */
+--gold:#FFC965;      /* notas, rank, XP e Ouro */
+--green:#7EE3A0;     /* "Em dia" e vitória */
+--coral:#FF6B78;     /* perigo, exclusão e HP */
+--mana:#6AAEFF;      /* Mana */
 ```
 
-**Gradiente holo padrão** (usado em CTAs principais, marca e destaques):
-`linear-gradient(95deg, var(--holo-1), var(--holo-2) 48%, var(--holo-3))`
+**Botão principal é cor sólida** (`bg-holo-1 text-void`), não degradê. O degradê `text-holo`
+(sakura → lilás) fica só na marca.
+
+**Movimento:** um só movimento que não responde a gesto, a entrada de página (`entrada-pagina`,
+220 ms, desligada com "reduzir movimento"). O resto responde a ações.
 
 ### Onde pôr uma cor nova
 
@@ -90,16 +93,16 @@ fora da paleta dos temas, por ser cor semântica de "chama".
 - `'Manrope', sans-serif` (pesos 400–800) é a fonte padrão para **títulos de seção (`h2`,
   `h3`), títulos de cards de anime/RPG, botões e corpo de texto**, sempre com `line-height`
   confortável e contraste limpo.
-- `'JetBrains Mono', monospace` (pesos 400–700) com `tabular-nums` é usada só em números:
-  timestamps, notas, contagens, XP, HP, Mana e moedas.
+- **Números** usam a própria `Manrope` com `tabular-nums` (algarismos de mesma largura). A
+  `JetBrains Mono` saiu do site na #375: o mono em todo número e rótulo dava cara de terminal.
 - **Rótulos** (título de grupo, legenda de campo, cabeçalho de bloco) usam `Manrope` em caixa
   normal, sem `uppercase` nem `tracking-*` largo (#354): mono em caixa alta em todo rótulo
   tirava a hierarquia da tela.
 - **Tamanho mínimo de 12 px (`text-xs`)** para texto de leitura. Abaixo disso, só selos sobre
   capas e mapas e contadores em bolha de tamanho fixo.
 
-No app, as três fontes são servidas pelo próprio site (`client/src/fontes.css`, pacotes
-`@fontsource`), nos pesos 400 da Anton, 400 a 800 da Manrope e 400 a 700 da JetBrains Mono.
+No app, as duas fontes são servidas pelo próprio site (`client/src/fontes.css`, pacotes
+`@fontsource`), nos pesos 400 da Anton e 400 a 800 da Manrope.
 
 ## Densidade e Hierarquia
 

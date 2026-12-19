@@ -268,7 +268,7 @@ export default function ConversaDoAnime({ malId, totalEpisodes, proximoAoAr, ass
                 <span className="flex items-center gap-1.5">
                   <span className={`font-anton text-[15px] leading-none ${ativo ? 'text-holo-3' : 'text-text'}`}>{n}</span>
                   {(c?.comentarios ?? 0) > 0 && (
-                    <span className="inline-flex items-center gap-0.5 font-mono text-xs text-muted">
+                    <span className="inline-flex items-center gap-0.5 tabular-nums text-xs text-muted">
                       <MessageCircle size={9} aria-hidden />
                       {c?.comentarios}
                     </span>
@@ -284,7 +284,7 @@ export default function ConversaDoAnime({ malId, totalEpisodes, proximoAoAr, ass
             <button type="button" aria-label="Episódio anterior" disabled={(episodioAtual ?? 1) <= 1} onClick={() => setEpisodio(Math.max(1, (episodioAtual ?? 1) - 1))} className="w-9 h-9 grid place-items-center rounded-lg text-muted hover:text-text disabled:opacity-30 cursor-pointer">
               <ChevronLeft size={16} />
             </button>
-            <label className="flex items-center gap-1 font-mono text-xs text-muted-2">
+            <label className="flex items-center gap-1 tabular-nums text-xs text-muted-2">
               Ep
               <input
                 type="number"
@@ -305,7 +305,7 @@ export default function ConversaDoAnime({ malId, totalEpisodes, proximoAoAr, ass
           {maisComentados.length > 0 && (
             <div className="flex gap-1.5 overflow-x-auto scrollbar-hide">
               {maisComentados.map(c => (
-                <button key={c.episode_number} type="button" onClick={() => setEpisodio(c.episode_number)} className="shrink-0 px-2.5 py-1.5 rounded-full border border-line bg-panel font-mono text-xs text-muted hover:border-holo-3/50 cursor-pointer">
+                <button key={c.episode_number} type="button" onClick={() => setEpisodio(c.episode_number)} className="shrink-0 px-2.5 py-1.5 rounded-full border border-line bg-panel tabular-nums text-xs text-muted hover:border-holo-3/50 cursor-pointer">
                   Ep {c.episode_number} · {c.comentarios} 💬
                 </button>
               ))}
@@ -340,7 +340,7 @@ export default function ConversaDoAnime({ malId, totalEpisodes, proximoAoAr, ass
               <div className="rounded-xl border border-dashed border-holo-3/40 bg-holo-3/5 p-4 mb-5 text-[13px]">
                 <p className="m-0 text-text font-bold">Escolha seu @ para comentar</p>
                 <p className="m-0 mt-1 text-muted">É o nome que aparece nos seus comentários e no ranking de membros.</p>
-                <Link to="/configuracoes#comunidade" className="inline-block mt-3 px-4 py-2 rounded-full text-xs font-extrabold text-void bg-gradient-to-r from-holo-1 to-holo-2">
+                <Link to="/configuracoes#comunidade" className="inline-block mt-3 px-4 py-2 rounded-full text-xs font-extrabold text-void bg-holo-1">
                   Criar perfil público
                 </Link>
               </div>
@@ -443,7 +443,7 @@ function EscudoDeSpoiler({ episodio, contagem, logado, marcando, onMarcar, aoIrP
             type="button"
             onClick={onMarcar}
             disabled={marcando}
-            className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-xs font-extrabold text-void bg-gradient-to-r from-holo-1 to-holo-2 cursor-pointer disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-xs font-extrabold text-void bg-holo-1 cursor-pointer disabled:opacity-60"
           >
             <Check size={14} aria-hidden /> {marcando ? 'Marcando…' : `Já vi o ep. ${episodio}`}
           </button>
@@ -454,7 +454,7 @@ function EscudoDeSpoiler({ episodio, contagem, logado, marcando, onMarcar, aoIrP
           )}
         </div>
       ) : (
-        <Link to="/login" className="inline-block mt-4 px-5 py-2.5 rounded-full text-xs font-extrabold text-void bg-gradient-to-r from-holo-1 to-holo-2">
+        <Link to="/login" className="inline-block mt-4 px-5 py-2.5 rounded-full text-xs font-extrabold text-void bg-holo-1">
           Entrar para participar
         </Link>
       )}
@@ -478,7 +478,7 @@ function TermometroDoEpisodio({ episodio, reacoes, minhas, habilitado, onAlterna
     <div className="mb-5">
       <div className="flex items-baseline justify-between gap-2 mb-2">
         <span className="text-[13px] font-bold text-text">Como foi o ep. {episodio}?</span>
-        {total > 0 && <span className="font-mono text-xs text-muted-2">{total} {total === 1 ? 'reação' : 'reações'}</span>}
+        {total > 0 && <span className="tabular-nums text-xs text-muted-2">{total} {total === 1 ? 'reação' : 'reações'}</span>}
       </div>
       {total > 0 && (
         <div className="flex h-2 rounded-full overflow-hidden bg-void/50 border border-line/60 mb-1.5" role="img" aria-label={fatias.map(f => `${f.rotulo} ${f.pct}%`).join(', ')}>
@@ -508,14 +508,14 @@ function TermometroDoEpisodio({ episodio, reacoes, minhas, habilitado, onAlterna
               disabled={!habilitado}
               onClick={() => onAlternar(r.id)}
               className={`h-10 lg:h-10 lg:px-3 min-w-0 rounded-xl border flex flex-col lg:flex-row items-center justify-center lg:justify-start gap-0.5 lg:gap-2 transition-all cursor-pointer disabled:opacity-50 active:scale-95 ${
-                ligada ? 'border-holo-1 bg-holo-1/12 shadow-[0_0_12px_rgba(255,79,216,0.18)]' : 'border-line bg-panel-2 hover:border-holo-1/50'
+                ligada ? 'border-holo-1 bg-holo-1/12 shadow-[0_0_12px_rgba(255,138,179,0.18)]' : 'border-line bg-panel-2 hover:border-holo-1/50'
               }`}
             >
               <span className={`text-[18px] lg:text-[15px] leading-none ${ligada ? '' : 'grayscale-[35%]'}`} aria-hidden>
                 {r.emoji}
               </span>
               <span className={`hidden lg:inline min-w-0 truncate text-[12.5px] font-bold ${ligada ? 'text-text' : 'text-muted'}`}>{r.rotulo}</span>
-              <span className={`block h-[10px] lg:h-auto lg:ml-auto font-mono text-xs leading-[10px] lg:leading-none ${ligada ? 'text-holo-1' : 'text-muted-2'}`}>{n > 0 ? n : ''}</span>
+              <span className={`block h-[10px] lg:h-auto lg:ml-auto tabular-nums text-xs leading-[10px] lg:leading-none ${ligada ? 'text-holo-1' : 'text-muted-2'}`}>{n > 0 ? n : ''}</span>
             </button>
           )
         })}
@@ -605,7 +605,7 @@ function Compositor({ malId, episodio, token, mana, custo, onComentar }: {
       <div className="flex flex-wrap items-center justify-between gap-2 mt-2">
         <div className="flex flex-wrap items-center gap-2">
           {mostrarMomento ? (
-            <label className="inline-flex items-center gap-1.5 font-mono text-xs text-muted">
+            <label className="inline-flex items-center gap-1.5 tabular-nums text-xs text-muted">
               <Clock size={12} aria-hidden /> Minuto
               <input
                 value={momento}
@@ -638,18 +638,18 @@ function Compositor({ malId, episodio, token, mana, custo, onComentar }: {
             />
             Contém spoiler
           </label>
-          <span className={`font-mono text-xs ${semMana ? 'text-coral' : 'text-muted-2'}`}>
+          <span className={`tabular-nums text-xs ${semMana ? 'text-coral' : 'text-muted-2'}`}>
             <Droplet size={11} className="inline -mt-0.5 mr-0.5 text-holo-3" aria-hidden />
             {semMana ? `Mana insuficiente (${mana}/${custo})` : `Custa ${custo} · você tem ${mana}`}
           </span>
         </div>
         <div className="flex items-center gap-3">
-          {restante < 150 && <span className={`font-mono text-xs ${restante < 0 ? 'text-coral' : 'text-muted-2'}`}>{restante}</span>}
+          {restante < 150 && <span className={`tabular-nums text-xs ${restante < 0 ? 'text-coral' : 'text-muted-2'}`}>{restante}</span>}
           <button
             type="button"
             onClick={enviar}
             disabled={!podeEnviar}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-extrabold text-void bg-gradient-to-r from-holo-1 to-holo-2 hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-extrabold text-void bg-holo-1 hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
           >
             <Send size={13} aria-hidden /> {enviando ? 'Publicando…' : 'Publicar'}
           </button>
@@ -723,25 +723,25 @@ function ItemComentario({ comentario: c, agora, token, onRemover, onBloquear, on
             {c.autor.cla_tag && <TagCla tag={c.autor.cla_tag} />}
             {renderizarEmblema(c.autor.emblema, 'sm')}
             <SeloEquipe handle={c.autor.handle} />
-            {c.autor.handle && <span className="font-mono text-xs text-muted-2">@{c.autor.handle}</span>}
-            <span className="font-mono text-xs text-muted-2">· {tempoRelativo(c.created_at, agora)}</span>
+            {c.autor.handle && <span className="tabular-nums text-xs text-muted-2">@{c.autor.handle}</span>}
+            <span className="tabular-nums text-xs text-muted-2">· {tempoRelativo(c.created_at, agora)}</span>
             {c.origem === 'sala_estreia' && (
-              <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-coral/15 border border-coral/30 font-mono text-xs font-bold text-coral" title="Destaque do chat ao vivo de estreia">
+              <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-coral/15 border border-coral/30 tabular-nums text-xs font-bold text-coral" title="Destaque do chat ao vivo de estreia">
                 🎙️ Sala de Estreia
               </span>
             )}
             {c.momento_seg !== null && (
-              <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-holo-3/10 border border-holo-3/30 font-mono text-xs text-holo-3">
+              <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-holo-3/10 border border-holo-3/30 tabular-nums text-xs text-holo-3">
                 <Clock size={9} aria-hidden /> {formatarMomento(c.momento_seg)}
               </span>
             )}
             {c.contem_spoiler && (
-              <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-coral/12 border border-coral/35 font-mono text-xs text-coral">
+              <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-coral/12 border border-coral/35 tabular-nums text-xs text-coral">
                 <EyeOff size={10} aria-hidden /> spoiler
               </span>
             )}
             {c.oculto && (
-              <span className="px-1.5 py-0.5 rounded bg-coral/12 border border-coral/40 font-mono text-xs text-coral">
+              <span className="px-1.5 py-0.5 rounded bg-coral/12 border border-coral/40 tabular-nums text-xs text-coral">
                 oculto pela moderação
               </span>
             )}
@@ -822,7 +822,7 @@ function ItemComentario({ comentario: c, agora, token, onRemover, onBloquear, on
                 ))}
               </div>
               <div className="flex gap-2">
-                <button type="button" disabled={ocupado} onClick={() => executar(`/api/comunidade/comentarios/${c.id}/denuncia`, 'POST', { motivo }, 'Denúncia enviada. A moderação vai avaliar.', () => undefined)} className="px-3 py-1 rounded-full bg-gradient-to-r from-holo-1 to-holo-2 text-void font-extrabold text-xs cursor-pointer disabled:opacity-50">
+                <button type="button" disabled={ocupado} onClick={() => executar(`/api/comunidade/comentarios/${c.id}/denuncia`, 'POST', { motivo }, 'Denúncia enviada. A moderação vai avaliar.', () => undefined)} className="px-3 py-1 rounded-full bg-holo-1 text-void font-extrabold text-xs cursor-pointer disabled:opacity-50">
                   Enviar denúncia
                 </button>
                 <button type="button" onClick={() => setPainel('nenhum')} className="px-3 py-1 rounded-full border border-line text-muted font-bold text-xs cursor-pointer">

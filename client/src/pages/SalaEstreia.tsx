@@ -224,7 +224,7 @@ export default function SalaEstreia() {
     return (
       <div className="min-h-screen pt-24 pb-12 px-4 max-w-4xl mx-auto flex flex-col items-center justify-center">
         <div className="w-8 h-8 rounded-full border-2 border-holo-3 border-t-transparent animate-spin mb-3" />
-        <p className="text-muted text-sm font-mono">Entrando na Sala de Estreia...</p>
+        <p className="text-muted text-sm tabular-nums">Entrando na Sala de Estreia...</p>
       </div>
     )
   }
@@ -301,13 +301,13 @@ export default function SalaEstreia() {
                 <Clock size={14} className="animate-spin text-coral" />
                 <div className="text-right">
                   <span className="block text-xs text-muted">Encerra em</span>
-                  <span className="font-mono text-xs sm:text-sm font-bold tracking-tight">
+                  <span className="tabular-nums text-xs sm:text-sm font-bold tracking-tight">
                     {formatarContagemRegressiva(segundosRestantes)}
                   </span>
                 </div>
               </div>
             ) : (
-              <div className="text-right text-muted text-xs font-mono">
+              <div className="text-right text-muted text-xs tabular-nums">
                 Sala encerrada
               </div>
             )}
@@ -320,7 +320,7 @@ export default function SalaEstreia() {
             <Radio size={13} className="text-holo-3 shrink-0" />
             <span>Chat de estreia · As mensagens comentam os acontecimentos do episódio em tempo real.</span>
           </div>
-          <span className="font-mono text-xs text-muted-2 hidden sm:inline">
+          <span className="tabular-nums text-xs text-muted-2 hidden sm:inline">
             Janela de 3h
           </span>
         </div>
@@ -345,7 +345,7 @@ export default function SalaEstreia() {
               key={m.id}
               className={`p-3 rounded-xl border transition-all ${
                 m.destaque
-                  ? 'bg-gradient-to-r from-panel-2 to-holo-3/5 border-holo-3/30 shadow-[0_0_12px_rgba(63,224,240,0.06)]'
+                  ? 'bg-gradient-to-r from-panel-2 to-holo-3/5 border-holo-3/30 shadow-[0_0_12px_rgba(111,214,232,0.06)]'
                   : 'bg-panel/75 border-line/70'
               }`}
             >
@@ -372,13 +372,13 @@ export default function SalaEstreia() {
                   {m.autor_cla_tag && <TagCla tag={m.autor_cla_tag} />}
 
                   {m.destaque && (
-                    <span className="flex items-center gap-0.5 px-1.5 py-px rounded-full bg-gold/15 border border-gold/30 text-gold text-xs font-mono font-bold">
+                    <span className="flex items-center gap-0.5 px-1.5 py-px rounded-full bg-gold/15 border border-gold/30 text-gold text-xs tabular-nums font-bold">
                       <Flame size={10} /> Destaque
                     </span>
                   )}
                 </div>
 
-                <div className="flex items-center gap-2 text-muted text-xs font-mono shrink-0">
+                <div className="flex items-center gap-2 text-muted text-xs tabular-nums shrink-0">
                   <span>
                     {new Date(m.created_at).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}
                   </span>
@@ -403,7 +403,7 @@ export default function SalaEstreia() {
                   title={m.curtido_por_mim ? 'Descurtir' : 'Curtir mensagem'}
                 >
                   <Heart size={12} className={m.curtido_por_mim ? 'fill-coral' : ''} />
-                  <span className="font-mono text-xs">{m.curtidas > 0 ? m.curtidas : ''}</span>
+                  <span className="tabular-nums text-xs">{m.curtidas > 0 ? m.curtidas : ''}</span>
                 </button>
 
                 {session && (
@@ -443,7 +443,7 @@ export default function SalaEstreia() {
             <p className="text-xs text-muted mb-2">Faça login para interagir e enviar mensagens na sala de estreia.</p>
             <Link
               to="/login"
-              className="px-5 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-gradient-to-r from-holo-1 to-holo-3 text-void hover:opacity-90 transition-opacity inline-block"
+              className="px-5 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-holo-1 text-void hover:opacity-90 transition-opacity inline-block"
             >
               Entrar na Conta
             </Link>
@@ -469,18 +469,18 @@ export default function SalaEstreia() {
               className="flex-1 bg-transparent px-3 py-2 text-sm text-text placeholder:text-muted focus:outline-none disabled:opacity-60"
             />
 
-            <span className="text-xs font-mono text-muted-2 px-1">
+            <span className="text-xs tabular-nums text-muted-2 px-1">
               {conteudo.length}/280
             </span>
 
             <button
               type="submit"
               disabled={!conteudo.trim() || enviando || cooldown > 0}
-              className="w-10 h-10 rounded-xl bg-gradient-to-r from-holo-1 to-holo-3 text-void flex items-center justify-center font-bold transition-all disabled:opacity-40 disabled:cursor-not-allowed hover:opacity-95 shrink-0"
+              className="w-10 h-10 rounded-xl bg-holo-1 text-void flex items-center justify-center font-bold transition-all disabled:opacity-40 disabled:cursor-not-allowed hover:opacity-95 shrink-0"
               title={cooldown > 0 ? `Aguarde ${cooldown}s` : 'Enviar mensagem'}
             >
               {cooldown > 0 ? (
-                <span className="text-xs font-mono font-bold text-void">{cooldown}s</span>
+                <span className="text-xs tabular-nums font-bold text-void">{cooldown}s</span>
               ) : (
                 <Send size={16} />
               )}

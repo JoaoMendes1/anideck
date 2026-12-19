@@ -97,7 +97,7 @@ export default function AtividadeDoPerfil({ handle, mostra, souEu }: Props) {
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="block text-sm font-bold truncate group-hover:text-holo-3">{titulo}</span>
-                      <span className="block font-mono text-xs text-muted mt-0.5">
+                      <span className="block tabular-nums text-xs text-muted mt-0.5">
                         {a.ultimo_episodio ? `ep ${a.ultimo_episodio}${a.episodios ? ` de ${a.episodios}` : ''}` : 'ainda no começo'}
                       </span>
                       {pct > 0 && (

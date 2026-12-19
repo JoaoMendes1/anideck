@@ -145,7 +145,7 @@ export default function BemVindo() {
     await avancar()
   }
 
-  const botaoPrincipal = 'inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3 rounded-2xl font-bold text-void bg-gradient-to-r from-holo-1 to-holo-3 disabled:opacity-60 cursor-pointer'
+  const botaoPrincipal = 'inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3 rounded-2xl font-bold text-void bg-holo-1 disabled:opacity-60 cursor-pointer'
   const botaoPular = 'w-full sm:w-auto px-4 py-3 rounded-2xl text-sm font-bold text-muted hover:text-text cursor-pointer'
 
   return (
@@ -153,13 +153,13 @@ export default function BemVindo() {
       {/* Progresso */}
       <div className="flex items-center justify-between mb-2">
         <span className="text-xs text-muted">Passo {indice + 1} de {PASSOS_BEM_VINDO.length}</span>
-        <button type="button" onClick={() => irPara('fim')} className="font-mono text-xs text-muted hover:text-text cursor-pointer">
+        <button type="button" onClick={() => irPara('fim')} className="tabular-nums text-xs text-muted hover:text-text cursor-pointer">
           Pular tudo
         </button>
       </div>
       <div className="flex gap-1.5 mb-8" aria-hidden>
         {PASSOS_BEM_VINDO.map((p, i) => (
-          <span key={p} className={`h-1.5 flex-1 rounded-full ${i <= indice ? 'bg-gradient-to-r from-holo-1 to-holo-3' : 'bg-panel-2'}`} />
+          <span key={p} className={`h-1.5 flex-1 rounded-full ${i <= indice ? 'bg-holo-1' : 'bg-panel-2'}`} />
         ))}
       </div>
 
@@ -200,7 +200,7 @@ export default function BemVindo() {
               <span className="block text-sm font-bold">{publico ? 'Perfil público' : 'Perfil privado'}</span>
               <span className="block text-xs text-muted mt-0.5">{publico ? 'Outros jogadores podem ver seu perfil, seguir você e duelar.' : 'Só você vê seu perfil. Dá para mudar depois nas Configurações.'}</span>
             </span>
-            <span className={`relative w-11 h-6 rounded-full shrink-0 ${publico ? 'bg-gradient-to-r from-holo-1 to-holo-3' : 'bg-panel-2 border border-line'}`}>
+            <span className={`relative w-11 h-6 rounded-full shrink-0 ${publico ? 'bg-holo-1' : 'bg-panel-2 border border-line'}`}>
               <span className={`absolute top-[3px] w-[18px] h-[18px] rounded-full bg-white transition-transform ${publico ? 'translate-x-[22px]' : 'translate-x-[3px]'}`} />
             </span>
           </button>

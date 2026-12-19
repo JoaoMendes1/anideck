@@ -224,7 +224,7 @@ export default function AvaliacoesDaObra({ malId, ehCompleto, aoContarReviews }:
         {!token ? (
           <div className="mt-4 pt-4 border-t border-line/70 flex flex-wrap items-center justify-between gap-3">
             <span className="text-xs text-muted">Entre na sua conta para avaliar animes que você já completou.</span>
-            <Link to="/login" className="px-4 py-1.5 rounded-full text-xs font-extrabold text-void bg-gradient-to-r from-holo-1 to-holo-2">
+            <Link to="/login" className="px-4 py-1.5 rounded-full text-xs font-extrabold text-void bg-holo-1">
               Entrar
             </Link>
           </div>
@@ -289,7 +289,7 @@ export default function AvaliacoesDaObra({ malId, ehCompleto, aoContarReviews }:
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <span className={`font-mono text-xs ${validacaoTexto.valido ? 'text-green' : 'text-muted-2'}`}>
+                  <span className={`tabular-nums text-xs ${validacaoTexto.valido ? 'text-green' : 'text-muted-2'}`}>
                     {validacaoTexto.tamanho}/{REVIEW_MIN_CARACTERES} mín · máx {REVIEW_MAX_CARACTERES}
                   </span>
                   {minha && (
@@ -305,7 +305,7 @@ export default function AvaliacoesDaObra({ malId, ehCompleto, aoContarReviews }:
                     type="button"
                     disabled={!podePublicar}
                     onClick={publicar}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-extrabold text-void bg-gradient-to-r from-holo-1 to-holo-2 hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-extrabold text-void bg-holo-1 hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                   >
                     <Send size={13} aria-hidden />
                     {salvando ? 'Salvando…' : minha ? 'Atualizar avaliação' : 'Publicar avaliação'}
@@ -349,15 +349,15 @@ export default function AvaliacoesDaObra({ malId, ehCompleto, aoContarReviews }:
                         {r.autor.cla_tag && <TagCla tag={r.autor.cla_tag} />}
                         {renderizarEmblema(r.autor.emblema, 'sm')}
                         <SeloEquipe handle={r.autor.handle} />
-                        {r.autor.handle && <span className="font-mono text-xs text-muted-2">@{r.autor.handle}</span>}
-                        <span className="font-mono text-xs text-muted-2">· {tempoRelativo(r.updated_at || r.created_at, agora)}</span>
+                        {r.autor.handle && <span className="tabular-nums text-xs text-muted-2">@{r.autor.handle}</span>}
+                        <span className="tabular-nums text-xs text-muted-2">· {tempoRelativo(r.updated_at || r.created_at, agora)}</span>
                         {r.meu && (
-                          <span className="px-1.5 py-0.5 rounded bg-holo-3/15 border border-holo-3/30 font-mono text-xs font-bold text-holo-3">
+                          <span className="px-1.5 py-0.5 rounded bg-holo-3/15 border border-holo-3/30 tabular-nums text-xs font-bold text-holo-3">
                             sua avaliação
                           </span>
                         )}
                         {r.contem_spoiler && (
-                          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-coral/12 border border-coral/35 font-mono text-xs text-coral">
+                          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-coral/12 border border-coral/35 tabular-nums text-xs text-coral">
                             <EyeOff size={10} aria-hidden /> spoiler
                           </span>
                         )}
@@ -365,7 +365,7 @@ export default function AvaliacoesDaObra({ malId, ehCompleto, aoContarReviews }:
 
                       {!r.meu && <BotaoDenunciar tipo="avaliacao" alvo={r.id} compacto />}
                       {r.nota !== null && r.nota !== undefined && (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-gold/10 border border-gold/30 font-mono text-xs font-bold text-gold shrink-0">
+                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-gold/10 border border-gold/30 tabular-nums text-xs font-bold text-gold shrink-0">
                           <Star size={11} className="fill-gold" aria-hidden />
                           {formatarNota(r.nota)}
                         </span>

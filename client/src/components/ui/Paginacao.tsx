@@ -45,7 +45,7 @@ export default function Paginacao({
       aria-label="Paginação"
       className="mt-5 pt-4 border-t border-line flex flex-col sm:flex-row items-center justify-between gap-3"
     >
-      <p className="m-0 font-mono text-xs text-muted">
+      <p className="m-0 tabular-nums text-xs text-muted">
         Mostrando <strong className="text-text">{inicio}–{fim}</strong> de{' '}
         <strong className="text-text">{totalItens}</strong>
       </p>
@@ -56,7 +56,7 @@ export default function Paginacao({
           onClick={() => aoMudar(pagina - 1)}
           disabled={pagina <= 1}
           aria-label="Página anterior"
-          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-line bg-panel-2 font-mono text-xs font-bold text-text hover:border-holo-3 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors"
+          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-line bg-panel-2 tabular-nums text-xs font-bold text-text hover:border-holo-3 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors"
         >
           <ChevronLeft size={14} aria-hidden="true" />
           <span>Anterior</span>
@@ -64,7 +64,7 @@ export default function Paginacao({
 
         {paginasVisiveis.map((item, idx) =>
           item === 'reticencias' ? (
-            <span key={`ret-${idx}`} className="px-1.5 font-mono text-xs text-muted select-none">
+            <span key={`ret-${idx}`} className="px-1.5 tabular-nums text-xs text-muted select-none">
               …
             </span>
           ) : (
@@ -74,7 +74,7 @@ export default function Paginacao({
               onClick={() => aoMudar(item)}
               aria-label={`Página ${item}`}
               aria-current={item === pagina ? 'page' : undefined}
-              className={`min-w-8 px-2.5 py-1.5 rounded-xl font-mono text-xs font-bold transition-colors cursor-pointer ${
+              className={`min-w-8 px-2.5 py-1.5 rounded-xl tabular-nums text-xs font-bold transition-colors cursor-pointer ${
                 item === pagina
                   ? 'bg-holo-1 text-void border border-holo-1'
                   : 'bg-panel-2 border border-line text-muted hover:text-text hover:border-holo-3'
@@ -90,7 +90,7 @@ export default function Paginacao({
           onClick={() => aoMudar(pagina + 1)}
           disabled={pagina >= totalPaginas}
           aria-label="Próxima página"
-          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-line bg-panel-2 font-mono text-xs font-bold text-text hover:border-holo-3 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors"
+          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-line bg-panel-2 tabular-nums text-xs font-bold text-text hover:border-holo-3 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors"
         >
           <span>Próxima</span>
           <ChevronRight size={14} aria-hidden="true" />

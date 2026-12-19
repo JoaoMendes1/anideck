@@ -179,13 +179,13 @@ export default function PainelAtributos({
             Atributos
           </h2>
           {membroEditado && (
-            <span className="rounded-full border border-holo-3/40 bg-holo-3/10 px-2.5 py-0.5 font-mono text-xs font-semibold text-holo-3">
+            <span className="rounded-full border border-holo-3/40 bg-holo-3/10 px-2.5 py-0.5 tabular-nums text-xs font-semibold text-holo-3">
               {membroEditado.nome} · {rotuloDaClasse(classeEditada)}
             </span>
           )}
         </div>
         <span
-          className={`rounded-full border px-3 py-1 font-mono text-xs font-bold ${
+          className={`rounded-full border px-3 py-1 tabular-nums text-xs font-bold ${
             livres > 0 ? 'border-gold/70 bg-gold/15 text-gold' : 'border-line bg-panel text-muted'
           }`}
         >
@@ -224,16 +224,16 @@ export default function PainelAtributos({
                   }`}
                 >
                   <span className="font-bold text-text">{info.nome}</span>
-                  <span className="font-mono text-xs opacity-80">
+                  <span className="tabular-nums text-xs opacity-80">
                     {rotuloDaClasse(info.classe)} · {rotuloDoElemento(info.elemento)}
                   </span>
                   {ehLider && (
-                    <span className="rounded-full border border-holo-3/40 bg-holo-3/15 px-1.5 py-0.5 font-mono text-xs font-bold text-holo-3">
+                    <span className="rounded-full border border-holo-3/40 bg-holo-3/15 px-1.5 py-0.5 tabular-nums text-xs font-bold text-holo-3">
                       Em uso
                     </span>
                   )}
                   {livresHeroi > 0 && (
-                    <span className="rounded-full border border-gold/60 bg-gold/15 px-1.5 py-0.5 font-mono text-xs font-bold text-gold">
+                    <span className="rounded-full border border-gold/60 bg-gold/15 px-1.5 py-0.5 tabular-nums text-xs font-bold text-gold">
                       +{livresHeroi}
                     </span>
                   )}
@@ -266,7 +266,7 @@ export default function PainelAtributos({
               return (
                 <span
                   key={pid}
-                  className="inline-flex items-center gap-1 rounded-full border border-gold/50 bg-gold/15 px-2.5 py-0.5 font-mono text-xs font-bold text-gold"
+                  className="inline-flex items-center gap-1 rounded-full border border-gold/50 bg-gold/15 px-2.5 py-0.5 tabular-nums text-xs font-bold text-gold"
                 >
                   <Star size={11} aria-hidden="true" /> Principal: {item?.rotulo}
                 </span>
@@ -277,7 +277,7 @@ export default function PainelAtributos({
               return (
                 <span
                   key={pid}
-                  className="inline-flex items-center gap-1 rounded-full border border-holo-3/40 bg-holo-3/10 px-2.5 py-0.5 font-mono text-xs font-semibold text-holo-3"
+                  className="inline-flex items-center gap-1 rounded-full border border-holo-3/40 bg-holo-3/10 px-2.5 py-0.5 tabular-nums text-xs font-semibold text-holo-3"
                 >
                   Secundário: {item?.rotulo}
                 </span>
@@ -332,24 +332,24 @@ export default function PainelAtributos({
                   <div className="flex flex-wrap items-center gap-1.5">
                     <p className="m-0 text-sm font-bold text-text">{rotulo}</p>
                     {principal ? (
-                      <span className="rounded-full bg-gold/15 px-2 py-0.5 font-mono text-xs font-bold text-gold">
+                      <span className="rounded-full bg-gold/15 px-2 py-0.5 tabular-nums text-xs font-bold text-gold">
                         Principal
                       </span>
                     ) : secundario ? (
-                      <span className="rounded-full bg-holo-3/12 px-2 py-0.5 font-mono text-xs font-semibold text-holo-3">
+                      <span className="rounded-full bg-holo-3/12 px-2 py-0.5 tabular-nums text-xs font-semibold text-holo-3">
                         Útil
                       </span>
                     ) : null}
                   </div>
                   <p className="m-0 text-xs leading-snug text-muted">{efeito}</p>
-                  {impacto && <p className="m-0 mt-0.5 font-mono text-xs font-semibold text-green">{impacto}</p>}
+                  {impacto && <p className="m-0 mt-0.5 tabular-nums text-xs font-semibold text-green">{impacto}</p>}
                 </div>
                 <span
                   className="min-w-11 shrink-0 text-right font-anton text-2xl leading-none text-text"
                   aria-label={`${rotulo}: ${base[id] + pontos}`}
                 >
                   {base[id] + pontos}
-                  {pontos > 0 && <span className="mt-0.5 block font-mono text-xs font-bold text-gold">+{pontos}</span>}
+                  {pontos > 0 && <span className="mt-0.5 block tabular-nums text-xs font-bold text-gold">+{pontos}</span>}
                 </span>
                 <div className="flex shrink-0 items-center gap-1">
                   <button
@@ -381,7 +381,7 @@ export default function PainelAtributos({
             <span className="inline-flex items-center gap-1.5 text-xs font-bold text-text">
               <Sparkles size={13} className="text-gold" aria-hidden="true" /> Distribuição
             </span>
-            <span className="font-mono text-xs font-semibold text-muted">
+            <span className="tabular-nums text-xs font-semibold text-muted">
               {usados} / {disponiveis} usados
             </span>
           </div>
@@ -424,7 +424,7 @@ export default function PainelAtributos({
                 type="button"
                 onClick={salvar}
                 disabled={salvando || livres < 0}
-                className="h-11 flex-1 cursor-pointer rounded-full bg-gradient-to-r from-holo-1 via-holo-2 to-holo-3 px-5 text-xs font-extrabold text-void shadow-md transition hover:opacity-95 disabled:cursor-wait disabled:opacity-60"
+                className="h-11 flex-1 cursor-pointer rounded-full bg-holo-1 px-5 text-xs font-extrabold text-void shadow-md transition hover:opacity-95 disabled:cursor-wait disabled:opacity-60"
               >
                 {salvando ? 'Salvando…' : 'Salvar pontos'}
               </button>

@@ -245,10 +245,10 @@ export default function AbaCatalogoRPG() {
       <details className="group rounded-2xl border border-line bg-panel p-3 sm:p-4">
         <summary className="flex min-h-9 cursor-pointer list-none items-center justify-between font-anton text-sm uppercase tracking-wide text-text">
           Cobertura por slot e raridade
-          <span className="font-mono text-xs normal-case text-muted group-open:hidden">abrir</span>
+          <span className="tabular-nums text-xs normal-case text-muted group-open:hidden">abrir</span>
         </summary>
         <div className="mt-3 overflow-x-auto">
-          <table className="w-full min-w-[420px] border-collapse font-mono text-xs">
+          <table className="w-full min-w-[420px] border-collapse tabular-nums text-xs">
             <thead>
               <tr className="text-muted-2">
                 <th className="py-1 pr-2 text-left font-semibold">Slot</th>
@@ -364,7 +364,7 @@ export default function AbaCatalogoRPG() {
         </div>
 
         <div className="flex items-center justify-between gap-2 border-t border-line/60 pt-2">
-          <p className="m-0 font-mono text-xs text-muted">
+          <p className="m-0 tabular-nums text-xs text-muted">
             Exibindo <strong className="text-text">{itensFiltrados.length}</strong> de {resumo.total}
           </p>
           {algumFiltro && (
@@ -398,7 +398,7 @@ export default function AbaCatalogoRPG() {
                     <div className="flex items-start justify-between gap-2">
                       <p className={`m-0 truncate text-sm font-bold leading-tight ${est.texto}`}>{it.nome}</p>
                       {it.possui && (
-                        <span className="inline-flex shrink-0 items-center gap-0.5 rounded-full border border-green/45 bg-green/15 px-1.5 font-mono text-xs font-bold text-green">
+                        <span className="inline-flex shrink-0 items-center gap-0.5 rounded-full border border-green/45 bg-green/15 px-1.5 tabular-nums text-xs font-bold text-green">
                           <Check size={10} aria-hidden="true" /> ×{it.quantidade}
                         </span>
                       )}
@@ -406,7 +406,7 @@ export default function AbaCatalogoRPG() {
                     <p className="m-0 text-xs text-muted">
                       {est.rotulo} · {rotuloSlot} · Nv {it.nivel_minimo} · <span className="text-text">{rotuloElemento(it.elemento)}</span>
                     </p>
-                    <p className="m-0 font-mono text-xs text-text">{resumoDoItem(it)}</p>
+                    <p className="m-0 tabular-nums text-xs text-text">{resumoDoItem(it)}</p>
                   </div>
                 </div>
 
@@ -425,7 +425,7 @@ export default function AbaCatalogoRPG() {
                   {it.conjunto && <span className="rounded-full border border-holo-2/40 bg-holo-2/10 px-2 py-0.5 text-holo-2">Conjunto {it.conjunto}</span>}
                   {semImagem && <span className="rounded-full border border-coral/40 bg-coral/10 px-2 py-0.5 text-coral">Sem arte</span>}
                   {!it.ativo && <span className="rounded-full border border-coral/40 bg-coral/15 px-2 py-0.5 font-bold text-coral">Inativo</span>}
-                  <span className="ml-auto inline-flex items-center gap-1 font-mono font-bold">
+                  <span className="ml-auto inline-flex items-center gap-1 tabular-nums font-bold">
                     {typeof it.preco_ouro === 'number' && (
                       <span className="inline-flex items-center gap-0.5 text-gold">
                         <IconeOuro size={11} /> {it.preco_ouro}
@@ -435,7 +435,7 @@ export default function AbaCatalogoRPG() {
                     {typeof it.preco_ouro !== 'number' && !it.na_forja && <span className="text-muted">Drop</span>}
                   </span>
                 </div>
-                <span className="font-mono text-[10px] text-muted-2">{it.id}</span>
+                <span className="tabular-nums text-[10px] text-muted-2">{it.id}</span>
               </li>
             )
           })}

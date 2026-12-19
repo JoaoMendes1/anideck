@@ -90,7 +90,7 @@ export default function ModalSaidaCompleto({
             </span>
           ) : previa ? (
             <>
-              Você tem <strong className="text-holo-3 font-mono">{previa.episodios_marcados}</strong>{' '}
+              Você tem <strong className="text-holo-3 tabular-nums">{previa.episodios_marcados}</strong>{' '}
               {previa.episodios_marcados === 1 ? 'episódio registrado' : 'episódios registrados'}. Como deseja continuar?
             </>
           ) : (
@@ -122,7 +122,7 @@ export default function ModalSaidaCompleto({
                 Vou rever
               </span>
               {sugeriuRever && !carregando && (
-                <span className="px-2 py-0.5 rounded-full bg-holo-3/20 border border-holo-3/40 font-mono text-xs font-bold text-holo-3">
+                <span className="px-2 py-0.5 rounded-full bg-holo-3/20 border border-holo-3/40 tabular-nums text-xs font-bold text-holo-3">
                   Sugerido
                 </span>
               )}
@@ -148,7 +148,7 @@ export default function ModalSaidaCompleto({
                 Desisti ou marquei errado
               </span>
               {sugeriuDescarte && !carregando && (
-                <span className="px-2 py-0.5 rounded-full bg-coral/20 border border-coral/40 font-mono text-xs font-bold text-coral">
+                <span className="px-2 py-0.5 rounded-full bg-coral/20 border border-coral/40 tabular-nums text-xs font-bold text-coral">
                   Sugerido
                 </span>
               )}
@@ -158,7 +158,7 @@ export default function ModalSaidaCompleto({
                 previa.xp_perdido > 0 ? (
                   <>
                     Desmarca todos os episódios, apaga a carta e estorna{' '}
-                    <strong className="text-coral font-mono">−{previa.xp_perdido} XP</strong>
+                    <strong className="text-coral tabular-nums">−{previa.xp_perdido} XP</strong>
                     {previa.niveis_perdidos > 0 && (
                       <>
                         {' '}

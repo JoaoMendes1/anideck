@@ -73,11 +73,11 @@ export default function EscolhaDoElenco({
                   </span>
                 )}
                 {emUso ? (
-                  <span className="absolute inset-x-0 bottom-0 inline-flex items-center justify-center gap-1 bg-void/85 py-0.5 font-mono text-xs font-bold text-holo-3">
+                  <span className="absolute inset-x-0 bottom-0 inline-flex items-center justify-center gap-1 bg-void/85 py-0.5 tabular-nums text-xs font-bold text-holo-3">
                     <Check size={11} aria-hidden="true" /> em uso
                   </span>
                 ) : trancado ? (
-                  <span className="absolute inset-x-0 bottom-0 bg-void/90 py-0.5 text-center font-mono text-xs font-bold text-gold">
+                  <span className="absolute inset-x-0 bottom-0 bg-void/90 py-0.5 text-center tabular-nums text-xs font-bold text-gold">
                     {precoDesbloquear} Ouro
                   </span>
                 ) : null}
@@ -87,8 +87,8 @@ export default function EscolhaDoElenco({
                   {membro.nome}
                 </span>
                 <div className="flex flex-wrap items-center gap-1">
-                  <span className="font-mono text-xs text-muted">{rotuloDaClasse(membro.classe)}</span>
-                  <span className={`rounded-full border px-1.5 py-px font-mono text-xs ${el.classe}`}>
+                  <span className="tabular-nums text-xs text-muted">{rotuloDaClasse(membro.classe)}</span>
+                  <span className={`rounded-full border px-1.5 py-px tabular-nums text-xs ${el.classe}`}>
                     {el.simbolo} {rotuloDoElemento(membro.elemento)}
                   </span>
                 </div>

@@ -228,7 +228,7 @@ export default function ClaDetalhe() {
             </div>
             <div>
               <div className="flex items-center gap-2 flex-wrap mb-1">
-                <span className="px-2.5 py-0.5 rounded-lg bg-holo-3/20 border border-holo-3/40 text-holo-3 font-mono font-black text-sm">
+                <span className="px-2.5 py-0.5 rounded-lg bg-holo-3/20 border border-holo-3/40 text-holo-3 tabular-nums font-black text-sm">
                   [{cla.tag}]
                 </span>
                 <span className="text-xs px-2.5 py-0.5 rounded-full bg-void/60 border border-line text-muted flex items-center gap-1 font-bold">
@@ -255,11 +255,11 @@ export default function ClaDetalhe() {
             <div className="flex items-center gap-3 w-full sm:w-auto">
               <div className="px-4 py-2.5 rounded-2xl bg-void/70 border border-line text-center flex-1 sm:flex-none">
                 <span className="text-xs font-bold text-muted block">Membros</span>
-                <span className="font-mono font-bold tabular-nums text-base text-text">{cla.total_membros} / 30</span>
+                <span className=" font-bold tabular-nums text-base text-text">{cla.total_membros} / 30</span>
               </div>
               <div className="px-4 py-2.5 rounded-2xl bg-void/70 border border-line text-center flex-1 sm:flex-none">
                 <span className="text-xs font-bold text-muted block">XP Semana</span>
-                <span className="font-mono font-bold tabular-nums text-base text-holo-3">+{cla.xp_semana} XP</span>
+                <span className=" font-bold tabular-nums text-base text-holo-3">+{cla.xp_semana} XP</span>
               </div>
             </div>
 
@@ -268,7 +268,7 @@ export default function ClaDetalhe() {
                 <button
                   type="button"
                   onClick={handleEntrar}
-                  className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-holo-2 to-holo-3 text-void font-bold text-xs shadow-md hover:opacity-90 transition-opacity cursor-pointer"
+                  className="px-5 py-2.5 rounded-xl bg-holo-2 text-void font-bold text-xs shadow-md hover:opacity-90 transition-opacity cursor-pointer"
                 >
                   Entrar no Clã
                 </button>
@@ -374,7 +374,7 @@ export default function ClaDetalhe() {
                       <span>·</span>
                       <span className="text-text font-bold">Nv. {membro.nivel}</span>
                       <span>·</span>
-                      <span className="text-holo-3 font-mono font-bold">+{membro.xp_semana} XP</span>
+                      <span className="text-holo-3 tabular-nums font-bold">+{membro.xp_semana} XP</span>
                     </div>
                   </div>
                 </div>
@@ -493,7 +493,7 @@ export default function ClaDetalhe() {
                   placeholder="00000000-0000-0000-0000-000000000000"
                   value={convidadoUserId}
                   onChange={(e) => setConvidadoUserId(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl bg-void border border-line text-xs font-mono focus:border-holo-3 focus:outline-none"
+                  className="w-full px-4 py-2.5 rounded-xl bg-void border border-line text-xs tabular-nums focus:border-holo-3 focus:outline-none"
                 />
               </div>
 

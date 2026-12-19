@@ -582,7 +582,7 @@ export function FolhaInspecaoMonstro({
           onClick={() => aoEnfrentar(monstro.id)}
           disabled={bloqueado || lutando !== null}
           aria-label={`Enfrentar ${monstro.nome}`}
-          className="h-10 min-w-0 flex-1 cursor-pointer truncate rounded-full bg-gradient-to-r from-holo-1 to-holo-3 px-4 text-xs font-extrabold text-void disabled:cursor-not-allowed disabled:opacity-50"
+          className="h-10 min-w-0 flex-1 cursor-pointer truncate rounded-full bg-holo-1 px-4 text-xs font-extrabold text-void disabled:cursor-not-allowed disabled:opacity-50"
         >
           {lutando === monstro.id ? 'Batalhando…' : 'Enfrentar'}
           {lutando !== monstro.id && custoMana !== undefined && (
@@ -1507,7 +1507,7 @@ export default function MapaExpedicoes({
                   type="button"
                   onClick={() => aoEnfrentar(selecionado.id)}
                   disabled={bloqueado || lutando !== null}
-                  className="h-10 min-w-0 flex-1 cursor-pointer truncate rounded-full bg-gradient-to-r from-holo-1 to-holo-3 px-4 text-xs font-extrabold text-void disabled:cursor-not-allowed disabled:opacity-50"
+                  className="h-10 min-w-0 flex-1 cursor-pointer truncate rounded-full bg-holo-1 px-4 text-xs font-extrabold text-void disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {lutando === selecionado.id ? 'Batalhando…' : `Lutar contra ${selecionado.nome}`}
                   {lutando !== selecionado.id && custoMana !== undefined && (

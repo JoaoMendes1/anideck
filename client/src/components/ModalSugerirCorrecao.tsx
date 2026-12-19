@@ -100,7 +100,7 @@ export default function ModalSugerirCorrecao({ aberto, onFechar, malId, tituloAn
                     onClick={() => setCampo(item.id as Campo)}
                     className={`p-2.5 rounded-xl border text-xs font-bold flex items-center gap-2 transition-all cursor-pointer ${
                       ativo
-                        ? 'bg-holo-2/20 border-holo-2 text-holo-3 shadow-[0_0_12px_rgba(123,92,255,0.2)]'
+                        ? 'bg-holo-2/20 border-holo-2 text-holo-3 shadow-[0_0_12px_rgba(155,140,255,0.2)]'
                         : 'bg-panel-2 border-line text-muted hover:text-text'
                     }`}
                   >
@@ -121,7 +121,7 @@ export default function ModalSugerirCorrecao({ aberto, onFechar, malId, tituloAn
                 min={1}
                 value={episodioNumero}
                 onChange={e => setEpisodioNumero(Math.max(1, Number(e.target.value)))}
-                className="w-24 bg-panel-2 border border-line rounded-xl px-3 py-2 text-sm font-mono text-text outline-none focus:border-holo-3"
+                className="w-24 bg-panel-2 border border-line rounded-xl px-3 py-2 text-sm tabular-nums text-text outline-none focus:border-holo-3"
               />
             </div>
           )}
@@ -188,7 +188,7 @@ export default function ModalSugerirCorrecao({ aberto, onFechar, malId, tituloAn
             <button
               type="submit"
               disabled={enviando || !valor.trim()}
-              className="px-5 py-2 rounded-xl bg-gradient-to-r from-holo-1 to-holo-2 text-void text-xs font-extrabold flex items-center gap-1.5 cursor-pointer disabled:opacity-50 shadow-md"
+              className="px-5 py-2 rounded-xl bg-holo-1 text-void text-xs font-extrabold flex items-center gap-1.5 cursor-pointer disabled:opacity-50 shadow-md"
             >
               <Send size={13} />
               <span>{enviando ? 'Enviando…' : 'Enviar Sugestão'}</span>

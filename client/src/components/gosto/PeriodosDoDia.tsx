@@ -39,17 +39,17 @@ export default function PeriodosDoDia({ periodos, dominante, confiavel, unidade,
               <span className={`w-8 h-8 grid place-items-center rounded-lg ${aceso ? 'bg-holo-3/20 text-holo-3' : 'bg-panel-2 text-muted'}`}>
                 <Icone size={16} aria-hidden />
               </span>
-              <span className={`font-mono text-xs tabular-nums ${aceso ? 'text-holo-3 font-bold' : 'text-muted-2'}`}>{pct}%</span>
+              <span className={` text-xs tabular-nums ${aceso ? 'text-holo-3 font-bold' : 'text-muted-2'}`}>{pct}%</span>
             </div>
             <div className={`font-bold text-sm ${aceso ? 'text-holo-3' : 'text-text'}`}>{p.label}</div>
-            <div className="font-mono text-xs text-muted-2">{FAIXAS[p.label]}</div>
+            <div className="tabular-nums text-xs text-muted-2">{FAIXAS[p.label]}</div>
             <div className="mt-auto pt-3">
               <div className="font-anton text-2xl leading-none tabular-nums">
-                {p.total} <span className="font-mono text-xs font-normal text-muted-2">{unidade}</span>
+                {p.total} <span className="tabular-nums text-xs font-normal text-muted-2">{unidade}</span>
               </div>
               <div className="h-1.5 mt-2 rounded-full bg-panel-2 overflow-hidden">
                 <span
-                  className={`block h-full rounded-full origin-left transition-transform duration-700 motion-reduce:transition-none ${aceso ? 'bg-gradient-to-r from-holo-2 to-holo-3' : 'bg-muted-2/60'} ${desenhado ? 'scale-x-100' : 'scale-x-0'}`}
+                  className={`block h-full rounded-full origin-left transition-transform duration-700 motion-reduce:transition-none ${aceso ? 'bg-holo-2' : 'bg-muted-2/60'} ${desenhado ? 'scale-x-100' : 'scale-x-0'}`}
                   style={{ width: `${(p.total / maior) * 100}%` }}
                 />
               </div>

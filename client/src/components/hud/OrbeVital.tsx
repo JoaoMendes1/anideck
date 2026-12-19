@@ -66,7 +66,7 @@ export default function OrbeVital({ tipo, pct, valor, maximo, rotulo, detalhe, p
           className="absolute inset-0 flex flex-col items-center justify-center font-anton leading-none text-text [text-shadow:0_2px_8px_rgba(0,0,0,.6)] tabular-nums"
         >
           <span style={{ fontSize: Math.round(tamanho * 0.28) }}>{valor}</span>
-          <span className="font-mono text-xs text-white/75 font-bold">/{maximo}</span>
+          <span className="tabular-nums text-xs text-white/75 font-bold">/{maximo}</span>
         </span>
       </span>
       <span className={`text-xs font-extrabold ${cor.rotulo}`}>{rotulo}</span>

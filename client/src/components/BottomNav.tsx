@@ -90,7 +90,7 @@ export default function BottomNav() {
               aria-haspopup="dialog"
               className={`flex flex-col items-center justify-center h-12 rounded-2xl gap-1 cursor-pointer select-none transition-all ${
                 ativoAventura
-                  ? 'bg-gradient-to-r from-holo-1 via-holo-2 to-holo-3 text-void font-extrabold shadow-[0_8px_20px_-6px_rgba(255,79,216,0.55)]'
+                  ? 'bg-holo-1 text-void font-extrabold shadow-[0_8px_20px_-6px_rgba(255,138,179,0.55)]'
                   : 'bg-panel-2 border border-line text-text font-bold hover:border-holo-3/50'
               }`}
             >

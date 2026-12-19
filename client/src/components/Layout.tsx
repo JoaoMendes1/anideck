@@ -68,7 +68,10 @@ function LayoutInterno() {
             Navbar e BottomNav ficam de pé durante a espera. */}
         <LimiteDeErro chave={pathname}>
           <Suspense fallback={<CarregandoPagina />}>
-            <Outlet />
+            {/* A chave refaz a entrada a cada troca de página: um único movimento, curto. */}
+            <div key={pathname} className="entrada-pagina flex flex-1 flex-col">
+              <Outlet />
+            </div>
           </Suspense>
         </LimiteDeErro>
       </main>

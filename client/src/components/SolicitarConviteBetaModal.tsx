@@ -100,7 +100,7 @@ export default function SolicitarConviteBetaModal({
             <button
               type="button"
               onClick={fechar}
-              className="w-full py-3 rounded-xl font-extrabold text-sm text-void bg-gradient-to-r from-holo-1 to-holo-3 hover:opacity-90 transition-opacity cursor-pointer"
+              className="w-full py-3 rounded-xl font-extrabold text-sm text-void bg-holo-1 hover:opacity-90 transition-opacity cursor-pointer"
             >
               Fechar
             </button>
@@ -159,7 +159,7 @@ export default function SolicitarConviteBetaModal({
               <button
                 type="submit"
                 disabled={enviando}
-                className="w-full mt-2 py-3 rounded-xl font-extrabold text-sm text-void bg-gradient-to-r from-holo-1 via-holo-2 to-holo-3 hover:opacity-90 transition-opacity disabled:opacity-50 inline-flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full mt-2 py-3 rounded-xl font-extrabold text-sm text-void bg-holo-1 hover:opacity-90 transition-opacity disabled:opacity-50 inline-flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Send size={14} />
                 {enviando ? 'Enviando notificação...' : 'Enviar Solicitação de Convite'}

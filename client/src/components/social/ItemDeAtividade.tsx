@@ -69,7 +69,7 @@ export default function ItemDeAtividade({ evento: e, capa, semAutor = false, ago
             precisaSpoiler ? (
               <div className="mt-1.5 px-3 py-2 rounded-xl bg-panel-2/70 border border-line/70">
                 <TextoComSpoiler texto={e.texto} contemSpoiler={Boolean(e.contem_spoiler)} compacto aspas />
-                <Link to={link} className="inline-block mt-1.5 font-mono text-xs text-holo-3 hover:underline">
+                <Link to={link} className="inline-block mt-1.5 tabular-nums text-xs text-holo-3 hover:underline">
                   Ver na conversa →
                 </Link>
               </div>
@@ -85,7 +85,7 @@ export default function ItemDeAtividade({ evento: e, capa, semAutor = false, ago
           )
         )}
 
-        <time dateTime={e.quando} className="block mt-1 font-mono text-xs text-muted-2">{tempoDoEvento(e.quando, agora)}</time>
+        <time dateTime={e.quando} className="block mt-1 tabular-nums text-xs text-muted-2">{tempoDoEvento(e.quando, agora)}</time>
       </div>
 
       {capa?.imagem && (

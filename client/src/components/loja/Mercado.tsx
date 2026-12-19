@@ -83,7 +83,7 @@ function CartaoDoItem({
       </div>
 
       {!item.possui && (
-        <p className="m-0 flex flex-wrap gap-x-2 font-mono text-xs">
+        <p className="m-0 flex flex-wrap gap-x-2 tabular-nums text-xs">
           <span className="text-muted">{noSlot ? `Comparado ao equipado (${noSlot.nome}):` : `Você está sem ${rotuloSlot.toLowerCase()}:`}</span>
           <Ganho valor={ganho.vida} rotulo="Vida" />
           <Ganho valor={ganho.ataque} rotulo="Ataque" />
@@ -93,7 +93,7 @@ function CartaoDoItem({
       )}
 
       <div className="mt-auto flex items-center justify-between gap-2 border-t border-line/60 pt-2.5">
-        <span className="inline-flex items-center gap-1 font-mono text-sm font-bold text-gold">
+        <span className="inline-flex items-center gap-1 tabular-nums text-sm font-bold text-gold">
           <IconeOuro size={14} /> {item.preco_ouro}
         </span>
         {situacao === 'possui' ? (
@@ -194,7 +194,7 @@ export default function Mercado() {
         <div className="flex flex-col gap-0.5">
           <span className="inline-flex items-center gap-2 font-anton text-xl leading-none text-gold">
             <IconeOuro size={18} /> {estado.ouro.toLocaleString('pt-BR')}
-            <span className="font-mono text-xs font-bold text-muted">de Ouro · você está no nível {estado.nivel}</span>
+            <span className="tabular-nums text-xs font-bold text-muted">de Ouro · você está no nível {estado.nivel}</span>
           </span>
           <span className="text-xs text-muted">Ganhe Ouro vencendo expedições, masmorras e duelos.</span>
         </div>
@@ -213,7 +213,7 @@ export default function Mercado() {
               role="tab"
               aria-selected={ativo}
               onClick={() => setSlot(f.id)}
-              className={`h-9 shrink-0 cursor-pointer whitespace-nowrap rounded-full px-3.5 font-mono text-xs font-bold ${
+              className={`h-9 shrink-0 cursor-pointer whitespace-nowrap rounded-full px-3.5 tabular-nums text-xs font-bold ${
                 ativo ? 'bg-gold text-void' : 'border border-line bg-panel text-muted hover:text-text'
               }`}
             >

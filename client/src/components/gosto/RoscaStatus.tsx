@@ -73,8 +73,8 @@ export default function RoscaStatus({ fatias, desenhado, aoClicar }: Props) {
               >
                 <span className={`w-2.5 h-2.5 rounded-sm ${f.classeCor}`} />
                 <span className="truncate">{f.status}</span>
-                <span className="font-mono text-xs text-muted-2 tabular-nums">{f.total}</span>
-                <b className="font-mono text-xs tabular-nums w-9 text-right">{pct.toFixed(0)}%</b>
+                <span className=" text-xs text-muted-2 tabular-nums">{f.total}</span>
+                <b className=" text-xs tabular-nums w-9 text-right">{pct.toFixed(0)}%</b>
                 <span className="col-span-4 h-1 mt-1.5 rounded-full bg-panel-2 overflow-hidden">
                   <span className={`block h-full rounded-full origin-left transition-transform duration-700 motion-reduce:transition-none ${f.classeCor} ${desenhado ? 'scale-x-100' : 'scale-x-0'}`} style={{ width: `${pct}%` }} />
                 </span>

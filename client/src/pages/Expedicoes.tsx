@@ -167,7 +167,7 @@ function TelaDeBatalha({
             </div>
           )}
           <BarraDeVida rotulo={monstro.nome} atual={vidaMonstro} maximo={monstro.vida} cor="bg-gradient-to-r from-coral to-gold" />
-          <BarraDeVida rotulo="Você" atual={vidaJogador} maximo={jogador.vida} cor="bg-gradient-to-r from-holo-2 to-holo-3" />
+          <BarraDeVida rotulo="Você" atual={vidaJogador} maximo={jogador.vida} cor="bg-holo-2" />
         </div>
       </div>
 
@@ -283,7 +283,7 @@ function TelaDeBatalha({
             <button
               type="button"
               onClick={aoVoltar}
-              className="h-11 cursor-pointer rounded-full bg-gradient-to-r from-holo-1 via-holo-2 to-holo-3 px-5 text-xs font-extrabold text-void"
+              className="h-11 cursor-pointer rounded-full bg-holo-1 px-5 text-xs font-extrabold text-void"
             >
               Voltar às expedições
             </button>
@@ -349,7 +349,7 @@ function PainelDaVida({
   const pocao = estado.custos?.pocao ?? 0
   const pocaoMana = estado.custos?.pocao_mana ?? 0
   const fonte = estado.custos?.fonte ?? 0
-  const corDaBarra = abaixoDaVidaMinima(vida, regras) ? 'bg-coral' : vida.perdida_por_mil > 500 ? 'bg-gold' : 'bg-gradient-to-r from-holo-2 to-holo-3'
+  const corDaBarra = abaixoDaVidaMinima(vida, regras) ? 'bg-coral' : vida.perdida_por_mil > 500 ? 'bg-gold' : 'bg-holo-2'
   const opcoes: { tipo: TipoRecuperacao; nome: string; efeito: string; Icone: typeof BedDouble; cor: string; preco: string; desligado: boolean; fazendo: string }[] = [
     { tipo: 'pousada', nome: 'Pousada', efeito: 'HP cheio', Icone: BedDouble, cor: 'text-holo-3', preco: pousadaEm ? `livre às ${pousadaEm}` : `${pousada} de Ouro`, desligado: cheia || ouro < pousada || pousadaEm !== '', fazendo: 'Descansando…' },
     { tipo: 'pocao', nome: 'Poção de HP', efeito: `+${porMilEmPorcento(regras.pocao)}`, Icone: FlaskConical, cor: 'text-green', preco: `${pocao} de Ouro`, desligado: cheia || ouro < pocao, fazendo: 'Bebendo…' },
@@ -546,7 +546,7 @@ export default function Expedicoes() {
         <div className="rounded-2xl border border-line bg-panel p-6 text-center">
           <h1 className="m-0 mb-2 font-anton text-2xl uppercase">Desperte o seu personagem</h1>
           <p className="m-0 mb-4 text-sm text-muted">As expedições começam depois do despertar.</p>
-          <Link to="/personagem" className="inline-flex h-10 items-center rounded-full bg-gradient-to-r from-holo-1 to-holo-3 px-5 text-xs font-extrabold text-void">
+          <Link to="/personagem" className="inline-flex h-10 items-center rounded-full bg-holo-1 px-5 text-xs font-extrabold text-void">
             Ir para o despertar
           </Link>
         </div>
@@ -554,7 +554,7 @@ export default function Expedicoes() {
         <div className="rounded-2xl border border-line bg-panel p-6 text-center">
           <h1 className="m-0 mb-2 font-anton text-2xl uppercase">Expedições indisponíveis</h1>
           <p className="m-0 mb-4 text-sm text-muted">{erro}</p>
-          <button type="button" onClick={carregar} className="h-10 cursor-pointer rounded-full bg-gradient-to-r from-holo-1 to-holo-3 px-5 text-xs font-extrabold text-void">
+          <button type="button" onClick={carregar} className="h-10 cursor-pointer rounded-full bg-holo-1 px-5 text-xs font-extrabold text-void">
             Tentar de novo
           </button>
         </div>
@@ -865,7 +865,7 @@ export default function Expedicoes() {
                             onClick={() => enfrentar(m.id)}
                             disabled={restantes === 0 || lutando !== null || exausto}
                             aria-label={`Enfrentar ${m.nome}`}
-                            className="h-10 cursor-pointer rounded-full bg-gradient-to-r from-holo-1 to-holo-3 px-5 text-xs font-extrabold text-void disabled:cursor-not-allowed disabled:opacity-50"
+                            className="h-10 cursor-pointer rounded-full bg-holo-1 px-5 text-xs font-extrabold text-void disabled:cursor-not-allowed disabled:opacity-50"
                           >
                             {lutando === m.id ? 'Batalhando…' : aliadosEsquadrao.length > 0 ? `Lutar (${aliadosEsquadrao.length + 1} heróis)` : 'Enfrentar'}
                             {lutando !== m.id && estado.custos_mana && (

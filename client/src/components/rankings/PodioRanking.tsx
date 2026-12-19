@@ -17,8 +17,8 @@ interface AnimeDoPodio {
 // Escritas por extenso: o Tailwind não enxerga classe montada em tempo de execução.
 const ESTILO = [
   { ordem: 'order-2', altura: 'sm:-translate-y-6', borda: 'border-gold/70', brilho: 'shadow-[0_0_60px_rgba(255,197,66,0.25)]', medalha: 'bg-gold text-void', texto: 'text-gold' },
-  { ordem: 'order-1', altura: '', borda: 'border-holo-3/50', brilho: 'shadow-[0_0_40px_rgba(63,224,240,0.15)]', medalha: 'bg-holo-3 text-void', texto: 'text-holo-3' },
-  { ordem: 'order-3', altura: '', borda: 'border-holo-1/50', brilho: 'shadow-[0_0_40px_rgba(255,79,216,0.15)]', medalha: 'bg-holo-1 text-void', texto: 'text-holo-1' },
+  { ordem: 'order-1', altura: '', borda: 'border-holo-3/50', brilho: 'shadow-[0_0_40px_rgba(111,214,232,0.15)]', medalha: 'bg-holo-3 text-void', texto: 'text-holo-3' },
+  { ordem: 'order-3', altura: '', borda: 'border-holo-1/50', brilho: 'shadow-[0_0_40px_rgba(255,138,179,0.15)]', medalha: 'bg-holo-1 text-void', texto: 'text-holo-1' },
 ]
 
 export default function PodioRanking({ animes }: { animes: AnimeDoPodio[] }) {
@@ -39,7 +39,7 @@ export default function PodioRanking({ animes }: { animes: AnimeDoPodio[] }) {
                 {i === 0 ? <Crown size={18} aria-label="1º" /> : i + 1}
               </span>
               {nota > 0 && (
-                <span className="absolute bottom-2 left-2 sm:bottom-3 sm:left-3 inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-void/80 backdrop-blur-md border border-white/10 font-mono text-xs sm:text-sm font-bold text-gold tabular-nums">
+                <span className="absolute bottom-2 left-2 sm:bottom-3 sm:left-3 inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-void/80 backdrop-blur-md border border-white/10 text-xs sm:text-sm font-bold text-gold tabular-nums">
                   <Star size={12} aria-hidden /> {nota.toFixed(1)}
                 </span>
               )}

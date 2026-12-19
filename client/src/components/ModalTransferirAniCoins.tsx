@@ -159,7 +159,7 @@ export default function ModalTransferirAniCoins({
               </span>
             </div>
           </div>
-          <span className="font-mono text-xs text-muted">Instantâneo</span>
+          <span className="tabular-nums text-xs text-muted">Instantâneo</span>
         </div>
 
         {/* Campo de busca do destinatário */}
@@ -182,7 +182,7 @@ export default function ModalTransferirAniCoins({
                 }
               }}
               placeholder="Digite @handle do amigo..."
-              className="w-full pl-9 pr-8 py-2.5 bg-panel-2 border border-line rounded-xl text-sm text-text outline-none focus:border-holo-3 transition-colors font-mono"
+              className="w-full pl-9 pr-8 py-2.5 bg-panel-2 border border-line rounded-xl text-sm text-text outline-none focus:border-holo-3 transition-colors tabular-nums"
               autoComplete="off"
             />
             {buscando && (
@@ -203,7 +203,7 @@ export default function ModalTransferirAniCoins({
                   className="w-full p-2.5 flex items-center justify-between hover:bg-panel-2 text-left cursor-pointer transition-colors"
                 >
                   <div>
-                    <span className="font-mono text-xs font-bold text-holo-3 block">
+                    <span className="tabular-nums text-xs font-bold text-holo-3 block">
                       @{membro.handle}
                     </span>
                     <span className="text-xs text-muted block truncate">{membro.nome}</span>
@@ -218,7 +218,7 @@ export default function ModalTransferirAniCoins({
           {selecionado && (
             <div className="mt-2 p-2.5 rounded-xl bg-holo-3/10 border border-holo-3/30 flex items-center justify-between">
               <div>
-                <span className="font-mono text-xs font-bold text-holo-3 block">
+                <span className="tabular-nums text-xs font-bold text-holo-3 block">
                   @{selecionado.handle}
                 </span>
                 <span className="text-xs text-muted block">{selecionado.nome}</span>
@@ -236,7 +236,7 @@ export default function ModalTransferirAniCoins({
             <label className="text-xs text-muted">
               Quantidade de AniCoins
             </label>
-            <div className="flex items-center gap-1 font-mono text-xs">
+            <div className="flex items-center gap-1 tabular-nums text-xs">
               <button
                 type="button"
                 onClick={() => setQuantidade(Math.max(1, Math.floor(saldoAtual * 0.25)))}
@@ -269,9 +269,9 @@ export default function ModalTransferirAniCoins({
               value={quantidade}
               onChange={(e) => setQuantidade(e.target.value === '' ? '' : Number(e.target.value))}
               placeholder="Ex: 50"
-              className="w-full px-3.5 py-2.5 bg-panel-2 border border-line rounded-xl text-base font-mono font-bold text-text outline-none focus:border-holo-3 transition-colors"
+              className="w-full px-3.5 py-2.5 bg-panel-2 border border-line rounded-xl text-base tabular-nums font-bold text-text outline-none focus:border-holo-3 transition-colors"
             />
-            <span className="absolute right-3.5 top-1/2 -translate-y-1/2 font-mono text-xs text-muted flex items-center gap-1">
+            <span className="absolute right-3.5 top-1/2 -translate-y-1/2 tabular-nums text-xs text-muted flex items-center gap-1">
               <IconeAniCoin size={14} /> ₳
             </span>
           </div>
@@ -298,7 +298,7 @@ export default function ModalTransferirAniCoins({
           <button
             type="submit"
             disabled={enviando || saldoAtual <= 0}
-            className="flex-1 py-2.5 rounded-xl font-bold text-xs text-void bg-gradient-to-r from-holo-1 to-holo-3 hover:opacity-90 disabled:opacity-50 cursor-pointer transition-opacity flex items-center justify-center gap-1.5 shadow-[0_0_20px_rgba(63,224,240,0.25)]"
+            className="flex-1 py-2.5 rounded-xl font-bold text-xs text-void bg-holo-1 hover:opacity-90 disabled:opacity-50 cursor-pointer transition-opacity flex items-center justify-center gap-1.5 shadow-[0_0_20px_rgba(111,214,232,0.25)]"
           >
             {enviando ? (
               <>

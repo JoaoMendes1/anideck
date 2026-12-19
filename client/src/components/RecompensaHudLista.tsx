@@ -23,7 +23,7 @@ export interface ItemRecompensaToast {
 const BORDA_TOM: Record<NonNullable<ItemRecompensaToast['tom']>, string> = {
   xp: 'border-gold/45 shadow-[0_18px_42px_-12px_rgba(255,197,66,0.28)]',
   ouro: 'border-gold/45 shadow-[0_18px_42px_-12px_rgba(255,197,66,0.25)]',
-  holo: 'border-holo-3/45 shadow-[0_18px_42px_-12px_rgba(63,224,240,0.28)]',
+  holo: 'border-holo-3/45 shadow-[0_18px_42px_-12px_rgba(111,214,232,0.28)]',
   alerta: 'border-coral/45 shadow-[0_18px_42px_-12px_rgba(255,92,108,0.28)]',
 }
 
@@ -97,7 +97,7 @@ export default function RecompensaHudLista({
                       {item.titulo}
                     </p>
                     {item.badge && (
-                      <span className="shrink-0 rounded-full border border-gold/35 bg-gold/12 px-2 py-0.5 font-mono text-xs font-bold tabular-nums text-gold">
+                      <span className="shrink-0 rounded-full border border-gold/35 bg-gold/12 px-2 py-0.5 text-xs font-bold tabular-nums text-gold">
                         {item.badge}
                       </span>
                     )}
@@ -110,7 +110,7 @@ export default function RecompensaHudLista({
                   )}
 
                   {(item.xp || item.ouro || item.anicoins || item.hp || item.mp) && (
-                    <div className="mt-2 flex flex-wrap items-center gap-1.5 font-mono text-xs font-bold tabular-nums">
+                    <div className="mt-2 flex flex-wrap items-center gap-1.5 text-xs font-bold tabular-nums">
                       {item.xp ? (
                         <span className="inline-flex items-center gap-1 rounded-lg border border-gold/35 bg-gold/12 px-2 py-0.5 text-gold">
                           <Zap size={11} aria-hidden="true" />
@@ -155,7 +155,7 @@ export default function RecompensaHudLista({
                         />
                       </div>
                       {item.xpLabel && (
-                        <div className="flex items-center justify-between font-mono text-xs tabular-nums text-muted-2">
+                        <div className="flex items-center justify-between text-xs tabular-nums text-muted-2">
                           <span>Guilda XP</span>
                           <span className="font-semibold text-gold">{item.xpLabel}</span>
                         </div>

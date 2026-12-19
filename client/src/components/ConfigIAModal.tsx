@@ -82,7 +82,7 @@ export default function ConfigIAModal({ isOpen, onClose }: ConfigIAModalProps) {
               aria-label="Prompt da IA"
               value={aiPrompt}
               onChange={(e) => setAiPrompt(e.target.value)}
-              className="w-full bg-panel-2 border border-line rounded-xl px-5 py-4 text-[13px] md:text-[14px] outline-none focus:border-holo-1 min-h-[350px] resize-y custom-scrollbar text-text leading-relaxed font-mono shadow-inner"
+              className="w-full bg-panel-2 border border-line rounded-xl px-5 py-4 text-[13px] md:text-[14px] outline-none focus:border-holo-1 min-h-[350px] resize-y custom-scrollbar text-text leading-relaxed tabular-nums shadow-inner"
               placeholder="Descreva as ordens para a IA..."
             />
           </div>
@@ -100,7 +100,7 @@ export default function ConfigIAModal({ isOpen, onClose }: ConfigIAModalProps) {
         <button
           onClick={salvarConfigIA}
           disabled={salvandoPrompt || carregandoPrompt}
-          className="w-full sm:w-auto px-6 py-3 sm:py-2.5 rounded-xl bg-gradient-to-r from-holo-1 to-holo-2 text-void text-sm font-extrabold cursor-pointer hover:opacity-90 transition-opacity disabled:opacity-50 flex items-center justify-center min-w-[140px]"
+          className="w-full sm:w-auto px-6 py-3 sm:py-2.5 rounded-xl bg-holo-1 text-void text-sm font-extrabold cursor-pointer hover:opacity-90 transition-opacity disabled:opacity-50 flex items-center justify-center min-w-[140px]"
         >
           {salvandoPrompt ? <div className="w-4 h-4 border-2 border-void/30 border-t-void rounded-full animate-spin"></div> : 'Salvar Regras'}
         </button>

@@ -72,7 +72,7 @@ export default function CardCartaColecao({ carta }: Props) {
         {/* NOTA PESSOAL (SE HOUVER) */}
         {carta.nota > 0 && (
           <div className="absolute bottom-2 right-2 z-20">
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-void/80 border border-line backdrop-blur-md font-mono text-xs font-bold text-text">
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-void/80 border border-line backdrop-blur-md tabular-nums text-xs font-bold text-text">
               <Star size={10} className="fill-gold text-gold" />
               {carta.nota}
             </span>
@@ -85,7 +85,7 @@ export default function CardCartaColecao({ carta }: Props) {
         <h4 className="font-bold text-xs text-text group-hover:text-holo-3 transition-colors line-clamp-2 leading-tight m-0">
           {carta.titulo}
         </h4>
-        <span className="font-mono text-xs text-muted-2 mt-1.5 block">
+        <span className="tabular-nums text-xs text-muted-2 mt-1.5 block">
           Colecionada em {formatarDataColecao(carta.obtida_em)}
         </span>
       </div>

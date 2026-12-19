@@ -12,7 +12,7 @@ interface Props {
 export default function AvisoTemporada0({ compacto = false }: Props) {
   if (compacto) {
     return (
-      <p className="m-0 flex items-center gap-1.5 font-mono text-xs text-holo-3">
+      <p className="m-0 flex items-center gap-1.5 tabular-nums text-xs text-holo-3">
         <Sparkles size={12} aria-hidden /> Temporada 0 · a Temporada 1 começa em janeiro de 2027
       </p>
     )

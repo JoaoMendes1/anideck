@@ -38,7 +38,7 @@ export default function DestaqueRailCard({ anime, gradClass, selected, onSelect,
         ) : (
           <span className="text-xs text-muted-2 font-bold uppercase text-center leading-tight px-1">Sem Capa</span>
         )}
-        <span className="absolute bottom-0 left-0 right-0 bg-void/90 text-xs leading-none font-mono font-bold text-holo-3 text-center py-0.5">
+        <span className="absolute bottom-0 left-0 right-0 bg-void/90 text-xs leading-none tabular-nums font-bold text-holo-3 text-center py-0.5">
           #{anime.order_index}
         </span>
       </div>

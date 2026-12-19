@@ -274,7 +274,7 @@ export default function Guilda() {
           </p>
           <Link
             to="/deck"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-bold text-xs text-void bg-gradient-to-r from-holo-1 to-holo-3"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-bold text-xs text-void bg-holo-1"
           >
             Voltar ao Meu Deck
           </Link>
@@ -359,18 +359,18 @@ export default function Guilda() {
                       <span aria-hidden>{especialidade.icone}</span> {especialidade.epiteto}
                     </span>
                   )}
-                  <span className="inline-flex items-center gap-1 h-6 sm:h-7 font-mono text-xs font-bold px-2 sm:px-2.5 rounded-full bg-gold/12 border border-gold/40 text-gold">
+                  <span className="inline-flex items-center gap-1 h-6 sm:h-7 tabular-nums text-xs font-bold px-2 sm:px-2.5 rounded-full bg-gold/12 border border-gold/40 text-gold">
                     <IconeAniCoin size={13} /> {saldoCristais.toLocaleString('pt-BR')} ₳
                   </span>
                   <span
                     title="Missões de maratona concluídas na conta"
-                    className="inline-flex items-center gap-1 h-6 sm:h-7 font-mono text-xs font-bold px-2 sm:px-2.5 rounded-full bg-panel-2 border border-line text-text"
+                    className="inline-flex items-center gap-1 h-6 sm:h-7 tabular-nums text-xs font-bold px-2 sm:px-2.5 rounded-full bg-panel-2 border border-line text-text"
                   >
                     <span aria-hidden="true">🏁</span> {status.maratonas_concluidas ?? 0}{' '}
                     {(status.maratonas_concluidas ?? 0) === 1 ? 'maratona' : 'maratonas'}
                   </span>
                   {!status.gamificacao_ativa && (
-                    <span className="inline-flex items-center h-7 font-mono text-xs font-bold px-2.5 rounded-full bg-coral/15 border border-coral/40 text-coral">
+                    <span className="inline-flex items-center h-7 tabular-nums text-xs font-bold px-2.5 rounded-full bg-coral/15 border border-coral/40 text-coral">
                       XP em manutenção
                     </span>
                   )}
@@ -379,14 +379,14 @@ export default function Guilda() {
                 <h2 className="font-anton text-xl sm:text-3xl uppercase m-0 tracking-wide">
                   {status.titulo_rank}
                 </h2>
-                <p className="font-mono text-xs text-muted mt-1">
+                <p className="tabular-nums text-xs text-muted mt-1">
                   Nível <b className="text-text">{status.nivel}</b> · {status.xp_no_nivel} /{' '}
                   {status.xp_para_proximo} XP<span className="hidden sm:inline"> ({status.xp_total.toLocaleString('pt-BR')} XP total)</span>
                 </p>
 
                 <BarraVital tipo="xp" pct={status.progresso_pct} className="h-2 sm:h-2.5 w-full mt-2 sm:mt-3" />
 
-                <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 mt-2 sm:mt-3 font-mono text-xs text-muted-2">
+                <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 mt-2 sm:mt-3 tabular-nums text-xs text-muted-2">
                   <span>
                     Hoje:{' '}
                     <b className={status.xp_hoje >= status.teto_diario ? 'text-gold' : 'text-green'}>
@@ -424,7 +424,7 @@ export default function Guilda() {
                   aria-selected={ativa}
                   aria-controls={`painel-guilda-${aba.id}`}
                   onClick={() => selecionarAba(aba.id)}
-                  className={`relative isolate px-2 py-2 sm:px-3 sm:py-2.5 rounded-xl font-mono text-xs font-bold transition-colors duration-200 cursor-pointer text-center ${
+                  className={`relative isolate px-2 py-2 sm:px-3 sm:py-2.5 rounded-xl tabular-nums text-xs font-bold transition-colors duration-200 cursor-pointer text-center ${
                     ativa ? 'text-void' : 'text-muted hover:text-text hover:bg-panel-2/70'
                   }`}
                 >
@@ -464,7 +464,7 @@ export default function Guilda() {
                           <span className={`flex h-9 w-9 items-center justify-center rounded-xl ${item.classeIcone}`}>
                             <Icone size={17} aria-hidden="true" />
                           </span>
-                          <span className={`rounded-full border px-2 py-0.5 font-mono text-xs font-bold ${item.classeSelo}`}>
+                          <span className={`rounded-full border px-2 py-0.5 tabular-nums text-xs font-bold ${item.classeSelo}`}>
                             {item.selo}
                           </span>
                         </div>
@@ -508,7 +508,7 @@ export default function Guilda() {
                     </p>
                     <h3 className="font-anton text-lg uppercase m-0 mt-0.5">Insígnias</h3>
                   </div>
-                  <span className="font-mono text-xs font-bold text-gold bg-gold/12 border border-gold/35 px-2.5 py-0.5 rounded-full">
+                  <span className="tabular-nums text-xs font-bold text-gold bg-gold/12 border border-gold/35 px-2.5 py-0.5 rounded-full">
                     {totalDesbloqueadas} / {insignias.length}
                   </span>
                 </div>
@@ -533,7 +533,7 @@ export default function Guilda() {
                         <div>
                           <div className="font-bold text-xs leading-tight mb-1">{ins.nome}</div>
                           <div className="text-xs opacity-85 leading-snug">{ins.descricao}</div>
-                          <div className="font-mono text-xs mt-2 pt-1.5 border-t border-white/15 flex items-center justify-between">
+                          <div className="tabular-nums text-xs mt-2 pt-1.5 border-t border-white/15 flex items-center justify-between">
                             <span>{ins.desbloqueada ? 'CONQUISTADA' : 'PROGRESSO'}</span>
                             <b>
                               {Math.min(ins.progresso_atual, ins.meta)}/{ins.meta}
@@ -545,7 +545,7 @@ export default function Guilda() {
                   })}
                 </div>
 
-                <p className="font-mono text-xs text-muted-2 mt-3.5 mb-0 leading-relaxed">
+                <p className="tabular-nums text-xs text-muted-2 mt-3.5 mb-0 leading-relaxed">
                   Insígnia é carta colecionável: avaliada automaticamente sobre suas marcas reais de uso.
                 </p>
               </section>
@@ -587,7 +587,7 @@ export default function Guilda() {
                 <button
                   type="button"
                   onClick={() => setAbaLivroRazao('xp')}
-                  className={`px-3 py-1 rounded-lg font-mono text-xs font-bold transition-colors cursor-pointer ${
+                  className={`px-3 py-1 rounded-lg tabular-nums text-xs font-bold transition-colors cursor-pointer ${
                     abaLivroRazao === 'xp'
                       ? 'bg-holo-1 text-void'
                       : 'text-muted hover:text-text'
@@ -598,7 +598,7 @@ export default function Guilda() {
                 <button
                   type="button"
                   onClick={() => setAbaLivroRazao('cristais')}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg font-mono text-xs font-bold transition-colors cursor-pointer ${
+                  className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg tabular-nums text-xs font-bold transition-colors cursor-pointer ${
                     abaLivroRazao === 'cristais'
                       ? 'bg-holo-3 text-void'
                       : 'text-muted hover:text-text'
@@ -613,11 +613,11 @@ export default function Guilda() {
               <>
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                   {(dados.xp_pendente_total ?? 0) > 0 && (
-                    <span className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-gold bg-gold/12 border border-gold/35 px-2.5 py-1 rounded-full">
+                    <span className="inline-flex items-center gap-1.5 tabular-nums text-xs font-bold text-gold bg-gold/12 border border-gold/35 px-2.5 py-1 rounded-full">
                       <Hourglass size={12} /> +{dados.xp_pendente_total} XP a receber
                     </span>
                   )}
-                  <span className="font-mono text-xs text-muted bg-panel-2 border border-line px-2.5 py-1 rounded-full ml-auto">
+                  <span className="tabular-nums text-xs text-muted bg-panel-2 border border-line px-2.5 py-1 rounded-full ml-auto">
                     Base +{economia.xp_base_episodio} XP · Cedo +{economia.bonus_cedo} XP
                   </span>
                 </div>
@@ -628,7 +628,7 @@ export default function Guilda() {
                       <div className="flex items-center gap-1.5 text-xs font-bold text-gold">
                         <Hourglass size={13} /> Fila XP a receber (Acervo)
                       </div>
-                      <span className="font-mono text-xs text-muted-2">
+                      <span className="tabular-nums text-xs text-muted-2">
                         {dados.pendentes_total_eps ?? dados.pendentes?.length ?? 0} ep(s) · até{' '}
                         {economia.teto_pendente_diario ?? 50} XP/dia
                       </span>
@@ -644,18 +644,18 @@ export default function Guilda() {
                               to={`/anime/${pend.mal_id}`}
                               className="font-bold text-text hover:text-holo-3 transition-colors line-clamp-1"
                             >
-                              {pend.titulo_anime} · <span className="font-mono">ep {pend.episode_number}</span>
+                              {pend.titulo_anime} · <span className="tabular-nums">ep {pend.episode_number}</span>
                             </Link>
-                            <span className="font-mono text-xs text-muted-2">{pend.motivo}</span>
+                            <span className="tabular-nums text-xs text-muted-2">{pend.motivo}</span>
                           </div>
-                          <span className="font-mono font-bold text-gold shrink-0">
+                          <span className="tabular-nums font-bold text-gold shrink-0">
                             +{pend.xp_pendente} XP (pendente)
                           </span>
                         </div>
                       ))}
                     </div>
                     {(dados.pendentes_total_eps ?? 0) > 6 && (
-                      <p className="font-mono text-xs text-muted-2 mt-2 mb-0">
+                      <p className="tabular-nums text-xs text-muted-2 mt-2 mb-0">
                         + {(dados.pendentes_total_eps ?? 0) - 6} episódio(s) na fila aguardando os próximos dias.
                       </p>
                     )}
@@ -700,13 +700,13 @@ export default function Guilda() {
                                     to={`/anime/${item.mal_id}`}
                                     className="font-bold text-text hover:text-holo-3 transition-colors line-clamp-1"
                                   >
-                                    {item.titulo_anime} · <span className="font-mono">ep {item.episode_number}</span>
+                                    {item.titulo_anime} · <span className="tabular-nums">ep {item.episode_number}</span>
                                   </Link>
                                 ) : (
                                   // XP de missão ou convite: não há anime nem episódio para abrir.
                                   <span className="font-bold text-holo-2 line-clamp-1">{item.titulo_anime}</span>
                                 )}
-                                <div className="font-mono text-xs text-muted-2 mt-0.5 flex flex-wrap items-center gap-2">
+                                <div className="tabular-nums text-xs text-muted-2 mt-0.5 flex flex-wrap items-center gap-2">
                                   <span>{item.reason}</span>
                                   {item.reason.toLowerCase().includes('vitalidade') && (
                                     <span className="px-1.5 py-px rounded bg-green/15 text-green font-bold">bônus vitalidade</span>
@@ -725,7 +725,7 @@ export default function Guilda() {
                                 </div>
                               </div>
                               <span
-                                className={`font-mono font-bold text-xs sm:text-sm shrink-0 ${
+                                className={`tabular-nums font-bold text-xs sm:text-sm shrink-0 ${
                                   reduzido ? 'text-gold' : 'text-green'
                                 }`}
                               >
@@ -747,7 +747,7 @@ export default function Guilda() {
                   )
                 })()}
 
-                <p className="font-mono text-xs text-muted-2 mt-4 mb-0 leading-relaxed">
+                <p className="tabular-nums text-xs text-muted-2 mt-4 mb-0 leading-relaxed">
                   Cada linha guarda quanto valeu <b className="text-text">na hora</b>. Desmarcar um
                   episódio devolve exatamente isso; listas importadas e obras fechadas como Completo vão
                   para a fila <b className="text-text">XP a receber</b> e entram aos poucos sem passar do teto.
@@ -779,7 +779,7 @@ export default function Guilda() {
                         <Send size={12} /> Transferir AniCoins
                       </button>
                     )}
-                    <span className="font-mono text-xs text-muted hidden sm:inline">
+                    <span className="tabular-nums text-xs text-muted hidden sm:inline">
                       {movimentosCristais.length} {movimentosCristais.length === 1 ? 'movimento' : 'movimentos'}
                     </span>
                   </div>
@@ -808,13 +808,13 @@ export default function Guilda() {
                             <span className="font-bold text-text capitalize block truncate">
                               {m.motivo.replace(/_/g, ' ')}
                             </span>
-                            <div className="font-mono text-xs text-muted-2 mt-0.5 flex flex-wrap items-center gap-2">
+                            <div className="tabular-nums text-xs text-muted-2 mt-0.5 flex flex-wrap items-center gap-2">
                               <span>{dataFormatada}</span>
                               {m.referencia && <span className="text-muted truncate max-w-[200px]">ref: {m.referencia}</span>}
                             </div>
                           </div>
                           <span
-                            className={`font-mono font-bold text-xs sm:text-sm shrink-0 flex items-center gap-1 ${
+                            className={`tabular-nums font-bold text-xs sm:text-sm shrink-0 flex items-center gap-1 ${
                               positivo ? 'text-green' : 'text-coral'
                             }`}
                           >
@@ -826,7 +826,7 @@ export default function Guilda() {
                   </div>
                 )}
 
-                <p className="font-mono text-xs text-muted-2 mt-4 mb-0 leading-relaxed">
+                <p className="tabular-nums text-xs text-muted-2 mt-4 mb-0 leading-relaxed">
                   O saldo é derivado diretamente pelo somatório do livro-razão (<b className="text-text">crystal_ledger</b>).
                   Toda entrada e saída é imutável e com controle de concorrência.
                 </p>
@@ -852,7 +852,7 @@ export default function Guilda() {
                     </p>
                     <h3 className="font-anton text-lg uppercase m-0 mt-0.5">Especialista de Gênero</h3>
                   </div>
-                  <span className="font-mono text-xs text-holo-3 bg-holo-3/12 border border-holo-3/35 px-2.5 py-1 rounded-full">
+                  <span className="tabular-nums text-xs text-holo-3 bg-holo-3/12 border border-holo-3/35 px-2.5 py-1 rounded-full">
                     Peso máx. {status.peso_maximo_voto.toFixed(1).replace('.', ',')}×
                   </span>
                 </div>
@@ -876,7 +876,7 @@ export default function Guilda() {
                       <div key={esp.genero} className="flex items-center gap-3">
                         <div className="w-28 sm:w-36 shrink-0">
                           <div className="text-xs sm:text-sm font-bold text-text truncate">{esp.genero}</div>
-                          <div className="font-mono text-xs text-muted-2">
+                          <div className="tabular-nums text-xs text-muted-2">
                             {esp.total_vistos} {esp.total_vistos === 1 ? 'obra' : 'obras'} ·{' '}
                             {esp.titulo_nivel}
                           </div>
@@ -891,7 +891,7 @@ export default function Guilda() {
                           />
                         </div>
 
-                        <div className="w-20 text-right shrink-0 font-mono text-xs">
+                        <div className="w-20 text-right shrink-0 tabular-nums text-xs">
                           <span
                             className={`font-bold px-2 py-0.5 rounded-full border ${
                               esp.nivel >= 3
@@ -912,7 +912,7 @@ export default function Guilda() {
                   </div>
                 )}
 
-                <p className="font-mono text-xs text-muted-2 mt-4 mb-0 leading-relaxed">
+                <p className="tabular-nums text-xs text-muted-2 mt-4 mb-0 leading-relaxed">
                   Seu domínio vem de todo o seu acervo (<b className="text-text">N1</b> = 3 obras ·{' '}
                   <b className="text-text">N2</b> = 8 · <b className="text-text">N3</b> = 15 ·{' '}
                   <b className="text-text">N4</b> = 25 · <b className="text-text">N5</b> = 40+).
@@ -946,7 +946,7 @@ export default function Guilda() {
                           <InsigniaRank rank={r.rank} tamanho={32} className={`shrink-0 ${atingido ? '' : 'opacity-45 grayscale'}`} />
                           <span className="font-bold truncate">{r.titulo}</span>
                         </div>
-                        <span className="font-mono text-xs shrink-0 flex items-center gap-1">
+                        <span className="tabular-nums text-xs shrink-0 flex items-center gap-1">
                           Nv {r.nivel_minimo}+
                           {atual && <ChevronRight size={12} className="text-holo-3" />}
                         </span>

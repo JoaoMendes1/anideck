@@ -180,7 +180,7 @@ export default function PilulaGuilda() {
         <InsigniaRank rank={status.rank} tamanho={34} />
 
         <span className="flex flex-col gap-1 w-16 sm:w-[88px] 2xl:w-36">
-          <span className="flex items-baseline justify-between gap-2 font-mono text-xs leading-none">
+          <span className="flex items-baseline justify-between gap-2 tabular-nums text-xs leading-none">
             <b className="text-text font-bold">Nv {status.nivel}</b>
             <span className="hidden sm:inline 2xl:hidden text-muted tabular-nums">{Math.round(status.progresso_pct)}%</span>
             <span className="hidden 2xl:inline text-muted tabular-nums">
@@ -198,7 +198,7 @@ export default function PilulaGuilda() {
         </span>
 
         {doJogo && estado && hp !== null && mp !== null && (
-          <span className="hidden lg:flex items-center gap-2.5 2xl:gap-3 pl-2.5 2xl:pl-3 border-l border-line font-mono text-xs font-bold tabular-nums leading-none">
+          <span className="hidden lg:flex items-center gap-2.5 2xl:gap-3 pl-2.5 2xl:pl-3 border-l border-line text-xs font-bold tabular-nums leading-none">
             <IndicadorVital tipo="hp" atual={hp} maximo={hpMax} />
             <IndicadorVital tipo="mp" atual={mp} maximo={mpMax} />
           </span>
@@ -206,7 +206,7 @@ export default function PilulaGuilda() {
 
         {/* As duas moedas lado a lado: AniCoins (holográfica) e Ouro (metal), cada uma com o seu ícone. */}
         {doJogo && (
-        <span className="hidden xl:inline-flex items-center gap-2.5 2xl:gap-3 pl-2.5 2xl:pl-3 border-l border-line font-mono text-xs font-bold text-text tabular-nums">
+        <span className="hidden xl:inline-flex items-center gap-2.5 2xl:gap-3 pl-2.5 2xl:pl-3 border-l border-line text-xs font-bold text-text tabular-nums">
           <span className="inline-flex items-center gap-1" title="AniCoins">
             <IconeAniCoin size={15} /> {saldo.toLocaleString('pt-BR')}
           </span>
@@ -238,7 +238,7 @@ export default function PilulaGuilda() {
           </div>
 
           <div className="mb-3">
-            <div className="flex items-center justify-between font-mono text-xs mb-1.5">
+            <div className="flex items-center justify-between tabular-nums text-xs mb-1.5">
               <span className="inline-flex items-center gap-1.5 text-muted uppercase tracking-wider">
                 <Sparkles size={12} className="text-gold" aria-hidden /> XP
               </span>
@@ -248,7 +248,7 @@ export default function PilulaGuilda() {
               </span>
             </div>
             <BarraVital tipo="xp" pct={status.progresso_pct} className="h-2 w-full" />
-            <p className="font-mono text-xs text-muted-2 mt-1 mb-0">
+            <p className="tabular-nums text-xs text-muted-2 mt-1 mb-0">
               {status.xp_hoje > 0 ? `+${status.xp_hoje} XP hoje` : 'Nenhum XP hoje'}
               {status.teto_diario > 0 ? ` · teto ${status.teto_diario}` : ''}
               {status.streak_atual > 0 ? ` · 🔥 ${status.streak_atual} ${status.streak_atual === 1 ? 'dia' : 'dias'} seguidos` : ''}
@@ -264,7 +264,7 @@ export default function PilulaGuilda() {
               <span className="inline-flex items-center gap-1.5 text-xs text-muted group-hover:text-text">
                 <IconeAniCoin size={15} /> AniCoins
               </span>
-              <span className="font-mono text-sm font-bold text-holo-3 tabular-nums">
+              <span className=" text-sm font-bold text-holo-3 tabular-nums">
                 {saldo.toLocaleString('pt-BR')} <span className="text-xs font-normal text-muted-2">→ Loja</span>
               </span>
             </Link>
@@ -276,7 +276,7 @@ export default function PilulaGuilda() {
               <span className="inline-flex items-center gap-1.5 text-xs text-muted group-hover:text-text">
                 <IconeOuro size={15} /> Ouro
               </span>
-              <span className="font-mono text-sm font-bold text-gold tabular-nums">
+              <span className=" text-sm font-bold text-gold tabular-nums">
                 {ouro !== null ? ouro.toLocaleString('pt-BR') : '—'} <span className="text-xs font-normal text-muted-2">→ RPG</span>
               </span>
             </Link>
@@ -289,7 +289,7 @@ export default function PilulaGuilda() {
           )}
 
           {estado && !estado.perfil.existe && (
-            <Link to="/configuracoes#comunidade" className="block mt-4 px-4 py-2 rounded-full text-center text-xs font-extrabold text-void bg-gradient-to-r from-holo-1 to-holo-2">
+            <Link to="/configuracoes#comunidade" className="block mt-4 px-4 py-2 rounded-full text-center text-xs font-extrabold text-void bg-holo-1">
               Criar perfil público para comentar
             </Link>
           )}

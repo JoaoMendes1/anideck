@@ -265,7 +265,7 @@ export default function Grupo() {
                 type="button"
                 onClick={lutar}
                 disabled={ocupado !== null || grupo.status !== 'aberto'}
-                className="inline-flex h-10 flex-1 cursor-pointer items-center justify-center gap-2 rounded-full bg-gradient-to-r from-holo-1 to-holo-3 px-5 text-sm font-extrabold text-void disabled:opacity-50 sm:flex-none"
+                className="inline-flex h-10 flex-1 cursor-pointer items-center justify-center gap-2 rounded-full bg-holo-1 px-5 text-sm font-extrabold text-void disabled:opacity-50 sm:flex-none"
               >
                 <Swords size={16} aria-hidden="true" />
                 {ocupado === 'lutar' || grupo.status === 'lutando'

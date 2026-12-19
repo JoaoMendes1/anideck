@@ -139,7 +139,7 @@ export default function CardDesafioCla({ tag, souMembro }: Props) {
 
         {/* BARRA DE PROGRESSO COLETIVO */}
         <div className="mt-6 pt-5 border-t border-line/50">
-          <div className="flex items-center justify-between gap-2 mb-2 font-mono text-xs">
+          <div className="flex items-center justify-between gap-2 mb-2 tabular-nums text-xs">
             <span className="text-muted flex items-center gap-1.5 font-bold">
               <Users size={13} className="text-holo-3" /> Progresso do Clã
             </span>
@@ -156,13 +156,13 @@ export default function CardDesafioCla({ tag, souMembro }: Props) {
               className={`h-full rounded-full transition-all duration-700 ${
                 bateuMeta
                   ? 'bg-gradient-to-r from-emerald-500 via-teal-400 to-green-400 shadow-[0_0_12px_rgba(16,185,129,0.55)]'
-                  : 'bg-gradient-to-r from-holo-1 via-holo-2 to-holo-3 shadow-[0_0_10px_rgba(123,92,255,0.45)]'
+                  : 'bg-holo-1 shadow-[0_0_10px_rgba(155,140,255,0.45)]'
               }`}
               style={{ width: `${pct}%` }}
             />
           </div>
 
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mt-2.5 text-xs text-muted font-mono">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mt-2.5 text-xs text-muted tabular-nums">
             <span>
               {elegiveis} de {totalMembros} membros elegíveis à recompensa (mínimo 1 {desafio.unidade})
             </span>
@@ -182,18 +182,18 @@ export default function CardDesafioCla({ tag, souMembro }: Props) {
             <ShieldCheck size={16} className="text-holo-3 shrink-0" />
             <span>
               Sua contribuição nesta semana:{' '}
-              <strong className="text-holo-3 font-mono font-bold text-sm">
+              <strong className="text-holo-3 tabular-nums font-bold text-sm">
                 {minhaContribuicao?.contribuicao ?? 0} {desafio.unidade}
               </strong>
             </span>
           </div>
           <div>
             {(minhaContribuicao?.contribuicao ?? 0) >= 1 ? (
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-green/15 border border-green/30 text-green font-mono font-bold text-xs">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-green/15 border border-green/30 text-green tabular-nums font-bold text-xs">
                 <CheckCircle2 size={13} /> Você está apto para receber +{desafio.recompensa_anicoins} ₳
               </span>
             ) : (
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold/15 border border-gold/30 text-gold font-mono font-bold text-xs">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold/15 border border-gold/30 text-gold tabular-nums font-bold text-xs">
                 <Award size={13} /> Contribua com pelo menos 1 {desafio.unidade} para garantir as moedas
               </span>
             )}
@@ -229,7 +229,7 @@ export default function CardDesafioCla({ tag, souMembro }: Props) {
                   >
                     <td className="py-3 pr-2">
                       <div className="flex items-center gap-2.5">
-                        <span className="font-mono text-xs font-bold text-muted w-5 shrink-0">
+                        <span className="tabular-nums text-xs font-bold text-muted w-5 shrink-0">
                           #{idx + 1}
                         </span>
                         {m.avatar_url ? (
@@ -247,12 +247,12 @@ export default function CardDesafioCla({ tag, souMembro }: Props) {
                           <span className="text-text block truncate font-medium">
                             {m.nome}
                             {ehEu && (
-                              <span className="ml-1.5 text-xs px-1.5 py-px rounded bg-holo-2/30 text-holo-3 font-mono font-bold">
+                              <span className="ml-1.5 text-xs px-1.5 py-px rounded bg-holo-2/30 text-holo-3 tabular-nums font-bold">
                                 Você
                               </span>
                             )}
                           </span>
-                          <span className="text-xs text-muted-2 font-mono block">
+                          <span className="text-xs text-muted-2 tabular-nums block">
                             @{m.handle}
                           </span>
                         </div>
@@ -261,7 +261,7 @@ export default function CardDesafioCla({ tag, souMembro }: Props) {
 
                     <td className="py-3 px-2 text-center">
                       <span
-                        className={`inline-block px-2 py-0.5 rounded-full text-xs font-mono font-bold capitalize ${
+                        className={`inline-block px-2 py-0.5 rounded-full text-xs tabular-nums font-bold capitalize ${
                           m.papel === 'lider'
                             ? 'bg-gold/15 text-gold border border-gold/30'
                             : m.papel === 'vice'
@@ -273,7 +273,7 @@ export default function CardDesafioCla({ tag, souMembro }: Props) {
                       </span>
                     </td>
 
-                    <td className="py-3 px-2 text-right font-mono font-bold text-text">
+                    <td className="py-3 px-2 text-right tabular-nums font-bold text-text">
                       <span className={m.contribuicao > 0 ? 'text-holo-3 text-sm' : 'text-muted-2'}>
                         {m.contribuicao}
                       </span>{' '}
@@ -282,11 +282,11 @@ export default function CardDesafioCla({ tag, souMembro }: Props) {
 
                     <td className="py-3 pl-2 text-right">
                       {m.elegivel ? (
-                        <span className="inline-flex items-center gap-1 text-xs font-mono font-bold text-green">
+                        <span className="inline-flex items-center gap-1 text-xs tabular-nums font-bold text-green">
                           <CheckCircle2 size={12} /> +{desafio.recompensa_anicoins} ₳
                         </span>
                       ) : (
-                        <span className="text-xs font-mono text-muted-2">
+                        <span className="text-xs tabular-nums text-muted-2">
                           0 ₳ (inapto)
                         </span>
                       )}

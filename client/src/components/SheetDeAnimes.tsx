@@ -45,7 +45,7 @@ export default function SheetDeAnimes({ titulo, animes, carregando, onClose }: S
                 <p className="text-[12.5px] text-muted-2 py-4">Nenhum anime encontrado nessa categoria.</p>
             ) : (
                 <>
-                    <p className="text-xs text-muted-2 mb-4 font-mono">
+                    <p className="text-xs text-muted-2 mb-4 tabular-nums">
                         {animes.length} {animes.length === 1 ? 'anime' : 'animes'}
                     </p>
                     <div className="grid grid-cols-3 sm:grid-cols-4 gap-3">

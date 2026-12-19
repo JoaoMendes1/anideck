@@ -186,7 +186,7 @@ export default function CelebracaoMissaoModal({
                   initial={movimentoReduzido ? {} : { opacity: 0, y: 10, scale: 0.9 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   transition={{ delay: movimentoReduzido ? 0 : 0.16 + idx * 0.06, duration: 0.25 }}
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-xs font-extrabold ${p.classe}`}
+                  className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 tabular-nums text-xs font-extrabold ${p.classe}`}
                 >
                   <Icone size={13} aria-hidden="true" />
                   {p.rotulo}
@@ -201,7 +201,7 @@ export default function CelebracaoMissaoModal({
             initial={movimentoReduzido ? {} : { opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: movimentoReduzido ? 0 : 0.35 }}
-            className="mt-3 inline-flex items-center justify-center gap-1.5 rounded-xl border border-holo-3/30 bg-holo-3/10 px-3 py-1.5 font-mono text-xs font-semibold text-holo-3"
+            className="mt-3 inline-flex items-center justify-center gap-1.5 rounded-xl border border-holo-3/30 bg-holo-3/10 px-3 py-1.5 tabular-nums text-xs font-semibold text-holo-3"
           >
             <Award size={13} className="shrink-0" aria-hidden="true" />
             <span>{dados.notaExtra}</span>

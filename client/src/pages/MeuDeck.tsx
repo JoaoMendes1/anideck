@@ -321,7 +321,7 @@ export default function MeuDeck() {
                     <div className="flex items-center justify-between gap-3 sm:justify-start">
                         <div className="min-w-0">
                             <h1 className="font-manrope text-2xl sm:text-3xl font-extrabold tracking-tight m-0 leading-tight text-text">Meu Deck</h1>
-                            <p className="m-0 mt-1 font-mono text-xs text-muted tabular-nums">
+                            <p className="m-0 mt-1 text-xs text-muted tabular-nums">
                                 {entradas.length} {entradas.length === 1 ? 'anime' : 'animes'}
                                 {stats.notaMedia !== 'N/A' ? ` · sua nota média ${stats.notaMedia}` : ''}
                             </p>
@@ -337,7 +337,7 @@ export default function MeuDeck() {
                                 to="/descobrir?foco=1"
                                 aria-label="Adicionar anime ao deck"
                                 title="Adicionar anime"
-                                className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-gradient-to-r from-holo-1 via-holo-2 to-holo-3 px-3.5 text-xs font-extrabold text-void shadow-[0_6px_18px_-6px_rgba(255,79,216,0.45)] hover:brightness-110 transition-all"
+                                className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-holo-1 px-3.5 text-xs font-extrabold text-void shadow-[0_6px_18px_-6px_rgba(255,138,179,0.45)] hover:brightness-110 transition-all"
                             >
                                 <Plus size={14} aria-hidden="true" /> Adicionar
                             </Link>
@@ -395,12 +395,12 @@ export default function MeuDeck() {
                                 key={tab}
                                 onClick={() => setFiltroAtivo(tab)}
                                 className={`shrink-0 whitespace-nowrap text-xs font-bold px-3 py-1.5 rounded-full border transition-all cursor-pointer flex items-center gap-1.5 ${ativa
-                                    ? 'bg-gradient-to-r from-holo-1 to-holo-2 text-white border-transparent shadow-lg'
+                                    ? 'bg-holo-1 text-white border-transparent shadow-lg'
                                     : 'bg-panel border-line text-muted hover:border-holo-3 hover:text-text'
                                     }`}
                             >
                                 <span>{tab}</span>
-                                <span className={`font-mono text-xs px-1.5 py-px rounded-full ${
+                                <span className={`tabular-nums text-xs px-1.5 py-px rounded-full ${
                                     ativa
                                         ? 'bg-white/20 text-white'
                                         : 'bg-panel-2 text-muted-2 border border-line/60'
