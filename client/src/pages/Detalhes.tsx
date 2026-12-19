@@ -337,7 +337,7 @@ export default function Detalhes() {
     return (
       <div className="min-h-[70vh] flex flex-col items-center justify-center">
         <div className="w-12 h-12 rounded-full border-4 border-line border-t-holo-3 animate-spin mb-4"></div>
-        <p className="tabular-nums text-muted text-sm tracking-widest">Carregando anime...</p>
+        <p className="tabular-nums text-muted text-sm ">Carregando anime...</p>
       </div>
     )
   }

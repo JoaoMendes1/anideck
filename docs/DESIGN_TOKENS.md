@@ -31,7 +31,7 @@ ação só: o **sakura**. Lilás apoia, ciano-lua marca foco e item ativo. As co
 (sakura → lilás) fica só na marca.
 
 **Movimento:** um só movimento que não responde a gesto, a entrada de página (`entrada-pagina`,
-220 ms, desligada com "reduzir movimento"). O resto responde a ações.
+200 ms, só opacidade, desligada com "reduzir movimento"; nunca `transform` nem `fill-mode: both` no invólucro da página, porque prende os elementos `fixed`). O resto responde a ações.
 
 ### Onde pôr uma cor nova
 
@@ -137,3 +137,6 @@ No app, as duas fontes são servidas pelo próprio site (`client/src/fontes.css`
 - **Botão primário:** gradiente holo, texto `var(--color-void)`, `border-radius: 9999px` (pill)
 - **Border-radius geral:** 14–18px em cards, 9999px (pill) em botões/badges/tags
 
+**Rótulos e seletores (#386):** caixa alta só nos títulos em Anton; rótulo, selo e botão ficam
+em caixa normal, sem `tracking-wider`. Lista de escolha usa o `Seletor` (`components/ui/Seletor.tsx`),
+nunca o `<select>` nativo, cujo painel no Android sai cinza e fora da paleta.

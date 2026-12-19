@@ -138,7 +138,7 @@ export default function Membros() {
 
       <header className="flex flex-wrap items-end justify-between gap-4 mb-5">
         <div>
-          <p className="text-xs text-muted-2 mb-1 select-none">// guilda do anideck</p>
+          <p className="text-xs text-muted-2 mb-1 select-none">Guilda do anideck</p>
           <h1 className="font-anton text-3xl md:text-4xl uppercase m-0 select-none">
             Ranking de <span className="text-holo">membros</span>
           </h1>
@@ -288,14 +288,14 @@ export default function Membros() {
                     <li key={m.handle}>
                       <Link
                         to={`/u/${m.handle}`}
-                        className={`flex items-center gap-3 sm:gap-4 p-3 sm:p-4 rounded-2xl border transition-colors ${
+                        className={`flex items-center gap-3.5 sm:gap-4 p-3 sm:p-4 rounded-2xl border transition-colors ${
                           eu ? 'bg-holo-2/10 border-holo-2/50' : 'bg-panel border-line hover:border-holo-3/50'
                         }`}
                       >
-                        <span className={`w-8 text-center font-anton text-lg shrink-0 ${podio ? MEDALHAS[m.posicao - 1] : 'text-muted-2'}`}>
+                        <span className={`w-6 sm:w-8 text-center font-anton text-lg shrink-0 ${podio ? MEDALHAS[m.posicao - 1] : 'text-muted-2'}`}>
                           {m.posicao === 1 ? <Crown size={20} className="mx-auto" aria-label="1º" /> : m.posicao}
                         </span>
-                        <span className={`shrink-0 rounded-full ${obterClasseMoldura(m.moldura)}`} aria-hidden>
+                        <span className={`shrink-0 mx-0.5 rounded-full ${obterClasseMoldura(m.moldura)}`} aria-hidden>
                           <AvatarMontavel avatar={m.avatar ?? null} retrato={retratoDoEstagio(m.estagio, m.personagem_base)} filtro={filtroDoVisual(m.estagio)} nome={m.nome} tamanho={40} />
                         </span>
                         <span className="min-w-0 flex-1">

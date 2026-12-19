@@ -239,7 +239,7 @@ export default function PilulaGuilda() {
 
           <div className="mb-3">
             <div className="flex items-center justify-between tabular-nums text-xs mb-1.5">
-              <span className="inline-flex items-center gap-1.5 text-muted uppercase tracking-wider">
+              <span className="inline-flex items-center gap-1.5 text-muted">
                 <Sparkles size={12} className="text-gold" aria-hidden /> XP
               </span>
               <span className="text-text font-bold">

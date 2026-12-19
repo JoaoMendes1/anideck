@@ -145,7 +145,7 @@ export default function Landing() {
           <div className="flex items-end justify-between gap-4 mb-5">
             <div>
               <div className="text-xs text-holo-3 mb-1">
-                // EXPLORE AGORA SEM CONTA
+                Explore agora, sem conta
               </div>
               <h2 className="font-anton uppercase text-[clamp(1.4rem,3vw,1.9rem)] m-0">
                 Destaques da Curadoria
@@ -195,7 +195,7 @@ export default function Landing() {
       {/* A GUILDA: o painel do jogador com os componentes de verdade */}
       <section ref={addToRefs} className="container max-w-[1140px] mx-auto px-5 pt-14 pb-4 reveal">
         <div className="text-center mb-9">
-          <div className="tabular-nums text-xs text-holo-3 tracking-[0.14em] mb-2.5">// A GUILDA DO ANIDECK</div>
+          <div className="tabular-nums text-xs text-holo-3 mb-2.5">A GUILDA DO ANIDECK</div>
           <h2 className="font-anton uppercase text-[clamp(1.5rem,3.4vw,2.2rem)] mb-2.5">
             Cada episódio te leva <span className="text-holo">mais longe</span>
           </h2>
@@ -212,7 +212,7 @@ export default function Landing() {
       {/* OS 4 PILARES DO PRODUTO */}
       <section ref={addToRefs} className="container max-w-[1140px] mx-auto px-5 py-20 reveal">
         <div className="text-center mb-11">
-          <div className="tabular-nums text-xs text-holo-3 tracking-[0.14em] mb-2.5">// POR DENTRO DO ANIDECK</div>
+          <div className="tabular-nums text-xs text-holo-3 mb-2.5">POR DENTRO DO ANIDECK</div>
           <h2 className="font-anton uppercase text-[clamp(1.5rem,3.4vw,2.2rem)] mb-2.5">Mais do que uma lista</h2>
           <p className="text-muted text-sm max-w-[540px] mx-auto">
             Projetado para quem acompanha lançamentos toda semana e quer entender o próprio gosto sem planilhas feias.

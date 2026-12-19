@@ -949,26 +949,26 @@ export default function PainelAdmin() {
             <span className="font-anton text-lg bg-holo-1 text-transparent bg-clip-text hidden md:block">
               ANIDECK
             </span>
-            <span className="tabular-nums text-xs font-bold text-gold bg-gold/10 border border-gold/40 px-2.5 py-1 rounded-full">⚙ ADMIN</span>
+            <span className="tabular-nums text-xs font-bold text-gold bg-gold/10 border border-gold/40 px-2.5 py-1 rounded-full">⚙ Admin</span>
           </div>
           <div className="flex gap-1.5 sm:gap-3 items-center">
             <div className="flex items-center gap-1.5 sm:gap-2 bg-panel-2 border border-line rounded-full px-2.5 sm:px-3 py-1.5 select-none">
-              <span className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-muted-2 border-r border-line pr-1.5 sm:pr-2" title="Saúde Passiva da API AniList">
+              <span className="flex items-center gap-1.5 text-xs font-bold text-muted-2 border-r border-line pr-1.5 sm:pr-2" title="Saúde Passiva da API AniList">
                 <Activity size={12} />
                 {/* O rótulo textual da saúde some no mobile: o que importa ali é a cor
                     do ícone. A palavra OFFLINE do Kill Switch fica, porque é ação. */}
                 <span className={`hidden sm:inline ${apiHealth === 'OK' ? 'text-green' : apiHealth === 'WARNING' ? 'text-gold' : 'text-coral'}`}>
-                  {apiHealth}
+                  {apiHealth === 'OK' ? 'Estável' : apiHealth === 'WARNING' ? 'Instável' : 'Fora do ar'}
                 </span>
               </span>
               <button
                 type="button"
                 onClick={toggleKillSwitch}
-                className={`flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer ${forceOffline ? 'text-coral hover:text-coral/80' : 'text-muted hover:text-text'}`}
+                className={`flex items-center gap-1.5 text-xs font-bold transition-colors cursor-pointer ${forceOffline ? 'text-coral hover:text-coral/80' : 'text-muted hover:text-text'}`}
                 title={forceOffline ? "Reconectar AniList" : "Desconectar AniList (Forçar Offline)"}
               >
                 <PowerOff size={12} />
-                {forceOffline ? 'OFFLINE' : 'ONLINE'}
+                {forceOffline ? 'Offline' : 'Online'}
               </button>
             </div>
             <button
@@ -1049,7 +1049,7 @@ export default function PainelAdmin() {
                       onClick={() => {
                         if (!ativo && grupo.itens[0]) irParaItem(grupo.itens[0].id)
                       }}
-                      className={`px-3 py-2 rounded-xl text-xs font-extrabold uppercase tracking-wider transition-all cursor-pointer text-center truncate ${
+                      className={`px-3 py-2 rounded-xl text-xs font-extrabold transition-all cursor-pointer text-center truncate ${
                         ativo
                           ? 'bg-gradient-to-r from-holo-1/20 to-holo-2/20 border border-holo-2/60 text-text shadow-[0_0_14px_rgba(155,140,255,0.18)]'
                           : 'border border-transparent bg-panel-2/50 text-muted hover:bg-panel-2 hover:text-text'
@@ -1329,7 +1329,7 @@ export default function PainelAdmin() {
                   {(previewTitulo || modoManual) && (
                     <div className="border-t border-dashed border-line pt-6 mt-4 space-y-6 animate-in fade-in duration-300">
                       <div>
-                        <label htmlFor="painel-admin-mal-id" className="block text-xs font-bold text-muted mb-2 uppercase">
+                        <label htmlFor="painel-admin-mal-id" className="block text-xs font-bold text-muted mb-2">
                           MAL ID {editId && <span className="text-muted-2 normal-case">(travado)</span>}
                         </label>
                         <input
@@ -1354,7 +1354,7 @@ export default function PainelAdmin() {
 
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
-                          <label htmlFor="painel-admin-titulo-customizado" className="block text-xs font-bold text-muted mb-2 uppercase">Título Customizado</label>
+                          <label htmlFor="painel-admin-titulo-customizado" className="block text-xs font-bold text-muted mb-2">Título Customizado</label>
                           <input
                             id="painel-admin-titulo-customizado"
                             type="text"
@@ -1364,7 +1364,7 @@ export default function PainelAdmin() {
                           />
                         </div>
                         <div>
-                          <label className="block text-xs font-bold text-muted mb-2 uppercase tracking-wide">Status Manual</label>
+                          <label className="block text-xs font-bold text-muted mb-2">Status Manual</label>
                           <div className="flex flex-wrap gap-2">
                             {[
                               { value: 'RELEASING', label: 'Lançamento' },
@@ -1393,7 +1393,7 @@ export default function PainelAdmin() {
                       </div>
 
                       <div className="p-4 border border-line bg-panel-2 rounded-xl">
-                        <h4 className="text-xs font-bold text-muted uppercase mb-4">Imagens do Anime (Live Preview)</h4>
+                        <h4 className="text-xs font-bold text-muted mb-4">Imagens do Anime (Live Preview)</h4>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                           <ImageUploadField
                             label="URL da Capa (Poster)"
@@ -1469,7 +1469,7 @@ export default function PainelAdmin() {
                       {/* Exibição e curadoria: campos que não descrevem a obra, e sim como ela
                         é tratada pelo AniDeck. Por isso ficam juntos e separados do resto. */}
                       <div className="p-4 border border-line bg-panel-2 rounded-xl">
-                        <h4 className="text-xs font-bold text-muted uppercase mb-4">Exibição &amp; Controle</h4>
+                        <h4 className="text-xs font-bold text-muted mb-4">Exibição &amp; Controle</h4>
 
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
                           <div>
@@ -1503,7 +1503,7 @@ export default function PainelAdmin() {
 
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                           <div>
-                            <span className="block text-xs mb-1.5 font-bold text-muted uppercase tracking-wide">Estado da curadoria</span>
+                            <span className="block text-xs mb-1.5 font-bold text-muted">Estado da curadoria</span>
                             <div className="flex flex-wrap gap-1.5">
                               {([
                                 { value: 'parcial', label: 'Parcial', activeClass: 'bg-panel border-holo-2 text-holo-2' },
@@ -1548,7 +1548,7 @@ export default function PainelAdmin() {
 
                       <div>
                         <div className="flex justify-between items-center mb-2">
-                          <label className="block text-xs font-bold text-muted uppercase">Sinopse Curada</label>
+                          <label className="block text-xs font-bold text-muted">Sinopse Curada</label>
 
                           {/* NOVO BOTÃO DA IA */}
                           <button
@@ -1578,7 +1578,7 @@ export default function PainelAdmin() {
 
                       <div className="sticky bottom-0 z-20 -mx-4 px-4 sm:-mx-6 sm:px-6 py-3.5 bg-panel/95 backdrop-blur-md flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-3 border-t border-line rounded-b-2xl">
                         <div className="flex items-center gap-3">
-                          <label htmlFor="painel-admin-ordem-home" className="text-xs font-bold text-muted uppercase shrink-0">Ordem Home:</label>
+                          <label htmlFor="painel-admin-ordem-home" className="text-xs font-bold text-muted shrink-0">Ordem Home:</label>
                           <CampoNumerico id="painel-admin-ordem-home" semBotoes
                             value={ordem}
                             aoMudar={(valor) => setOrdem(valor)}

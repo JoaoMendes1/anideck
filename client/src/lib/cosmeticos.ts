@@ -21,11 +21,12 @@ export interface ItemCosmeticoLoja {
 }
 
 export const ESTILOS_MOLDURA: Record<string, string> = {
-  'moldura-cyber-holo': 'ring-2 ring-holo-3 ring-offset-2 ring-offset-void shadow-[0_0_12px_rgba(34,211,238,0.7)]',
-  'moldura-ouro-shogun': 'ring-2 ring-amber-400 ring-offset-2 ring-offset-void shadow-[0_0_14px_rgba(251,191,36,0.8)]',
-  'moldura-chama-dragao': 'ring-2 ring-rose-500 ring-offset-2 ring-offset-void shadow-[0_0_16px_rgba(244,63,94,0.85)]',
-  apoiador: 'ring-2 ring-holo-1 ring-offset-2 ring-offset-void shadow-[0_0_16px_rgba(255,92,108,0.7)]',
-  temporada_s1: 'ring-2 ring-red-500 ring-offset-2 ring-offset-void shadow-[0_0_18px_rgba(239,68,68,0.9)] animate-pulse',
+  // Anel justo e brilho curto: o brilho largo invadia o nome ao lado nas listas do celular.
+  'moldura-cyber-holo': 'ring-2 ring-holo-3 ring-offset-1 ring-offset-void shadow-[0_0_8px_rgba(111,214,232,0.55)]',
+  'moldura-ouro-shogun': 'ring-2 ring-gold ring-offset-1 ring-offset-void shadow-[0_0_8px_rgba(255,201,101,0.55)]',
+  'moldura-chama-dragao': 'ring-2 ring-rose-500 ring-offset-1 ring-offset-void shadow-[0_0_8px_rgba(244,63,94,0.55)]',
+  apoiador: 'ring-2 ring-holo-1 ring-offset-1 ring-offset-void shadow-[0_0_8px_rgba(255,138,179,0.55)]',
+  temporada_s1: 'ring-2 ring-coral ring-offset-1 ring-offset-void shadow-[0_0_8px_rgba(255,107,120,0.6)]',
 }
 
 export const ESTILOS_COR_NOME: Record<string, string> = {

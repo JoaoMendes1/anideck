@@ -369,7 +369,7 @@ export default function AbaEconomia() {
 
         <div className="p-5 rounded-2xl bg-panel border border-gold/40 shadow-[0_0_20px_rgba(245,158,11,0.08)] flex items-center justify-between">
           <div>
-            <p className="text-xs text-gold m-0 font-bold">// caixa da loja</p>
+            <p className="text-xs text-gold m-0 font-bold">Caixa da loja</p>
             <p className="font-anton text-2xl text-gold mt-1 m-0">{saldoCaixaLoja.toLocaleString('pt-BR')} ₳</p>
             <div className="flex items-center gap-2 mt-1">
               <span className="text-xs text-muted-2">Cofre de vendas</span>
@@ -419,7 +419,7 @@ export default function AbaEconomia() {
         <section className="p-6 rounded-2xl bg-panel border border-line">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <p className="text-xs text-muted-2 m-0">// parâmetros</p>
+              <p className="text-xs text-muted-2 m-0">Parâmetros</p>
               <h2 className="font-anton text-xl uppercase m-0 mt-0.5">Regras de AniCoins</h2>
             </div>
             <span className="tabular-nums text-xs px-2.5 py-0.5 rounded-full border border-line bg-panel-2 text-muted">
@@ -536,7 +536,7 @@ export default function AbaEconomia() {
         <section className="p-6 rounded-2xl bg-panel border border-line">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <p className="text-xs text-muted-2 m-0">// suporte &amp; auditoria</p>
+              <p className="text-xs text-muted-2 m-0">Suporte &amp; auditoria</p>
               <h2 className="font-anton text-xl uppercase m-0 mt-0.5">Ajuste Manual de Saldo</h2>
             </div>
             <span className="tabular-nums text-xs px-2.5 py-0.5 rounded-full border border-gold/40 bg-gold/10 text-gold">
@@ -668,7 +668,7 @@ export default function AbaEconomia() {
       <section className="p-6 rounded-2xl bg-panel border border-line">
         <div className="flex items-center justify-between mb-4">
           <div>
-            <p className="text-xs text-muted-2 m-0">// sustentabilidade</p>
+            <p className="text-xs text-muted-2 m-0">Sustentabilidade</p>
             <h2 className="font-anton text-xl uppercase m-0 mt-0.5">Configuração de Apoiadores</h2>
           </div>
           <span className="tabular-nums text-xs px-2.5 py-0.5 rounded-full border border-line bg-panel-2 text-muted">
@@ -746,7 +746,7 @@ export default function AbaEconomia() {
       <section className="p-6 rounded-2xl bg-panel border border-line">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div>
-            <p className="text-xs text-muted-2 m-0">// auditoria do ledger</p>
+            <p className="text-xs text-muted-2 m-0">Auditoria do ledger</p>
             <h2 className="font-anton text-xl uppercase m-0 mt-0.5">Últimas Transações Globais</h2>
           </div>
           <button
@@ -826,7 +826,7 @@ export default function AbaEconomia() {
           <div className="w-full max-w-md rounded-2xl bg-panel border border-line shadow-2xl p-6 text-text relative">
             <div className="flex items-center justify-between mb-3">
               <div>
-                <span className="text-xs text-gold font-bold">// cofre da plataforma</span>
+                <span className="text-xs text-gold font-bold">Cofre da plataforma</span>
                 <h3 className="font-anton text-xl uppercase tracking-wide m-0">Sacar / Transferir do Caixa</h3>
               </div>
               <button

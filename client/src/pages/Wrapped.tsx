@@ -169,7 +169,7 @@ export default function Wrapped() {
               <h1 className="font-anton text-5xl sm:text-6xl uppercase tracking-wide leading-tight bg-holo-1 bg-clip-text text-transparent">
                 ANIDECK WRAPPED
               </h1>
-              <div className="tabular-nums text-3xl font-black text-gold mt-1 tracking-widest">
+              <div className="tabular-nums text-3xl font-black text-gold mt-1 ">
                 {dados.ano}
               </div>
               <p className="text-sm text-muted max-w-[260px] mt-6 leading-relaxed">
@@ -405,7 +405,7 @@ export default function Wrapped() {
                 <button
                   type="button"
                   onClick={copiarLink}
-                  className="w-full py-3 rounded-xl bg-holo-1 text-void text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer shadow-lg hover:opacity-90 transition-opacity"
+                  className="w-full py-3 rounded-xl bg-holo-1 text-void text-xs font-black flex items-center justify-center gap-2 cursor-pointer shadow-lg hover:opacity-90 transition-opacity"
                 >
                   <Share2 size={15} /> Compartilhar Retrospectiva
                 </button>

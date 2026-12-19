@@ -14,6 +14,7 @@ import { getCategoryTheme } from '../lib/filters'
 import { guardarNaMemoria, lerDaMemoria } from '../lib/cacheDeTela'
 import type { CuratedAnime } from '../types/curation'
 import { listarSugestoesCollabAdmin, revisarSugestaoCollabAdmin, type SugestaoCollab } from '../lib/curadoriaCollab'
+import Seletor from './ui/Seletor'
 
 type Tipo = 'sinopse_tags' | 'episodios'
 type Status = 'pendente' | 'processando' | 'pronto' | 'erro' | 'aplicado' | 'descartado'
@@ -326,7 +327,7 @@ export default function AbaRevisaoIA({ curados = [] }: Props) {
                   <article key={s.id} className="bg-panel-2 border border-line rounded-xl p-4 flex flex-col gap-3">
                     <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line/60 pb-2.5">
                       <div className="flex items-center gap-2">
-                        <span className="text-xs font-bold text-gold uppercase px-2 py-0.5 rounded bg-gold/10 border border-gold/20">
+                        <span className="text-xs font-bold text-gold px-2 py-0.5 rounded bg-gold/10 border border-gold/20">
                           {rotuloCampo[s.campo] || s.campo}
                         </span>
                         <Link to={`/anime/${s.mal_id}`} className="text-sm font-bold text-text hover:text-holo-2">
@@ -387,11 +388,19 @@ export default function AbaRevisaoIA({ curados = [] }: Props) {
       <section className="bg-panel border border-line rounded-2xl p-4 sm:p-5">
         <h2 className="font-anton uppercase text-[15px] mb-3">Enfileirar</h2>
         <div className="flex flex-col sm:flex-row gap-3">
-          <select className={entrada} aria-label="Tipo de revisão" value={tipoNovo} onChange={e => setTipoNovo(e.target.value as Tipo | 'tudo')}>
-            <option value="sinopse_tags">{NOME_TIPO.sinopse_tags}</option>
-            <option value="episodios">{NOME_TIPO.episodios}</option>
-            <option value="tudo">Tudo (sinopse, tags e episódios)</option>
-          </select>
+          <div className="sm:w-72 shrink-0">
+            <Seletor<Tipo | 'tudo'>
+              aria-label="Tipo de revisão"
+              valor={tipoNovo}
+              aoMudar={setTipoNovo}
+              className={`w-full ${entrada}`}
+              opcoes={[
+                { valor: 'sinopse_tags', rotulo: NOME_TIPO.sinopse_tags },
+                { valor: 'episodios', rotulo: NOME_TIPO.episodios },
+                { valor: 'tudo', rotulo: 'Tudo (sinopse, tags e episódios)' },
+              ]}
+            />
+          </div>
           <input className={`${entrada} flex-1`} placeholder="Buscar anime do catálogo pelo título" aria-label="Buscar anime do catálogo" value={busca} onChange={e => setBusca(e.target.value)} />
         </div>
         {sugestoes.length > 0 && (

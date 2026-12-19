@@ -9,6 +9,7 @@ import {
   ROTULO_CATEGORIA, alcanceDasNovidades, apagarNovidade, restaurarNovidade, dataHoraDaNovidade, listarNovidades,
   paraCampoDataHora, salvarNovidade, type CategoriaNovidade, type Novidade, type RascunhoNovidade,
 } from '../lib/novidades'
+import Seletor from './ui/Seletor'
 
 /** Caminhos mais usados, para não precisar digitar. */
 const SUGESTOES: { rotulo: string; caminho: string }[] = [
@@ -121,7 +122,7 @@ export default function AbaNovidades() {
     <div className="space-y-5">
       <header className="flex flex-wrap items-center gap-3">
         <Megaphone size={22} className="text-holo-1" aria-hidden />
-        <div className="flex-1 min-w-0">
+        <div className="flex-1 min-w-[14rem]">
           <h2 className="m-0 text-xl font-bold text-text">Novidades</h2>
           <p className="m-0 text-sm text-muted">
             Avise todos os jogadores sobre atualizações. Com "no meio da tela" ligado, o aviso abre ao entrar e para quem está com o site aberto (em até 3 minutos).
@@ -141,12 +142,16 @@ export default function AbaNovidades() {
               Título
               <input className={CAMPO} value={rascunho.titulo} maxLength={120} onChange={e => mudar('titulo', e.target.value)} placeholder="Ex.: HP e Mana unificados" />
             </label>
-            <label className="block text-sm text-muted">
+            <div className="block text-sm text-muted">
               Tipo
-              <select className={CAMPO} value={rascunho.categoria} onChange={e => mudar('categoria', e.target.value as CategoriaNovidade)}>
-                {(Object.keys(ROTULO_CATEGORIA) as CategoriaNovidade[]).map(c => <option key={c} value={c}>{ROTULO_CATEGORIA[c]}</option>)}
-              </select>
-            </label>
+              <Seletor<CategoriaNovidade>
+                aria-label="Tipo"
+                className={`w-full ${CAMPO}`}
+                valor={rascunho.categoria}
+                aoMudar={(valor) => mudar('categoria', valor)}
+                opcoes={(Object.keys(ROTULO_CATEGORIA) as CategoriaNovidade[]).map(c => ({ valor: c, rotulo: ROTULO_CATEGORIA[c] }))}
+              />
+            </div>
             <label className="block text-sm text-muted">
               Data e hora da atualização
               <input type="datetime-local" className={CAMPO} value={rascunho.publicado_em} onChange={e => mudar('publicado_em', e.target.value)} />

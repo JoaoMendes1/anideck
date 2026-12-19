@@ -119,7 +119,7 @@ export default function PainelRecompensasMissoesAdmin() {
             <Target size={18} aria-hidden="true" />
           </div>
           <div>
-            <p className="text-xs text-muted-2 m-0">// missões individuais · app_settings</p>
+            <p className="text-xs text-muted-2 m-0">Missões individuais · app_settings</p>
             <h2 className="font-anton text-xl uppercase m-0 mt-0.5">Recompensas por Missão</h2>
           </div>
         </div>

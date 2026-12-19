@@ -128,14 +128,14 @@ export default function AnimeCard({
                     {listaGeneros.map((g, idx) => (
                         <span
                             key={g}
-                            className={`${idx > 0 ? 'hidden sm:inline-block' : 'inline-block'} text-[8.5px] sm:text-[9px] leading-tight font-bold px-1.5 py-0.5 rounded border truncate max-w-[92px] ${getCategoryTheme(g)}`}
+                            className={`${idx > 0 ? 'hidden sm:inline-block' : 'inline-block'} text-[11px] leading-tight font-bold px-1.5 py-0.5 rounded border truncate max-w-[92px] ${getCategoryTheme(g)}`}
                         >
                             {g}
                         </span>
                     ))}
                 </div>
 
-                <div className={`shrink-0  text-xs font-extrabold tabular-nums px-1.5 py-0.5 rounded-md border ${
+                <div className={`shrink-0 text-xs font-extrabold tabular-nums px-1.5 py-0.5 rounded-md border ${
                     temNota
                         ? 'bg-void/85 text-gold border-gold/45'
                         : 'bg-void/85 text-muted-2 border-line'

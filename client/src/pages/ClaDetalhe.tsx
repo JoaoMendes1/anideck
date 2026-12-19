@@ -359,12 +359,12 @@ export default function ClaDetalhe() {
                         {membro.nome}
                       </Link>
                       {ehLiderMembro && (
-                        <span className="inline-flex items-center gap-1 text-xs font-black uppercase px-2 py-0.5 rounded-md bg-amber-500/15 border border-amber-500/30 text-amber-400">
+                        <span className="inline-flex items-center gap-1 text-xs font-black px-2 py-0.5 rounded-md bg-amber-500/15 border border-amber-500/30 text-amber-400">
                           <Crown size={10} /> Líder
                         </span>
                       )}
                       {ehViceMembro && (
-                        <span className="inline-flex items-center gap-1 text-xs font-black uppercase px-2 py-0.5 rounded-md bg-holo-3/15 border border-holo-3/30 text-holo-3">
+                        <span className="inline-flex items-center gap-1 text-xs font-black px-2 py-0.5 rounded-md bg-holo-3/15 border border-holo-3/30 text-holo-3">
                           <Shield size={10} /> Vice
                         </span>
                       )}
@@ -483,7 +483,7 @@ export default function ClaDetalhe() {
 
             <form onSubmit={handleConvidar} className="space-y-4">
               <div>
-                <label htmlFor="cla-detalhe-id-do-usuario" className="block text-xs font-bold uppercase text-muted mb-1.5">
+                <label htmlFor="cla-detalhe-id-do-usuario" className="block text-xs font-bold text-muted mb-1.5">
                   ID do Usuário (UUID)
                 </label>
                 <input
@@ -573,7 +573,7 @@ export default function ClaDetalhe() {
 
             <form onSubmit={handleDenunciar} className="space-y-4">
               <div>
-                <label htmlFor="cla-detalhe-motivo-da-denuncia" className="block text-xs font-bold uppercase text-muted mb-1.5">
+                <label htmlFor="cla-detalhe-motivo-da-denuncia" className="block text-xs font-bold text-muted mb-1.5">
                   Motivo da Denúncia
                 </label>
                 <textarea

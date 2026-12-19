@@ -318,7 +318,7 @@ export default function Loja() {
                   <div className="flex items-center justify-between gap-2 mb-2">
                     <div className="flex items-center gap-1.5 flex-wrap">
                       <span className="text-xs text-muted-2">
-                        // {item.tipo.replace('_', ' ')}
+                        {item.tipo.replace('_', ' ')}
                       </span>
                       {item.temporada && (
                         <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-gradient-to-r from-red-600 to-amber-600 text-void flex items-center gap-1 shadow-sm">
@@ -505,7 +505,7 @@ export default function Loja() {
                             type="button"
                             disabled={emProcesso}
                             onClick={() => trocarEquipado(item, item.id)}
-                            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-holo-1 text-void font-extrabold text-xs uppercase tracking-wider hover:opacity-95 transition-opacity cursor-pointer shadow-md"
+                            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-holo-1 text-void font-extrabold text-xs hover:opacity-95 transition-opacity cursor-pointer shadow-md"
                           >
                             {item.tipo === 'skin' ? 'Vestir' : 'Equipar'}
                           </button>
@@ -517,7 +517,7 @@ export default function Loja() {
                       type="button"
                       disabled={emProcesso}
                       onClick={() => comprar(item.id)}
-                      className="inline-flex items-center gap-2 px-4 py-2 rounded-full font-extrabold text-xs uppercase tracking-wider bg-holo-1 text-void hover:opacity-95 shadow-[0_0_14px_rgba(255,92,108,0.35)] transition-all cursor-pointer active:scale-95"
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-full font-extrabold text-xs bg-holo-1 text-void hover:opacity-95 shadow-[0_0_14px_rgba(255,92,108,0.35)] transition-all cursor-pointer active:scale-95"
                       title="Resgatar item de Apoiador"
                     >
                       <Heart size={13} className="fill-void" />
@@ -528,7 +528,7 @@ export default function Loja() {
                       type="button"
                       disabled={emProcesso || !podeComprar}
                       onClick={() => comprar(item.id)}
-                      className={`inline-flex items-center gap-2 px-4 py-2 rounded-full font-extrabold text-xs uppercase tracking-wider transition-all cursor-pointer ${
+                      className={`inline-flex items-center gap-2 px-4 py-2 rounded-full font-extrabold text-xs transition-all cursor-pointer ${
                         podeComprar
                           ? 'bg-gradient-to-r from-gold via-amber-500 to-yellow-400 text-void hover:opacity-95 shadow-[0_0_12px_rgba(245,158,11,0.35)] active:scale-95'
                           : 'bg-panel-2 border border-line text-muted-2 cursor-not-allowed'

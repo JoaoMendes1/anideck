@@ -528,7 +528,7 @@ export default function Estatisticas() {
             descricao="Episódios marcados como assistidos em cada semana"
             acao={variacao.valida ? (
               <span
-                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full border  text-xs font-bold tabular-nums ${variacao.pct >= 0 ? 'border-green/40 bg-green/10 text-green' : 'border-coral/40 bg-coral/10 text-coral'}`}
+                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full border text-xs font-bold tabular-nums ${variacao.pct >= 0 ? 'border-green/40 bg-green/10 text-green' : 'border-coral/40 bg-coral/10 text-coral'}`}
                 title="Últimas 4 semanas comparadas com as 4 anteriores"
               >
                 {variacao.pct >= 0 ? '↑' : '↓'} {Math.abs(variacao.pct).toFixed(0)}%
@@ -621,7 +621,7 @@ export default function Estatisticas() {
                         </span>
                         <span className=" text-xs text-muted tabular-nums text-right">{g.total_watched}</span>
                         {nota > 0 ? (
-                          <span className={`inline-flex items-center justify-center gap-0.5 rounded-md px-1 py-0.5  text-xs font-bold tabular-nums ${acima ? 'bg-green/10 text-green' : 'bg-coral/10 text-coral'}`}>
+                          <span className={`inline-flex items-center justify-center gap-0.5 rounded-md px-1 py-0.5 text-xs font-bold tabular-nums ${acima ? 'bg-green/10 text-green' : 'bg-coral/10 text-coral'}`}>
                             <Star size={10} aria-hidden /> {nota.toFixed(1)}
                           </span>
                         ) : (

@@ -26,7 +26,7 @@ export default function Novidades() {
           <Megaphone size={20} aria-hidden />
         </span>
         <div>
-          <span className="text-xs text-holo-3 block">// changelog</span>
+          <span className="text-xs text-holo-3 block">Changelog</span>
           <h1 className="m-0 font-manrope text-2xl sm:text-3xl font-extrabold tracking-tight text-text">Novidades</h1>
           <p className="m-0 text-sm text-muted">Funções novas, correções e mudanças no AniDeck.</p>
         </div>

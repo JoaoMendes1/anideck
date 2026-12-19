@@ -75,7 +75,7 @@ function TrocaDeConta({ onNavegar }: { onNavegar: () => void }) {
 
     return (
         <div className="px-1">
-            <div className="px-3 pt-1.5 pb-1 tabular-nums text-xs font-bold tracking-[0.16em] text-muted-2">CONTAS</div>
+            <div className="px-3 pt-1.5 pb-1 tabular-nums text-xs font-bold text-muted-2">Contas</div>
             {outras.map((c) => (
                 <button
                     key={c.user_id}
@@ -141,7 +141,7 @@ export default function ItensPerfil({ onNavegar, comMenuLateral = false }: Props
               Só as bolinhas, sem rótulo por tema — a página tem os nomes.
             */}
             <div className="px-4 py-2.5">
-                <div className="text-xs font-bold uppercase tracking-wide text-muted-2 mb-2">Tema</div>
+                <div className="text-xs font-bold text-muted-2 mb-2">Tema</div>
                 <div className="flex gap-2">
                     {TEMAS.map((tema) => (
                         <button

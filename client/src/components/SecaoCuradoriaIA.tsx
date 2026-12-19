@@ -6,6 +6,7 @@ import { Sparkles } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 import { useToast } from '../contexts/ToastContext'
 import CampoNumerico from './CampoNumerico'
+import Seletor from './ui/Seletor'
 
 interface ConfigFila {
   modo: 'revisao' | 'automatico'
@@ -73,12 +74,18 @@ export default function SecaoCuradoriaIA() {
       {config && (
         <div className="flex flex-col gap-4">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 items-end">
-            <label className="flex flex-col gap-1 text-xs text-muted">Sinopse e tags
-              <select className={entrada} value={config.modo} onChange={e => mudar('modo', e.target.value as ConfigFila['modo'])}>
-                <option value="revisao">Revisar antes</option>
-                <option value="automatico">Gravar direto</option>
-              </select>
-            </label>
+            <div className="flex flex-col gap-1 text-xs text-muted">Sinopse e tags
+              <Seletor<ConfigFila['modo']>
+                aria-label="Sinopse e tags"
+                className={`w-full ${entrada}`}
+                valor={config.modo}
+                aoMudar={(valor) => mudar('modo', valor)}
+                opcoes={[
+                  { valor: 'revisao', rotulo: 'Revisar antes' },
+                  { valor: 'automatico', rotulo: 'Gravar direto' },
+                ]}
+              />
+            </div>
             <label className="flex flex-col gap-1 text-xs text-muted">Animes por ciclo
               <CampoNumerico className={entrada} min={1} max={20} value={config.lote} aoMudar={(valor) => mudar('lote', valor)} />
             </label>

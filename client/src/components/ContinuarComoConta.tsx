@@ -24,7 +24,7 @@ export default function ContinuarComoConta() {
 
   return (
     <div className="mb-5 flex flex-col gap-2">
-      <p className="m-0 text-xs font-bold uppercase tracking-wide text-muted-2">Contas neste aparelho</p>
+      <p className="m-0 text-xs font-bold text-muted-2">Contas neste aparelho</p>
       {contas.map((c) => (
         <button
           key={c.user_id}
