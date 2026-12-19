@@ -1044,7 +1044,7 @@ export default function Inicio() {
       />
 
       <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-        <span className="font-mono text-xs text-muted-2">
+        <span className="text-xs text-muted-2">
           {configInicio.ocultas.length > 0
             ? `${configInicio.ocultas.length} ${configInicio.ocultas.length === 1 ? 'seção oculta' : 'seções ocultas'}`
             : 'Personalize a ordem e visibilidade da sua Início'}

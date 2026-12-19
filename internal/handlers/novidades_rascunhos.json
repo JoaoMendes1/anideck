@@ -758,6 +758,46 @@
     ]
   },
   {
+    "chave": "2026-12-19-telas-do-jogo-mais-diretas",
+    "titulo": "Expedições, Masmorras e Duelos mais diretas",
+    "categoria": "layout",
+    "resumo": "Nas Expedições, o botão de lutar aparece logo na primeira tela. Em cima ficam só as lutas de hoje e o seu HP; para usar a Pousada ou as poções, toque em Recuperar.\n\nEsquadrão, modo de combate e selos estão juntos em Preparar batalha, com um resumo do que está escolhido. Na ficha do monstro, você vê o seu poder contra o dele, e postura, elementos e atributos ficam em Detalhes da luta. Masmorras e Duelos seguem o mesmo jeito.",
+    "links": [
+      {
+        "rotulo": "Abrir as Expedições",
+        "caminho": "/expedicoes"
+      },
+      {
+        "rotulo": "Abrir as Masmorras",
+        "caminho": "/masmorras"
+      }
+    ]
+  },
+  {
+    "chave": "2026-12-19-inicio-mais-leve",
+    "titulo": "Início mais leve",
+    "categoria": "layout",
+    "resumo": "A Início agora abre com o essencial: continuar de onde parou, a sua semana de lançamentos, os destaques e as recomendações. Missões, chefão, clã, trilhas e ranking continuam lá: toque em Organizar Início para mostrar o que quiser. Se você já tinha organizado a sua Início, nada mudou para você.\n\nPara quem está chegando, a configuração inicial ficou mais curta, e o herói é apresentado na primeira visita à Guilda.",
+    "links": [
+      {
+        "rotulo": "Abrir a Início",
+        "caminho": "/"
+      }
+    ]
+  },
+  {
+    "chave": "2026-12-19-previa-de-link",
+    "titulo": "Links com a cara do anime",
+    "categoria": "novidade",
+    "resumo": "Ao mandar o link de um anime, do seu perfil público ou da sua retrospectiva no WhatsApp ou no Discord, a prévia agora mostra o título, a sinopse e a capa certos, em vez da imagem genérica do AniDeck.",
+    "links": [
+      {
+        "rotulo": "Ver meu perfil",
+        "caminho": "/configuracoes#comunidade"
+      }
+    ]
+  },
+  {
     "chave": "2026-12-19-deck-mais-rapido",
     "titulo": "Meu Deck abre mais rápido",
     "categoria": "correcao",

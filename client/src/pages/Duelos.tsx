@@ -19,6 +19,9 @@ import {
 import CombateInterativoModal from '../components/rpg/CombateInterativoModal'
 import { rotuloDoElemento } from '../lib/personagem'
 import IconeOuro from '../components/IconeOuro'
+import PrepararBatalha from '../components/rpg/PrepararBatalha'
+import SeletorModoDeCombate from '../components/rpg/SeletorModoDeCombate'
+import { resumoDaPreparacao } from '../lib/preparacaoBatalha'
 
 const ROTULO_DE_SECAO = 'text-xs font-semibold text-muted m-0'
 const CONTAINER = 'w-full min-w-0 max-w-[1100px] mx-auto px-4 sm:px-6 lg:px-10 pt-3 sm:pt-6 pb-24'
@@ -26,7 +29,7 @@ const CONTAINER = 'w-full min-w-0 max-w-[1100px] mx-auto px-4 sm:px-6 lg:px-10 p
 function SeloDoElemento({ elemento }: { elemento: string }) {
   const estilo = ESTILO_DO_ELEMENTO[elemento] ?? ESTILO_DO_ELEMENTO.eter
   return (
-    <span className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 font-mono text-xs ${estilo.classe}`}>
+    <span className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 tabular-nums text-xs ${estilo.classe}`}>
       {estilo.simbolo} {rotuloDoElemento(elemento) || 'Neutro'}
     </span>
   )
@@ -61,7 +64,7 @@ function ResultadoDoDuelo({ resposta, aoVoltar }: { resposta: RespostaDuelo; aoV
                 {texto}
                 {turno.critico && <strong className="ml-1 text-gold">Crítico!</strong>}
               </span>
-              <span className={`shrink-0 font-mono font-bold ${turno.cura ? 'text-green' : doJogador ? 'text-holo-3' : 'text-coral'}`}>{valor}</span>
+              <span className={`shrink-0 tabular-nums font-bold ${turno.cura ? 'text-green' : doJogador ? 'text-holo-3' : 'text-coral'}`}>{valor}</span>
             </li>
           )
         })}
@@ -162,16 +165,21 @@ export default function Duelos() {
               </p>
             </div>
 
-            <dl className="m-0 grid grid-cols-2 gap-2.5">
-              <div className="flex flex-col gap-1 rounded-xl surface-glass p-3">
-                <dt className="flex min-w-0 items-center gap-1 truncate text-xs font-semibold text-muted sm:gap-1.5 sm:text-xs"><Swords size={13} className="text-coral" aria-hidden="true" /> Hoje</dt>
-                <dd className="m-0 font-mono font-bold tabular-nums text-lg leading-none sm:text-2xl">{restantes}<span className="font-mono text-xs font-normal text-muted"> de {estado.limite}</span></dd>
-              </div>
-              <div className="flex flex-col gap-1 rounded-xl surface-glass p-3">
-                <dt className="flex min-w-0 items-center gap-1 truncate text-xs font-semibold text-muted sm:gap-1.5 sm:text-xs"><Medal size={13} className="text-gold" aria-hidden="true" /> Pontos na temporada</dt>
-                <dd className="m-0 font-mono font-bold tabular-nums text-lg leading-none sm:text-2xl">{estado.pontos}</dd>
-              </div>
-            </dl>
+            <div className="grid grid-cols-1 items-start gap-2.5 sm:grid-cols-2">
+              <p className="m-0 flex flex-wrap items-center gap-x-4 gap-y-1 rounded-2xl border border-line bg-panel px-4 py-3 text-sm text-muted">
+                <span className="inline-flex items-center gap-1.5">
+                  <Swords size={15} className="text-coral" aria-hidden="true" />
+                  <strong className="tabular-nums text-lg text-text">{restantes}</strong> de {estado.limite} hoje
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <Medal size={15} className="text-gold" aria-hidden="true" />
+                  <strong className="tabular-nums text-text">{estado.pontos}</strong> pontos na temporada
+                </span>
+              </p>
+              <PrepararBatalha resumo={resumoDaPreparacao({ aliados: 0, tatico: combateTatico })}>
+                <SeletorModoDeCombate tatico={combateTatico} aoMudar={setCombateTatico} />
+              </PrepararBatalha>
+            </div>
 
             {!estado.tem_perfil && (
               <p role="status" className="m-0 rounded-xl border border-gold/40 bg-gold/10 p-3 text-xs">
@@ -180,32 +188,6 @@ export default function Duelos() {
               </p>
             )}
             {erroDoDuelo && <p role="alert" className="m-0 text-xs font-bold text-coral">{erroDoDuelo}</p>}
-
-            <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-line bg-panel px-3.5 py-2.5 text-xs">
-              <span className="font-bold text-text">Modo do duelo</span>
-              <div role="group" aria-label="Modo de combate" className="inline-flex w-full rounded-xl border border-line bg-panel-2 p-0.5 sm:w-auto">
-                <button
-                  type="button"
-                  aria-pressed={!combateTatico}
-                  onClick={() => setCombateTatico(false)}
-                  className={`flex-1 cursor-pointer rounded-lg px-3 py-1.5 text-xs font-bold transition sm:flex-initial ${
-                    !combateTatico ? 'bg-gradient-to-r from-holo-2 to-holo-3 text-void' : 'text-muted hover:text-text'
-                  }`}
-                >
-                  Automático
-                </button>
-                <button
-                  type="button"
-                  aria-pressed={combateTatico}
-                  onClick={() => setCombateTatico(true)}
-                  className={`flex-1 cursor-pointer rounded-lg px-3 py-1.5 text-xs font-bold transition sm:flex-initial ${
-                    combateTatico ? 'bg-gradient-to-r from-holo-1 to-holo-3 text-void' : 'text-muted hover:text-text'
-                  }`}
-                >
-                  Tático (por rodada)
-                </button>
-              </div>
-            </div>
 
             {estado.oponentes.length === 0 ? (
               <p className="m-0 rounded-2xl border border-line bg-panel p-4 text-sm text-muted">
@@ -223,7 +205,7 @@ export default function Duelos() {
                         </span>
                         <div className="min-w-0 flex-1">
                           <Link to={`/u/${o.handle}`} className="font-bold hover:text-holo-3">{o.nome}</Link>
-                          <p className="m-0 flex flex-wrap items-center gap-2 font-mono text-xs text-muted">
+                          <p className="m-0 flex flex-wrap items-center gap-2 tabular-nums text-xs text-muted">
                             @{o.handle} · nível {o.nivel} · {o.pontos} pts <SeloDoElemento elemento={o.elemento} />
                           </p>
                           {textoDaRelacao(relacao) && (
@@ -255,9 +237,9 @@ export default function Duelos() {
               <ol className="m-0 flex list-none flex-col gap-1.5 p-0">
                 {estado.ranking.map((l) => (
                   <li key={l.handle} className="flex items-center gap-2.5 rounded-lg px-2 py-1.5 text-sm odd:bg-panel-2/40">
-                    <span className={`w-6 shrink-0 text-center font-mono text-xs font-bold ${l.posicao <= 3 ? 'text-gold' : 'text-muted'}`}>{l.posicao}</span>
+                    <span className={`w-6 shrink-0 text-center tabular-nums text-xs font-bold ${l.posicao <= 3 ? 'text-gold' : 'text-muted'}`}>{l.posicao}</span>
                     <Link to={`/u/${l.handle}`} className="min-w-0 flex-1 truncate hover:text-holo-3">{l.nome}</Link>
-                    <span className="shrink-0 font-mono text-xs text-muted">{l.vitorias}V · <b className="text-text">{l.pontos}</b></span>
+                    <span className="shrink-0 tabular-nums text-xs text-muted">{l.vitorias}V · <b className="text-text">{l.pontos}</b></span>
                   </li>
                 ))}
               </ol>

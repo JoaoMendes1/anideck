@@ -21,7 +21,7 @@ export default function ControleDeVelocidade({
             type="button"
             onClick={() => aoMudar(v)}
             aria-pressed={velocidade === v}
-            className={`h-9 min-w-11 cursor-pointer rounded-full px-3 font-mono text-xs font-bold ${
+            className={`h-9 min-w-11 cursor-pointer rounded-full px-3 tabular-nums text-xs font-bold ${
               velocidade === v ? 'bg-holo-3 text-void' : 'text-muted hover:text-text'
             }`}
           >

@@ -79,12 +79,12 @@ function CartaoBencao({
           <Sparkles size={15} className="shrink-0 text-holo-3" aria-hidden="true" />
           <span className="break-words">{bencao.nome}</span>
         </span>
-        <span className={`shrink-0 rounded-full border px-2 py-0.5 font-mono text-xs font-semibold ${estiloDaRaridade(bencao.raridade)}`}>
+        <span className={`shrink-0 rounded-full border px-2 py-0.5 tabular-nums text-xs font-semibold ${estiloDaRaridade(bencao.raridade)}`}>
           {rotuloRaridade(bencao.raridade)}
         </span>
       </div>
       <p className="m-0 text-xs leading-relaxed text-muted">{bencao.descricao}</p>
-      <span className="mt-auto pt-1 font-mono text-xs font-bold text-holo-3">Escolher bênção →</span>
+      <span className="mt-auto pt-1 tabular-nums text-xs font-bold text-holo-3">Escolher bênção →</span>
     </button>
   )
 }
@@ -180,7 +180,7 @@ export default function MasmorraRoguelite({
             </p>
             <h2 className="m-0 break-words font-anton text-2xl uppercase leading-none text-text">{sessao.masmorra.nome}</h2>
           </div>
-          <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
+          <div className="flex flex-wrap items-center gap-2 tabular-nums text-xs">
             <span className="rounded-full border border-line bg-panel-2 px-3 py-1 font-bold text-text">
               Andares vencidos: {sessao.andar_atual}/{sessao.total_andares}
             </span>
@@ -224,16 +224,16 @@ export default function MasmorraRoguelite({
                   )}
                   <div className="min-w-0 flex-1">
                     <span className="block truncate text-xs font-extrabold text-text">{h.nome}</span>
-                    <span className="font-mono text-xs text-muted">
+                    <span className="tabular-nums text-xs text-muted">
                       {el.simbolo} {rotuloDoElemento(h.elemento)}
                     </span>
                   </div>
-                  <span className={`shrink-0 font-mono text-xs font-bold ${h.vida_atual > 0 ? 'text-green' : 'text-coral'}`}>
+                  <span className={`shrink-0 tabular-nums text-xs font-bold ${h.vida_atual > 0 ? 'text-green' : 'text-coral'}`}>
                     {h.vida_atual > 0 ? `${pct}%` : 'Caído'}
                   </span>
                 </div>
                 <div className="flex items-center justify-between text-xs text-muted">
-                  <span className="inline-flex items-center gap-1 font-mono">
+                  <span className="inline-flex items-center gap-1 tabular-nums">
                     <Heart size={12} className={h.vida_atual > 0 ? 'text-green' : 'text-coral'} aria-hidden="true" />
                     {h.vida_atual}/{h.vida_maxima}
                   </span>
@@ -251,12 +251,12 @@ export default function MasmorraRoguelite({
 
         {sessao.bencaos_ativas.length > 0 && (
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="font-mono text-xs text-muted">Bênçãos ativas:</span>
+            <span className="tabular-nums text-xs text-muted">Bênçãos ativas:</span>
             {sessao.bencaos_ativas.map((b, idx) => (
               <span
                 key={`${b.id}-${idx}`}
                 title={b.descricao}
-                className={`rounded-full border px-2.5 py-0.5 font-mono text-xs font-semibold ${estiloDaRaridade(b.raridade)}`}
+                className={`rounded-full border px-2.5 py-0.5 tabular-nums text-xs font-semibold ${estiloDaRaridade(b.raridade)}`}
               >
                 {b.nome}
               </span>
@@ -331,7 +331,7 @@ export default function MasmorraRoguelite({
                   {proximoMonstro.nivel})
                 </span>
               </span>
-              <span className="rounded-full border border-line bg-panel-2 px-2.5 py-0.5 font-mono text-xs text-muted">
+              <span className="rounded-full border border-line bg-panel-2 px-2.5 py-0.5 tabular-nums text-xs text-muted">
                 {proximoMonstro.tipo === 'chefe' ? 'Chefe do andar' : 'Guardião'}
               </span>
             </div>
@@ -382,7 +382,7 @@ export default function MasmorraRoguelite({
                   }`}
                 >
                   <span className="min-w-0 flex-1 break-words leading-snug text-text">{texto}</span>
-                  <span className={`shrink-0 font-mono font-bold ${doHeroi ? 'text-holo-3' : 'text-coral'}`}>{valor}</span>
+                  <span className={`shrink-0 tabular-nums font-bold ${doHeroi ? 'text-holo-3' : 'text-coral'}`}>{valor}</span>
                 </li>
               )
             })}

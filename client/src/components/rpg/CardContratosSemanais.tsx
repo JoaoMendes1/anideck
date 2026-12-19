@@ -74,7 +74,7 @@ export default function CardContratosSemanais({ aoResgatar }: Props) {
             Contratos Semanais
           </h2>
         </div>
-        <span className="font-mono text-xs text-muted">
+        <span className="tabular-nums text-xs text-muted">
           Semana até {estado.expira_em}
         </span>
       </div>
@@ -97,7 +97,7 @@ export default function CardContratosSemanais({ aoResgatar }: Props) {
               <div className="flex flex-col gap-1">
                 <div className="flex items-start justify-between gap-2">
                   <strong className="text-sm leading-tight text-text">{c.titulo}</strong>
-                  <span className="shrink-0 font-mono text-xs font-bold text-text">
+                  <span className="shrink-0 tabular-nums text-xs font-bold text-text">
                     {c.progresso}/{c.meta}
                   </span>
                 </div>
@@ -112,7 +112,7 @@ export default function CardContratosSemanais({ aoResgatar }: Props) {
                   />
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
+                <div className="flex flex-wrap items-center justify-between gap-2 tabular-nums text-xs">
                   <div className="flex flex-wrap items-center gap-2 text-muted">
                     <span className="inline-flex items-center gap-1 text-gold">
                       <IconeOuro size={12} /> {c.ouro}
