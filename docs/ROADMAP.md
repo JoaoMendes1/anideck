@@ -924,6 +924,7 @@ Nenhum item mexe em regra de jogo. Pesquisa de ideias que originou a fase: docum
 - [x] 20.1 **Prévia rica ao compartilhar link e sitemap:** `/anime/:id`, `/u/:handle` e `/u/:handle/wrapped/:ano` saem do servidor com título, descrição e capa próprios (`cmd/web/previa.go`, só banco, sem AniList); `GET /sitemap.xml` com as páginas públicas e os animes curados (cache de 6 h) e `robots.txt`. (#368)
 - [x] 20.2 **Exportar meus dados:** `GET /api/entries/exportar` em CSV (UTF-8 com BOM, fórmula neutralizada) ou no XML do MyAnimeList, aceito pelo MAL, pela AniList e pelo importador do AniDeck; seção em Configurações (`ExportarDados.tsx`). (#371)
 - [x] 20.3 **Agenda no calendário do celular:** botão na aba Meu Deck da Agenda baixa um `.ics` com um evento semanal por anime até o último episódio conhecido (`lib/agendaIcs.ts`); arquivo e não assinatura, para não exigir token nem consulta à AniList por atualização. (#373)
+- [x] 20.4 **Importar da AniList pelo nome de usuário:** `anilist.Client.ListaDoUsuario` (uma consulta, ritmo único) e `POST /api/entries/import/anilist` com prévia e confirmação, pelo mesmo caminho do importador do MAL (faixa Acervo, sem Streak); seção em Configurações (`ImportarAniList.tsx`). (#376)
 
 ## 🔧 Manutenção pós-v1
 
