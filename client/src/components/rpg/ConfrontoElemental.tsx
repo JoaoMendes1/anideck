@@ -92,7 +92,7 @@ export default function ConfrontoElemental({
             <Info size={12} aria-hidden="true" />
             Probabilidades dinâmicas (seus atributos × alvo)
           </p>
-          <div className="grid grid-cols-2 gap-1.5 font-mono text-xs">
+          <div className="grid grid-cols-2 gap-1.5 tabular-nums text-xs">
             <span
               title="Ajustado por Destreza, Ataque vs Defesa do alvo e diferença de Velocidade"
               className="inline-flex items-center gap-1 text-gold"

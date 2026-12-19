@@ -756,5 +756,21 @@
         "caminho": "/deck"
       }
     ]
+  },
+  {
+    "chave": "2026-12-19-telas-do-jogo-mais-diretas",
+    "titulo": "Expedições, Masmorras e Duelos mais diretas",
+    "categoria": "layout",
+    "resumo": "Nas Expedições, o botão de lutar aparece logo na primeira tela. Em cima ficam só as lutas de hoje e o seu HP; para usar a Pousada ou as poções, toque em Recuperar.\n\nEsquadrão, modo de combate e selos estão juntos em Preparar batalha, com um resumo do que está escolhido. Na ficha do monstro, você vê o seu poder contra o dele, e postura, elementos e atributos ficam em Detalhes da luta. Masmorras e Duelos seguem o mesmo jeito.",
+    "links": [
+      {
+        "rotulo": "Abrir as Expedições",
+        "caminho": "/expedicoes"
+      },
+      {
+        "rotulo": "Abrir as Masmorras",
+        "caminho": "/masmorras"
+      }
+    ]
   }
 ]

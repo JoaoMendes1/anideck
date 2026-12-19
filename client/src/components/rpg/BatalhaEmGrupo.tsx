@@ -19,7 +19,7 @@ function Barra({ rotulo, atual, maximo, cor, apagada }: { rotulo: string; atual:
     <div className={`flex min-w-0 flex-col gap-1 ${apagada ? 'opacity-40' : ''}`}>
       <div className="flex items-baseline justify-between gap-2 text-xs">
         <span className="truncate font-bold text-text">{rotulo}</span>
-        <span className="shrink-0 font-mono text-muted">
+        <span className="shrink-0 tabular-nums text-muted">
           {atual} / {maximo}
         </span>
       </div>
@@ -120,7 +120,7 @@ export default function BatalhaEmGrupo({
                 {texto}
                 {turno.critico && <strong className="ml-1 text-gold">Crítico!</strong>}
               </span>
-              <span className={`shrink-0 font-mono font-bold ${turno.cura && doHeroi ? 'text-green' : turno.esquiva ? 'text-muted' : doHeroi ? 'text-holo-3' : 'text-coral'}`}>
+              <span className={`shrink-0 tabular-nums font-bold ${turno.cura && doHeroi ? 'text-green' : turno.esquiva ? 'text-muted' : doHeroi ? 'text-holo-3' : 'text-coral'}`}>
                 {valor}
               </span>
             </li>

@@ -111,6 +111,7 @@ No app, as três fontes são servidas pelo próprio site (`client/src/fontes.css
 - **Superfícies:** hierarquia vem do contraste entre `void` → `panel` → `panel-2` + brilho
   interno sutil (`shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]`), sem colocar contorno
   neon brilhante em todos os blocos.
+- **Revelação progressiva:** escolhas opcionais e detalhe técnico ficam em `<details>` com resumo de uma linha (`PrepararBatalha`, HP de Expedições, "Detalhes da luta"); a ação principal nunca fica atrás de um clique (#361).
 - **Cor com função:** no menu lateral só o item ativo tem cor; os ícones dos demais herdam
   o tom do texto (#354).
 - **Barras de rolagem:** estilizadas globalmente em `index.css` (e `.custom-scrollbar` em áreas

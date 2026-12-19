@@ -44,14 +44,14 @@ export default function CartaoEvento() {
       <div className="flex items-start gap-3">
         <IconeDoMonstro monstro={monstro} tamanho="h-14 w-14" />
         <div className="min-w-0 flex-1">
-          <p className="m-0 flex flex-wrap items-center gap-2 font-mono text-xs text-muted">
+          <p className="m-0 flex flex-wrap items-center gap-2 tabular-nums text-xs text-muted">
             Evento da temporada · {evento.estacao} {evento.ano}
             <span className="inline-flex items-center gap-1"><CalendarClock size={12} aria-hidden="true" /> {textoDoPrazo(evento.fim)}</span>
           </p>
           <h2 id="titulo-do-evento" className="m-0 text-lg font-bold">{monstro.nome}</h2>
           <p className="m-0 text-xs text-muted">{evento.descricao} Nível {monstro.nivel}, no seu nível.</p>
           <p className="m-0 mt-1 flex flex-wrap items-center gap-2 text-xs">
-            <span className={`rounded-full border px-2 py-0.5 font-mono ${elemento.classe}`}>{elemento.simbolo} {rotuloDoElemento(evento.elemento)}</span>
+            <span className={`rounded-full border px-2 py-0.5 tabular-nums ${elemento.classe}`}>{elemento.simbolo} {rotuloDoElemento(evento.elemento)}</span>
             {textoDaRelacao(estado.elemental) && (
               <span className={estado.elemental === 'vantagem' ? 'font-bold text-green' : 'font-bold text-coral'}>{textoDaRelacao(estado.elemental)}</span>
             )}
@@ -60,7 +60,7 @@ export default function CartaoEvento() {
       </div>
 
       <div>
-        <div className="mb-1 flex justify-between font-mono text-xs text-muted">
+        <div className="mb-1 flex justify-between tabular-nums text-xs text-muted">
           <span className="inline-flex items-center gap-1"><Crown size={12} className="text-gold" aria-hidden="true" /> Marcas: título “{evento.titulo}” e {estado.ouro_premio} de Ouro</span>
           <span className="font-bold text-text">{estado.vitorias} / {estado.meta}</span>
         </div>
