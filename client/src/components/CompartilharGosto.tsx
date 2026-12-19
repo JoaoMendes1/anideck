@@ -78,7 +78,7 @@ export default function CompartilharGosto({ dados }: { dados: DadosDoCard }) {
           <img src={previa} alt="Prévia do card com o seu gosto" className="w-full max-w-[360px] mx-auto rounded-2xl border border-line" />
         )}
         <div className="flex flex-wrap justify-center gap-3 mt-5">
-          <button type="button" onClick={baixar} disabled={!previa} className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-holo-1 to-holo-2 text-void font-bold text-sm disabled:opacity-50 cursor-pointer">
+          <button type="button" onClick={baixar} disabled={!previa} className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-holo-1 text-void font-bold text-sm disabled:opacity-50 cursor-pointer">
             <Download size={16} /> Baixar PNG
           </button>
           <button type="button" onClick={compartilhar} disabled={!png} className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-line text-text font-bold text-sm disabled:opacity-50 cursor-pointer">

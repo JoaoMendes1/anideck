@@ -70,11 +70,11 @@ export async function gerarPngDoCard(dados: DadosDoCard): Promise<Blob | null> {
     fundo: token('--color-void', '#0A0714'),
     painel: token('--color-panel', '#130F22'),
     linha: token('--color-line', '#2B2247'),
-    texto: token('--color-text', '#F1EEFA'),
+    texto: token('--color-text', '#F2F1F6'),
     apagado: token('--color-muted', '#A79BC9'),
-    holo1: token('--color-holo-1', '#FF4FD8'),
-    holo2: token('--color-holo-2', '#7B5CFF'),
-    holo3: token('--color-holo-3', '#3FE0F0'),
+    holo1: token('--color-holo-1', '#FF8AB3'),
+    holo2: token('--color-holo-2', '#9B8CFF'),
+    holo3: token('--color-holo-3', '#6FD6E8'),
   }
 
   ctx.fillStyle = cor.fundo
@@ -97,7 +97,7 @@ export async function gerarPngDoCard(dados: DadosDoCard): Promise<Blob | null> {
   ctx.font = "48px 'Anton', sans-serif"
   ctx.fillText('ANIDECK', MARGEM, y)
   ctx.fillStyle = cor.apagado
-  ctx.font = "500 28px 'JetBrains Mono', monospace"
+  ctx.font = "500 28px 'Manrope', sans-serif"
   ctx.fillText('MEU GOSTO', LARGURA - MARGEM - ctx.measureText('MEU GOSTO').width, y)
 
   y += 120
@@ -144,7 +144,7 @@ export async function gerarPngDoCard(dados: DadosDoCard): Promise<Blob | null> {
     ctx.font = "64px 'Anton', sans-serif"
     ctx.fillText(b.valor, x, yRodape)
     ctx.fillStyle = cor.apagado
-    ctx.font = "500 24px 'JetBrains Mono', monospace"
+    ctx.font = "500 24px 'Manrope', sans-serif"
     ctx.fillText(b.rotulo, x, yRodape + 44)
   })
 

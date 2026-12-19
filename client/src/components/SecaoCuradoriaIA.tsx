@@ -94,14 +94,14 @@ export default function SecaoCuradoriaIA() {
           </p>
 
           <label className="flex flex-col gap-1 text-xs text-muted">Prompt da pesquisa de episódios (chamada 1, com busca na web)
-            <textarea className={`${entrada} min-h-[150px] font-mono text-[12px]`} value={config.prompt_pesquisa} onChange={e => mudar('prompt_pesquisa', e.target.value)} />
+            <textarea className={`${entrada} min-h-[150px] tabular-nums text-[12px]`} value={config.prompt_pesquisa} onChange={e => mudar('prompt_pesquisa', e.target.value)} />
             <span className="text-muted-2">
-              Marcadores: <code className="font-mono">{'{titulo}'}</code> (obrigatório), <code className="font-mono">{'{mal_id}'}</code>,{' '}
-              <code className="font-mono">{'{de}'}</code> e <code className="font-mono">{'{ate}'}</code> (a faixa de episódios).
+              Marcadores: <code className="tabular-nums">{'{titulo}'}</code> (obrigatório), <code className="tabular-nums">{'{mal_id}'}</code>,{' '}
+              <code className="tabular-nums">{'{de}'}</code> e <code className="tabular-nums">{'{ate}'}</code> (a faixa de episódios).
             </span>
           </label>
           <label className="flex flex-col gap-1 text-xs text-muted">Prompt da estruturação (chamada 2, transforma o texto da pesquisa em dados)
-            <textarea className={`${entrada} min-h-[80px] font-mono text-[12px]`} value={config.prompt_estruturar} onChange={e => mudar('prompt_estruturar', e.target.value)} />
+            <textarea className={`${entrada} min-h-[80px] tabular-nums text-[12px]`} value={config.prompt_estruturar} onChange={e => mudar('prompt_estruturar', e.target.value)} />
           </label>
 
           <div>

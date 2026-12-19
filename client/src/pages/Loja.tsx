@@ -138,7 +138,7 @@ export default function Loja() {
               {/* Ações compactas no celular (título e saldo na mesma linha, Apoiador como ícone) */}
               <div className="flex md:hidden items-center gap-2 shrink-0">
                 {secao === 'visual' && (
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-panel-2 border border-line font-mono text-xs font-bold text-text">
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-panel-2 border border-line tabular-nums text-xs font-bold text-text">
                     <IconeAniCoin size={14} />
                     <span className="text-holo-3">{saldo.toLocaleString('pt-BR')}</span>
                     <span className="text-muted">₳</span>
@@ -171,15 +171,15 @@ export default function Loja() {
               <>
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-panel-2 border border-line">
                 <IconeAniCoin size={15} />
-                <span className="font-mono font-bold tabular-nums text-base sm:text-lg text-holo-3 leading-none">
+                <span className=" font-bold tabular-nums text-base sm:text-lg text-holo-3 leading-none">
                   {saldo.toLocaleString('pt-BR')}
                 </span>
-                <span className="font-mono text-xs font-bold text-muted">₳ AniCoins</span>
+                <span className="tabular-nums text-xs font-bold text-muted">₳ AniCoins</span>
               </div>
   
               <Link
                 to="/#missoes-diarias-card"
-                className="px-3 py-1.5 rounded-xl bg-panel-2 border border-line font-mono text-xs font-bold text-holo-2 hover:border-holo-2/50 hover:underline inline-flex items-center gap-1 transition-colors"
+                className="px-3 py-1.5 rounded-xl bg-panel-2 border border-line tabular-nums text-xs font-bold text-holo-2 hover:border-holo-2/50 hover:underline inline-flex items-center gap-1 transition-colors"
               >
                 <span>Ganhar AniCoins</span>
                 <ArrowRight size={12} />
@@ -190,7 +190,7 @@ export default function Loja() {
             <button
               type="button"
               onClick={() => setModalApoiadorAberto(true)}
-              className="px-3.5 py-1.5 rounded-xl font-mono text-xs font-bold bg-holo-1/15 text-holo-1 border border-holo-1/30 hover:bg-holo-1/25 transition-colors inline-flex items-center gap-1.5 cursor-pointer"
+              className="px-3.5 py-1.5 rounded-xl tabular-nums text-xs font-bold bg-holo-1/15 text-holo-1 border border-holo-1/30 hover:bg-holo-1/25 transition-colors inline-flex items-center gap-1.5 cursor-pointer"
             >
               <Heart size={13} className="fill-holo-1/30" />
               <span>Seja um Apoiador</span>
@@ -202,7 +202,7 @@ export default function Loja() {
             <div className="flex md:hidden items-center justify-end">
               <Link
                 to="/#missoes-diarias-card"
-                className="font-mono text-xs font-bold text-holo-2 hover:underline inline-flex items-center gap-1"
+                className="tabular-nums text-xs font-bold text-holo-2 hover:underline inline-flex items-center gap-1"
               >
                 <span>Ganhar AniCoins</span>
                 <ArrowRight size={11} />
@@ -232,7 +232,7 @@ export default function Loja() {
               }`}
             >
               <span className="text-sm font-extrabold leading-tight">{s.rotulo}</span>
-              <span className={`font-mono text-xs leading-tight ${ativa ? 'opacity-80' : 'text-muted-2'}`}>{s.detalhe}</span>
+              <span className={`tabular-nums text-xs leading-tight ${ativa ? 'opacity-80' : 'text-muted-2'}`}>{s.detalhe}</span>
             </button>
           )
         })}
@@ -266,7 +266,7 @@ export default function Loja() {
                   key={f.id}
                   type="button"
                   onClick={() => setFiltroTipo(f.id)}
-                  className={`snap-start shrink-0 px-3.5 py-1.5 rounded-full font-mono text-xs font-bold whitespace-nowrap transition-all cursor-pointer flex items-center gap-2 ${
+                  className={`snap-start shrink-0 px-3.5 py-1.5 rounded-full tabular-nums text-xs font-bold whitespace-nowrap transition-all cursor-pointer flex items-center gap-2 ${
                     ativo
                       ? 'bg-holo-1 text-void shadow-sm'
                       : 'bg-panel border border-line text-muted hover:text-text hover:border-holo-2'
@@ -296,7 +296,7 @@ export default function Loja() {
         </div>
       ) : itensFiltrados.length === 0 ? (
         <div className="p-12 text-center rounded-2xl bg-panel border border-line">
-          <p className="text-muted text-sm font-mono m-0">Nenhum cosmético encontrado nesta categoria.</p>
+          <p className="text-muted text-sm tabular-nums m-0">Nenhum cosmético encontrado nesta categoria.</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5">
@@ -359,12 +359,12 @@ export default function Loja() {
                             </div>
                           )}
                         </div>
-                        <span className="font-mono text-xs text-muted-2">Prévia no avatar</span>
+                        <span className="tabular-nums text-xs text-muted-2">Prévia no avatar</span>
                       </div>
                     )}
 
                     {item.tipo === 'cor_nome' && (
-                      <div className="text-center font-mono">
+                      <div className="text-center tabular-nums">
                         <span className={`text-base block ${obterClasseCorNome(item.estilo)}`}>
                           @{estado?.perfil.handle || 'usuario'}
                         </span>
@@ -381,7 +381,7 @@ export default function Loja() {
                     )}
 
                     {item.tipo === 'emblema' && (
-                      <div className="flex items-center gap-1.5 font-mono text-sm text-text font-bold">
+                      <div className="flex items-center gap-1.5 tabular-nums text-sm text-text font-bold">
                         <span>{meuNome}</span>
                         {renderizarEmblema(item.estilo, 18)}
                       </div>
@@ -403,7 +403,7 @@ export default function Loja() {
                             className="absolute bottom-0 left-1/2 h-[118%] w-auto max-w-none -translate-x-1/2"
                           />
                         )}
-                        <span className="absolute left-2 top-2 rounded-full bg-void/70 px-2 py-0.5 font-mono text-xs text-muted">
+                        <span className="absolute left-2 top-2 rounded-full bg-void/70 px-2 py-0.5 tabular-nums text-xs text-muted">
                           Fundo do personagem
                         </span>
                       </div>
@@ -426,7 +426,7 @@ export default function Loja() {
                             />
                           ) : null
                         })()}
-                        <span className="absolute left-2 top-2 rounded-full bg-void/70 px-2 py-0.5 font-mono text-xs text-muted">
+                        <span className="absolute left-2 top-2 rounded-full bg-void/70 px-2 py-0.5 tabular-nums text-xs text-muted">
                           Traje do Espadachim de Éter
                         </span>
                       </div>
@@ -446,14 +446,14 @@ export default function Loja() {
                             className="absolute bottom-0 left-1/2 h-[118%] w-auto max-w-none -translate-x-1/2"
                           />
                         )}
-                        <span className="absolute left-2 top-2 rounded-full bg-void/70 px-2 py-0.5 font-mono text-xs text-muted">
+                        <span className="absolute left-2 top-2 rounded-full bg-void/70 px-2 py-0.5 tabular-nums text-xs text-muted">
                           Aura do personagem
                         </span>
                       </div>
                     )}
 
                     {item.tipo === 'expansao' && (
-                      <div className="flex items-center gap-2 font-mono text-xs text-holo-3 font-bold">
+                      <div className="flex items-center gap-2 tabular-nums text-xs text-holo-3 font-bold">
                         <Shield size={16} />
                         <span>7 Obras na Vitrine (Máximo)</span>
                       </div>
@@ -464,7 +464,7 @@ export default function Loja() {
                 {/* RODAPÉ DO CARD: PREÇO E AÇÃO */}
                 <div className="pt-3 border-t border-line/60 flex items-center justify-between gap-3">
                   <div>
-                    <span className="font-mono text-xs text-muted-2 block">Preço</span>
+                    <span className="tabular-nums text-xs text-muted-2 block">Preço</span>
                     <span className="font-anton text-xl text-holo-3 flex items-center gap-1">
                       <IconeAniCoin size={16} animar />
                       {item.preco.toLocaleString('pt-BR')} ₳
@@ -473,7 +473,7 @@ export default function Loja() {
 
                   {item.ja_possui ? (
                     item.tipo === 'expansao' ? (
-                      <div className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-green/15 text-green border border-green/30 font-mono text-xs font-bold select-none">
+                      <div className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-green/15 text-green border border-green/30 tabular-nums text-xs font-bold select-none">
                         <Check size={14} /> Ativo no perfil
                       </div>
                     ) : (
@@ -495,7 +495,7 @@ export default function Loja() {
                             type="button"
                             disabled={emProcesso}
                             onClick={() => trocarEquipado(item, null)}
-                            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-green/20 border border-green/40 text-green font-mono text-xs font-bold hover:bg-coral/20 hover:text-coral hover:border-coral/40 transition-colors cursor-pointer"
+                            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-green/20 border border-green/40 text-green tabular-nums text-xs font-bold hover:bg-coral/20 hover:text-coral hover:border-coral/40 transition-colors cursor-pointer"
                             title="Clique para desequipar"
                           >
                             <Check size={14} /> Equipado
@@ -517,7 +517,7 @@ export default function Loja() {
                       type="button"
                       disabled={emProcesso}
                       onClick={() => comprar(item.id)}
-                      className="inline-flex items-center gap-2 px-4 py-2 rounded-full font-extrabold text-xs uppercase tracking-wider bg-gradient-to-r from-holo-1 to-holo-2 text-void hover:opacity-95 shadow-[0_0_14px_rgba(255,92,108,0.35)] transition-all cursor-pointer active:scale-95"
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-full font-extrabold text-xs uppercase tracking-wider bg-holo-1 text-void hover:opacity-95 shadow-[0_0_14px_rgba(255,92,108,0.35)] transition-all cursor-pointer active:scale-95"
                       title="Resgatar item de Apoiador"
                     >
                       <Heart size={13} className="fill-void" />
@@ -560,7 +560,7 @@ export default function Loja() {
             <p className="text-xs text-muted leading-relaxed mb-4">
               Você devolverá <strong className="text-text">{itemDevolvendo.nome}</strong>. O item será desequipado e removido do seu inventário.
             </p>
-            <div className="p-3 rounded-xl bg-panel-2 border border-line flex items-center justify-between font-mono text-xs mb-5">
+            <div className="p-3 rounded-xl bg-panel-2 border border-line flex items-center justify-between tabular-nums text-xs mb-5">
               <span className="text-muted-2">Reembolso estimado:</span>
               <span className="text-green font-bold flex items-center gap-1">
                 +{Math.floor(itemDevolvendo.preco * 0.7)} ₳ (70%)

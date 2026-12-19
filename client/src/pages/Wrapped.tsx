@@ -98,7 +98,7 @@ export default function Wrapped() {
     return (
       <div className="min-h-screen bg-void text-text flex flex-col items-center justify-center p-4">
         <div className="w-12 h-12 rounded-full border-4 border-holo-2/20 border-t-holo-2 animate-spin mb-4" />
-        <p className="font-mono text-sm text-muted animate-pulse">Preparando seu AniDeck Wrapped {ano}…</p>
+        <p className="tabular-nums text-sm text-muted animate-pulse">Preparando seu AniDeck Wrapped {ano}…</p>
       </div>
     )
   }
@@ -144,7 +144,7 @@ export default function Wrapped() {
                   i < slideAtual
                     ? 'w-full bg-holo-3'
                     : i === slideAtual
-                      ? 'w-full bg-gradient-to-r from-holo-1 to-holo-3 animate-pulse'
+                      ? 'w-full bg-holo-1 animate-pulse'
                       : 'w-0'
                 }`}
               />
@@ -166,16 +166,16 @@ export default function Wrapped() {
               <div className="px-3.5 py-1 rounded-full bg-holo-1/15 border border-holo-1/40 text-holo-1 text-xs font-bold mb-4 flex items-center gap-1.5">
                 <Sparkles size={13} /> Retrospectiva Anual
               </div>
-              <h1 className="font-anton text-5xl sm:text-6xl uppercase tracking-wide leading-tight bg-gradient-to-r from-holo-1 via-holo-2 to-holo-3 bg-clip-text text-transparent">
+              <h1 className="font-anton text-5xl sm:text-6xl uppercase tracking-wide leading-tight bg-holo-1 bg-clip-text text-transparent">
                 ANIDECK WRAPPED
               </h1>
-              <div className="font-mono text-3xl font-black text-gold mt-1 tracking-widest">
+              <div className="tabular-nums text-3xl font-black text-gold mt-1 tracking-widest">
                 {dados.ano}
               </div>
               <p className="text-sm text-muted max-w-[260px] mt-6 leading-relaxed">
                 Olá, <strong className="text-text">{dados.usuario?.nome || 'Membro'}</strong> (@{dados.usuario?.handle}). Confira tudo o que você marcou e viveu este ano.
               </p>
-              <div className="mt-8 text-xs font-mono text-holo-3/80 animate-bounce">
+              <div className="mt-8 text-xs tabular-nums text-holo-3/80 animate-bounce">
                 Toque para começar →
               </div>
             </div>
@@ -213,10 +213,10 @@ export default function Wrapped() {
                 </div>
 
                 <div className="p-4 rounded-xl bg-panel/70 border border-line flex items-center justify-between">
-                  <span className="text-xs text-muted font-mono flex items-center gap-1.5">
+                  <span className="text-xs text-muted tabular-nums flex items-center gap-1.5">
                     <Calendar size={13} /> Dias ativos no ano
                   </span>
-                  <span className="font-mono text-sm font-bold text-text">
+                  <span className="tabular-nums text-sm font-bold text-text">
                     {dados.dias_ativos} dias
                   </span>
                 </div>
@@ -263,7 +263,7 @@ export default function Wrapped() {
                         <strong className="text-xs font-bold text-text truncate block">
                           {anime.title}
                         </strong>
-                        <span className="text-xs font-mono text-muted">
+                        <span className="text-xs tabular-nums text-muted">
                           {anime.total_eps} episódios no ano
                         </span>
                       </div>
@@ -297,13 +297,13 @@ export default function Wrapped() {
                       <div key={g.genero} className="p-3.5 rounded-xl bg-panel border border-line">
                         <div className="flex justify-between items-center text-xs font-bold mb-1.5">
                           <span className="flex items-center gap-1.5 text-text">
-                            <span className="text-holo-1 font-mono text-xs font-extrabold">#{idx + 1}</span> {g.genero}
+                            <span className="text-holo-1 tabular-nums text-xs font-extrabold">#{idx + 1}</span> {g.genero}
                           </span>
-                          <span className="font-mono text-muted-2 text-xs">{g.total} eps</span>
+                          <span className="tabular-nums text-muted-2 text-xs">{g.total} eps</span>
                         </div>
                         <div className="h-2 rounded-full bg-void overflow-hidden">
                           <div
-                            className="h-full bg-gradient-to-r from-holo-1 to-holo-2 rounded-full transition-all duration-700"
+                            className="h-full bg-holo-1 rounded-full transition-all duration-700"
                             style={{ width: `${pct}%` }}
                           />
                         </div>
@@ -364,13 +364,13 @@ export default function Wrapped() {
           {/* SLIDE 5: CARD FINAL COMPARTILHÁVEL */}
           {slideAtual === 5 && (
             <div className="flex-1 flex flex-col justify-between animate-fade-in py-2">
-              <div className="p-5 rounded-2xl bg-gradient-to-b from-panel via-panel-2 to-panel border border-holo-2/50 shadow-[0_0_30px_rgba(123,92,255,0.15)] relative">
+              <div className="p-5 rounded-2xl bg-gradient-to-b from-panel via-panel-2 to-panel border border-holo-2/50 shadow-[0_0_30px_rgba(155,140,255,0.15)] relative">
                 <div className="flex items-center justify-between border-b border-line/60 pb-3 mb-3">
                   <div>
                     <h3 className="font-anton text-xl tracking-wider text-text uppercase m-0">ANIDECK WRAPPED</h3>
-                    <span className="font-mono text-xs text-gold font-bold">{dados.ano}</span>
+                    <span className="tabular-nums text-xs text-gold font-bold">{dados.ano}</span>
                   </div>
-                  <span className="font-mono text-xs px-2.5 py-1 rounded-full bg-holo-2/20 border border-holo-2/40 text-holo-3 font-bold">
+                  <span className="tabular-nums text-xs px-2.5 py-1 rounded-full bg-holo-2/20 border border-holo-2/40 text-holo-3 font-bold">
                     @{dados.usuario?.handle}
                   </span>
                 </div>
@@ -405,7 +405,7 @@ export default function Wrapped() {
                 <button
                   type="button"
                   onClick={copiarLink}
-                  className="w-full py-3 rounded-xl bg-gradient-to-r from-holo-1 to-holo-2 text-void text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer shadow-lg hover:opacity-90 transition-opacity"
+                  className="w-full py-3 rounded-xl bg-holo-1 text-void text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer shadow-lg hover:opacity-90 transition-opacity"
                 >
                   <Share2 size={15} /> Compartilhar Retrospectiva
                 </button>
@@ -431,7 +431,7 @@ export default function Wrapped() {
           >
             <ChevronLeft size={18} />
           </button>
-          <span className="font-mono text-xs font-bold">
+          <span className="tabular-nums text-xs font-bold">
             {slideAtual + 1} / {TOTAL_SLIDES}
           </span>
           <button

@@ -39,10 +39,10 @@ const CHANFRO = '[clip-path:polygon(22px_0,100%_0,100%_calc(100%-22px),calc(100%
 
 // Posição, tamanho, cor e atraso de cada partícula que sobe do palco.
 const PARTICULAS = [
-  { esquerda: '62%', baixo: 70, tamanho: 4, cor: '#3FE0F0', atraso: '0s' },
-  { esquerda: '80%', baixo: 40, tamanho: 3, cor: '#FF4FD8', atraso: '2s' },
-  { esquerda: '70%', baixo: 110, tamanho: 3, cor: '#F1EEFA', atraso: '3.6s' },
-  { esquerda: '88%', baixo: 150, tamanho: 4, cor: '#3FE0F0', atraso: '5s' },
+  { esquerda: '62%', baixo: 70, tamanho: 4, cor: '#6FD6E8', atraso: '0s' },
+  { esquerda: '80%', baixo: 40, tamanho: 3, cor: '#FF8AB3', atraso: '2s' },
+  { esquerda: '70%', baixo: 110, tamanho: 3, cor: '#F2F1F6', atraso: '3.6s' },
+  { esquerda: '88%', baixo: 150, tamanho: 4, cor: '#6FD6E8', atraso: '5s' },
 ]
 
 function PainelCarregando({ minimizada }: { minimizada: boolean }) {
@@ -112,7 +112,7 @@ export default function PlayerHudInicio({
               </div>
               <div className="mt-1 flex items-center gap-2">
                 <BarraVital tipo="xp" pct={status.progresso_pct} className="h-1.5 max-w-[160px] flex-1" />
-                <span className="font-mono text-xs text-muted tabular-nums">
+                <span className=" text-xs text-muted tabular-nums">
                   {status.xp_no_nivel}/{status.xp_para_proximo} XP
                 </span>
               </div>
@@ -134,7 +134,7 @@ export default function PlayerHudInicio({
         </div>
 
         <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-holo-3/15 pt-2.5">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs tabular-nums">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs tabular-nums">
             {estado && (
               <>
                 <Link to="/guilda" className="inline-flex items-center gap-1 text-coral hover:underline">
@@ -159,7 +159,7 @@ export default function PlayerHudInicio({
               onClick={rolarParaMissoes}
               className="inline-flex h-7 cursor-pointer items-center gap-1 rounded-lg border border-gold/35 bg-gold/10 px-2 text-xs font-bold text-gold hover:bg-gold/20"
             >
-              Missões <span className="font-mono tabular-nums">{concluidas}/{total}</span>
+              Missões <span className=" tabular-nums">{concluidas}/{total}</span>
             </button>
             <Link
               to="/meu-gosto"
@@ -186,11 +186,11 @@ export default function PlayerHudInicio({
         <div className="grid grid-cols-1 lg:grid-cols-[190px_270px_minmax(0,1fr)] xl:grid-cols-[220px_300px_minmax(0,1fr)]">
 
           {/* Coluna do rank: só no desktop; no celular a flâmula cumpre o papel. */}
-          <div className="hidden lg:flex lg:row-span-2 flex-col items-center justify-center gap-3 px-4 py-8 border-r border-holo-3/15 bg-[radial-gradient(circle_at_50%_40%,rgba(63,224,240,0.14),transparent_70%)]">
+          <div className="hidden lg:flex lg:row-span-2 flex-col items-center justify-center gap-3 px-4 py-8 border-r border-holo-3/15 bg-[radial-gradient(circle_at_50%_40%,rgba(111,214,232,0.14),transparent_70%)]">
             <Link to="/guilda" className="rounded-xl focus-visible:outline-2 focus-visible:outline-holo-3" aria-label={`Rank ${status.rank}: ${status.titulo_rank}. Abrir a Guilda`}>
               <InsigniaRank rank={status.rank} tamanho={130} />
             </Link>
-            <span className="font-mono text-xs font-bold tracking-[0.16em] text-holo-3">RANK {status.rank}</span>
+            <span className="tabular-nums text-xs font-bold tracking-[0.16em] text-holo-3">RANK {status.rank}</span>
             <span className="font-anton text-xl uppercase text-center leading-tight text-text">{status.titulo_rank}</span>
             {status.proximo_rank && (
               <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-line bg-void/60 text-xs font-bold text-muted">
@@ -203,8 +203,8 @@ export default function PlayerHudInicio({
 
           {/* Palco: no celular divide a célula com a identidade, que fica por cima. */}
           <div className="relative col-start-1 row-start-1 lg:col-start-2 lg:row-span-2 min-h-[340px] lg:min-h-[440px] overflow-hidden">
-            <div aria-hidden className="palco-aura absolute -right-20 top-6 w-[330px] h-[330px] lg:left-[-15px] lg:right-auto rounded-full bg-[radial-gradient(circle,rgba(63,224,240,0.42),rgba(123,92,255,0.22)_42%,transparent_70%)]" />
-            <div aria-hidden className="hidden lg:block absolute left-12 right-12 bottom-5 h-5 rounded-[50%] bg-[radial-gradient(ellipse,rgba(63,224,240,0.45),transparent_70%)]" />
+            <div aria-hidden className="palco-aura absolute -right-20 top-6 w-[330px] h-[330px] lg:left-[-15px] lg:right-auto rounded-full bg-[radial-gradient(circle,rgba(111,214,232,0.42),rgba(155,140,255,0.22)_42%,transparent_70%)]" />
+            <div aria-hidden className="hidden lg:block absolute left-12 right-12 bottom-5 h-5 rounded-[50%] bg-[radial-gradient(ellipse,rgba(111,214,232,0.45),transparent_70%)]" />
             {PARTICULAS.map((p, i) => (
               <span
                 key={i}
@@ -221,8 +221,8 @@ export default function PlayerHudInicio({
                 alt={heroi?.personagem ? `${heroi.personagem.nome}, ${classe}, no estágio ${heroi.estagio?.nome}` : ''}
                 fetchPriority="high"
                 // O brilho também é um filter: com skin, os dois vão juntos no mesmo valor.
-                style={arte.filtro ? { filter: `${arte.filtro} drop-shadow(0 0 18px rgba(63,224,240,0.35))` } : undefined}
-                className="palco-respira absolute bottom-0 right-[-40px] h-[330px] w-auto lg:right-auto lg:left-1/2 lg:-translate-x-1/2 lg:bottom-3 lg:h-[420px] drop-shadow-[0_0_18px_rgba(63,224,240,0.35)]"
+                style={arte.filtro ? { filter: `${arte.filtro} drop-shadow(0 0 18px rgba(111,214,232,0.35))` } : undefined}
+                className="palco-respira absolute bottom-0 right-[-40px] h-[330px] w-auto lg:right-auto lg:left-1/2 lg:-translate-x-1/2 lg:bottom-3 lg:h-[420px] drop-shadow-[0_0_18px_rgba(111,214,232,0.35)]"
               />
             ) : (
               // Sem personagem: a insígnia ocupa o palco no celular e o convite fica no desktop.
@@ -312,7 +312,7 @@ export default function PlayerHudInicio({
                 </div>
                 <BarraVital tipo="xp" pct={status.progresso_pct} className="h-2.5 w-full" />
                 {status.teto_diario > 0 && (
-                  <span className="font-mono text-xs text-muted tabular-nums">
+                  <span className=" text-xs text-muted tabular-nums">
                     Hoje: {status.xp_hoje}/{status.teto_diario} XP
                   </span>
                 )}
@@ -372,7 +372,7 @@ export default function PlayerHudInicio({
                 }`}
               >
                 <span className="inline-flex items-center gap-1.5 sm:gap-2"><Target className="hidden sm:block w-4 h-4" aria-hidden /> Missões</span>
-                <span className="inline-flex items-center font-mono tabular-nums">{concluidas}/{total}<ChevronRight size={14} className="hidden sm:block" aria-hidden /></span>
+                <span className="inline-flex items-center tabular-nums">{concluidas}/{total}<ChevronRight size={14} className="hidden sm:block" aria-hidden /></span>
               </button>
               <Link
                 to="/meu-gosto"

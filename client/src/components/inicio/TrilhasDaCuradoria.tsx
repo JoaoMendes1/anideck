@@ -45,7 +45,7 @@ export default function TrilhasDaCuradoria({ trilhas }: { trilhas: TrilhaDaHome[
             <div className="p-3.5">
               <div className="flex items-center justify-between gap-2">
                 <h3 className="font-manrope font-extrabold text-[15px] tracking-tight text-text leading-snug m-0 group-hover:text-holo-3 transition-colors line-clamp-1">{t.nome}</h3>
-                <span className="shrink-0 font-mono text-xs text-muted-2 tabular-nums">{t.animes.length} obras</span>
+                <span className="shrink-0 text-xs text-muted-2 tabular-nums">{t.animes.length} obras</span>
               </div>
               {t.subtitulo && <p className="text-xs text-muted mt-1 line-clamp-1">{t.subtitulo}</p>}
             </div>

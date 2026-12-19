@@ -189,7 +189,7 @@ export function TelaDespertar({ aoDespertar }: { aoDespertar: (dados: RespostaPe
           <button
             type="submit"
             disabled={enviando}
-            className="mt-2 h-13 rounded-full bg-gradient-to-r from-holo-1 to-holo-3 px-6 text-base font-extrabold text-void transition-opacity hover:opacity-90 disabled:opacity-60 cursor-pointer disabled:cursor-wait"
+            className="mt-2 h-13 rounded-full bg-holo-1 px-6 text-base font-extrabold text-void transition-opacity hover:opacity-90 disabled:opacity-60 cursor-pointer disabled:cursor-wait"
           >
             {enviando ? 'Despertando…' : 'Despertar'}
           </button>
@@ -284,7 +284,7 @@ function TrocaDePersonagem({
         <button
           type="button"
           disabled
-          className="h-10 rounded-full bg-gradient-to-r from-holo-1 to-holo-3 px-4 text-xs font-extrabold text-void disabled:cursor-not-allowed disabled:opacity-50"
+          className="h-10 rounded-full bg-holo-1 px-4 text-xs font-extrabold text-void disabled:cursor-not-allowed disabled:opacity-50"
         >
           Este é o personagem em uso
         </button>
@@ -299,7 +299,7 @@ function TrocaDePersonagem({
             {salvando ? 'Desbloqueando…' : `Desbloquear por ${precoDesbloquear} Ouro`}
           </button>
           {faltaDesbloqueio > 0 && (
-            <p className="m-0 text-center font-mono text-xs text-coral">
+            <p className="m-0 text-center tabular-nums text-xs text-coral">
               Faltam {faltaDesbloqueio.toLocaleString('pt-BR')} de Ouro
             </p>
           )}
@@ -310,7 +310,7 @@ function TrocaDePersonagem({
             type="button"
             onClick={confirmar}
             disabled={salvando}
-            className="h-10 cursor-pointer rounded-full bg-gradient-to-r from-holo-1 to-holo-3 px-4 text-xs font-extrabold text-void disabled:cursor-wait disabled:opacity-50"
+            className="h-10 cursor-pointer rounded-full bg-holo-1 px-4 text-xs font-extrabold text-void disabled:cursor-wait disabled:opacity-50"
           >
             {salvando ? 'Trocando…' : `Trocar para ${membro.nome} (grátis)`}
           </button>
@@ -468,7 +468,7 @@ function FichaDoPersonagem({
           {equipamento && slotAberto && (
             <EscolhaDeItem estado={equipamento} slot={slotAberto} aoFechar={fecharSlot} aoAtualizar={aoAtualizarEquipamento} />
           )}
-          <span className="absolute left-4 top-4 rounded-full border border-gold bg-void/70 px-3 py-1.5 font-mono text-xs font-semibold tracking-wider text-gold">
+          <span className="absolute left-4 top-4 rounded-full border border-gold bg-void/70 px-3 py-1.5 tabular-nums text-xs font-semibold tracking-wider text-gold">
             RANK {progressao.rank}
           </span>
           <span
@@ -591,7 +591,7 @@ function FichaDoPersonagem({
                         </span>
                       )}
                       {item.id === emUso && (
-                        <span className="absolute inset-x-0 bottom-0 bg-void/80 py-0.5 text-center font-mono text-xs font-semibold text-holo-3">
+                        <span className="absolute inset-x-0 bottom-0 bg-void/80 py-0.5 text-center tabular-nums text-xs font-semibold text-holo-3">
                           em uso
                         </span>
                       )}
@@ -603,7 +603,7 @@ function FichaDoPersonagem({
                     >
                       {item.nome}
                     </span>
-                    <span className="block font-mono text-xs leading-tight text-muted">nível {item.nivel_minimo}</span>
+                    <span className="block tabular-nums text-xs leading-tight text-muted">nível {item.nivel_minimo}</span>
                   </>
                 )
                 return (
@@ -666,7 +666,7 @@ function FichaDoPersonagem({
                               />
                             )}
                             {skin.id === emUso && (
-                              <span className="absolute inset-x-0 bottom-0 bg-void/80 py-0.5 text-center font-mono text-xs font-semibold text-holo-3">
+                              <span className="absolute inset-x-0 bottom-0 bg-void/80 py-0.5 text-center tabular-nums text-xs font-semibold text-holo-3">
                                 em uso
                               </span>
                             )}
@@ -689,7 +689,7 @@ function FichaDoPersonagem({
                   type="button"
                   onClick={() => trocarVisual(mostrado)}
                   disabled={salvando}
-                  className="h-10 cursor-pointer rounded-full bg-gradient-to-r from-holo-1 to-holo-3 px-4 text-xs font-extrabold text-void disabled:cursor-wait disabled:opacity-60"
+                  className="h-10 cursor-pointer rounded-full bg-holo-1 px-4 text-xs font-extrabold text-void disabled:cursor-wait disabled:opacity-60"
                 >
                   {salvando ? 'Trocando…' : 'Usar este visual'}
                 </button>
@@ -746,11 +746,11 @@ function FichaDoPersonagem({
               className="h-2 overflow-hidden rounded-full bg-line"
             >
               <div
-                className="h-full rounded-full bg-gradient-to-r from-holo-2 to-holo-3"
+                className="h-full rounded-full bg-holo-2"
                 style={{ width: `${progressoPct}%` }}
               />
             </div>
-            <div className="flex justify-between gap-3 font-mono text-xs text-muted">
+            <div className="flex justify-between gap-3 tabular-nums text-xs text-muted">
               <span>
                 {progressao.xp_no_nivel.toLocaleString('pt-BR')} / {progressao.xp_para_proximo.toLocaleString('pt-BR')} XP
               </span>
@@ -826,11 +826,11 @@ function FichaDoPersonagem({
             role="tab"
             aria-selected={abaAtiva === 'status'}
             onClick={() => selecionarAba('status')}
-            className={`relative isolate min-w-0 cursor-pointer rounded-lg px-3 py-2 font-mono text-xs font-bold transition-colors duration-200 sm:px-4 ${
+            className={`relative isolate min-w-0 cursor-pointer rounded-lg px-3 py-2 tabular-nums text-xs font-bold transition-colors duration-200 sm:px-4 ${
               abaAtiva === 'status' ? 'text-void' : 'text-muted hover:text-text'
             }`}
           >
-            {abaAtiva === 'status' && <IndicadorAba grupo="personagem" className="inset-0 rounded-lg bg-gradient-to-r from-holo-1 to-holo-3" />}
+            {abaAtiva === 'status' && <IndicadorAba grupo="personagem" className="inset-0 rounded-lg bg-holo-1" />}
             Status
           </button>
           <button
@@ -838,11 +838,11 @@ function FichaDoPersonagem({
             role="tab"
             aria-selected={abaAtiva === 'atributos'}
             onClick={() => selecionarAba('atributos')}
-            className={`relative isolate inline-flex min-w-0 cursor-pointer items-center justify-center gap-1.5 rounded-lg px-3 py-2 font-mono text-xs font-bold transition-colors duration-200 sm:px-4 ${
+            className={`relative isolate inline-flex min-w-0 cursor-pointer items-center justify-center gap-1.5 rounded-lg px-3 py-2 tabular-nums text-xs font-bold transition-colors duration-200 sm:px-4 ${
               abaAtiva === 'atributos' ? 'text-void' : 'text-muted hover:text-text'
             }`}
           >
-            {abaAtiva === 'atributos' && <IndicadorAba grupo="personagem" className="inset-0 rounded-lg bg-gradient-to-r from-holo-1 to-holo-3" />}
+            {abaAtiva === 'atributos' && <IndicadorAba grupo="personagem" className="inset-0 rounded-lg bg-holo-1" />}
             <span>Atributos</span>
             {pontosLivres > 0 && (
               <span
@@ -859,11 +859,11 @@ function FichaDoPersonagem({
             role="tab"
             aria-selected={abaAtiva === 'habilidades'}
             onClick={() => selecionarAba('habilidades')}
-            className={`relative isolate min-w-0 cursor-pointer rounded-lg px-3 py-2 font-mono text-xs font-bold transition-colors duration-200 sm:px-4 ${
+            className={`relative isolate min-w-0 cursor-pointer rounded-lg px-3 py-2 tabular-nums text-xs font-bold transition-colors duration-200 sm:px-4 ${
               abaAtiva === 'habilidades' ? 'text-void' : 'text-muted hover:text-text'
             }`}
           >
-            {abaAtiva === 'habilidades' && <IndicadorAba grupo="personagem" className="inset-0 rounded-lg bg-gradient-to-r from-holo-1 to-holo-3" />}
+            {abaAtiva === 'habilidades' && <IndicadorAba grupo="personagem" className="inset-0 rounded-lg bg-holo-1" />}
             Habilidades
           </button>
         </div>
@@ -912,7 +912,7 @@ function FichaDoPersonagem({
                 Especialidade
               </h2>
             </div>
-            <Link to="/guilda#especialidade" className="font-mono text-xs text-holo-3 hover:underline">
+            <Link to="/guilda#especialidade" className="tabular-nums text-xs text-holo-3 hover:underline">
               Ver na Guilda →
             </Link>
           </div>
@@ -936,7 +936,7 @@ function FichaDoPersonagem({
               </h2>
             </div>
             {dados.insignias && (
-              <span className="rounded-full border border-gold/35 bg-gold/12 px-2.5 py-0.5 font-mono text-xs font-bold text-gold">
+              <span className="rounded-full border border-gold/35 bg-gold/12 px-2.5 py-0.5 tabular-nums text-xs font-bold text-gold">
                 {dados.insignias.filter((i) => i.desbloqueada).length} / {dados.insignias.length}
               </span>
             )}
@@ -959,7 +959,7 @@ function FichaDoPersonagem({
                   <div>
                     <div className="mb-1 text-xs font-bold leading-tight">{ins.nome}</div>
                     <div className="text-xs leading-snug opacity-85">{ins.descricao}</div>
-                    <div className="mt-2 flex items-center justify-between border-t border-white/15 pt-1.5 font-mono text-xs">
+                    <div className="mt-2 flex items-center justify-between border-t border-white/15 pt-1.5 tabular-nums text-xs">
                       <span>{ins.desbloqueada ? 'CONQUISTADA' : 'PROGRESSO'}</span>
                       <b>
                         {Math.min(ins.progresso_atual, ins.meta)}/{ins.meta}
@@ -1050,7 +1050,7 @@ export default function Personagem() {
           <button
             type="button"
             onClick={tentarDeNovo}
-            className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-gradient-to-r from-holo-1 to-holo-3 px-5 py-2.5 text-xs font-bold text-void"
+            className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-holo-1 px-5 py-2.5 text-xs font-bold text-void"
           >
             Tentar de novo
           </button>

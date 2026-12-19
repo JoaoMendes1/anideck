@@ -157,7 +157,7 @@ function Secao({
             <button
               type="button"
               onClick={aoAlternarMinimizar}
-              className="font-mono text-xs text-holo-3 hover:underline cursor-pointer"
+              className="tabular-nums text-xs text-holo-3 hover:underline cursor-pointer"
             >
               Mostrar
             </button>
@@ -236,7 +236,7 @@ function Trilho({ cartazes }: { cartazes: Cartaz[] }) {
               </span>
             )}
             {c.nota && c.nota > 0 ? (
-              <span className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-md bg-void/85 backdrop-blur-md border border-gold/30 font-mono text-xs font-bold text-gold">
+              <span className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-md bg-void/85 backdrop-blur-md border border-gold/30 tabular-nums text-xs font-bold text-gold">
                 ★ {c.nota.toFixed(1)}
               </span>
             ) : null}
@@ -681,7 +681,7 @@ export default function Inicio() {
           <div className="flex flex-wrap gap-2.5 shrink-0">
             <Link
               to="/descobrir"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-holo-1 to-holo-2 text-void font-bold text-xs uppercase tracking-wider"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-holo-1 text-void font-bold text-xs uppercase tracking-wider"
             >
               <Compass size={15} /> Descobrir animes
             </Link>
@@ -781,7 +781,7 @@ export default function Inicio() {
                     ) : null}
 
                     <div className="absolute bottom-0 inset-x-0 p-3">
-                      <div className="flex items-center justify-between gap-2 font-mono text-xs text-white/90 mb-1.5 tabular-nums drop-shadow">
+                      <div className="flex items-center justify-between gap-2 text-xs text-white/90 mb-1.5 tabular-nums drop-shadow">
                         <span>
                           Visto: <strong className="text-white">{vistos}</strong>
                           {total > 0 ? ` / ${total} eps` : ' eps'}
@@ -793,7 +793,7 @@ export default function Inicio() {
                           className={`h-full rounded-full transition-all duration-300 ${
                             semEpisodios
                               ? 'bg-coral w-full'
-                              : 'bg-gradient-to-r from-holo-1 to-holo-3'
+                              : 'bg-holo-1'
                           }`}
                           style={{ width: semEpisodios ? '100%' : `${pct}%` }}
                         />

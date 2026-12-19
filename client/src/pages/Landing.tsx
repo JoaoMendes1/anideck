@@ -71,7 +71,7 @@ export default function Landing() {
             <div className="flex gap-3 flex-wrap justify-center md:justify-start">
               <Link
                 to="/descobrir"
-                className="font-extrabold text-[14px] px-6 py-3.5 rounded-full text-void bg-gradient-to-r from-holo-1 via-holo-2 to-holo-3 flex items-center gap-2 hover:-translate-y-0.5 transition-transform"
+                className="font-extrabold text-[14px] px-6 py-3.5 rounded-full text-void bg-holo-1 flex items-center gap-2 hover:-translate-y-0.5 transition-transform"
               >
                 <Compass size={16} /> Explorar Catálogo
               </Link>
@@ -195,7 +195,7 @@ export default function Landing() {
       {/* A GUILDA: o painel do jogador com os componentes de verdade */}
       <section ref={addToRefs} className="container max-w-[1140px] mx-auto px-5 pt-14 pb-4 reveal">
         <div className="text-center mb-9">
-          <div className="font-mono text-xs text-holo-3 tracking-[0.14em] mb-2.5">// A GUILDA DO ANIDECK</div>
+          <div className="tabular-nums text-xs text-holo-3 tracking-[0.14em] mb-2.5">// A GUILDA DO ANIDECK</div>
           <h2 className="font-anton uppercase text-[clamp(1.5rem,3.4vw,2.2rem)] mb-2.5">
             Cada episódio te leva <span className="text-holo">mais longe</span>
           </h2>
@@ -212,7 +212,7 @@ export default function Landing() {
       {/* OS 4 PILARES DO PRODUTO */}
       <section ref={addToRefs} className="container max-w-[1140px] mx-auto px-5 py-20 reveal">
         <div className="text-center mb-11">
-          <div className="font-mono text-xs text-holo-3 tracking-[0.14em] mb-2.5">// POR DENTRO DO ANIDECK</div>
+          <div className="tabular-nums text-xs text-holo-3 tracking-[0.14em] mb-2.5">// POR DENTRO DO ANIDECK</div>
           <h2 className="font-anton uppercase text-[clamp(1.5rem,3.4vw,2.2rem)] mb-2.5">Mais do que uma lista</h2>
           <p className="text-muted text-sm max-w-[540px] mx-auto">
             Projetado para quem acompanha lançamentos toda semana e quer entender o próprio gosto sem planilhas feias.
@@ -274,7 +274,7 @@ export default function Landing() {
         <div className="flex flex-wrap items-center justify-center gap-3">
           <Link
             to="/descobrir"
-            className="font-extrabold text-[14px] px-7 py-3.5 rounded-full text-void bg-gradient-to-r from-holo-1 to-holo-3 inline-flex items-center gap-2 hover:opacity-90 transition-opacity"
+            className="font-extrabold text-[14px] px-7 py-3.5 rounded-full text-void bg-holo-1 inline-flex items-center gap-2 hover:opacity-90 transition-opacity"
           >
             <MonitorPlay size={16} /> Navegar sem login
           </Link>

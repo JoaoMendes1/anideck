@@ -935,8 +935,8 @@ export default function PainelAdmin() {
   }
 
   if (isAdmin === false) return <Navigate to="/deck" replace />
-  if (isAdmin === null || loading) return <div className="p-10 text-center text-muted font-mono text-sm">Carregando painel...</div>
-  if (error) return <div className="p-10 text-center text-coral font-mono text-sm">{error}</div>
+  if (isAdmin === null || loading) return <div className="p-10 text-center text-muted tabular-nums text-sm">Carregando painel...</div>
+  if (error) return <div className="p-10 text-center text-coral tabular-nums text-sm">{error}</div>
 
   return (
     <div className="min-h-screen bg-void text-text pb-20 relative z-10">
@@ -946,10 +946,10 @@ export default function PainelAdmin() {
         <div className="max-w-[1760px] mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <LogoMark className="w-8 h-8 hidden md:block" />
-            <span className="font-anton text-lg bg-gradient-to-r from-holo-1 via-holo-2 to-holo-3 text-transparent bg-clip-text hidden md:block">
+            <span className="font-anton text-lg bg-holo-1 text-transparent bg-clip-text hidden md:block">
               ANIDECK
             </span>
-            <span className="font-mono text-xs font-bold text-gold bg-gold/10 border border-gold/40 px-2.5 py-1 rounded-full">⚙ ADMIN</span>
+            <span className="tabular-nums text-xs font-bold text-gold bg-gold/10 border border-gold/40 px-2.5 py-1 rounded-full">⚙ ADMIN</span>
           </div>
           <div className="flex gap-1.5 sm:gap-3 items-center">
             <div className="flex items-center gap-1.5 sm:gap-2 bg-panel-2 border border-line rounded-full px-2.5 sm:px-3 py-1.5 select-none">
@@ -975,7 +975,7 @@ export default function PainelAdmin() {
               type="button"
               onClick={() => setConfigModalAberto(true)}
               title="Configurar a personalidade da IA"
-              className="flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 bg-gradient-to-r from-holo-1/10 to-holo-2/10 border border-holo-1/30 text-holo-1 hover:text-white hover:bg-gradient-to-r hover:from-holo-1 hover:to-holo-2 text-xs font-bold rounded-full cursor-pointer transition-all shadow-[0_0_15px_rgba(255,79,216,0.15)] shrink-0"
+              className="flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 bg-gradient-to-r from-holo-1/10 to-holo-2/10 border border-holo-1/30 text-holo-1 hover:text-white hover:bg-gradient-to-r hover:from-holo-1 hover:to-holo-2 text-xs font-bold rounded-full cursor-pointer transition-all shadow-[0_0_15px_rgba(255,138,179,0.15)] shrink-0"
             >
               <Sparkles size={14} /> IA
             </button>
@@ -1051,7 +1051,7 @@ export default function PainelAdmin() {
                       }}
                       className={`px-3 py-2 rounded-xl text-xs font-extrabold uppercase tracking-wider transition-all cursor-pointer text-center truncate ${
                         ativo
-                          ? 'bg-gradient-to-r from-holo-1/20 to-holo-2/20 border border-holo-2/60 text-text shadow-[0_0_14px_rgba(123,92,255,0.18)]'
+                          ? 'bg-gradient-to-r from-holo-1/20 to-holo-2/20 border border-holo-2/60 text-text shadow-[0_0_14px_rgba(155,140,255,0.18)]'
                           : 'border border-transparent bg-panel-2/50 text-muted hover:bg-panel-2 hover:text-text'
                       }`}
                     >
@@ -1075,7 +1075,7 @@ export default function PainelAdmin() {
                       aria-current={ativo ? 'page' : undefined}
                       className={`px-3.5 py-1.5 rounded-full text-xs font-bold border transition-all cursor-pointer ${
                         ativo
-                          ? 'bg-holo-3/15 border-holo-3/60 text-holo-3 shadow-[0_0_10px_rgba(63,224,240,0.15)]'
+                          ? 'bg-holo-3/15 border-holo-3/60 text-holo-3 shadow-[0_0_10px_rgba(111,214,232,0.15)]'
                           : 'bg-panel-2 border-line text-muted hover:text-text hover:border-muted-2'
                       }`}
                     >
@@ -1099,7 +1099,7 @@ export default function PainelAdmin() {
               <div>
                 <div className="flex items-center gap-2.5">
                   <h1 className="font-anton text-3xl uppercase m-0">Obras curadas</h1>
-                  <span className="font-mono text-xs bg-panel border border-line px-2.5 py-0.5 rounded-full text-muted">
+                  <span className="tabular-nums text-xs bg-panel border border-line px-2.5 py-0.5 rounded-full text-muted">
                     {destaques.length}
                   </span>
                 </div>
@@ -1275,7 +1275,7 @@ export default function PainelAdmin() {
                   </p>
                   <button
                     onClick={abrirNovoDestaque}
-                    className="bg-gradient-to-r from-holo-1 to-holo-2 text-void font-extrabold text-sm px-6 py-2.5 rounded-full hover:opacity-90 cursor-pointer transition-opacity"
+                    className="bg-holo-1 text-void font-extrabold text-sm px-6 py-2.5 rounded-full hover:opacity-90 cursor-pointer transition-opacity"
                   >
                     + Curar nova obra
                   </button>
@@ -1587,7 +1587,7 @@ export default function PainelAdmin() {
                         </div>
                         <button
                           onClick={salvarDestaque}
-                          className="w-full sm:w-auto bg-gradient-to-r from-holo-1 to-holo-2 text-void font-extrabold text-sm px-8 py-3 rounded-full hover:opacity-90 cursor-pointer transition-opacity shadow-[0_0_20px_rgba(255,79,216,0.25)]"
+                          className="w-full sm:w-auto bg-holo-1 text-void font-extrabold text-sm px-8 py-3 rounded-full hover:opacity-90 cursor-pointer transition-opacity shadow-[0_0_20px_rgba(255,138,179,0.25)]"
                         >
                           {editId ? 'Salvar Alterações' : 'Publicar Destaque'}
                         </button>

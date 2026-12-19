@@ -57,7 +57,7 @@ export default function PainelMinhaLista({ malId, entrada, assistidos, ultimoDis
       <div className="rounded-2xl border border-dashed border-line bg-panel p-4 text-center">
         <p className="text-sm font-bold text-text m-0">Guarde este anime no seu deck</p>
         <p className="text-[12.5px] text-muted mt-1 mb-3">Status, nota, progresso por episódio e a conversa da comunidade.</p>
-        <Link to="/login" className="inline-block px-5 py-2 rounded-full text-xs font-extrabold text-void bg-gradient-to-r from-holo-1 to-holo-2">
+        <Link to="/login" className="inline-block px-5 py-2 rounded-full text-xs font-extrabold text-void bg-holo-1">
           Entrar
         </Link>
       </div>
@@ -274,7 +274,7 @@ export default function PainelMinhaLista({ malId, entrada, assistidos, ultimoDis
 
   const indicadorSalvo = (
     <span
-      className={`inline-flex items-center gap-1 font-mono text-xs transition-opacity ${salvo === 'parado' ? 'opacity-0' : 'opacity-100'} ${salvo === 'salvo' ? 'text-green' : 'text-muted-2'}`}
+      className={`inline-flex items-center gap-1 tabular-nums text-xs transition-opacity ${salvo === 'parado' ? 'opacity-0' : 'opacity-100'} ${salvo === 'salvo' ? 'text-green' : 'text-muted-2'}`}
       aria-live="polite"
     >
       {salvo === 'salvando' ? <Loader2 size={11} className="animate-spin" aria-hidden /> : <Check size={11} aria-hidden />}
@@ -314,7 +314,7 @@ export default function PainelMinhaLista({ malId, entrada, assistidos, ultimoDis
               if (s !== 'Quero Assistir' || assistidos.length === 0) setAberto(null)
             }}
             className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border text-[12.5px] font-bold cursor-pointer transition-colors disabled:cursor-wait ${
-              ativo ? 'border-holo-2 bg-holo-2/20 text-text shadow-[0_0_12px_rgba(123,92,255,0.25)]' : 'border-line bg-panel-2 text-muted hover:text-text hover:border-holo-2/50'
+              ativo ? 'border-holo-2 bg-holo-2/20 text-text shadow-[0_0_12px_rgba(155,140,255,0.25)]' : 'border-line bg-panel-2 text-muted hover:text-text hover:border-holo-2/50'
             }`}
           >
             {statusPendente === s ? <Loader2 size={13} className="animate-spin" aria-hidden /> : ativo && <Check size={13} aria-hidden />}
@@ -352,7 +352,7 @@ export default function PainelMinhaLista({ malId, entrada, assistidos, ultimoDis
       <span className="text-text">
         {entrada.status === 'Em Dia' ? 'A obra terminou. Você está em dia, então já completou.' : 'A obra terminou e você viu todos os episódios.'}
       </span>
-      <button type="button" onClick={() => escolherStatus('Completo')} className="px-3 py-1.5 rounded-full text-[12px] font-extrabold text-void bg-gradient-to-r from-holo-1 to-holo-2 cursor-pointer">
+      <button type="button" onClick={() => escolherStatus('Completo')} className="px-3 py-1.5 rounded-full text-[12px] font-extrabold text-void bg-holo-1 cursor-pointer">
         Mover para Completo
       </button>
     </div>
@@ -397,7 +397,7 @@ export default function PainelMinhaLista({ malId, entrada, assistidos, ultimoDis
           onClick={async () => {
             if (await salvar({ anotacao: anotacao.trim() })) setEditandoAnotacao(false)
           }}
-          className="px-4 py-1.5 rounded-full text-[12px] font-extrabold text-void bg-gradient-to-r from-holo-1 to-holo-2 cursor-pointer"
+          className="px-4 py-1.5 rounded-full text-[12px] font-extrabold text-void bg-holo-1 cursor-pointer"
         >
           Salvar anotação
         </button>
@@ -626,7 +626,7 @@ function ReguaDeNota({ nota, onSalvar }: { nota: number | null; onSalvar: (nota:
       </div>
       <div className="relative h-8 flex items-center">
         <div className="absolute inset-x-0 h-2 rounded-full bg-void/50 border border-line overflow-hidden">
-          <div className="h-full bg-gradient-to-r from-holo-2 to-holo-3 transition-[width] duration-150" style={{ width: `${pct}%` }} />
+          <div className="h-full bg-holo-2 transition-[width] duration-150" style={{ width: `${pct}%` }} />
         </div>
         <input
           type="range"
@@ -640,7 +640,7 @@ function ReguaDeNota({ nota, onSalvar }: { nota: number | null; onSalvar: (nota:
           className={`regua-nota relative w-full appearance-none bg-transparent cursor-pointer ${valor === null ? 'opacity-50' : ''}`}
         />
       </div>
-      <div className="flex items-center justify-between font-mono text-xs text-muted-2 px-0.5 select-none">
+      <div className="flex items-center justify-between tabular-nums text-xs text-muted-2 px-0.5 select-none">
         <span aria-hidden>0</span>
         {valor !== null ? (
           <button type="button" onClick={() => agendar(null, 0)} className="text-xs uppercase tracking-wider hover:text-coral cursor-pointer">

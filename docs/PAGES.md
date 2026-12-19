@@ -52,7 +52,7 @@
 
 ## Padrão visual e navegação transversal ([#343](https://github.com/JoaoMendes1/anideck/issues/343) — 21/11/2026)
 
-- **Identidade Holo Evoluído:** todas as telas usam superfícies translúcidas (`surface-glass`), paleta gamer cyberpunk aprofundada (`--color-void: #07050E`), scrollbars estilizadas e `Manrope` (`font-extrabold`) + `JetBrains Mono` (`tabular-nums`) para títulos de card, botões e telemetria, reservando `Anton` a displays Hero e badges de Rank.
+- **Identidade Noite (#375):** tema padrão em índigo de tinta com sakura como cor única de ação (botões sólidos), lilás de apoio e ciano-lua para foco; `Manrope` com `tabular-nums` nos números (sem fonte mono) e `Anton` só em títulos grandes; entrada de página de 220 ms.
 - **Navegação mobile e atalhos:** `BottomNav` consolidada em 5 botões (`Início`, `Deck`, doca `Aventura` em `Sheet` com atalhos do RPG 2D e `/calendario`, `Explorar` e `Perfil`). `AbasDescobrir` inclui a aba `Feed` (`/feed`) para usuários logados.
 - **Primeira impressão (#364):** a landing tem um botão principal (Explorar catálogo); a configuração inicial tem 4 passos, sem o despertar (que fica em `/personagem`); a Início de quem nunca a organizou mostra continuar, semana, destaques e recomendados, com o painel do herói minimizado (`OCULTAS_INICIO_PADRAO`).
 - **Telas do jogo (#361):** a ação principal fica à vista. Expedições, Masmorras e Duelos mostram só o que limita a jogada (lutas do dia, HP) e recolhem esquadrão, modo de combate e selos em `PrepararBatalha`; o HP de Expedições abre as compras só ao clicar (ou sozinho abaixo do mínimo) e a ficha do monstro recolhe postura, elementos e atributos em "Detalhes da luta".

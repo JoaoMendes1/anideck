@@ -113,7 +113,7 @@ function Resultado({ resposta, aoVoltar }: { resposta: RespostaMasmorra; aoVolta
             <li className="text-coral">A queda custou {recompensa.ouro_perdido} de Ouro.</li>
           )}
         </ul>
-        <button type="button" onClick={aoVoltar} className="h-11 w-full cursor-pointer rounded-full bg-gradient-to-r from-holo-1 via-holo-2 to-holo-3 px-5 text-xs font-extrabold text-void sm:w-auto sm:self-start">
+        <button type="button" onClick={aoVoltar} className="h-11 w-full cursor-pointer rounded-full bg-holo-1 px-5 text-xs font-extrabold text-void sm:w-auto sm:self-start">
           Voltar às masmorras
         </button>
       </div>
@@ -225,7 +225,7 @@ export default function Masmorras() {
       ) : semPersonagem ? (
         <div className="rounded-2xl surface-glass p-6 text-center">
           <h1 className="m-0 mb-2 font-manrope font-extrabold text-xl tracking-tight">Desperte o seu personagem</h1>
-          <Link to="/personagem" className="inline-flex h-10 items-center rounded-full bg-gradient-to-r from-holo-1 via-holo-2 to-holo-3 px-5 text-xs font-extrabold text-void shadow-md">
+          <Link to="/personagem" className="inline-flex h-10 items-center rounded-full bg-holo-1 px-5 text-xs font-extrabold text-void shadow-md">
             Ir para o despertar
           </Link>
         </div>
@@ -233,7 +233,7 @@ export default function Masmorras() {
         <div className="rounded-2xl surface-glass p-6 text-center">
           <h1 className="m-0 mb-2 font-manrope font-extrabold text-xl tracking-tight">Masmorras indisponíveis</h1>
           <p className="m-0 mb-4 text-sm text-muted">{erro}</p>
-          <button type="button" onClick={carregar} className="h-10 cursor-pointer rounded-full bg-gradient-to-r from-holo-1 via-holo-2 to-holo-3 px-5 text-xs font-extrabold text-void shadow-md">
+          <button type="button" onClick={carregar} className="h-10 cursor-pointer rounded-full bg-holo-1 px-5 text-xs font-extrabold text-void shadow-md">
             Tentar de novo
           </button>
         </div>
@@ -344,7 +344,7 @@ export default function Masmorras() {
                     onClick={() => entrar(m.id)}
                     disabled={fechada}
                     aria-label={`Entrar em ${m.nome}`}
-                    className="inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-full bg-gradient-to-r from-holo-1 to-holo-3 px-5 text-xs font-extrabold text-void disabled:cursor-not-allowed disabled:opacity-50"
+                    className="inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-full bg-holo-1 px-5 text-xs font-extrabold text-void disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     <DoorOpen size={15} aria-hidden="true" /> {entrando === m.id ? 'Explorando…' : aliadosEsquadrao.length > 0 ? `Entrar (${aliadosEsquadrao.length + 1} heróis)` : 'Entrar'}
                     {entrando !== m.id && estado.custos_mana && (

@@ -376,7 +376,7 @@ export default function AbaEconomia() {
               <button
                 type="button"
                 onClick={() => setModalSaqueAberto(true)}
-                className="text-xs font-mono font-bold text-gold hover:underline cursor-pointer"
+                className="text-xs tabular-nums font-bold text-gold hover:underline cursor-pointer"
               >
                 Sacar / Transferir →
               </button>
@@ -422,7 +422,7 @@ export default function AbaEconomia() {
               <p className="text-xs text-muted-2 m-0">// parâmetros</p>
               <h2 className="font-anton text-xl uppercase m-0 mt-0.5">Regras de AniCoins</h2>
             </div>
-            <span className="font-mono text-xs px-2.5 py-0.5 rounded-full border border-line bg-panel-2 text-muted">
+            <span className="tabular-nums text-xs px-2.5 py-0.5 rounded-full border border-line bg-panel-2 text-muted">
               app_settings
             </span>
           </div>
@@ -453,7 +453,7 @@ export default function AbaEconomia() {
                   min={1}
                   value={regras.teto_diario_cristais}
                   aoMudar={(valor) => setRegras({ ...regras, teto_diario_cristais: valor })}
-                  className="w-full bg-panel-2 border border-line rounded-xl px-3 py-2 text-sm text-text outline-none focus:border-holo-3 font-mono"
+                  className="w-full bg-panel-2 border border-line rounded-xl px-3 py-2 text-sm text-text outline-none focus:border-holo-3 tabular-nums"
                   required
                 />
               </div>
@@ -467,7 +467,7 @@ export default function AbaEconomia() {
                   min={1}
                   value={regras.custo_padrao_carta}
                   aoMudar={(valor) => setRegras({ ...regras, custo_padrao_carta: valor })}
-                  className="w-full bg-panel-2 border border-line rounded-xl px-3 py-2 text-sm text-text outline-none focus:border-holo-3 font-mono"
+                  className="w-full bg-panel-2 border border-line rounded-xl px-3 py-2 text-sm text-text outline-none focus:border-holo-3 tabular-nums"
                   required
                 />
               </div>
@@ -481,7 +481,7 @@ export default function AbaEconomia() {
                   min={1}
                   value={regras.custo_padrao_cosmetico}
                   aoMudar={(valor) => setRegras({ ...regras, custo_padrao_cosmetico: valor })}
-                  className="w-full bg-panel-2 border border-line rounded-xl px-3 py-2 text-sm text-text outline-none focus:border-holo-3 font-mono"
+                  className="w-full bg-panel-2 border border-line rounded-xl px-3 py-2 text-sm text-text outline-none focus:border-holo-3 tabular-nums"
                   required
                 />
               </div>
@@ -513,7 +513,7 @@ export default function AbaEconomia() {
                   max={90}
                   value={regras.taxa_retencao_devolucao_pct ?? 30}
                   aoMudar={(valor) => setRegras({ ...regras, taxa_retencao_devolucao_pct: valor })}
-                  className="w-full bg-panel-2 border border-line rounded-xl px-3 py-2 text-sm text-text outline-none focus:border-holo-3 font-mono"
+                  className="w-full bg-panel-2 border border-line rounded-xl px-3 py-2 text-sm text-text outline-none focus:border-holo-3 tabular-nums"
                   required
                 />
                 <p className="text-xs text-muted-2 mt-1 m-0">
@@ -539,7 +539,7 @@ export default function AbaEconomia() {
               <p className="text-xs text-muted-2 m-0">// suporte &amp; auditoria</p>
               <h2 className="font-anton text-xl uppercase m-0 mt-0.5">Ajuste Manual de Saldo</h2>
             </div>
-            <span className="font-mono text-xs px-2.5 py-0.5 rounded-full border border-gold/40 bg-gold/10 text-gold">
+            <span className="tabular-nums text-xs px-2.5 py-0.5 rounded-full border border-gold/40 bg-gold/10 text-gold">
               Service Role
             </span>
           </div>
@@ -566,7 +566,7 @@ export default function AbaEconomia() {
                     }
                   }}
                   placeholder="Ex: @moderador1 ou c12d54e0-..."
-                  className="w-full bg-panel-2 border border-line rounded-xl px-3 py-2 text-xs text-text outline-none focus:border-holo-3 font-mono pr-8"
+                  className="w-full bg-panel-2 border border-line rounded-xl px-3 py-2 text-xs text-text outline-none focus:border-holo-3 tabular-nums pr-8"
                   required
                 />
                 {membroSelecionado && (
@@ -605,7 +605,7 @@ export default function AbaEconomia() {
                       )}
                       <div className="min-w-0 flex-1">
                         <span className="font-bold text-xs text-text block truncate">{m.nome || m.handle}</span>
-                        <span className="font-mono text-xs text-holo-3 block">@{m.handle}</span>
+                        <span className="tabular-nums text-xs text-holo-3 block">@{m.handle}</span>
                       </div>
                     </button>
                   ))}
@@ -613,7 +613,7 @@ export default function AbaEconomia() {
               )}
 
               {membroSelecionado && (
-                <p className="font-mono text-xs text-green mt-1 m-0 flex items-center gap-1">
+                <p className="tabular-nums text-xs text-green mt-1 m-0 flex items-center gap-1">
                   ✓ Selecionado: {membroSelecionado.nome ? `${membroSelecionado.nome} (@${membroSelecionado.handle})` : `@${membroSelecionado.handle}`}
                 </p>
               )}
@@ -631,7 +631,7 @@ export default function AbaEconomia() {
                 value={typeof ajusteQuantidade === 'number' ? ajusteQuantidade : 0}
                 aoMudar={(v) => setAjusteQuantidade(v)}
                 placeholder="Ex: 50 ou -30"
-                className="w-full bg-panel-2 border border-line rounded-xl px-3 py-2 text-sm text-text outline-none focus:border-holo-3 font-mono"
+                className="w-full bg-panel-2 border border-line rounded-xl px-3 py-2 text-sm text-text outline-none focus:border-holo-3 tabular-nums"
               />
             </div>
 
@@ -671,7 +671,7 @@ export default function AbaEconomia() {
             <p className="text-xs text-muted-2 m-0">// sustentabilidade</p>
             <h2 className="font-anton text-xl uppercase m-0 mt-0.5">Configuração de Apoiadores</h2>
           </div>
-          <span className="font-mono text-xs px-2.5 py-0.5 rounded-full border border-line bg-panel-2 text-muted">
+          <span className="tabular-nums text-xs px-2.5 py-0.5 rounded-full border border-line bg-panel-2 text-muted">
             app_settings (apoiador_config)
           </span>
         </div>
@@ -700,7 +700,7 @@ export default function AbaEconomia() {
                 value={apoiadorConfig.link}
                 onChange={(e) => setApoiadorConfig((prev) => ({ ...prev, link: e.target.value }))}
                 placeholder="https://apoia.se/anideck"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-panel-2 border border-line text-text font-mono text-xs focus:outline-none focus:border-holo-3"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-panel-2 border border-line text-text tabular-nums text-xs focus:outline-none focus:border-holo-3"
               />
             </div>
 
@@ -714,7 +714,7 @@ export default function AbaEconomia() {
                 value={apoiadorConfig.chave_pix}
                 onChange={(e) => setApoiadorConfig((prev) => ({ ...prev, chave_pix: e.target.value }))}
                 placeholder="ex.: pix@joaomendes.dev.br"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-panel-2 border border-line text-text font-mono text-xs focus:outline-none focus:border-holo-3"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-panel-2 border border-line text-text tabular-nums text-xs focus:outline-none focus:border-holo-3"
               />
             </div>
           </div>
@@ -735,7 +735,7 @@ export default function AbaEconomia() {
           <button
             type="submit"
             disabled={salvandoApoiador}
-            className="self-start inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-bold text-xs text-void bg-gradient-to-r from-holo-1 to-holo-2 hover:opacity-90 disabled:opacity-50 cursor-pointer transition-opacity"
+            className="self-start inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-bold text-xs text-void bg-holo-1 hover:opacity-90 disabled:opacity-50 cursor-pointer transition-opacity"
           >
             <Save size={14} /> {salvandoApoiador ? 'Salvando...' : 'Salvar Configuração de Apoio'}
           </button>
@@ -788,10 +788,10 @@ export default function AbaEconomia() {
                   })
                   return (
                     <tr key={m.id} className="hover:bg-panel-2/50 transition-colors">
-                      <td className="py-2.5 px-3 font-mono text-muted text-xs whitespace-nowrap">
+                      <td className="py-2.5 px-3 tabular-nums text-muted text-xs whitespace-nowrap">
                         {dataFormatada}
                       </td>
-                      <td className="py-2.5 px-3 font-mono text-xs">
+                      <td className="py-2.5 px-3 tabular-nums text-xs">
                         {m.user_handle ? (
                           <span className="text-holo-3 font-bold">
                             {m.user_handle.startsWith('@') ? m.user_handle : `@${m.user_handle}`}
@@ -805,10 +805,10 @@ export default function AbaEconomia() {
                       <td className="py-2.5 px-3 text-text font-bold">
                         {m.motivo.replace(/_/g, ' ')}
                       </td>
-                      <td className="py-2.5 px-3 font-mono text-xs text-muted-2 truncate max-w-[200px]" title={m.referencia}>
+                      <td className="py-2.5 px-3 tabular-nums text-xs text-muted-2 truncate max-w-[200px]" title={m.referencia}>
                         {m.referencia || '—'}
                       </td>
-                      <td className={`py-2.5 px-3 text-right font-mono font-bold whitespace-nowrap ${positivo ? 'text-green' : 'text-coral'}`}>
+                      <td className={`py-2.5 px-3 text-right tabular-nums font-bold whitespace-nowrap ${positivo ? 'text-green' : 'text-coral'}`}>
                         {positivo ? `+${m.quantidade}` : m.quantidade} ₳
                       </td>
                     </tr>
@@ -853,7 +853,7 @@ export default function AbaEconomia() {
                   value={saqueDestinatario}
                   onChange={(e) => setSaqueDestinatario(e.target.value)}
                   placeholder="Deixe em branco para transferir para sua conta"
-                  className="w-full bg-panel-2 border border-line rounded-xl px-3 py-2 text-xs text-text outline-none focus:border-gold font-mono"
+                  className="w-full bg-panel-2 border border-line rounded-xl px-3 py-2 text-xs text-text outline-none focus:border-gold tabular-nums"
                 />
               </div>
 
@@ -869,7 +869,7 @@ export default function AbaEconomia() {
                   value={typeof saqueQuantidade === 'number' ? saqueQuantidade : 0}
                   aoMudar={(v) => setSaqueQuantidade(v)}
                   placeholder="Ex: 100"
-                  className="w-full bg-panel-2 border border-line rounded-xl px-3 py-2 text-xs text-text outline-none focus:border-gold font-mono"
+                  className="w-full bg-panel-2 border border-line rounded-xl px-3 py-2 text-xs text-text outline-none focus:border-gold tabular-nums"
                 />
               </div>
 

@@ -34,7 +34,7 @@ export default function FlamulaRank({ rank, titulo, tamanho = 52 }: Props) {
           aria-hidden
           className="absolute inset-0 pointer-events-none bg-[repeating-linear-gradient(-45deg,rgba(255,255,255,0.035)_0px,rgba(255,255,255,0.035)_2px,transparent_2px,transparent_8px)]"
         />
-        <span className="relative flex items-center gap-1.5 font-mono text-xs font-extrabold tracking-[0.16em] leading-tight" style={{ color: cor }}>
+        <span className="relative flex items-center gap-1.5 tabular-nums text-xs font-extrabold tracking-[0.16em] leading-tight" style={{ color: cor }}>
           RANK {conhecido}
           <span className="w-1 h-1 rounded-full" style={{ background: cor, boxShadow: `0 0 6px ${cor}` }} />
         </span>

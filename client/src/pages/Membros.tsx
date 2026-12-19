@@ -170,7 +170,7 @@ export default function Membros() {
                 periodo === valor ? 'text-void' : 'text-muted hover:text-text'
               }`}
             >
-              {periodo === valor && <IndicadorAba grupo="membros" className="inset-0 rounded-full bg-gradient-to-r from-holo-1 to-holo-2" />}
+              {periodo === valor && <IndicadorAba grupo="membros" className="inset-0 rounded-full bg-holo-1" />}
               {texto}
             </button>
           ))}
@@ -193,7 +193,7 @@ export default function Membros() {
                     onClick={() => setGeneroSelecionado(g)}
                     className={`shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer border ${
                       ativo
-                        ? 'bg-gradient-to-r from-holo-1 via-holo-2 to-holo-3 text-void border-transparent shadow-[0_0_16px_rgba(34,211,238,0.28)]'
+                        ? 'bg-holo-1 text-void border-transparent shadow-[0_0_16px_rgba(34,211,238,0.28)]'
                         : 'surface-glass text-muted hover:text-text hover:border-holo-3/45'
                     }`}
                   >
@@ -232,9 +232,9 @@ export default function Membros() {
                 </div>
               </div>
               <div className="flex items-center gap-2">
-                <span className="font-mono text-xs text-muted-2">Período:</span>
+                <span className="tabular-nums text-xs text-muted-2">Período:</span>
                 <span
-                  className="font-mono text-xs font-bold tabular-nums text-text bg-panel px-2.5 py-1 rounded-lg border border-line"
+                  className=" text-xs font-bold tabular-nums text-text bg-panel px-2.5 py-1 rounded-lg border border-line"
                   title={`Código da semana: ${dadosLiga.semana}`}
                 >
                   {formatarSemanaISO(dadosLiga.semana)}
@@ -248,7 +248,7 @@ export default function Membros() {
               <p className="text-[13px] text-text m-0">
                 <b>Você ainda não aparece aqui.</b> <span className="text-muted">Crie seu @ para entrar no ranking e comentar episódios.</span>
               </p>
-              <Link to="/configuracoes#comunidade" className="px-4 py-2 rounded-full text-xs font-extrabold text-void bg-gradient-to-r from-holo-1 via-holo-2 to-holo-3">
+              <Link to="/configuracoes#comunidade" className="px-4 py-2 rounded-full text-xs font-extrabold text-void bg-holo-1">
                 Criar perfil público
               </Link>
             </div>
@@ -278,7 +278,7 @@ export default function Membros() {
           ) : (
             <>
               {meuHandle && periodo === 'semana' && !minhaLinha && (
-                <p className="font-mono text-xs text-muted-2 mb-3">Você ainda não pontuou esta semana. Um episódio já te coloca na lista.</p>
+                <p className="tabular-nums text-xs text-muted-2 mb-3">Você ainda não pontuou esta semana. Um episódio já te coloca na lista.</p>
               )}
               <ol className="list-none m-0 p-0 space-y-2">
                 {lista.map(m => {
@@ -305,7 +305,7 @@ export default function Membros() {
                             <SeloEquipe handle={m.handle} />
                             {eu && <span className="text-xs px-1.5 py-0.5 rounded bg-holo-2/20 text-holo-2 shrink-0">você</span>}
                           </span>
-                          <span className="block font-mono text-xs text-muted-2 truncate">
+                          <span className="block tabular-nums text-xs text-muted-2 truncate">
                             @{m.handle} · {m.titulo_rank}
                           </span>
                         </span>
@@ -329,7 +329,7 @@ export default function Membros() {
             </>
           )}
 
-          <p className="font-mono text-xs text-muted-2 mt-6 flex items-start gap-2">
+          <p className="tabular-nums text-xs text-muted-2 mt-6 flex items-start gap-2">
             <Trophy size={12} className="shrink-0 mt-0.5" aria-hidden />
             Só aparecem perfis públicos. O XP vem de episódios marcados, com teto diário e sem farm de lista importada.
           </p>

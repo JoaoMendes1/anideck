@@ -36,7 +36,7 @@ export default function BarraATB({
           </div>
           <div className="h-2 w-full overflow-hidden rounded-full bg-panel-2">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-holo-2 to-holo-3 transition-[width] duration-300"
+              className="h-full rounded-full bg-holo-2 transition-[width] duration-300"
               style={{ width: `${Math.max(10, Math.min(100, atb.atb_jogador))}%` }}
             />
           </div>

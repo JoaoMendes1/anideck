@@ -54,15 +54,15 @@ export default function SecaoEmAltaComunidade({ compacta = false }: Props) {
                 {item.imagem_url ? (
                   <img src={item.imagem_url} alt={item.titulo} loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
                 ) : (
-                  <div className="w-full h-full grid place-items-center text-muted-2 font-mono text-xs">Sem capa</div>
+                  <div className="w-full h-full grid place-items-center text-muted-2 tabular-nums text-xs">Sem capa</div>
                 )}
-                <span className="absolute top-2 left-2 px-2 py-0.5 rounded-lg bg-void/90 border border-line font-mono font-bold tabular-nums text-xs text-coral">
+                <span className="absolute top-2 left-2 px-2 py-0.5 rounded-lg bg-void/90 border border-line font-bold tabular-nums text-xs text-coral">
                   #{idx + 1}
                 </span>
                 <span
                   title={item.usuarios_ativos < 0 ? 'Menos de 3 pessoas ativas nesta obra nos últimos dias' : `${item.usuarios_ativos} pessoas ativas nesta obra nos últimos dias`}
                   aria-label={item.usuarios_ativos < 0 ? 'Menos de 3 pessoas ativas nesta obra' : `${item.usuarios_ativos} pessoas ativas nesta obra`}
-                  className="absolute bottom-2 right-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-void/90 border border-line font-mono text-xs tabular-nums text-text"
+                  className="absolute bottom-2 right-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-void/90 border border-line text-xs tabular-nums text-text"
                 >
                   <Users size={11} className="text-holo-3" aria-hidden /> {item.usuarios_ativos < 0 ? '< 3' : item.usuarios_ativos}
                 </span>
@@ -131,7 +131,7 @@ export default function SecaoEmAltaComunidade({ compacta = false }: Props) {
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   />
                 ) : (
-                  <div className="w-full h-full grid place-items-center text-xs font-mono text-muted-2 text-center px-1">
+                  <div className="w-full h-full grid place-items-center text-xs tabular-nums text-muted-2 text-center px-1">
                     Sem capa
                   </div>
                 )}
@@ -145,7 +145,7 @@ export default function SecaoEmAltaComunidade({ compacta = false }: Props) {
                   <h3 className="font-bold text-sm text-text group-hover:text-coral transition-colors line-clamp-2 m-0">
                     {item.titulo}
                   </h3>
-                  <div className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-xs text-muted">
+                  <div className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 tabular-nums text-xs text-muted">
                     <span className="inline-flex items-center gap-1 text-holo-3">
                       <Users size={11} aria-hidden />
                       {item.usuarios_ativos < 0 ? 'Menos de 3 ativos' : `${item.usuarios_ativos} ativos`}
@@ -172,7 +172,7 @@ export default function SecaoEmAltaComunidade({ compacta = false }: Props) {
                 </div>
 
                 {item.drops_recentes !== 0 && (
-                  <div className="mt-2 inline-flex items-center gap-1 text-xs font-mono text-coral w-fit px-2 py-0.5 rounded-full bg-coral/10 border border-coral/25">
+                  <div className="mt-2 inline-flex items-center gap-1 text-xs tabular-nums text-coral w-fit px-2 py-0.5 rounded-full bg-coral/10 border border-coral/25">
                     <TrendingDown size={11} aria-hidden />
                     {item.drops_recentes < 0 ? 'Menos de 3 drops recentes' : `${item.drops_recentes} drops recentes`}
                   </div>

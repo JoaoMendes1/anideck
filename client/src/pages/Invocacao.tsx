@@ -112,7 +112,7 @@ export default function Invocacao() {
         <div className="rounded-2xl surface-glass p-6 text-center">
           <h1 className="m-0 mb-2 font-manrope font-extrabold text-xl tracking-tight">Desperte o seu personagem</h1>
           <p className="m-0 mb-4 text-sm text-muted">A invocação começa depois do despertar.</p>
-          <Link to="/personagem" className="inline-flex h-10 items-center rounded-full bg-gradient-to-r from-holo-1 via-holo-2 to-holo-3 px-5 text-xs font-extrabold text-void shadow-md">
+          <Link to="/personagem" className="inline-flex h-10 items-center rounded-full bg-holo-1 px-5 text-xs font-extrabold text-void shadow-md">
             Ir para o despertar
           </Link>
         </div>
@@ -120,7 +120,7 @@ export default function Invocacao() {
         <div className="rounded-2xl surface-glass p-6 text-center">
           <h1 className="m-0 mb-2 font-manrope font-extrabold text-xl tracking-tight">Invocação indisponível</h1>
           <p className="m-0 mb-4 text-sm text-muted">{erro}</p>
-          <button type="button" onClick={carregar} className="h-10 cursor-pointer rounded-full bg-gradient-to-r from-holo-1 via-holo-2 to-holo-3 px-5 text-xs font-extrabold text-void shadow-md">
+          <button type="button" onClick={carregar} className="h-10 cursor-pointer rounded-full bg-holo-1 px-5 text-xs font-extrabold text-void shadow-md">
             Tentar de novo
           </button>
         </div>
@@ -154,7 +154,7 @@ export default function Invocacao() {
                 type="button"
                 onClick={() => fazerInvocacao(10)}
                 disabled={invocando || estado.bilhetes < 10}
-                className="min-h-13 cursor-pointer rounded-full bg-gradient-to-r from-holo-1 via-holo-2 to-holo-3 px-4 text-sm font-extrabold text-void shadow-md disabled:cursor-not-allowed disabled:opacity-50"
+                className="min-h-13 cursor-pointer rounded-full bg-holo-1 px-4 text-sm font-extrabold text-void shadow-md disabled:cursor-not-allowed disabled:opacity-50"
               >
                 Invocar 10 <span className="block tabular-nums text-xs font-semibold">10 bilhetes</span>
               </button>

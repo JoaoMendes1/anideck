@@ -184,7 +184,7 @@ export default function PalcoDestaques({
                     type="button"
                     onClick={() => aoMudarFonte(opcao.id)}
                     aria-pressed={ativa}
-                    className={`px-2.5 py-1 rounded-lg font-mono text-xs font-bold transition-colors cursor-pointer ${
+                    className={`px-2.5 py-1 rounded-lg tabular-nums text-xs font-bold transition-colors cursor-pointer ${
                       ativa
                         ? 'bg-holo-1 text-void'
                         : 'text-muted hover:text-text hover:bg-panel-2'
@@ -199,7 +199,7 @@ export default function PalcoDestaques({
 
           {!minimizada && total > 1 && (
             <div className="flex items-center gap-1.5">
-              <span className="font-mono text-xs text-muted-2 tabular-nums px-1">
+              <span className=" text-xs text-muted-2 tabular-nums px-1">
                 {String((indice % total) + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
               </span>
               <button
@@ -244,7 +244,7 @@ export default function PalcoDestaques({
             <button
               type="button"
               onClick={onAlternarMinimizar}
-              className="font-mono text-xs text-holo-3 hover:underline shrink-0 cursor-pointer"
+              className="tabular-nums text-xs text-holo-3 hover:underline shrink-0 cursor-pointer"
             >
               Mostrar
             </button>
@@ -310,7 +310,7 @@ export default function PalcoDestaques({
                 <div className="flex flex-wrap items-center gap-3 mt-5">
                   <Link
                     to={`/anime/${atual.mal_id}`}
-                    className="inline-flex items-center gap-2 h-10 px-6 rounded-full bg-gradient-to-r from-holo-1 to-holo-2 text-void font-bold text-sm"
+                    className="inline-flex items-center gap-2 h-10 px-6 rounded-full bg-holo-1 text-void font-bold text-sm"
                   >
                     Ver a obra <ChevronRight size={16} aria-hidden />
                   </Link>
@@ -319,7 +319,7 @@ export default function PalcoDestaques({
             </div>
 
             {total > 1 && !pausado && (
-              <span key={`${fonte}-${indice}-tempo`} aria-hidden className="palco-destaque-tempo absolute left-0 bottom-0 h-0.5 w-full origin-left bg-gradient-to-r from-holo-1 to-holo-3" />
+              <span key={`${fonte}-${indice}-tempo`} aria-hidden className="palco-destaque-tempo absolute left-0 bottom-0 h-0.5 w-full origin-left bg-holo-1" />
             )}
           </div>
 

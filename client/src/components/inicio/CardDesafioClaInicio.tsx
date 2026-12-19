@@ -74,7 +74,7 @@ export default function CardDesafioClaInicio({
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-1.5 flex-wrap">
-              <span className="font-mono text-xs font-bold text-holo-3 px-1.5 py-px rounded bg-holo-3/15 border border-holo-3/30">
+              <span className="tabular-nums text-xs font-bold text-holo-3 px-1.5 py-px rounded bg-holo-3/15 border border-holo-3/30">
                 [{desafio.cla_tag}]
               </span>
               {!compacto && (
@@ -83,7 +83,7 @@ export default function CardDesafioClaInicio({
                 </span>
               )}
               {bateuMeta && (
-                <span className="text-xs font-mono font-bold text-green flex items-center gap-1 bg-green/15 px-2 py-px rounded-full border border-green/30">
+                <span className="text-xs tabular-nums font-bold text-green flex items-center gap-1 bg-green/15 px-2 py-px rounded-full border border-green/30">
                   <Trophy size={10} /> Meta!
                 </span>
               )}
@@ -119,7 +119,7 @@ export default function CardDesafioClaInicio({
 
       {!minimizada && (
         <div className="space-y-1.5">
-          <div className="flex items-center justify-between text-xs font-mono gap-2">
+          <div className="flex items-center justify-between text-xs tabular-nums gap-2">
             <span className="text-muted text-xs truncate">
               Coletivo:{' '}
               <strong className="text-text">
@@ -134,13 +134,13 @@ export default function CardDesafioClaInicio({
               className={`h-full rounded-full transition-all duration-700 ${
                 bateuMeta
                   ? 'bg-gradient-to-r from-emerald-500 to-green-400 shadow-[0_0_8px_rgba(16,185,129,0.5)]'
-                  : 'bg-gradient-to-r from-holo-1 via-holo-2 to-holo-3'
+                  : 'bg-holo-1'
               }`}
               style={{ width: `${pct}%` }}
             />
           </div>
 
-          <div className={`flex ${compacto ? 'flex-col items-start gap-1.5' : 'items-center justify-between'} text-xs font-mono text-muted pt-1`}>
+          <div className={`flex ${compacto ? 'flex-col items-start gap-1.5' : 'items-center justify-between'} text-xs tabular-nums text-muted pt-1`}>
             <span>
               Sua parte:{' '}
               <strong className="text-holo-3">{minhaQtd} {desafio.unidade}</strong>

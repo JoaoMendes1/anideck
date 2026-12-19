@@ -43,7 +43,7 @@ describe('BottomNav', () => {
 
   it('acende Aventura nas subrotas do RPG, Deck no calendário e Explorar em rankings/feed', () => {
     montar('/masmorras')
-    expect(screen.getByRole('button', { name: /Aventura/ }).className).toContain('from-holo-1')
+    expect(screen.getByRole('button', { name: /Aventura/ }).className).toContain('bg-holo-1')
     expect(screen.getByRole('link', { name: 'Deck' }).className).toContain('text-muted')
 
     cleanup()

@@ -187,7 +187,7 @@ export default function PainelRecompensasMissoesAdmin() {
                   </div>
 
                   <div className="grid grid-cols-2 gap-3">
-                    <label className="flex flex-col gap-1 text-xs font-mono text-muted">
+                    <label className="flex flex-col gap-1 text-xs tabular-nums text-muted">
                       AniCoins (₳)
                       <CampoNumerico
                         aria-label={`AniCoins de ${m.titulo}`}
@@ -195,10 +195,10 @@ export default function PainelRecompensasMissoesAdmin() {
                         max={5000}
                         value={m.recompensa}
                         aoMudar={(valor) => atualizarItem(abaPeriodo, m.id, 'recompensa', valor)}
-                        className="w-full rounded-lg border border-line bg-panel px-3 py-1.5 font-mono text-sm text-text outline-none focus:border-holo-3"
+                        className="w-full rounded-lg border border-line bg-panel px-3 py-1.5 tabular-nums text-sm text-text outline-none focus:border-holo-3"
                       />
                     </label>
-                    <label className="flex flex-col gap-1 text-xs font-mono text-muted">
+                    <label className="flex flex-col gap-1 text-xs tabular-nums text-muted">
                       XP
                       <CampoNumerico
                         aria-label={`XP de ${m.titulo}`}
@@ -206,11 +206,11 @@ export default function PainelRecompensasMissoesAdmin() {
                         max={5000}
                         value={m.xp}
                         aoMudar={(valor) => atualizarItem(abaPeriodo, m.id, 'xp', valor)}
-                        className="w-full rounded-lg border border-line bg-panel px-3 py-1.5 font-mono text-sm text-text outline-none focus:border-holo-3"
+                        className="w-full rounded-lg border border-line bg-panel px-3 py-1.5 tabular-nums text-sm text-text outline-none focus:border-holo-3"
                       />
                     </label>
                   </div>
-                  <p className="m-0 font-mono text-xs text-muted-2">
+                  <p className="m-0 tabular-nums text-xs text-muted-2">
                     Padrão: {m.padrao_recompensa} ₳ · {m.padrao_xp} XP
                   </p>
                 </li>
@@ -223,7 +223,7 @@ export default function PainelRecompensasMissoesAdmin() {
               type="button"
               onClick={salvar}
               disabled={salvando}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-bold text-xs text-void bg-gradient-to-r from-holo-1 to-holo-3 hover:opacity-90 disabled:opacity-50 cursor-pointer transition-opacity"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-bold text-xs text-void bg-holo-1 hover:opacity-90 disabled:opacity-50 cursor-pointer transition-opacity"
             >
               <Save size={14} aria-hidden="true" />
               {salvando ? 'Salvando...' : 'Salvar Recompensas das Missões'}

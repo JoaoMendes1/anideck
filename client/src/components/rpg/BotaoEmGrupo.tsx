@@ -160,7 +160,7 @@ export default function BotaoEmGrupo({
                   type="button"
                   onClick={confirmar}
                   disabled={abrindo}
-                  className="h-10 flex-1 cursor-pointer rounded-full bg-gradient-to-r from-holo-1 to-holo-3 text-xs font-extrabold text-void disabled:opacity-50"
+                  className="h-10 flex-1 cursor-pointer rounded-full bg-holo-1 text-xs font-extrabold text-void disabled:opacity-50"
                 >
                   {abrindo ? 'Abrindo sala…' : 'Abrir sala'}
                 </button>

@@ -333,7 +333,7 @@ export default function AbaRevisaoIA({ curados = [] }: Props) {
                           {s.titulo_anime || `Anime MAL #${s.mal_id}`}
                         </Link>
                         {s.episodio_numero > 0 && (
-                          <span className="text-xs text-muted font-mono">Ep. {s.episodio_numero}</span>
+                          <span className="text-xs text-muted tabular-nums">Ep. {s.episodio_numero}</span>
                         )}
                       </div>
                       <div className="text-xs text-muted">
@@ -365,7 +365,7 @@ export default function AbaRevisaoIA({ curados = [] }: Props) {
                         type="button"
                         disabled={ocupado === s.id}
                         onClick={() => revisarCollab(s.id, true)}
-                        className={`${botao} bg-gradient-to-r from-holo-1 to-holo-2 text-void font-bold shadow-sm`}
+                        className={`${botao} bg-holo-1 text-void font-bold shadow-sm`}
                       >
                         <Check size={14} /> Aprovar (+15 ₳)
                       </button>
@@ -410,7 +410,7 @@ export default function AbaRevisaoIA({ curados = [] }: Props) {
         {marcados.length > 0 && (
           <div className="flex flex-wrap items-center gap-2 mt-3">
             <span className="text-xs text-muted">{marcados.map(id => mapaCurados.get(id)?.titulo ?? id).join(', ')}</span>
-            <button type="button" onClick={enfileirar} disabled={ocupado === 'enfileirar'} className={`${botao} bg-gradient-to-r from-holo-1 to-holo-2 text-void`}>
+            <button type="button" onClick={enfileirar} disabled={ocupado === 'enfileirar'} className={`${botao} bg-holo-1 text-void`}>
               Enfileirar {marcados.length}
             </button>
           </div>
@@ -427,7 +427,7 @@ export default function AbaRevisaoIA({ curados = [] }: Props) {
           ))}
           <div className="flex items-center gap-2 ml-auto">
             {temItensAtivos && (
-              <span className="inline-flex items-center gap-1.5 text-xs font-mono text-holo-3 bg-holo-3/10 border border-holo-3/30 px-2.5 py-1 rounded-full">
+              <span className="inline-flex items-center gap-1.5 text-xs tabular-nums text-holo-3 bg-holo-3/10 border border-holo-3/30 px-2.5 py-1 rounded-full">
                 <span className="w-2 h-2 rounded-full bg-holo-3 animate-ping" />
                 Tempo real ativo
               </span>
@@ -445,7 +445,7 @@ export default function AbaRevisaoIA({ curados = [] }: Props) {
         </div>
 
         {carregandoInicial ? (
-          <p className="text-muted text-sm py-8 text-center font-mono">Carregando fila da IA...</p>
+          <p className="text-muted text-sm py-8 text-center tabular-nums">Carregando fila da IA...</p>
         ) : visiveis.length === 0 ? (
           <p className="text-muted text-sm">Nada aqui.</p>
         ) : null}
@@ -466,7 +466,7 @@ export default function AbaRevisaoIA({ curados = [] }: Props) {
                   {capaExibicao ? (
                     <img src={capaExibicao} alt={tituloExibicao} className="w-full h-full object-cover" loading="lazy" />
                   ) : (
-                    <span className="text-xs font-mono text-muted-2 text-center px-1">#{item.mal_id}</span>
+                    <span className="text-xs tabular-nums text-muted-2 text-center px-1">#{item.mal_id}</span>
                   )}
                 </Link>
 
@@ -481,7 +481,7 @@ export default function AbaRevisaoIA({ curados = [] }: Props) {
                     </Link>
                     <span className="text-xs text-muted-2">{NOME_TIPO[item.tipo]}</span>
                     <span className={`text-xs border rounded-full px-2 py-0.5 ${COR_STATUS[item.status]}`}>{item.status}</span>
-                    {item.tentativas > 1 && <span className="font-mono text-xs text-muted-2">{item.tentativas} tentativas</span>}
+                    {item.tentativas > 1 && <span className="tabular-nums text-xs text-muted-2">{item.tentativas} tentativas</span>}
                   </header>
 
                   {item.erro && <p className="text-coral text-sm">{item.erro}</p>}
@@ -537,7 +537,7 @@ export default function AbaRevisaoIA({ curados = [] }: Props) {
                         <tbody>
                           {item.resultado.pesquisa.episodios.map(ep => (
                             <tr key={ep.numero} className="border-t border-line">
-                              <td className="py-1.5 pr-3 font-mono">{ep.numero}</td>
+                              <td className="py-1.5 pr-3 tabular-nums">{ep.numero}</td>
                               <td className="pr-3">{ep.titulo || <span className="text-muted-2">não publicado</span>}</td>
                               <td className="pr-3 whitespace-nowrap">{ep.data ? dataLocal(ep.data) : '—'}</td>
                               <td>{(() => {
@@ -597,7 +597,7 @@ export default function AbaRevisaoIA({ curados = [] }: Props) {
 
                   {item.status === 'pronto' && (
                     <div className="flex flex-wrap gap-2">
-                      <button type="button" disabled={ocupado === item.id} onClick={() => aplicar(item)} className={`${botao} bg-gradient-to-r from-holo-1 to-holo-2 text-void`}>
+                      <button type="button" disabled={ocupado === item.id} onClick={() => aplicar(item)} className={`${botao} bg-holo-1 text-void`}>
                         <Check size={12} /> Aplicar
                       </button>
                       {item.tipo === 'sinopse_tags' && (

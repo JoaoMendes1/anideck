@@ -78,7 +78,7 @@ export function AbaOlheiro({ onCurar }: Props) {
             >
               {a.nome}
               {total > 0 && (
-                <span className={`font-mono text-xs font-bold px-1.5 py-0.5 rounded-full ${a.id === 'demanda' ? 'bg-gold/15 text-gold' : 'bg-holo-2/15 text-holo-2'
+                <span className={`tabular-nums text-xs font-bold px-1.5 py-0.5 rounded-full ${a.id === 'demanda' ? 'bg-gold/15 text-gold' : 'bg-holo-2/15 text-holo-2'
                   }`}>
                   {total}
                 </span>
@@ -97,7 +97,7 @@ export function AbaOlheiro({ onCurar }: Props) {
             <button
               onClick={buscarNovas}
               disabled={buscando || enfileirandoIA}
-              className="flex-1 py-2.5 px-4 rounded-full text-xs font-bold bg-gradient-to-r from-holo-1 to-holo-2 text-void disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer transition-opacity"
+              className="flex-1 py-2.5 px-4 rounded-full text-xs font-bold bg-holo-1 text-void disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer transition-opacity"
             >
               {buscando ? 'Buscando na AniList...' : '🔭 Buscar novas sugestões'}
             </button>
@@ -152,7 +152,7 @@ export function AbaOlheiro({ onCurar }: Props) {
                   <div className="p-2.5 flex flex-col gap-1.5 flex-1">
                     <h3 className="font-bold text-xs line-clamp-2 text-text">{s.titulo}</h3>
                     <p className="text-xs text-muted flex-1 line-clamp-2">{s.motivo}</p>
-                    <span className="font-mono text-xs text-holo-1">
+                    <span className="tabular-nums text-xs text-holo-1">
                       afinidade {s.score.toFixed(1)}
                     </span>
 
@@ -162,7 +162,7 @@ export function AbaOlheiro({ onCurar }: Props) {
                       <button
                         type="button"
                         onClick={() => { onCurar(s); remover(s.id) }}
-                        className="h-9 w-full text-xs font-bold rounded-lg bg-gradient-to-r from-holo-1 to-holo-2 text-void hover:opacity-90 cursor-pointer transition-opacity"
+                        className="h-9 w-full text-xs font-bold rounded-lg bg-holo-1 text-void hover:opacity-90 cursor-pointer transition-opacity"
                       >
                         Curar à mão
                       </button>
@@ -259,7 +259,7 @@ export function AbaOlheiro({ onCurar }: Props) {
                       {d.tem_admin && <Crown size={13} className="text-gold shrink-0" />}
                       {d.titulo}
                     </h3>
-                    <p className="font-mono text-xs text-muted-2 truncate">
+                    <p className="tabular-nums text-xs text-muted-2 truncate">
                       mal_id {d.mal_id}
                       {/* Corta o domínio do e-mail. Some quando existir nome de usuário. */}
                       {d.usuarios.length > 0 && ` · ${d.usuarios.map(u => u.split('@')[0]).join(', ')}`}
@@ -267,7 +267,7 @@ export function AbaOlheiro({ onCurar }: Props) {
                     </p>
                   </div>
 
-                  <span className="flex items-center gap-1.5 shrink-0 font-mono text-xs px-2.5 py-1 rounded-full border border-line text-muted">
+                  <span className="flex items-center gap-1.5 shrink-0 tabular-nums text-xs px-2.5 py-1 rounded-full border border-line text-muted">
                     <Users size={12} /> {d.total_usuarios}
                   </span>
 
@@ -293,7 +293,7 @@ export function AbaOlheiro({ onCurar }: Props) {
 
                   <button
                     onClick={() => curarDemanda(d)}
-                    className="shrink-0 text-xs font-bold px-4 py-1.5 rounded-full bg-gradient-to-r from-holo-1 to-holo-2 text-void hover:opacity-90 cursor-pointer transition-opacity"
+                    className="shrink-0 text-xs font-bold px-4 py-1.5 rounded-full bg-holo-1 text-void hover:opacity-90 cursor-pointer transition-opacity"
                   >
                     Manual
                   </button>

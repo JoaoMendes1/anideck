@@ -176,7 +176,7 @@ export default function CuradoriaPersonagens({
                 key={index} 
                 onClick={() => handleEdit(index, char)}
                 className={`w-24 shrink-0 relative group cursor-pointer rounded-lg p-1 transition-all snap-start ${
-                  isEditing ? 'bg-panel-2 ring-1 ring-holo-3 shadow-[0_0_15px_rgba(63,224,240,0.15)]' : 'hover:bg-panel'
+                  isEditing ? 'bg-panel-2 ring-1 ring-holo-3 shadow-[0_0_15px_rgba(111,214,232,0.15)]' : 'hover:bg-panel'
                 }`}
               >
                 <div className="w-full h-32 rounded-md border border-line mb-1.5 overflow-hidden bg-void relative">

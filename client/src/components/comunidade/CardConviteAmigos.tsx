@@ -123,7 +123,7 @@ export default function CardConviteAmigos({ className = '', onResgatado }: Props
           </div>
 
           {convite.especial_admin && (
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold/15 border border-gold/40 text-gold text-xs font-mono font-bold shadow-[0_0_15px_rgba(250,204,21,0.2)]">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold/15 border border-gold/40 text-gold text-xs tabular-nums font-bold shadow-[0_0_15px_rgba(250,204,21,0.2)]">
               <Crown size={13} /> Convite Oficial do Fundador
             </span>
           )}
@@ -147,7 +147,7 @@ export default function CardConviteAmigos({ className = '', onResgatado }: Props
 
         {/* Caixa de Cópia do Link */}
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 mb-4">
-          <div className="flex-1 min-w-0 bg-void/80 border border-line rounded-xl px-3.5 py-2 font-mono text-xs text-muted flex items-center gap-2 overflow-hidden">
+          <div className="flex-1 min-w-0 bg-void/80 border border-line rounded-xl px-3.5 py-2 tabular-nums text-xs text-muted flex items-center gap-2 overflow-hidden">
             <span className="text-muted-2 shrink-0">Código:</span>
             <span className="font-bold text-text truncate">{convite.codigo}</span>
             <span className="text-line shrink-0">|</span>
@@ -160,7 +160,7 @@ export default function CardConviteAmigos({ className = '', onResgatado }: Props
             className={`inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider transition-all cursor-pointer shrink-0 ${
               copiado
                 ? 'bg-green text-void shadow-md'
-                : 'bg-gradient-to-r from-holo-1 to-holo-3 text-void hover:opacity-95 shadow-md'
+                : 'bg-holo-1 text-void hover:opacity-95 shadow-md'
             }`}
           >
             {copiado ? (
@@ -204,7 +204,7 @@ export default function CardConviteAmigos({ className = '', onResgatado }: Props
             <button
               type="button"
               onClick={() => setMostrarResgate(true)}
-              className="text-xs font-mono text-muted hover:text-holo-3 transition-colors cursor-pointer inline-flex items-center gap-1"
+              className="text-xs tabular-nums text-muted hover:text-holo-3 transition-colors cursor-pointer inline-flex items-center gap-1"
             >
               <Sparkles size={12} /> Foi indicado por um amigo? Clique para inserir o código dele →
             </button>
@@ -216,12 +216,12 @@ export default function CardConviteAmigos({ className = '', onResgatado }: Props
                 aria-label="Código de convite de um amigo"
                 value={codigoParaResgatar}
                 onChange={(e) => setCodigoParaResgatar(e.target.value)}
-                className="flex-1 bg-void border border-line rounded-xl px-3.5 py-2 text-xs font-mono text-text placeholder:text-muted-2 outline-none focus:border-holo-3"
+                className="flex-1 bg-void border border-line rounded-xl px-3.5 py-2 text-xs tabular-nums text-text placeholder:text-muted-2 outline-none focus:border-holo-3"
               />
               <button
                 type="submit"
                 disabled={resgatando || !codigoParaResgatar.trim()}
-                className="px-4 py-2 rounded-xl bg-panel-2 border border-line hover:border-holo-3 text-xs font-bold font-mono text-text transition-colors disabled:opacity-50 cursor-pointer inline-flex items-center justify-center gap-1.5"
+                className="px-4 py-2 rounded-xl bg-panel-2 border border-line hover:border-holo-3 text-xs font-bold tabular-nums text-text transition-colors disabled:opacity-50 cursor-pointer inline-flex items-center justify-center gap-1.5"
               >
                 {resgatando ? 'Validando…' : <>Resgatar <ArrowRight size={13} /></>}
               </button>

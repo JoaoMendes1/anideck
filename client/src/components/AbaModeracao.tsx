@@ -403,19 +403,19 @@ export default function AbaModeracao() {
             {fila.map(item => (
               <li key={item.comentario.id} className="p-4 rounded-xl bg-panel-2 border border-line min-w-0">
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] mb-2">
-                  <span className="px-2 py-0.5 rounded-full bg-coral/15 border border-coral/40 text-coral font-mono text-xs font-bold">
+                  <span className="px-2 py-0.5 rounded-full bg-coral/15 border border-coral/40 text-coral tabular-nums text-xs font-bold">
                     {item.denuncias} {item.denuncias === 1 ? 'denúncia' : 'denúncias'}
                   </span>
                   {Object.entries(item.motivos).map(([m, n]) => (
-                    <span key={m} className="font-mono text-xs text-muted">
+                    <span key={m} className="tabular-nums text-xs text-muted">
                       {ROTULO_MOTIVO[m] ?? m}
                       {n > 1 ? ` ×${n}` : ''}
                     </span>
                   ))}
-                  <span className="font-mono text-xs text-muted-2">· última {tempoRelativo(item.ultima_em, agora)}</span>
+                  <span className="tabular-nums text-xs text-muted-2">· última {tempoRelativo(item.ultima_em, agora)}</span>
                 </div>
                 <p className="text-[14px] text-text whitespace-pre-wrap break-words m-0">{item.comentario.texto}</p>
-                <p className="font-mono text-xs text-muted-2 mt-2 mb-0 break-words">
+                <p className="tabular-nums text-xs text-muted-2 mt-2 mb-0 break-words">
                   {item.autor.handle ? `@${item.autor.handle}` : item.autor.nome} em{' '}
                   <Link to={`/anime/${item.comentario.mal_id}#conversa`} className="text-holo-3 hover:underline">
                     {item.titulo_anime || `anime ${item.comentario.mal_id}`} · ep {item.comentario.episode_number}
@@ -470,7 +470,7 @@ export default function AbaModeracao() {
                     min={0}
                     value={regras[c.chave] ?? 0}
                     aoMudar={(valor) => setRegras({ ...regras, [c.chave]: valor })}
-                    className="w-full min-w-0 bg-panel border border-line rounded-lg px-3 py-2 text-sm font-mono outline-none focus:border-holo-3"
+                    className="w-full min-w-0 bg-panel border border-line rounded-lg px-3 py-2 text-sm tabular-nums outline-none focus:border-holo-3"
                   />
                 </label>
               ))}
@@ -491,7 +491,7 @@ export default function AbaModeracao() {
               <button
                 type="button"
                 onClick={() => setRegras({ ...regras, previsoes_ativas: !regras.previsoes_ativas })}
-                className={`px-4 py-2 rounded-xl font-bold font-mono text-xs transition-colors cursor-pointer shrink-0 ${
+                className={`px-4 py-2 rounded-xl font-bold tabular-nums text-xs transition-colors cursor-pointer shrink-0 ${
                   regras.previsoes_ativas
                     ? 'bg-green/20 border border-green text-green'
                     : 'bg-void border border-line text-muted hover:text-text'
@@ -501,7 +501,7 @@ export default function AbaModeracao() {
               </button>
             </div>
 
-            <button type="button" onClick={salvarRegras} disabled={salvandoRegras} className="mt-4 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-holo-1 via-holo-2 to-holo-3 text-void text-sm font-extrabold cursor-pointer disabled:opacity-50">
+            <button type="button" onClick={salvarRegras} disabled={salvandoRegras} className="mt-4 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-holo-1 text-void text-sm font-extrabold cursor-pointer disabled:opacity-50">
               <Save size={14} aria-hidden /> {salvandoRegras ? 'Salvando…' : 'Salvar regras'}
             </button>
           </>
@@ -530,7 +530,7 @@ export default function AbaModeracao() {
                   min={0}
                   value={regrasConvites.anicoins_anfitriao}
                   aoMudar={(valor) => setRegrasConvites({ ...regrasConvites, anicoins_anfitriao: valor })}
-                  className="w-full min-w-0 bg-panel border border-line rounded-lg px-3 py-2 text-sm font-mono outline-none focus:border-holo-3"
+                  className="w-full min-w-0 bg-panel border border-line rounded-lg px-3 py-2 text-sm tabular-nums outline-none focus:border-holo-3"
                 />
               </label>
 
@@ -541,7 +541,7 @@ export default function AbaModeracao() {
                   min={0}
                   value={regrasConvites.xp_anfitriao}
                   aoMudar={(valor) => setRegrasConvites({ ...regrasConvites, xp_anfitriao: valor })}
-                  className="w-full min-w-0 bg-panel border border-line rounded-lg px-3 py-2 text-sm font-mono outline-none focus:border-holo-3"
+                  className="w-full min-w-0 bg-panel border border-line rounded-lg px-3 py-2 text-sm tabular-nums outline-none focus:border-holo-3"
                 />
               </label>
 
@@ -552,7 +552,7 @@ export default function AbaModeracao() {
                   min={0}
                   value={regrasConvites.anicoins_convidado}
                   aoMudar={(valor) => setRegrasConvites({ ...regrasConvites, anicoins_convidado: valor })}
-                  className="w-full min-w-0 bg-panel border border-line rounded-lg px-3 py-2 text-sm font-mono outline-none focus:border-holo-3"
+                  className="w-full min-w-0 bg-panel border border-line rounded-lg px-3 py-2 text-sm tabular-nums outline-none focus:border-holo-3"
                 />
               </label>
 
@@ -565,7 +565,7 @@ export default function AbaModeracao() {
                   min={0}
                   value={regrasConvites.anicoins_convidado_admin}
                   aoMudar={(valor) => setRegrasConvites({ ...regrasConvites, anicoins_convidado_admin: valor })}
-                  className="w-full min-w-0 bg-panel border border-gold/40 rounded-lg px-3 py-2 text-sm font-mono outline-none focus:border-gold text-gold font-bold"
+                  className="w-full min-w-0 bg-panel border border-gold/40 rounded-lg px-3 py-2 text-sm tabular-nums outline-none focus:border-gold text-gold font-bold"
                 />
               </label>
 
@@ -578,7 +578,7 @@ export default function AbaModeracao() {
                   type="text"
                   value={regrasConvites.titulo_convidado_admin}
                   onChange={e => setRegrasConvites({ ...regrasConvites, titulo_convidado_admin: e.target.value })}
-                  className="w-full min-w-0 bg-panel border border-gold/40 rounded-lg px-3 py-2 text-sm font-mono outline-none focus:border-gold text-gold font-bold"
+                  className="w-full min-w-0 bg-panel border border-gold/40 rounded-lg px-3 py-2 text-sm tabular-nums outline-none focus:border-gold text-gold font-bold"
                 />
               </label>
             </div>
@@ -600,7 +600,7 @@ export default function AbaModeracao() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-2">
           <div className="flex items-center gap-2">
             <h2 className="font-manrope font-extrabold text-lg tracking-tight m-0">Clãs & Desafios</h2>
-            <span className="text-xs px-2.5 py-0.5 rounded-full bg-panel-2 border border-line font-mono font-bold text-muted">
+            <span className="text-xs px-2.5 py-0.5 rounded-full bg-panel-2 border border-line tabular-nums font-bold text-muted">
               {denunciasClas.length} pendente(s)
             </span>
           </div>
@@ -641,7 +641,7 @@ export default function AbaModeracao() {
               <div key={d.id} className="p-4 rounded-xl bg-panel-2 border border-line flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="font-mono text-xs font-black text-holo-3">[{d.cla_tag}]</span>
+                    <span className="tabular-nums text-xs font-black text-holo-3">[{d.cla_tag}]</span>
                     <strong className="text-sm">{d.cla_nome}</strong>
                     <span className="text-xs text-muted">
                       · denunciado por {d.denunciante_nome ? `${d.denunciante_nome} (@${d.denunciante_handle})` : d.denunciante_user_id}

@@ -98,7 +98,7 @@ export default function CardPrevisoes({ className = '', malId }: Props) {
           </div>
         </div>
 
-        <span className="font-mono text-xs text-muted bg-panel-2 border border-line px-2.5 py-1 rounded-full shrink-0 tabular-nums">
+        <span className=" text-xs text-muted bg-panel-2 border border-line px-2.5 py-1 rounded-full shrink-0 tabular-nums">
           {previsoes.filter((p) => p.status === 'aberta').length} abertas
         </span>
       </div>
@@ -121,7 +121,7 @@ export default function CardPrevisoes({ className = '', malId }: Props) {
                   {prev.titulo_anime || 'Geral'}
                 </span>
 
-                <div className="flex items-center gap-2 font-mono text-xs">
+                <div className="flex items-center gap-2 tabular-nums text-xs">
                   <span className="text-muted">Prêmio:</span>
                   <span className="font-bold text-gold inline-flex items-center gap-1 tabular-nums">
                     +{prev.recompensa_anicoins} <IconeAniCoin size={12} /> +2x MP
@@ -140,7 +140,7 @@ export default function CardPrevisoes({ className = '', malId }: Props) {
 
               {/* Status de aposta do usuário */}
               {jaApostou ? (
-                <div className="mt-3 p-3 rounded-lg bg-panel-2 border border-green/30 flex items-center justify-between gap-2 text-xs font-mono">
+                <div className="mt-3 p-3 rounded-lg bg-panel-2 border border-green/30 flex items-center justify-between gap-2 text-xs tabular-nums">
                   <div className="flex items-center gap-2 text-green">
                     <CheckCircle2 size={15} />
                     <span>
@@ -156,7 +156,7 @@ export default function CardPrevisoes({ className = '', malId }: Props) {
                   )}
                 </div>
               ) : encerrada ? (
-                <div className="mt-3 p-2.5 rounded-lg bg-panel-2 border border-line text-xs font-mono text-muted flex items-center gap-2">
+                <div className="mt-3 p-2.5 rounded-lg bg-panel-2 border border-line text-xs tabular-nums text-muted flex items-center gap-2">
                   <AlertCircle size={14} />
                   <span>Apostas encerradas para esta previsão.</span>
                 </div>
@@ -173,7 +173,7 @@ export default function CardPrevisoes({ className = '', malId }: Props) {
                           onClick={() => setOpcaoSelecionada((prevMap) => ({ ...prevMap, [prev.id]: opcao.id }))}
                           className={`p-2.5 rounded-xl border text-xs font-bold text-left transition-all cursor-pointer ${
                             selecionada
-                              ? 'bg-holo-1/20 border-holo-1 text-text shadow-[0_0_12px_rgba(63,224,240,0.2)]'
+                              ? 'bg-holo-1/20 border-holo-1 text-text shadow-[0_0_12px_rgba(111,214,232,0.2)]'
                               : 'bg-panel-2 border-line hover:border-line/80 text-muted'
                           }`}
                         >
@@ -186,13 +186,13 @@ export default function CardPrevisoes({ className = '', malId }: Props) {
                   {/* Seleção de Mana e Botão Apostar */}
                   <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-line/40">
                     <div className="flex items-center gap-2">
-                      <span className="font-mono text-xs text-muted">Apostar:</span>
+                      <span className="tabular-nums text-xs text-muted">Apostar:</span>
                       {[5, 10, 15, 20, 25].map((qtd) => (
                         <button
                           key={qtd}
                           type="button"
                           onClick={() => setManaSelecionada((prevMap) => ({ ...prevMap, [prev.id]: qtd }))}
-                          className={`px-2 py-1 rounded-lg font-mono text-xs font-bold transition-colors cursor-pointer ${
+                          className={`px-2 py-1 rounded-lg tabular-nums text-xs font-bold transition-colors cursor-pointer ${
                             manaAtual === qtd
                               ? 'bg-holo-1 text-void'
                               : 'bg-panel-2 border border-line text-muted hover:text-text'
@@ -207,7 +207,7 @@ export default function CardPrevisoes({ className = '', malId }: Props) {
                       type="button"
                       disabled={processando}
                       onClick={() => handleApostar(prev.id)}
-                      className="px-4 py-1.5 rounded-full font-bold text-xs uppercase tracking-wider bg-gradient-to-r from-holo-1 to-holo-3 text-void hover:opacity-95 transition-opacity disabled:opacity-50 cursor-pointer"
+                      className="px-4 py-1.5 rounded-full font-bold text-xs uppercase tracking-wider bg-holo-1 text-void hover:opacity-95 transition-opacity disabled:opacity-50 cursor-pointer"
                     >
                       {processando ? 'Apostando...' : 'Confirmar Previsão'}
                     </button>
@@ -216,7 +216,7 @@ export default function CardPrevisoes({ className = '', malId }: Props) {
               )}
 
               {/* Rodapé da enquete */}
-              <div className="mt-3 flex items-center justify-between text-xs font-mono text-muted-2">
+              <div className="mt-3 flex items-center justify-between text-xs tabular-nums text-muted-2">
                 <span>{prev.total_apostadores} {prev.total_apostadores === 1 ? 'membro apostou' : 'membros apostaram'}</span>
                 <span>{prev.total_mana_apostada} MP acumulado no pote</span>
               </div>

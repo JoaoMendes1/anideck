@@ -22,7 +22,7 @@ interface BadgeProps {
 export default function Badge({ variant = 'neutral', className = '', children }: BadgeProps) {
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-xs font-bold tabular-nums leading-tight whitespace-nowrap ${VARIANT_CLASSES[variant]} ${className}`}
+      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5  text-xs font-bold tabular-nums leading-tight whitespace-nowrap ${VARIANT_CLASSES[variant]} ${className}`}
     >
       {children}
     </span>

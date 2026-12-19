@@ -152,7 +152,7 @@ export default function EscolhaDeItem({
     <div className="flex flex-col gap-2">
       <div className="flex items-center justify-between gap-2">
         <p className="m-0 text-xs font-semibold text-muted">{rotulo}</p>
-        <span className="ml-auto inline-flex items-center gap-1 font-mono text-xs text-gold">
+        <span className="ml-auto inline-flex items-center gap-1 tabular-nums text-xs text-gold">
           <IconeOuro size={12} /> {ouro} de Ouro
         </span>
         <button
@@ -203,8 +203,8 @@ export default function EscolhaDeItem({
                 <div className="min-w-0 flex-1">
                   <p className={`m-0 truncate text-sm font-bold ${estilo.texto}`}>
                     {item.nome}
-                    {nivel > 0 && <span className="ml-1 font-mono text-xs text-gold">+{nivel}</span>}
-                    {item.quantidade > 1 && <span className="ml-1 font-mono text-xs text-muted">×{item.quantidade}</span>}
+                    {nivel > 0 && <span className="ml-1 tabular-nums text-xs text-gold">+{nivel}</span>}
+                    {item.quantidade > 1 && <span className="ml-1 tabular-nums text-xs text-muted">×{item.quantidade}</span>}
                   </p>
                   <p className="m-0 text-xs text-muted">
                     {estilo.rotulo} · {resumoDoItem(item)}
@@ -239,7 +239,7 @@ export default function EscolhaDeItem({
                     </p>
                   )}
                   {!item.equipado && !semCopiaLivre && !item.bloqueado && !item.nao_serve && !item.falta_requisito && (
-                    <p className="m-0 flex flex-wrap gap-x-2 font-mono text-xs">
+                    <p className="m-0 flex flex-wrap gap-x-2 tabular-nums text-xs">
                       <Diferenca valor={dif.vida} rotulo="Vida" />
                       <Diferenca valor={dif.ataque} rotulo="Ataque" />
                       <Diferenca valor={dif.defesa} rotulo="Defesa" />
@@ -259,21 +259,21 @@ export default function EscolhaDeItem({
                   </button>
                 ) : semCopiaLivre ? (
                   <span
-                    className="inline-flex shrink-0 items-center gap-1 rounded-full border border-gold/40 bg-gold/10 px-3 py-1 font-mono text-xs font-bold text-gold"
+                    className="inline-flex shrink-0 items-center gap-1 rounded-full border border-gold/40 bg-gold/10 px-3 py-1 tabular-nums text-xs font-bold text-gold"
                     title={`Este equipamento está em uso por ${emUsoPorTexto}`}
                   >
                     <Lock size={12} aria-hidden="true" /> em uso
                   </span>
                 ) : item.nao_serve ? (
-                  <span className="inline-flex shrink-0 items-center gap-1 font-mono text-xs text-coral">
+                  <span className="inline-flex shrink-0 items-center gap-1 tabular-nums text-xs text-coral">
                     <Ban size={12} aria-hidden="true" /> outra classe
                   </span>
                 ) : item.falta_requisito ? (
-                  <span className="inline-flex shrink-0 items-center gap-1 font-mono text-xs text-coral">
+                  <span className="inline-flex shrink-0 items-center gap-1 tabular-nums text-xs text-coral">
                     <Lock size={12} aria-hidden="true" /> falta atributo
                   </span>
                 ) : item.bloqueado ? (
-                  <span className="inline-flex shrink-0 items-center gap-1 font-mono text-xs text-muted">
+                  <span className="inline-flex shrink-0 items-center gap-1 tabular-nums text-xs text-muted">
                     <Lock size={12} aria-hidden="true" /> nível {item.nivel_minimo}
                   </span>
                 ) : (
@@ -281,13 +281,13 @@ export default function EscolhaDeItem({
                     type="button"
                     onClick={() => trocar(item.id, copiaAlvo)}
                     disabled={salvando}
-                    className="h-10 shrink-0 cursor-pointer rounded-full bg-gradient-to-r from-holo-1 to-holo-3 px-4 text-xs font-extrabold text-void disabled:cursor-wait disabled:opacity-60"
+                    className="h-10 shrink-0 cursor-pointer rounded-full bg-holo-1 px-4 text-xs font-extrabold text-void disabled:cursor-wait disabled:opacity-60"
                   >
                     Equipar
                   </button>
                 )}
                 {item.quantidade > 1 && (
-                  <div className="flex w-full flex-wrap items-center justify-between gap-2 border-t border-line/60 pt-2 font-mono text-xs">
+                  <div className="flex w-full flex-wrap items-center justify-between gap-2 border-t border-line/60 pt-2 tabular-nums text-xs">
                     <span className="text-muted">
                       {copiasLivres === 0
                         ? 'Todas as cópias estão equipadas'
@@ -318,7 +318,7 @@ export default function EscolhaDeItem({
                   </div>
                 )}
                 {item.aprimoramento_maximo !== undefined && (
-                  <div className="flex w-full items-center justify-between gap-2 border-t border-line/60 pt-2 font-mono text-xs">
+                  <div className="flex w-full items-center justify-between gap-2 border-t border-line/60 pt-2 tabular-nums text-xs">
                     <span className="text-muted">
                       Aprimoramento +{nivel} de +{item.aprimoramento_maximo}
                     </span>

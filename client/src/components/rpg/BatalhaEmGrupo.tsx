@@ -11,7 +11,7 @@ import ControleDeVelocidade from './ControleDeVelocidade'
 import IconeDoMonstro from './IconeDoMonstro'
 import IconeOuro from '../IconeOuro'
 
-const CORES_HEROI = ['bg-gradient-to-r from-holo-2 to-holo-3', 'bg-gradient-to-r from-gold to-coral', 'bg-gradient-to-r from-green to-holo-3']
+const CORES_HEROI = ['bg-holo-2', 'bg-gradient-to-r from-gold to-coral', 'bg-gradient-to-r from-green to-holo-3']
 
 function Barra({ rotulo, atual, maximo, cor, apagada }: { rotulo: string; atual: number; maximo: number; cor: string; apagada?: boolean }) {
   const pct = maximo > 0 ? Math.max(0, Math.min(100, (atual / maximo) * 100)) : 0
@@ -171,7 +171,7 @@ export default function BatalhaEmGrupo({
             </ul>
           ) : null}
           <div className="grid grid-cols-1 gap-2 sm:flex sm:flex-wrap">
-            <button type="button" onClick={aoVoltar} className="h-11 cursor-pointer rounded-full bg-gradient-to-r from-holo-1 via-holo-2 to-holo-3 px-5 text-xs font-extrabold text-void">
+            <button type="button" onClick={aoVoltar} className="h-11 cursor-pointer rounded-full bg-holo-1 px-5 text-xs font-extrabold text-void">
               {rotuloVoltar}
             </button>
             {(recompensa?.bilhetes ?? 0) > 0 && (

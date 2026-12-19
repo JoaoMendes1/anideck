@@ -177,7 +177,7 @@ export default function CuradoriaLinks({
                 <ExternalLink size={14} className={editando ? 'text-holo-3 shrink-0' : 'text-muted-2 shrink-0'} />
                 <div className="min-w-0 flex-1">
                   <div className={`text-xs font-bold ${editando ? 'text-holo-3' : 'text-text'}`}>{link.platform}</div>
-                  <div className="text-xs text-muted-2 truncate font-mono">{link.url}</div>
+                  <div className="text-xs text-muted-2 truncate tabular-nums">{link.url}</div>
                 </div>
                 <button
                   type="button"

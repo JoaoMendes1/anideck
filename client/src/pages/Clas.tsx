@@ -198,13 +198,13 @@ export default function Clas() {
               className={`inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl font-bold transition-all cursor-pointer ${
                 bloqueioFundar
                   ? 'border border-line bg-panel-2 text-muted hover:text-text'
-                  : 'bg-gradient-to-r from-holo-2 to-holo-3 text-void shadow-[0_0_20px_rgba(34,211,238,0.3)] hover:opacity-95'
+                  : 'bg-holo-2 text-void shadow-[0_0_20px_rgba(34,211,238,0.3)] hover:opacity-95'
               }`}
             >
               {bloqueioFundar ? <Lock size={16} /> : <Plus size={18} />}
               <span>Fundar um Clã</span>
             </button>
-            <p id="clas-requisito-fundar" className="m-0 inline-flex items-center justify-center md:justify-end gap-1.5 font-mono text-xs text-muted">
+            <p id="clas-requisito-fundar" className="m-0 inline-flex items-center justify-center md:justify-end gap-1.5 tabular-nums text-xs text-muted">
               Nível {regrasFundacao.nivel_minimo} ·
               <IconeAniCoin size={13} /> {regrasFundacao.custo.toLocaleString('pt-BR')} AniCoins
             </p>
@@ -227,7 +227,7 @@ export default function Clas() {
               </div>
               <div>
                 <div className="flex items-center gap-2 flex-wrap">
-                  <span className="px-2 py-0.5 rounded-md bg-holo-3/20 border border-holo-3/40 text-holo-3 font-mono font-black text-xs">
+                  <span className="px-2 py-0.5 rounded-md bg-holo-3/20 border border-holo-3/40 text-holo-3 tabular-nums font-black text-xs">
                     [{meuCla.tag}]
                   </span>
                   <h2 className="text-2xl font-black">{meuCla.nome}</h2>
@@ -278,7 +278,7 @@ export default function Clas() {
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="text-xs font-mono font-bold text-holo-3">[{c.cla_tag}]</span>
+                      <span className="text-xs tabular-nums font-bold text-holo-3">[{c.cla_tag}]</span>
                       <span className="font-bold text-sm">{c.cla_nome}</span>
                     </div>
                     <span className="text-xs text-muted block">Convidado por {c.convidado_por_nome}</span>
@@ -356,7 +356,7 @@ export default function Clas() {
           {!busca && !session && (
             <Link
               to="/login"
-              className="inline-flex items-center justify-center gap-2 mt-5 px-5 py-2.5 rounded-full text-xs font-extrabold text-void bg-gradient-to-r from-holo-1 to-holo-3 hover:opacity-90 transition-opacity"
+              className="inline-flex items-center justify-center gap-2 mt-5 px-5 py-2.5 rounded-full text-xs font-extrabold text-void bg-holo-1 hover:opacity-90 transition-opacity"
             >
               Entrar para fundar um clã
             </Link>
@@ -381,7 +381,7 @@ export default function Clas() {
                       </div>
                       <div>
                         <div className="flex items-center gap-1.5">
-                          <span className="font-mono text-xs font-black text-holo-3">[{cla.tag}]</span>
+                          <span className="tabular-nums text-xs font-black text-holo-3">[{cla.tag}]</span>
                           <span className="text-xs text-muted flex items-center gap-1">
                             {cla.tipo === 'aberto' ? <Globe size={11} /> : <Lock size={11} />}
                             {cla.tipo === 'aberto' ? 'Aberto' : 'Convite'}
@@ -596,7 +596,7 @@ export default function Clas() {
                 <button
                   type="submit"
                   disabled={criando}
-                  className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-holo-2 to-holo-3 text-void font-bold text-xs shadow-md hover:opacity-90 transition-opacity cursor-pointer disabled:opacity-50"
+                  className="px-6 py-2.5 rounded-xl bg-holo-2 text-void font-bold text-xs shadow-md hover:opacity-90 transition-opacity cursor-pointer disabled:opacity-50"
                 >
                   {criando ? 'Fundando...' : `Fundar por ${regrasFundacao.custo.toLocaleString('pt-BR')} AniCoins`}
                 </button>

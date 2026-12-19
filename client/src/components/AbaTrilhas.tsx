@@ -106,7 +106,7 @@ export default function AbaTrilhas() {
         <button type="button" onClick={novaTrilha} className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-line bg-panel text-sm font-bold hover:border-holo-2 cursor-pointer">
           <Plus size={16} /> Nova trilha
         </button>
-        <button type="button" onClick={salvar} disabled={salvando} className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-holo-1 to-holo-2 text-void text-sm font-bold disabled:opacity-60 cursor-pointer">
+        <button type="button" onClick={salvar} disabled={salvando} className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-holo-1 text-void text-sm font-bold disabled:opacity-60 cursor-pointer">
           <Save size={16} /> {salvando ? 'Salvando...' : 'Salvar trilhas'}
         </button>
       </div>
@@ -136,7 +136,7 @@ export default function AbaTrilhas() {
             <ol className="flex flex-col gap-1.5">
               {t.mal_ids.map((id, pos) => (
                 <li key={id} className="flex items-center gap-2 bg-panel-2 border border-line rounded-lg px-3 py-1.5 text-sm">
-                  <span className="font-mono text-xs text-muted-2 w-5">{pos + 1}</span>
+                  <span className="tabular-nums text-xs text-muted-2 w-5">{pos + 1}</span>
                   <span className="flex-1 truncate">{tituloPorId.get(id) ?? `mal_id ${id} (fora do catálogo)`}</span>
                   <button type="button" aria-label="Subir" onClick={() => atualizar(t.id, { mal_ids: mover(t.mal_ids, pos, pos - 1) })} className="p-1 text-muted hover:text-text cursor-pointer"><ArrowUp size={14} /></button>
                   <button type="button" aria-label="Descer" onClick={() => atualizar(t.id, { mal_ids: mover(t.mal_ids, pos, pos + 1) })} className="p-1 text-muted hover:text-text cursor-pointer"><ArrowDown size={14} /></button>

@@ -55,7 +55,7 @@ function IndicadorVariacao({ atual, anterior }: { atual?: number; anterior?: num
 
     return (
         <span
-            className={`flex items-center font-mono text-xs font-extrabold tabular-nums leading-none select-none ${subiu ? 'text-green' : 'text-coral'
+            className={`flex items-center  text-xs font-extrabold tabular-nums leading-none select-none ${subiu ? 'text-green' : 'text-coral'
                 }`}
             title={`${subiu ? 'Subiu' : 'Caiu'} ${Math.abs(diferenca)} ${Math.abs(diferenca) === 1 ? 'posição' : 'posições'} desde o mês passado`}
         >
@@ -91,7 +91,7 @@ export default function RankingCard({ anime, rank, mostrarVariacao, isSaved, isF
                         className={`${rank <= 3 ? 'w-[72px] sm:w-20' : 'w-[62px] sm:w-[70px]'} aspect-[2/3] rounded-xl object-cover bg-panel-2 border border-line`}
                     />
                     <span
-                        className={`absolute -top-1.5 -left-1.5 flex items-center justify-center w-[22px] h-[22px] rounded-full font-mono text-xs font-extrabold tabular-nums select-none ${rankBadgeClass}`}
+                        className={`absolute -top-1.5 -left-1.5 flex items-center justify-center w-[22px] h-[22px] rounded-full  text-xs font-extrabold tabular-nums select-none ${rankBadgeClass}`}
                     >
                         {rank}
                     </span>
@@ -118,7 +118,7 @@ export default function RankingCard({ anime, rank, mostrarVariacao, isSaved, isF
                 </div>
 
                 {/* Linha 1: Status e Episódios */}
-                <div className="flex items-center gap-1.5 font-mono text-xs text-muted overflow-hidden">
+                <div className="flex items-center gap-1.5 tabular-nums text-xs text-muted overflow-hidden">
                     {anime.genres?.[0] && (
                         <span className={`px-1.5 py-[2px] rounded border font-bold font-manrope shrink-0 leading-none ${getCategoryTheme(anime.genres[0].name)}`}>
                             {anime.genres[0].name}
@@ -128,7 +128,7 @@ export default function RankingCard({ anime, rank, mostrarVariacao, isSaved, isF
                 </div>
 
                 {/* Linha 2: Transparência das notas */}
-                <div className="font-mono text-xs mt-0.5 select-none truncate leading-none">
+                <div className="tabular-nums text-xs mt-0.5 select-none truncate leading-none">
                     {anime.bayesian_score ? (
                         <>
                             <span className="font-bold text-muted-2">AniList: ★ {anime.score > 0 ? anime.score.toFixed(1) : 'N/A'}</span>
@@ -143,7 +143,7 @@ export default function RankingCard({ anime, rank, mostrarVariacao, isSaved, isF
             {/* COLUNA DA DIREITA */}
             <div className="relative z-30 flex flex-col items-center justify-between shrink-0 w-[60px] sm:w-[64px] h-full gap-2">
                 <div className="flex flex-col items-center justify-center pt-1">
-                    <span className="font-mono text-sm sm:text-[15px] font-extrabold tabular-nums text-gold select-none leading-none">
+                    <span className=" text-sm sm:text-[15px] font-extrabold tabular-nums text-gold select-none leading-none">
                         ★ {anime.bayesian_score ? anime.bayesian_score.toFixed(1) : (anime.score > 0 ? anime.score.toFixed(1) : 'N/A')}
                     </span>
                     <span className={`text-xs font-bold mt-1 leading-none select-none ${anime.bayesian_score ? 'text-gold/75': 'text-muted-2'}`}>

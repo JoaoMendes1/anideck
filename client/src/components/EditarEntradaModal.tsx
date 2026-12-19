@@ -280,7 +280,7 @@ export default function EditarEntradaModal({ entrada, onFechar, onSalvar, onExcl
             <div className="surface-glass rounded-2xl p-6 max-w-md w-full text-center shadow-2xl animate-in zoom-in-95 duration-200">
                 <h3 className="font-manrope font-extrabold text-text text-lg tracking-tight mb-2">Episódios no histórico</h3>
                 <p className="text-sm text-muted mb-3">
-                    Você tem <span className="text-holo-3 font-bold font-mono">{totalEpisodiosAssistidos}</span> episódio{totalEpisodiosAssistidos === 1 ? '' : 's'} marcado{totalEpisodiosAssistidos === 1 ? '' : 's'} como assistido{totalEpisodiosAssistidos === 1 ? '' : 's'}. O que deseja fazer ao mover para <strong>"Quero Assistir"</strong>?
+                    Você tem <span className="text-holo-3 font-bold tabular-nums">{totalEpisodiosAssistidos}</span> episódio{totalEpisodiosAssistidos === 1 ? '' : 's'} marcado{totalEpisodiosAssistidos === 1 ? '' : 's'} como assistido{totalEpisodiosAssistidos === 1 ? '' : 's'}. O que deseja fazer ao mover para <strong>"Quero Assistir"</strong>?
                 </p>
 
                 <div className="bg-coral/10 border border-coral/30 rounded-xl p-3 mb-5 text-left">
@@ -370,7 +370,7 @@ export default function EditarEntradaModal({ entrada, onFechar, onSalvar, onExcl
                                         type="button"
                                         onClick={() => setStatus(opt)}
                                         className={`select-none px-3 py-1.5 rounded-full text-xs font-bold transition-all duration-200 cursor-pointer border ${status === opt
-                                            ? 'bg-holo-2/20 border-holo-2 text-holo-2 shadow-[0_0_10px_rgba(123,92,255,0.2)]'
+                                            ? 'bg-holo-2/20 border-holo-2 text-holo-2 shadow-[0_0_10px_rgba(155,140,255,0.2)]'
                                             : 'bg-panel-2 border-line text-muted hover:border-holo-2 hover:text-text'
                                             }`}
                                     >
@@ -464,7 +464,7 @@ export default function EditarEntradaModal({ entrada, onFechar, onSalvar, onExcl
                                 type="button"
                                 onClick={handleSalvar}
                                 disabled={salvando}
-                                className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-holo-1 to-holo-2 text-void text-sm font-extrabold cursor-pointer hover:opacity-90 disabled:opacity-50 flex items-center justify-center min-w-[100px]"
+                                className="px-6 py-2.5 rounded-xl bg-holo-1 text-void text-sm font-extrabold cursor-pointer hover:opacity-90 disabled:opacity-50 flex items-center justify-center min-w-[100px]"
                             >
                                 {salvando ? (
                                     <div className="w-4 h-4 border-2 border-void/30 border-t-void rounded-full animate-spin"></div>

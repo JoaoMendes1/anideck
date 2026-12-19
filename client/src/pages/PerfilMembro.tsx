@@ -184,7 +184,7 @@ export default function PerfilMembro() {
             ? `Não existe perfil público para @${handle}. Ele pode ter escondido o perfil ou trocado de @.`
             : 'Não foi possível carregar este perfil agora. Tente de novo em instantes.'}
         </p>
-        <Link to="/membros" className="inline-block px-5 py-2.5 rounded-full text-xs font-extrabold text-void bg-gradient-to-r from-holo-1 via-holo-2 to-holo-3 shadow-md">
+        <Link to="/membros" className="inline-block px-5 py-2.5 rounded-full text-xs font-extrabold text-void bg-holo-1 shadow-md">
           Ver ranking de membros
         </Link>
       </div>
@@ -202,7 +202,7 @@ export default function PerfilMembro() {
       <section className={`relative overflow-hidden rounded-2xl border border-line p-5 sm:p-7 mb-6 ${obterClasseTemaPerfil(perfil.tema_perfil)}`}>
         <div className="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-holo-2/15 blur-3xl pointer-events-none" aria-hidden />
         <div className="relative flex flex-col sm:flex-row sm:items-center gap-5">
-          <span className={`shrink-0 rounded-2xl shadow-[0_0_40px_rgba(123,92,255,0.25)] ${obterClasseMoldura(perfil.moldura)}`}>
+          <span className={`shrink-0 rounded-2xl shadow-[0_0_40px_rgba(155,140,255,0.25)] ${obterClasseMoldura(perfil.moldura)}`}>
             <AvatarMontavel avatar={perfil.avatar ?? { base: 'quadrado' }} retrato={retratoDoEstagio(perfil.estagio, perfil.personagem_base)} filtro={filtroDoVisual(perfil.estagio)} nome={perfil.nome} tamanho={96} />
           </span>
           <div className="min-w-0 flex-1">
@@ -222,7 +222,7 @@ export default function PerfilMembro() {
                 </span>
               )}
               <SeloEquipe handle={perfil.handle} grande />
-              <span className="font-mono text-xs text-muted-2 inline-flex items-center gap-1">
+              <span className="tabular-nums text-xs text-muted-2 inline-flex items-center gap-1">
                 <CalendarDays size={11} aria-hidden /> membro desde {desde.toLocaleDateString('pt-BR', { month: 'short', year: 'numeric' })}
               </span>
             </div>
@@ -233,7 +233,7 @@ export default function PerfilMembro() {
               {perfil.cla_tag && <TagCla tag={perfil.cla_tag} />}
               {renderizarEmblema(perfil.emblema, 'md')}
             </div>
-            <p className="font-mono text-[12px] text-muted mt-1 mb-0 flex flex-wrap items-center gap-x-2 gap-y-1">
+            <p className="tabular-nums text-[12px] text-muted mt-1 mb-0 flex flex-wrap items-center gap-x-2 gap-y-1">
               <span>
                 @{perfil.handle} · <span className="text-text">{perfil.titulo_rank}</span>
               </span>
@@ -244,12 +244,12 @@ export default function PerfilMembro() {
                 </span>
               )}
               {social && !social.sou_eu && !souEu && social.amigos && (
-                <span className="inline-flex items-center gap-1 rounded-full border border-green/45 bg-green/15 px-2 py-0.5 font-mono text-xs font-bold text-green">
+                <span className="inline-flex items-center gap-1 rounded-full border border-green/45 bg-green/15 px-2 py-0.5 tabular-nums text-xs font-bold text-green">
                   Amigos
                 </span>
               )}
               {social && !social.sou_eu && !souEu && !social.amigos && social.ele_me_segue && (
-                <span className="inline-flex items-center gap-1 rounded-full border border-holo-3/45 bg-holo-3/12 px-2 py-0.5 font-mono text-xs font-bold text-holo-3">
+                <span className="inline-flex items-center gap-1 rounded-full border border-holo-3/45 bg-holo-3/12 px-2 py-0.5 tabular-nums text-xs font-bold text-holo-3">
                   Segue você
                 </span>
               )}
@@ -283,7 +283,7 @@ export default function PerfilMembro() {
                   <button
                     type="button"
                     onClick={() => setModalDueloAberto(true)}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold bg-gradient-to-r from-holo-1 to-holo-3 text-void hover:opacity-90 transition-opacity cursor-pointer shadow-md"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold bg-holo-1 text-void hover:opacity-90 transition-opacity cursor-pointer shadow-md"
                   >
                     <Swords size={13} /> Duelar comigo
                   </button>
@@ -338,14 +338,14 @@ export default function PerfilMembro() {
                   <li key={g.genero}>
                     <div className="flex items-center justify-between text-[12.5px] mb-1 gap-2">
                       <span className="text-muted truncate">{g.genero}</span>
-                      <span className="font-mono text-xs text-muted-2 shrink-0">
+                      <span className="tabular-nums text-xs text-muted-2 shrink-0">
                         {g.total_vistos} {g.total_vistos === 1 ? 'anime' : 'animes'} ·{' '}
                         <b className={g.nivel >= 3 ? 'text-gold' : g.nivel >= 1 ? 'text-holo-2' : 'text-muted-2'}>{g.rotulo_nivel}</b>
                       </span>
                     </div>
                     <div className="h-1.5 rounded-full bg-panel-2 overflow-hidden">
                       <div
-                        className="h-full bg-gradient-to-r from-holo-1 to-holo-2"
+                        className="h-full bg-holo-1"
                         style={{ width: `${Math.round((g.total_vistos / Math.max(1, perfil.generos![0].total_vistos)) * 100)}%` }}
                       />
                     </div>
@@ -379,7 +379,7 @@ export default function PerfilMembro() {
               ))}
             </div>
             {(perfil.rpg?.maior_aprimoramento ?? 0) > 0 && (
-              <p className="font-mono text-xs text-muted-2 mt-3 mb-0 inline-flex items-center gap-1.5">
+              <p className="tabular-nums text-xs text-muted-2 mt-3 mb-0 inline-flex items-center gap-1.5">
                 <Hammer size={12} aria-hidden /> Maior aprimoramento: <b className="text-text">+{perfil.rpg!.maior_aprimoramento}</b>
               </p>
             )}
@@ -410,17 +410,17 @@ export default function PerfilMembro() {
 
         <aside className="rounded-2xl bg-panel border border-line p-5">
           <h2 className="font-anton text-base uppercase m-0 mb-1">No deck</h2>
-          <p className="font-mono text-xs text-muted-2 mt-0 mb-4">{totalNoDeck} {totalNoDeck === 1 ? 'obra' : 'obras'} · os títulos ficam privados</p>
+          <p className="tabular-nums text-xs text-muted-2 mt-0 mb-4">{totalNoDeck} {totalNoDeck === 1 ? 'obra' : 'obras'} · os títulos ficam privados</p>
           {status.length > 0 ? (
             <ul className="list-none m-0 p-0 space-y-2.5">
               {status.map(s => (
                 <li key={s}>
                   <div className="flex items-center justify-between text-[12.5px] mb-1">
                     <span className="text-muted">{s}</span>
-                    <b className="font-mono text-text">{perfil.status[s]}</b>
+                    <b className="tabular-nums text-text">{perfil.status[s]}</b>
                   </div>
                   <div className="h-1.5 rounded-full bg-panel-2 overflow-hidden">
-                    <div className="h-full bg-gradient-to-r from-holo-2 to-holo-3" style={{ width: `${Math.round((perfil.status[s] / Math.max(1, totalNoDeck)) * 100)}%` }} />
+                    <div className="h-full bg-holo-2" style={{ width: `${Math.round((perfil.status[s] / Math.max(1, totalNoDeck)) * 100)}%` }} />
                   </div>
                 </li>
               ))}
@@ -446,7 +446,7 @@ export default function PerfilMembro() {
                 </div>
                 <div className="min-w-0 flex-1">
                   <span className="font-bold text-xs text-text block truncate">{p.nome}</span>
-                  <span className="font-mono text-xs text-holo-3 block mt-0.5">{p.papel || 'Favorito'}</span>
+                  <span className="tabular-nums text-xs text-holo-3 block mt-0.5">{p.papel || 'Favorito'}</span>
                 </div>
               </div>
             ))}

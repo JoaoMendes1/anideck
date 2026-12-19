@@ -88,7 +88,7 @@ export default function OnboardingGostoModal({
               1. O que você mais curte assistir? ({favoritos.length} selecionados)
             </span>
             {favoritos.length < 3 && (
-              <span className="text-xs font-mono text-gold">Escolha {3 - favoritos.length}+</span>
+              <span className="text-xs tabular-nums text-gold">Escolha {3 - favoritos.length}+</span>
             )}
           </div>
           <div className="flex flex-wrap gap-2">
@@ -101,7 +101,7 @@ export default function OnboardingGostoModal({
                   onClick={() => alternarFavorito(nome)}
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold border transition-all cursor-pointer ${
                     ativo
-                      ? 'bg-gradient-to-r from-holo-1 to-holo-2 text-void border-transparent shadow-sm'
+                      ? 'bg-holo-1 text-void border-transparent shadow-sm'
                       : 'bg-panel-2 border-line text-muted hover:border-holo-2 hover:text-text'
                   }`}
                 >
@@ -155,7 +155,7 @@ export default function OnboardingGostoModal({
             type="button"
             disabled={salvando || favoritos.length === 0}
             onClick={() => concluir(false)}
-            className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-holo-1 to-holo-2 text-void text-xs font-extrabold cursor-pointer hover:opacity-95 disabled:opacity-40"
+            className="px-5 py-2.5 rounded-xl bg-holo-1 text-void text-xs font-extrabold cursor-pointer hover:opacity-95 disabled:opacity-40"
           >
             {salvando ? 'Salvando...' : 'Salvar preferências'}
           </button>

@@ -296,7 +296,7 @@ export default function Rankings() {
                         }}
                         className={`text-xs sm:text-[13px] font-bold px-3.5 py-2 sm:px-5 sm:py-2.5 rounded-full border transition-all cursor-pointer ${
                             modoRanking === 'top_global'
-                                ? 'bg-gradient-to-r from-holo-1 via-holo-2 to-holo-3 text-void border-transparent shadow-[0_0_16px_rgba(34,211,238,0.28)]'
+                                ? 'bg-holo-1 text-void border-transparent shadow-[0_0_16px_rgba(34,211,238,0.28)]'
                                 : 'surface-glass text-muted hover:border-holo-3/50 hover:text-text'
                         }`}
                     >
@@ -337,7 +337,7 @@ export default function Rankings() {
                 <div className="mb-3 sm:mb-6">
                     {modoRanking === 'top_global' && (
                         <>
-                            <p className="font-mono text-xs text-holo-3 tracking-widest mb-1.5 select-none hidden sm:block">// ranking global bayesiano</p>
+                            <p className="tabular-nums text-xs text-holo-3 tracking-widest mb-1.5 select-none hidden sm:block">// ranking global bayesiano</p>
                             <div className="flex items-center gap-3 mb-1.5">
                                 <h1 className="font-anton text-xl sm:text-3xl md:text-4xl uppercase text-text select-none m-0">Os Mais Aclamados</h1>
                                 <button
@@ -354,14 +354,14 @@ export default function Rankings() {
                             <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between text-muted text-sm select-none">
                                 <p className="m-0 hidden sm:block">Direto da base pública da AniList — ranking ponderado com média bayesiana para evitar distorções de nicho.</p>
                                 {lastUpdated && selectedSort === 'POPULARITY_DESC' && activeFilterCount === 0 && (
-                                    <p className="flex items-center gap-1.5 text-xs font-mono text-holo-3 bg-holo-3/10 px-3 py-1 rounded-full border border-holo-3/20 w-fit mt-2 sm:mt-0">
+                                    <p className="flex items-center gap-1.5 text-xs tabular-nums text-holo-3 bg-holo-3/10 px-3 py-1 rounded-full border border-holo-3/20 w-fit mt-2 sm:mt-0">
                                         ⏳ Atualizado às {new Date(lastUpdated).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}
                                     </p>
                                 )}
                             </div>
                             {showCredibilityInfo && (
                                 <div className="surface-glass border-holo-3/35 shadow-[0_0_20px_rgba(34,211,238,0.08)] rounded-2xl p-4 mt-3 text-sm text-muted animate-in fade-in slide-in-from-top-2">
-                                    <p className="text-holo-3 font-bold mb-1 font-mono tracking-wide">A MATEMÁTICA DA CREDIBILIDADE 🧠</p>
+                                    <p className="text-holo-3 font-bold mb-1 tabular-nums tracking-wide">A MATEMÁTICA DA CREDIBILIDADE 🧠</p>
                                     <p className="mb-2 leading-relaxed">
                                         Em rankings comuns, obras de nicho com pouquíssimos votos &quot;nota 10&quot; acabam ultrapassando clássicos globais injustamente. 
                                         Para resolver isso, o AniDeck aplica uma <strong className="text-text">Média Bayesiana</strong>.
@@ -377,7 +377,7 @@ export default function Rankings() {
 
                     {modoRanking === 'em_alta' && (
                         <>
-                            <p className="font-mono text-xs text-coral tracking-widest mb-1.5 select-none hidden sm:block">// animes em lançamento</p>
+                            <p className="tabular-nums text-xs text-coral tracking-widest mb-1.5 select-none hidden sm:block">// animes em lançamento</p>
                             <h1 className="font-anton text-xl sm:text-3xl md:text-4xl uppercase text-text select-none m-0 mb-1.5">Em Alta na Temporada</h1>
                             <p className="text-muted text-sm select-none m-0 line-clamp-2 sm:line-clamp-none">
                                 As obras que estão sendo lançadas neste trimestre com maior volume de discussão e acompanhamento.
@@ -387,7 +387,7 @@ export default function Rankings() {
 
                     {modoRanking === 'clima' && (
                         <>
-                            <p className="font-mono text-xs text-holo-2 tracking-widest mb-1.5 select-none hidden sm:block">// termômetro da comunidade</p>
+                            <p className="tabular-nums text-xs text-holo-2 tracking-widest mb-1.5 select-none hidden sm:block">// termômetro da comunidade</p>
                             <h1 className="font-anton text-xl sm:text-3xl md:text-4xl uppercase text-text select-none m-0 mb-1.5">Clima da Temporada</h1>
                             <p className="text-muted text-sm select-none m-0 line-clamp-2 sm:line-clamp-none">
                                 Rankings de sentimentos e reações reais marcados episódio a episódio pela comunidade.
@@ -413,7 +413,7 @@ export default function Rankings() {
                         <SlidersHorizontal size={14} />
                         Filtros
                         {activeFilterCount > 0 && (
-                            <span className="flex items-center justify-center w-5 h-5 rounded-full bg-gradient-to-r from-holo-1 to-holo-2 text-void text-xs font-black">
+                            <span className="flex items-center justify-center w-5 h-5 rounded-full bg-holo-1 text-void text-xs font-black">
                                 {activeFilterCount}
                             </span>
                         )}

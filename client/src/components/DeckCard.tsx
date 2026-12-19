@@ -58,7 +58,7 @@ export default function DeckCard({ entrada, animeLocal, gradientClass, onEdit }:
                 mostraSelosDeAr && (
                     <>
                         {acabouDeLancar && <span className="select-none text-[8.5px] leading-none font-black px-1.5 py-1 rounded-md bg-coral text-white shadow-[0_0_10px_rgba(255,92,108,0.5)] uppercase tracking-widest">Novo EP</span>}
-                        {lancaHoje && !acabouDeLancar && <span className="select-none text-[8.5px] leading-none font-black px-1.5 py-1 rounded-md bg-holo-3 text-void shadow-[0_0_10px_rgba(63,224,240,0.5)] uppercase tracking-widest">Hoje</span>}
+                        {lancaHoje && !acabouDeLancar && <span className="select-none text-[8.5px] leading-none font-black px-1.5 py-1 rounded-md bg-holo-3 text-void shadow-[0_0_10px_rgba(111,214,232,0.5)] uppercase tracking-widest">Hoje</span>}
                         {lancaAmanha && !acabouDeLancar && <span className="select-none text-[8.5px] leading-none font-black px-1.5 py-1 rounded-md bg-gold text-void shadow-[0_0_10px_rgba(255,197,66,0.5)] uppercase tracking-widest">Amanhã</span>}
                     </>
                 )

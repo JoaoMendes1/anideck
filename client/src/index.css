@@ -1,4 +1,4 @@
-/* 1. As fontes do projeto (Anton, Manrope e JetBrains Mono) são servidas pelo próprio site:
+/* 1. As fontes do projeto (Anton e Manrope) são servidas pelo próprio site:
       ver fontes.css, importado antes deste arquivo em main.tsx. */
 
 /* 2. Importa o Tailwind CSS */
@@ -6,33 +6,34 @@
 
 /* 3. A diretiva @theme ensina nossas cores e fontes oficiais ao Tailwind */
 @theme {
-  /* Paleta Holo Evoluído — ver docs/DESIGN_TOKENS.md */
-  --color-void: #07050E;
-  --color-panel: #100C1E;
-  --color-panel-2: #17122B;
-  --color-panel-3: #211A3D;
-  --color-line: #271E42;
-  --color-text: #F6F4FF;
-  --color-muted: #B6ABD8;
-  --color-muted-2: #7C6FA8;
-  --color-holo-1: #FF4FD8;
-  --color-holo-2: #7B5CFF;
-  --color-holo-3: #3FE0F0;
-  --color-gold: #FFC542;
-  --color-green: #a0ff78;
-  --color-coral: #FF5C6C;
-  --color-mana: #4DA3FF;
+  /* Paleta Noite (padrão) — ver docs/DESIGN_TOKENS.md. Índigo de tinta no fundo, sakura como
+     a cor única de ação, lilás como apoio e ciano-lua para foco e item ativo. */
+  --color-void: #0A1020;
+  --color-panel: #111A2E;
+  --color-panel-2: #17223A;
+  --color-panel-3: #1F2C48;
+  --color-line: #283754;
+  --color-text: #F2F1F6;
+  --color-muted: #AEB6CC;
+  --color-muted-2: #7D86A1;
+  --color-holo-1: #FF8AB3;
+  --color-holo-2: #9B8CFF;
+  --color-holo-3: #6FD6E8;
+  --color-gold: #FFC965;
+  --color-green: #7EE3A0;
+  --color-coral: #FF6B78;
+  --color-mana: #6AAEFF;
   /* Status do deck nos gráficos: fixos em todos os temas, para legenda e fatia nunca divergirem. */
-  --color-status-assistindo: #3FE0F0;
-  --color-status-em-dia: #A0FF78;
-  --color-status-completo: #FFC542;
-  --color-status-dropado: #7C70A8;
-  --color-status-quero: #FF4FD8;
+  --color-status-assistindo: #6FD6E8;
+  --color-status-em-dia: #7EE3A0;
+  --color-status-completo: #FFC965;
+  --color-status-dropado: #7D86A1;
+  --color-status-quero: #FF8AB3;
 
   /* Fontes mapeadas para usarmos classes como font-anton */
   --font-manrope: 'Manrope', sans-serif;
   --font-anton: 'Anton', sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+  --font-mono: 'Manrope', sans-serif;
 }
 
 /* 3.1 Cores decorativas de gradiente.
@@ -40,18 +41,18 @@
    de design — não devem virar utilitário Tailwind nem entrar no DESIGN_TOKENS.md.
    Ficam aqui para que um tema consiga sobrescrevê-las. */
 :root {
-  --grad-card-1: #3a1a4a;
-  --grad-card-2: #1a3d4a;
-  --grad-card-3: #4a1a2f;
-  --grad-card-4: #1a2f4a;
-  --grad-card-5: #2f4a1a;
-  --grad-card-base: #120b22;
+  --grad-card-1: #3B2140;
+  --grad-card-2: #1C3442;
+  --grad-card-3: #2E2350;
+  --grad-card-4: #1D2C4F;
+  --grad-card-5: #22403A;
+  --grad-card-base: #0F1729;
 
-  --grad-pilha-1: #2a1a4d;
-  --grad-pilha-2: #1a3d4d;
-  --grad-pilha-3-meio: #1a1030;
+  --grad-pilha-1: #2E2350;
+  --grad-pilha-2: #1C3442;
+  --grad-pilha-3-meio: #141E36;
 
-  --grad-foil-topo: #1a1525;
+  --grad-foil-topo: #151D30;
 }
 
 /* 3.2 Temas.
@@ -64,7 +65,8 @@
    gold, green, coral e mana ficam de fora de proposito: sao cores semanticas (nota e
    XP, "em dia", erro e Vitalidade, Mana) e mudam de significado se mudarem de tema.
 
-   Holo e o padrao e vive no @theme acima — nao tem bloco aqui. */
+   Noite (id 'holo', mantido para não perder a escolha salva) é o padrão e vive no @theme
+   acima — não tem bloco aqui. */
 
 /* Terminal — Verde de console antigo. */
 html[data-tema='terminal'] {
@@ -203,7 +205,7 @@ html[data-tema='estudio'] {
 @utility text-holo {
   background-clip: text;
   color: transparent;
-  background-image: linear-gradient(95deg, var(--color-holo-1), var(--color-holo-2) 48%, var(--color-holo-3));
+  background-image: linear-gradient(95deg, var(--color-holo-1), var(--color-holo-2));
 }
 
 /* Superfície gamer translúcida com brilho interno sutil no topo */
@@ -247,6 +249,15 @@ html[data-tema='estudio'] {
   transition: opacity .45s ease-out, filter .45s ease-out, transform .3s ease-out;
   &[data-carregada="false"] { opacity: 0; filter: blur(10px); }
   @media (prefers-reduced-motion: reduce) { transition: none; filter: none; }
+}
+/* Entrada de página: sobe 6 px e aparece em 220 ms. É o único movimento que não responde a um gesto. */
+@utility entrada-pagina {
+  animation: entrada-pagina .22s ease-out both;
+  @media (prefers-reduced-motion: reduce) { animation: none; }
+}
+@keyframes entrada-pagina {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
 }
 @keyframes shimmer {
   0% { background-position: 200% 0; }

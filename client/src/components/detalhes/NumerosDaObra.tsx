@@ -81,7 +81,7 @@ export default function NumerosDaObra({ nota, ranking, stats, comunidade, minhaN
             <p className="text-xs text-holo-3 m-0">No AniDeck</p>
             <h3 className="font-manrope font-extrabold text-base tracking-tight text-text m-0 mt-0.5">Comunidade nesta obra</h3>
           </div>
-          <span className="font-mono text-xs text-muted-2">
+          <span className="tabular-nums text-xs text-muted-2">
             {comunidade
               ? comunidade.total < 0
                 ? 'Menos de 3 pessoas no deck'
@@ -122,7 +122,7 @@ export default function NumerosDaObra({ nota, ranking, stats, comunidade, minhaN
         <div className="surface-glass rounded-2xl p-5">
           <div className="flex items-baseline justify-between gap-2 mb-4">
             <h3 className="font-manrope font-extrabold text-base tracking-tight text-text m-0">Como o público global avaliou</h3>
-            <span className="font-mono text-xs text-muted-2 tabular-nums">{votos.toLocaleString('pt-BR')} avaliações</span>
+            <span className=" text-xs text-muted-2 tabular-nums">{votos.toLocaleString('pt-BR')} avaliações</span>
           </div>
           <div className="flex items-end gap-1.5 h-[140px] mb-2">
             {[...stats.scores]
@@ -146,7 +146,7 @@ export default function NumerosDaObra({ nota, ranking, stats, comunidade, minhaN
                 )
               })}
           </div>
-          <div className="flex justify-between font-mono text-xs text-muted-2 px-0.5 select-none">
+          <div className="flex justify-between tabular-nums text-xs text-muted-2 px-0.5 select-none">
             {[...stats.scores]
               .sort((a, b) => a.score - b.score)
               .map(s => (
@@ -164,7 +164,7 @@ export default function NumerosDaObra({ nota, ranking, stats, comunidade, minhaN
       ) : (
         <p className="text-sm text-muted">A distribuição global de notas ainda não está disponível para esta obra.</p>
       )}
-      <p className="font-mono text-xs text-muted-2 m-0">
+      <p className="tabular-nums text-xs text-muted-2 m-0">
         Contagens do bloco &quot;No AniDeck&quot; são agregadas pelos decks da comunidade. Notas e histórico global vêm da AniList.
       </p>
     </div>
