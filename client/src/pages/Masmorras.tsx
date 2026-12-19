@@ -7,6 +7,9 @@ import CombateInterativoModal from '../components/rpg/CombateInterativoModal'
 import ComprarLutaExtra from '../components/rpg/ComprarLutaExtra'
 import MasmorraRoguelite from '../components/rpg/MasmorraRoguelite'
 import SeletorEsquadrao from '../components/rpg/SeletorEsquadrao'
+import PrepararBatalha from '../components/rpg/PrepararBatalha'
+import SeletorModoDeCombate from '../components/rpg/SeletorModoDeCombate'
+import { resumoDaPreparacao } from '../lib/preparacaoBatalha'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ChevronLeft, Hammer, ChevronRight, DoorOpen, Lock, Sparkles, Ticket, Trophy } from 'lucide-react'
@@ -48,12 +51,12 @@ function Resultado({ resposta, aoVoltar }: { resposta: RespostaMasmorra; aoVolta
               <div className="flex items-center gap-3">
                 <IconeDoMonstro monstro={andar.monstro} tamanho="h-12 w-12" />
                 <div className="min-w-0 flex-1">
-                  <p className="m-0 font-mono text-xs text-muted">Andar {i + 1}</p>
+                  <p className="m-0 tabular-nums text-xs text-muted">Andar {i + 1}</p>
                   <p className="m-0 font-bold">{andar.monstro.nome}</p>
                 </div>
                 <span className={`shrink-0 text-xs font-bold ${r.venceu ? 'text-green' : 'text-coral'}`}>{situacao}</span>
               </div>
-              <p className="m-0 font-mono text-xs text-muted">
+              <p className="m-0 tabular-nums text-xs text-muted">
                 Vida: {r.vida_inicial ?? '–'} → {r.vida_final ?? '–'}
               </p>
               <details className="text-xs">
@@ -68,7 +71,7 @@ function Resultado({ resposta, aoVoltar }: { resposta: RespostaMasmorra; aoVolta
                           {texto}
                           {turno.critico && <strong className="ml-1 text-gold">Crítico!</strong>}
                         </span>
-                        <span className={`shrink-0 font-mono font-bold ${turno.cura && doJogador ? 'text-green' : doJogador ? 'text-holo-3' : 'text-coral'}`}>{valor}</span>
+                        <span className={`shrink-0 tabular-nums font-bold ${turno.cura && doJogador ? 'text-green' : doJogador ? 'text-holo-3' : 'text-coral'}`}>{valor}</span>
                       </li>
                     )
                   })}
@@ -270,25 +273,28 @@ export default function Masmorras() {
             </p>
           </div>
 
-          <dl className="m-0 grid grid-cols-3 gap-2 sm:gap-2.5">
-            <div className="flex min-w-0 flex-col justify-between gap-1 rounded-xl border border-line bg-panel p-2.5 sm:p-3">
-              <dt className="text-xs font-semibold text-muted">HP</dt>
-              <dd className="m-0 font-anton text-lg leading-none tabular-nums sm:text-xl">
-                {estado.vida.atual}
-                <span className="font-mono text-xs font-normal text-muted"> / {estado.vida.maxima}</span>
-              </dd>
-            </div>
-            <div className="flex min-w-0 flex-col justify-between gap-1 rounded-xl border border-line bg-panel p-2.5 sm:p-3">
-              <dt className="flex items-center gap-1 text-xs font-semibold text-muted">
-                <IconeOuro size={13} /> Ouro
-              </dt>
-              <dd className="m-0 font-anton text-lg leading-none tabular-nums sm:text-xl">{estado.hoje.ouro ?? 0}</dd>
-            </div>
-            <div className="flex min-w-0 flex-col justify-between gap-1 rounded-xl border border-line bg-panel p-2.5 sm:p-3">
-              <dt className="text-xs font-semibold text-muted">Hoje</dt>
-              <dd className={`m-0 text-sm font-bold leading-tight ${feita ? 'text-muted' : 'text-green'}`}>{feita ? 'Já explorou' : 'Disponível'}</dd>
-            </div>
-          </dl>
+          {/* Uma linha com o que decide se dá para entrar hoje; as escolhas da luta ficam recolhidas. */}
+          <div className="grid grid-cols-1 items-start gap-2.5 lg:grid-cols-2">
+            <p className="m-0 flex flex-wrap items-center gap-x-4 gap-y-1 rounded-2xl border border-line bg-panel px-4 py-3 text-sm text-muted">
+              <span className={`font-bold ${feita ? 'text-muted' : 'text-green'}`}>{feita ? 'Já explorou' : 'Disponível'}</span>
+              <span>
+                HP <strong className="tabular-nums text-text">{estado.vida.atual}</strong> / {estado.vida.maxima}
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <IconeOuro size={13} /> <strong className="tabular-nums text-gold">{estado.hoje.ouro ?? 0}</strong> de Ouro
+              </span>
+            </p>
+            <PrepararBatalha resumo={resumoDaPreparacao({ aliados: aliadosEsquadrao.length, tatico: combateTatico })}>
+              {estado.elenco && estado.elenco.length > 0 && (
+                <SeletorEsquadrao
+                  elenco={estado.elenco}
+                  aliadosSelecionados={aliadosEsquadrao}
+                  aoMudarAliados={setAliadosEsquadrao}
+                />
+              )}
+              <SeletorModoDeCombate tatico={combateTatico} aoMudar={setCombateTatico} />
+            </PrepararBatalha>
+          </div>
 
           {fraco && (
             <p role="status" className="m-0 rounded-xl border border-coral/40 bg-coral/10 p-3 text-xs">
@@ -297,40 +303,6 @@ export default function Masmorras() {
           )}
           {feita && <ComprarLutaExtra tipo="masmorra" aoComprar={carregar} />}
           {erroDaEntrada && <p role="alert" className="m-0 text-xs font-bold text-coral">{erroDaEntrada}</p>}
-
-          {estado.elenco && estado.elenco.length > 0 && (
-            <SeletorEsquadrao
-              elenco={estado.elenco}
-              aliadosSelecionados={aliadosEsquadrao}
-              aoMudarAliados={setAliadosEsquadrao}
-            />
-          )}
-
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-line bg-panel px-3.5 py-2.5 text-xs">
-            <span className="font-semibold text-text">Modo da masmorra rápida:</span>
-            <div role="group" aria-label="Modo de combate" className="inline-flex rounded-xl border border-line bg-panel-2 p-0.5">
-              <button
-                type="button"
-                aria-pressed={!combateTatico}
-                onClick={() => setCombateTatico(false)}
-                className={`cursor-pointer rounded-lg px-3 py-1.5 text-xs font-bold transition ${
-                  !combateTatico ? 'bg-holo-3 text-void' : 'text-muted hover:text-text'
-                }`}
-              >
-                Automático
-              </button>
-              <button
-                type="button"
-                aria-pressed={combateTatico}
-                onClick={() => setCombateTatico(true)}
-                className={`cursor-pointer rounded-lg px-3 py-1.5 text-xs font-bold transition ${
-                  combateTatico ? 'bg-holo-3 text-void' : 'text-muted hover:text-text'
-                }`}
-              >
-                Tático (por rodada)
-              </button>
-            </div>
-          </div>
 
           <ul className="m-0 grid list-none grid-cols-1 gap-3 p-0 md:grid-cols-2">
             {estado.masmorras.map((m) => {
@@ -341,11 +313,11 @@ export default function Masmorras() {
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <h2 className="m-0 text-base font-bold">{m.nome}</h2>
                     {m.bloqueada ? (
-                      <span className="inline-flex items-center gap-1 rounded-full border border-line px-2 py-0.5 font-mono text-xs text-muted">
+                      <span className="inline-flex items-center gap-1 rounded-full border border-line px-2 py-0.5 tabular-nums text-xs text-muted">
                         <Lock size={11} aria-hidden="true" /> nível {m.nivel_minimo}
                       </span>
                     ) : (
-                      <span className={`rounded-full border px-2 py-0.5 font-mono text-xs ${dificuldade.classe}`}>{dificuldade.rotulo}</span>
+                      <span className={`rounded-full border px-2 py-0.5 tabular-nums text-xs ${dificuldade.classe}`}>{dificuldade.rotulo}</span>
                     )}
                   </div>
                   <p className="m-0 text-xs leading-relaxed text-muted">{m.descricao}</p>
@@ -376,7 +348,7 @@ export default function Masmorras() {
                   >
                     <DoorOpen size={15} aria-hidden="true" /> {entrando === m.id ? 'Explorando…' : aliadosEsquadrao.length > 0 ? `Entrar (${aliadosEsquadrao.length + 1} heróis)` : 'Entrar'}
                     {entrando !== m.id && estado.custos_mana && (
-                      <span className="ml-1 font-mono text-xs font-semibold opacity-80">· {estado.custos_mana.masmorra} MP</span>
+                      <span className="ml-1 tabular-nums text-xs font-semibold opacity-80">· {estado.custos_mana.masmorra} MP</span>
                     )}
                   </button>
                   <button

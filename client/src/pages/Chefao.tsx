@@ -144,7 +144,7 @@ export default function Chefao() {
               )}
             </div>
 
-            <div className="flex items-center gap-1.5 text-xs font-mono text-muted">
+            <div className="flex items-center gap-1.5 text-xs tabular-nums text-muted">
               <Calendar size={13} />
               <span>{formatarTemporada(chefao.temporada)}</span>
             </div>
@@ -171,7 +171,7 @@ export default function Chefao() {
 
           {/* BARRA DE HP GIGANTE */}
           <div className="mt-8 pt-6 border-t border-line/60">
-            <div className="flex items-end justify-between gap-2 mb-2 font-mono">
+            <div className="flex items-end justify-between gap-2 mb-2 tabular-nums">
               <div className="flex items-center gap-2">
                 <ShieldAlert size={18} className="text-coral" />
                 <span className="text-xs sm:text-sm font-bold uppercase tracking-wider text-muted">
@@ -193,7 +193,7 @@ export default function Chefao() {
               />
             </div>
 
-            <div className="flex items-center justify-between gap-2 mt-2 text-xs font-mono text-muted">
+            <div className="flex items-center justify-between gap-2 mt-2 text-xs tabular-nums text-muted">
               <span>Dano total acumulado: {(chefao.dano_total ?? 0).toLocaleString('pt-BR')} HP</span>
               <span>Alvo: {(chefao.hp_total ?? 0).toLocaleString('pt-BR')} HP</span>
             </div>
@@ -213,11 +213,11 @@ export default function Chefao() {
               </div>
               {session && (
                 chefao.elegivel_recompensa ? (
-                  <span className="inline-flex items-center gap-1 text-xs font-mono font-bold text-green bg-green/15 px-2.5 py-0.5 rounded-full border border-green/30">
+                  <span className="inline-flex items-center gap-1 text-xs tabular-nums font-bold text-green bg-green/15 px-2.5 py-0.5 rounded-full border border-green/30">
                     <CheckCircle2 size={12} /> Meta Atingida
                   </span>
                 ) : (
-                  <span className="text-xs font-mono text-muted">
+                  <span className="text-xs tabular-nums text-muted">
                     Meta: {danoMinimo} HP
                   </span>
                 )
@@ -238,7 +238,7 @@ export default function Chefao() {
               </div>
             ) : (
               <div className="my-4">
-                <div className="flex items-baseline justify-between mb-1.5 font-mono">
+                <div className="flex items-baseline justify-between mb-1.5 tabular-nums">
                   <span className="text-xs text-muted">Dano Causado:</span>
                   <span className="text-2xl font-black tabular-nums text-text">{meuDano.toLocaleString('pt-BR')} HP</span>
                 </div>
@@ -251,7 +251,7 @@ export default function Chefao() {
                 </div>
 
                 {chefao.elegivel_recompensa && (
-                  <div className="flex items-center justify-between text-xs font-mono text-muted-2 mt-1.5">
+                  <div className="flex items-center justify-between text-xs tabular-nums text-muted-2 mt-1.5">
                     <span>Meta mínima: {danoMinimo.toLocaleString('pt-BR')} HP</span>
                     <span>{participacaoRaidPct}% do dano da raid</span>
                   </div>
@@ -301,7 +301,7 @@ export default function Chefao() {
                     <span className="text-xs text-muted">Moeda da loja cosmética</span>
                   </div>
                 </div>
-                <span className="font-mono text-base font-black text-gold">
+                <span className="tabular-nums text-base font-black text-gold">
                   +{chefao.recompensa_anicoins ?? 100} ₳
                 </span>
               </div>
@@ -317,7 +317,7 @@ export default function Chefao() {
                       <span className="text-xs text-muted">Exibido no perfil da guilda</span>
                     </div>
                   </div>
-                  <span className="font-mono text-xs font-bold text-holo-3 px-2 py-0.5 rounded-md bg-holo-3/10 border border-holo-3/30">
+                  <span className="tabular-nums text-xs font-bold text-holo-3 px-2 py-0.5 rounded-md bg-holo-3/10 border border-holo-3/30">
                     &quot;{chefao.titulo_recompensa}&quot;
                   </span>
                 </div>
@@ -340,7 +340,7 @@ export default function Chefao() {
               Vanguarda da Batalha (Top Atacantes)
             </h2>
           </div>
-          <span className="text-xs font-mono text-muted">Top 5 MVP</span>
+          <span className="text-xs tabular-nums text-muted">Top 5 MVP</span>
         </div>
 
         {chefao.top_atacantes && chefao.top_atacantes.length > 0 ? (
@@ -349,7 +349,7 @@ export default function Chefao() {
               <div key={atacante.user_id} className="py-3 flex items-center justify-between gap-3 first:pt-1 last:pb-1">
                 <div className="flex items-center gap-3 min-w-0">
                   <span
-                    className={`w-6 text-center font-mono text-xs font-bold ${
+                    className={`w-6 text-center tabular-nums text-xs font-bold ${
                       idx === 0 ? 'text-gold text-sm' : idx === 1 ? 'text-text' : idx === 2 ? 'text-coral' : 'text-muted'
                     }`}
                   >
@@ -375,13 +375,13 @@ export default function Chefao() {
                       {atacante.cla_tag && <TagCla tag={atacante.cla_tag} />}
                     </div>
                     {atacante.handle && (
-                      <span className="text-xs font-mono text-muted">@{atacante.handle}</span>
+                      <span className="text-xs tabular-nums text-muted">@{atacante.handle}</span>
                     )}
                   </div>
                 </div>
 
                 <div className="text-right shrink-0">
-                  <span className="font-mono text-sm sm:text-base font-black text-coral">
+                  <span className="tabular-nums text-sm sm:text-base font-black text-coral">
                     {atacante.dano.toLocaleString('pt-BR')}
                   </span>
                   <span className="block text-xs text-muted">Dano Causado</span>
@@ -390,7 +390,7 @@ export default function Chefao() {
             ))}
           </div>
         ) : (
-          <div className="text-center py-8 text-muted text-xs font-mono">
+          <div className="text-center py-8 text-muted text-xs tabular-nums">
             Nenhum dano registrado nesta temporada ainda. Assista animes para ser o primeiro no pódio!
           </div>
         )}

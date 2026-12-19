@@ -88,7 +88,7 @@ export default function ExpedicaoDoCla() {
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start">
           <div className="flex min-w-0 flex-col gap-4">
             <div className="flex flex-col gap-1">
-              <p className="m-0 font-mono text-xs text-muted">
+              <p className="m-0 tabular-nums text-xs text-muted">
                 <Link to={`/clas/${estado.cla_tag}`} className="hover:text-holo-3">[{estado.cla_tag}] {estado.cla_nome}</Link> · {estado.membros} {estado.membros === 1 ? 'membro' : 'membros'} com personagem
               </p>
               <h1 className="m-0 font-anton text-[1.75rem] sm:text-[2.6rem] uppercase leading-none">Chefe da semana</h1>
@@ -99,11 +99,11 @@ export default function ExpedicaoDoCla() {
                 <IconeDoMonstro monstro={chefe.monstro} tamanho="h-16 w-16" />
                 <div className="min-w-0 flex-1">
                   <h2 className="m-0 text-lg font-bold">{chefe.monstro.nome}</h2>
-                  <p className="m-0 font-mono text-xs text-muted">nível {chefe.monstro.nivel} · {chefe.derrotado ? 'derrotado' : 'de pé'}</p>
+                  <p className="m-0 tabular-nums text-xs text-muted">nível {chefe.monstro.nivel} · {chefe.derrotado ? 'derrotado' : 'de pé'}</p>
                 </div>
               </div>
               <div>
-                <div className="mb-1 flex justify-between font-mono text-xs text-muted">
+                <div className="mb-1 flex justify-between tabular-nums text-xs text-muted">
                   <span>Dano do clã</span>
                   <span className="font-bold text-text">{numero(chefe.dano)} / {numero(chefe.vida_maxima)}</span>
                 </div>
@@ -149,9 +149,9 @@ export default function ExpedicaoDoCla() {
               <ol className="m-0 flex list-none flex-col gap-1.5 p-0">
                 {estado.ranking.map((l, i) => (
                   <li key={i} className={`flex items-center gap-2.5 rounded-lg px-2 py-1.5 text-sm ${l.sou_eu ? 'bg-holo-3/10' : 'odd:bg-panel-2/40'}`}>
-                    <span className="w-5 shrink-0 text-center font-mono text-xs text-muted">{i + 1}</span>
+                    <span className="w-5 shrink-0 text-center tabular-nums text-xs text-muted">{i + 1}</span>
                     <span className="min-w-0 flex-1 truncate">{l.nome}{l.sou_eu ? ' (você)' : ''}</span>
-                    <span className="shrink-0 font-mono text-xs text-muted">{l.ataques}× · <b className="text-text">{numero(l.dano)}</b></span>
+                    <span className="shrink-0 tabular-nums text-xs text-muted">{l.ataques}× · <b className="text-text">{numero(l.dano)}</b></span>
                   </li>
                 ))}
               </ol>

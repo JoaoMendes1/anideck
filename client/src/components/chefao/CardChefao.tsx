@@ -84,7 +84,7 @@ export default function CardChefao({
                 {compacto ? 'Chefão' : 'Chefão da Temporada'}
               </span>
               {!compacto && (
-                <span className="font-mono text-xs text-muted">
+                <span className="tabular-nums text-xs text-muted">
                   {formatarTemporada(chefao.temporada)}
                 </span>
               )}
@@ -128,7 +128,7 @@ export default function CardChefao({
       {!minimizada && (
         <>
           <div className="relative z-10 mb-3">
-            <div className="flex items-center justify-between text-xs font-mono mb-1">
+            <div className="flex items-center justify-between text-xs tabular-nums mb-1">
               <span className="text-muted flex items-center gap-1">
                 <ShieldAlert size={12} className="text-coral" />
                 <span>HP</span>
@@ -147,7 +147,7 @@ export default function CardChefao({
           </div>
 
           <div className={`flex ${compacto ? 'flex-col items-start gap-2' : 'flex-col sm:flex-row sm:items-center justify-between gap-2.5'} pt-2.5 border-t border-line/50 relative z-10`}>
-            <div className="flex items-center gap-2 flex-wrap text-xs font-mono">
+            <div className="flex items-center gap-2 flex-wrap text-xs tabular-nums">
               <span className="text-muted">Seu Dano:</span>
               <span className="font-bold text-text">{(chefao.meu_dano ?? 0).toLocaleString('pt-BR')} HP</span>
 

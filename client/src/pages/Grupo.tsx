@@ -170,7 +170,7 @@ export default function Grupo() {
           <h1 className="m-0 truncate font-anton text-2xl uppercase leading-tight">{grupo.alvo_nome || 'Grupo'}</h1>
         </div>
         {!encerrado && (
-          <span className="inline-flex shrink-0 items-center gap-1 font-mono text-xs text-muted">
+          <span className="inline-flex shrink-0 items-center gap-1 tabular-nums text-xs text-muted">
             <Clock size={12} aria-hidden="true" /> {minutosRestantes(grupo.expira_em)} min
           </span>
         )}
@@ -237,7 +237,7 @@ export default function Grupo() {
                     <p className="m-0 truncate text-sm font-bold">
                       {m.nome} {m.sou_eu && <span className="font-normal text-muted">(você)</span>}
                     </p>
-                    <p className="m-0 font-mono text-xs text-muted">
+                    <p className="m-0 tabular-nums text-xs text-muted">
                       @{m.handle}
                       {m.nivel ? ` · Nv ${m.nivel}` : ''}
                       {m.poder ? ` · Poder ${m.poder}` : ''}
@@ -248,7 +248,7 @@ export default function Grupo() {
                 {Array.isArray(m.acompanhantes) && m.acompanhantes.length > 0 && (
                   <div className="flex flex-wrap gap-1.5 pl-7">
                     {m.acompanhantes.map((ac, idx) => (
-                      <span key={idx} className="rounded-full border border-holo-2/40 bg-holo-2/10 px-2 py-0.5 font-mono text-xs text-holo-2">
+                      <span key={idx} className="rounded-full border border-holo-2/40 bg-holo-2/10 px-2 py-0.5 tabular-nums text-xs text-holo-2">
                         + {ac.nome} (Nv {ac.nivel}{ac.poder ? ` · Poder ${ac.poder}` : ''})
                       </span>
                     ))}
@@ -307,7 +307,7 @@ export default function Grupo() {
                   type="button"
                   onClick={() => setFiltro(f)}
                   aria-pressed={filtro === f}
-                  className={`h-9 shrink-0 cursor-pointer rounded-full px-3 font-mono text-xs font-bold ${filtro === f ? 'bg-holo-2 text-void' : 'border border-line text-muted'}`}
+                  className={`h-9 shrink-0 cursor-pointer rounded-full px-3 tabular-nums text-xs font-bold ${filtro === f ? 'bg-holo-2 text-void' : 'border border-line text-muted'}`}
                 >
                   {{ todos: 'Todos', amigos: 'Amigos', cla: 'Clã', online: 'Online' }[f]}
                 </button>
@@ -337,7 +337,7 @@ export default function Grupo() {
                     <span className={`h-2 w-2 shrink-0 rounded-full ${c.online ? 'bg-green' : 'bg-line'}`} aria-label={c.online ? 'Online' : 'Offline'} />
                     <div className="min-w-0 flex-1">
                       <p className="m-0 truncate text-sm font-bold">{c.nome}</p>
-                      <p className="m-0 truncate font-mono text-xs text-muted">
+                      <p className="m-0 truncate tabular-nums text-xs text-muted">
                         @{c.handle}
                         {origemDoCandidato(c) ? ` · ${origemDoCandidato(c)}` : ''}
                       </p>

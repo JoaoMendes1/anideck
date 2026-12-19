@@ -81,7 +81,7 @@ export default function SeletorEsquadrao({
           <h2 className="m-0 text-sm font-bold">
             Formação de Esquadrão ({ativos.length}/3)
           </h2>
-          <span className="rounded-full border border-line bg-panel-2 px-2 py-0.5 font-mono text-xs text-muted">
+          <span className="rounded-full border border-line bg-panel-2 px-2 py-0.5 tabular-nums text-xs text-muted">
             Poder {poderTotal}
           </span>
         </div>
@@ -113,11 +113,11 @@ export default function SeletorEsquadrao({
         <div className="flex min-w-0 items-center justify-between gap-2 rounded-xl border border-holo-3/60 bg-gradient-to-r from-holo-3/12 to-panel-2 px-3 py-2.5">
           <div className="min-w-0">
             <p className="m-0 truncate text-xs font-extrabold text-text">{lider.nome}</p>
-            <p className="m-0 truncate font-mono text-xs text-muted">
+            <p className="m-0 truncate tabular-nums text-xs text-muted">
               Líder · {rotuloDaClasse(lider.classe)} · {ESTILO_DO_ELEMENTO[lider.elemento]?.simbolo ?? ''} {rotuloDoElemento(lider.elemento)}
             </p>
           </div>
-          <span className="shrink-0 rounded-full border border-holo-3/40 bg-void/70 px-2 py-0.5 font-mono text-xs font-bold text-holo-3">
+          <span className="shrink-0 rounded-full border border-holo-3/40 bg-void/70 px-2 py-0.5 tabular-nums text-xs font-bold text-holo-3">
             {lider.poder}
           </span>
         </div>
@@ -143,16 +143,16 @@ export default function SeletorEsquadrao({
                   {selecionado && <Check size={13} className="shrink-0 text-holo-2" aria-hidden="true" />}
                   <span className="truncate">{aliado.nome}</span>
                   {pendentes > 0 && (
-                    <span className="shrink-0 rounded-full border border-gold/60 bg-gold/15 px-1.5 py-px font-mono text-xs font-bold text-gold">
+                    <span className="shrink-0 rounded-full border border-gold/60 bg-gold/15 px-1.5 py-px tabular-nums text-xs font-bold text-gold">
                       +{pendentes} pts
                     </span>
                   )}
                 </p>
-                <p className="m-0 truncate font-mono text-xs text-muted">
+                <p className="m-0 truncate tabular-nums text-xs text-muted">
                   {rotuloDaClasse(aliado.classe)} · {el?.simbolo ?? ''} {rotuloDoElemento(aliado.elemento)}
                 </p>
               </div>
-              <span className="shrink-0 rounded-full border border-line bg-void/70 px-2 py-0.5 font-mono text-xs font-bold text-text">
+              <span className="shrink-0 rounded-full border border-line bg-void/70 px-2 py-0.5 tabular-nums text-xs font-bold text-text">
                 {aliado.poder}
               </span>
             </button>

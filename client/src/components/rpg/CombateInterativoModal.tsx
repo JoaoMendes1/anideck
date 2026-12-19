@@ -81,15 +81,15 @@ export default function CombateInterativoModal({ estadoInicial, aoFechar }: Prop
                 Rodada {estado.rodada}
               </span>
               {estado.total_andares ? (
-                <span className="rounded-full border border-holo-2/40 bg-holo-2/12 px-2.5 py-0.5 font-mono text-xs font-bold text-holo-2">
+                <span className="rounded-full border border-holo-2/40 bg-holo-2/12 px-2.5 py-0.5 tabular-nums text-xs font-bold text-holo-2">
                   Andar {estado.andar_atual}/{estado.total_andares}
                 </span>
               ) : null}
-              <span className={`rounded-full border px-2 py-0.5 font-mono text-xs ${elInimigo.classe}`}>
+              <span className={`rounded-full border px-2 py-0.5 tabular-nums text-xs ${elInimigo.classe}`}>
                 {elInimigo.simbolo} {rotuloDoElemento(estado.alvo_elemento) || 'Neutro'}
               </span>
               {auraEstilo && estado.aura_elemental && (
-                <span className={`rounded-full border px-2 py-0.5 font-mono text-xs font-bold ${auraEstilo.classe}`}>
+                <span className={`rounded-full border px-2 py-0.5 tabular-nums text-xs font-bold ${auraEstilo.classe}`}>
                   Aura: {rotuloDoElemento(estado.aura_elemental)}
                 </span>
               )}
@@ -97,7 +97,7 @@ export default function CombateInterativoModal({ estadoInicial, aoFechar }: Prop
             <h2 className="m-0 mt-1 break-words font-anton text-xl uppercase leading-none text-text sm:text-2xl">
               {estado.alvo_nome}
             </h2>
-            <p className="m-0 mt-0.5 font-mono text-xs text-muted">Nível {estado.alvo_nivel}</p>
+            <p className="m-0 mt-0.5 tabular-nums text-xs text-muted">Nível {estado.alvo_nivel}</p>
           </div>
           <button
             type="button"
@@ -118,7 +118,7 @@ export default function CombateInterativoModal({ estadoInicial, aoFechar }: Prop
                 <Flame size={14} aria-hidden="true" />
                 {estado.alvo_nome}
               </span>
-              <span className="font-mono text-text">
+              <span className="tabular-nums text-text">
                 {estado.inimigo_vida.toLocaleString('pt-BR')} / {estado.inimigo_vida_max.toLocaleString('pt-BR')} HP ({pctInimigo}%)
               </span>
             </div>
@@ -155,7 +155,7 @@ export default function CombateInterativoModal({ estadoInicial, aoFechar }: Prop
                     )}
                     <div className="min-w-0 flex-1">
                       <p className="m-0 truncate text-xs font-extrabold text-text">{h.nome}</p>
-                      <p className="m-0 font-mono text-xs text-muted">
+                      <p className="m-0 tabular-nums text-xs text-muted">
                         <Heart size={11} className={`mr-1 inline ${h.vida_atual > 0 ? 'text-green' : 'text-coral'}`} aria-hidden="true" />
                         {h.vida_atual}/{h.vida_maxima}
                       </p>
@@ -168,7 +168,7 @@ export default function CombateInterativoModal({ estadoInicial, aoFechar }: Prop
                         style={{ width: `${pctHp}%` }}
                       />
                     </div>
-                    <div className="flex items-center justify-between gap-2 font-mono text-xs text-mana">
+                    <div className="flex items-center justify-between gap-2 tabular-nums text-xs text-mana">
                       <span>{h.eter_atual} Éter</span>
                       <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-void/80">
                         <div className="h-full rounded-full bg-mana transition-all" style={{ width: `${pctEter}%` }} />
@@ -189,7 +189,7 @@ export default function CombateInterativoModal({ estadoInicial, aoFechar }: Prop
                   <AlertTriangle size={14} className="shrink-0" aria-hidden="true" />
                   Próxima intenção: {estado.intencao.titulo}
                 </span>
-                <span className="rounded-full border border-current/30 bg-void/50 px-2 py-0.5 font-mono text-xs font-bold">
+                <span className="rounded-full border border-current/30 bg-void/50 px-2 py-0.5 tabular-nums text-xs font-bold">
                   ~{estado.intencao.dano_estimado} dano
                 </span>
               </div>
@@ -288,17 +288,17 @@ export default function CombateInterativoModal({ estadoInicial, aoFechar }: Prop
                           </strong>
                         )}
                         {t.furia && (
-                          <span className="inline-flex items-center gap-0.5 rounded bg-coral/15 px-1.5 py-0.5 font-mono text-xs font-bold text-coral">
+                          <span className="inline-flex items-center gap-0.5 rounded bg-coral/15 px-1.5 py-0.5 tabular-nums text-xs font-bold text-coral">
                             <Flame size={10} aria-hidden="true" /> Fúria
                           </span>
                         )}
                         {(t.contra_ataque ?? 0) > 0 && (
-                          <span className="inline-flex items-center gap-0.5 rounded bg-green/15 px-1.5 py-0.5 font-mono text-xs font-bold text-green">
+                          <span className="inline-flex items-center gap-0.5 rounded bg-green/15 px-1.5 py-0.5 tabular-nums text-xs font-bold text-green">
                             <RotateCcw size={10} aria-hidden="true" /> Contra
                           </span>
                         )}
                       </span>
-                      <span className={`shrink-0 font-mono font-bold ${t.cura && doHeroi ? 'text-green' : doHeroi ? 'text-holo-3' : 'text-coral'}`}>
+                      <span className={`shrink-0 tabular-nums font-bold ${t.cura && doHeroi ? 'text-green' : doHeroi ? 'text-holo-3' : 'text-coral'}`}>
                         {valor}
                       </span>
                     </li>
