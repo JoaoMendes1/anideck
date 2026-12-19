@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { precisaDaConfiguracaoInicial, sugerirHandle } from './bemVindo'
+import { passoInicial, precisaDaConfiguracaoInicial, sugerirHandle } from './bemVindo'
 
 describe('sugerirHandle', () => {
   it('limpa acento, espaço e símbolo', () => {
@@ -18,5 +18,16 @@ describe('precisaDaConfiguracaoInicial', () => {
     expect(precisaDaConfiguracaoInicial({ configuracao_inicial: 'concluida' })).toBe(false)
     expect(precisaDaConfiguracaoInicial({ display_name: 'Conta antiga' })).toBe(false)
     expect(precisaDaConfiguracaoInicial(undefined)).toBe(false)
+  })
+})
+
+describe('passoInicial', () => {
+  it('retoma o passo salvo e começa do perfil sem passo válido', () => {
+    expect(passoInicial('gosto')).toBe('gosto')
+    expect(passoInicial(undefined)).toBe('perfil')
+    expect(passoInicial('qualquer')).toBe('perfil')
+  })
+  it('quem parou no antigo passo do personagem segue para a recompensa', () => {
+    expect(passoInicial('personagem')).toBe('recompensa')
   })
 })

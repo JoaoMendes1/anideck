@@ -772,5 +772,17 @@
         "caminho": "/masmorras"
       }
     ]
+  },
+  {
+    "chave": "2026-12-19-inicio-mais-leve",
+    "titulo": "Início mais leve",
+    "categoria": "layout",
+    "resumo": "A Início agora abre com o essencial: continuar de onde parou, a sua semana de lançamentos, os destaques e as recomendações. Missões, chefão, clã, trilhas e ranking continuam lá: toque em Organizar Início para mostrar o que quiser. Se você já tinha organizado a sua Início, nada mudou para você.\n\nPara quem está chegando, a configuração inicial ficou mais curta, e o herói é apresentado na primeira visita à Guilda.",
+    "links": [
+      {
+        "rotulo": "Abrir a Início",
+        "caminho": "/"
+      }
+    ]
   }
 ]
