@@ -1,6 +1,8 @@
 // client/src/lib/rpg.test.ts
 import { describe, it, expect } from 'vitest'
 import {
+  linhasDoDia,
+  resumoDoQueLiberou,
   ESTILO_DA_RARIDADE,
   SLOTS_RPG,
   descreverTurno,
@@ -237,5 +239,43 @@ describe('efeitos de status no registro da luta', () => {
     expect(descreverTurno(t({ atacante: 'monstro', dano: 8, tique: 'Sangramento' }), 'Lobo')).toEqual({ texto: 'Você sofre Sangramento', valor: '−8' })
     expect(descreverTurno(t({ atacante: 'monstro', perdeu_vez: 'Atordoamento' }), 'Lobo').texto).toBe('Lobo está sob Atordoamento e perde a vez')
     expect(descreverTurno(t({ errou: true }), 'Lobo')).toEqual({ texto: 'Você golpeia, mas erra (Ofuscamento)', valor: '0' })
+  })
+})
+
+describe('resumoDoQueLiberou', () => {
+  const nivel = (n: number, monstros: string[], itens: number) => ({ nivel: n, ouro: 30 * n, bilhetes: 2, monstros, itens })
+
+  it('junta equipamentos e monstros de vários níveis', () => {
+    expect(resumoDoQueLiberou([nivel(22, ['Golem'], 1), nivel(23, [], 2)])).toBe(
+      'Liberou 3 equipamentos novos para os seus heróis e o monstro novo Golem.',
+    )
+  })
+
+  it('corta a lista de monstros depois de três', () => {
+    expect(resumoDoQueLiberou([nivel(30, ['A', 'B', 'C', 'D'], 0)])).toBe('Liberou os monstros novos A, B, C e mais 1.')
+  })
+
+  it('fica vazio quando o nível não liberou nada', () => {
+    expect(resumoDoQueLiberou([nivel(23, [], 0)])).toBe('')
+  })
+})
+
+describe('linhasDoDia', () => {
+  const base = {
+    expedicoes_feitas: 5, expedicoes_limite: 5, masmorras_feitas: 0, masmorras_limite: 1,
+    evento_feito: true, duelos_feitos: 1, duelos_limite: 3, tem_cla: false, cla_atacou: false, pendentes: 2,
+  }
+
+  it('põe o que falta antes do que já foi feito', () => {
+    const linhas = linhasDoDia(base)
+    expect(linhas.map((l) => l.chave)).toEqual(['masmorras', 'duelos', 'expedicoes', 'evento'])
+    expect(linhas[0].progresso).toBe('0 de 1 entrada')
+    expect(linhas[2].progresso).toBe('5 de 5 lutas')
+  })
+
+  it('só mostra o chefe do clã para quem tem clã', () => {
+    expect(linhasDoDia(base).some((l) => l.chave === 'cla')).toBe(false)
+    const comCla = linhasDoDia({ ...base, tem_cla: true })
+    expect(comCla.find((l) => l.chave === 'cla')?.progresso).toBe('1 ataque disponível')
   })
 })

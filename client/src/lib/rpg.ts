@@ -1239,6 +1239,129 @@ export async function invocar(vezes: 1 | 10): Promise<{ dados?: EstadoInvocacao;
   }
 }
 
+// --- Baú de nível (sql/148) -------------------------------------------------------------
+
+export interface NivelPremiado {
+  nivel: number
+  ouro: number
+  bilhetes: number
+  monstros: string[]
+  /** Equipamentos desse nível que servem a algum herói desbloqueado. */
+  itens: number
+}
+
+export interface RespostaBauDeNivel {
+  nivel: number
+  niveis: NivelPremiado[]
+  ouro_ganho: number
+  bilhetes_ganhos: number
+  ouro: number
+  bilhetes: number
+}
+
+/** Abre os baús dos níveis ainda não premiados. Dois pedidos seguidos pagam uma vez só. */
+export async function resgatarBauDeNivel(): Promise<{ dados?: RespostaBauDeNivel; erro?: string }> {
+  const falha = 'Não foi possível abrir o baú agora.'
+  try {
+    const res = await fetch('/api/rpg/bau-nivel', {
+      method: 'POST',
+      headers: { ...(await cabecalhoDeAutenticacao()) },
+    })
+    const json = (await res.json().catch(() => null)) as (RespostaBauDeNivel & { error?: string }) | null
+    if (!res.ok) return { erro: json?.error || falha }
+    if (!json || !Array.isArray(json.niveis)) return { erro: falha }
+    if (json.ouro_ganho > 0 || json.bilhetes_ganhos > 0) avisarOuroMudou()
+    return { dados: json }
+  } catch {
+    return { erro: falha }
+  }
+}
+
+/** Resume o que os níveis liberaram, para a celebração: monstros novos e equipamentos. */
+export function resumoDoQueLiberou(niveis: NivelPremiado[]): string {
+  const monstros = niveis.flatMap((n) => n.monstros)
+  const itens = niveis.reduce((soma, n) => soma + n.itens, 0)
+  const partes: string[] = []
+  if (itens > 0) partes.push(itens === 1 ? '1 equipamento novo para os seus heróis' : `${itens} equipamentos novos para os seus heróis`)
+  if (monstros.length > 0) {
+    const nomes = monstros.length <= 3 ? monstros.join(', ') : `${monstros.slice(0, 3).join(', ')} e mais ${monstros.length - 3}`
+    partes.push(`${monstros.length === 1 ? 'o monstro novo' : 'os monstros novos'} ${nomes}`)
+  }
+  return partes.length > 0 ? `Liberou ${partes.join(' e ')}.` : ''
+}
+
+// --- Resumo do dia (sql/149) ------------------------------------------------------------
+
+export interface ResumoDoDia {
+  expedicoes_feitas: number
+  expedicoes_limite: number
+  masmorras_feitas: number
+  masmorras_limite: number
+  evento_feito: boolean
+  duelos_feitos: number
+  duelos_limite: number
+  tem_cla: boolean
+  cla_atacou: boolean
+  pendentes: number
+}
+
+export interface LinhaDoDia {
+  chave: string
+  titulo: string
+  para: string
+  /** Texto do progresso, como "3 de 5 lutas". */
+  progresso: string
+  feito: boolean
+}
+
+/** Lê o painel "Hoje" da Guilda; sem personagem ou com o banco fora, devolve nulo. */
+export async function buscarResumoDoDia(): Promise<ResumoDoDia | null> {
+  try {
+    const res = await fetch('/api/rpg/hoje', { headers: { ...(await cabecalhoDeAutenticacao()) } })
+    if (!res.ok) return null
+    const json = (await res.json().catch(() => null)) as ResumoDoDia | null
+    return json && typeof json.expedicoes_limite === 'number' ? json : null
+  } catch {
+    return null
+  }
+}
+
+/** Monta as linhas do painel na ordem do dia: o que ainda falta vem antes do que já foi feito. */
+export function linhasDoDia(r: ResumoDoDia): LinhaDoDia[] {
+  const contagem = (feitas: number, limite: number, unidade: [string, string]) =>
+    `${feitas} de ${limite} ${limite === 1 ? unidade[0] : unidade[1]}`
+  const linhas: LinhaDoDia[] = [
+    {
+      chave: 'expedicoes', titulo: 'Expedições', para: '/expedicoes',
+      progresso: contagem(r.expedicoes_feitas, r.expedicoes_limite, ['luta', 'lutas']),
+      feito: r.expedicoes_feitas >= r.expedicoes_limite,
+    },
+    {
+      chave: 'masmorras', titulo: 'Masmorra', para: '/masmorras',
+      progresso: contagem(r.masmorras_feitas, r.masmorras_limite, ['entrada', 'entradas']),
+      feito: r.masmorras_feitas >= r.masmorras_limite,
+    },
+    {
+      chave: 'evento', titulo: 'Evento da temporada', para: '/expedicoes#evento',
+      progresso: r.evento_feito ? 'Luta de hoje feita' : '1 luta disponível',
+      feito: r.evento_feito,
+    },
+    {
+      chave: 'duelos', titulo: 'Duelos', para: '/duelos',
+      progresso: contagem(r.duelos_feitos, r.duelos_limite, ['duelo', 'duelos']),
+      feito: r.duelos_feitos >= r.duelos_limite,
+    },
+  ]
+  if (r.tem_cla) {
+    linhas.push({
+      chave: 'cla', titulo: 'Chefe do clã', para: '/expedicao-do-cla',
+      progresso: r.cla_atacou ? 'Ataque de hoje feito' : '1 ataque disponível',
+      feito: r.cla_atacou,
+    })
+  }
+  return [...linhas.filter((l) => !l.feito), ...linhas.filter((l) => l.feito)]
+}
+
 // --- Masmorras (sql/091) ---------------------------------------------------------------
 
 export interface MasmorraNaLista {

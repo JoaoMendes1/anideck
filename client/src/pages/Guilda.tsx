@@ -16,6 +16,7 @@ import SeloStreak from '../components/hud/SeloStreak'
 import BarraVital from '../components/hud/BarraVital'
 import ModalTransferirAniCoins from '../components/ModalTransferirAniCoins'
 import CardMissoesDiarias from '../components/inicio/CardMissoesDiarias'
+import PainelHoje from '../components/guilda/PainelHoje'
 import CardContratosSemanais from '../components/rpg/CardContratosSemanais'
 import CartaoEspecialidade from '../components/hud/CartaoEspecialidade'
 import CardChefao from '../components/chefao/CardChefao'
@@ -442,41 +443,45 @@ export default function Guilda() {
               aria-labelledby="tab-guilda-aventura"
               className="flex flex-col gap-3 sm:gap-6"
             >
-              <section className="p-4 sm:p-5 rounded-2xl bg-panel border border-line">
-                <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                  <div>
-                    <p className="text-xs text-muted-2 m-0">
-                      Combate & temporada
-                    </p>
-                    <h3 className="font-anton text-lg uppercase m-0 mt-0.5">Atividades da Guilda</h3>
-                  </div>
-                </div>
-                <nav aria-label="Atividades da Guilda" className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                  {ATIVIDADES_RPG.map((item) => {
-                    const Icone = item.Icone
-                    return (
-                      <Link
-                        key={item.para}
-                        to={item.para}
-                        className={`flex flex-col justify-between gap-2 rounded-2xl border p-3 transition-colors ${item.classeCard}`}
-                      >
-                        <div className="flex items-center justify-between gap-2">
-                          <span className={`flex h-9 w-9 items-center justify-center rounded-xl ${item.classeIcone}`}>
-                            <Icone size={17} aria-hidden="true" />
-                          </span>
-                          <span className={`rounded-full border px-2 py-0.5 tabular-nums text-xs font-bold ${item.classeSelo}`}>
-                            {item.selo}
-                          </span>
-                        </div>
-                        <div>
-                          <div className="text-sm font-bold text-text leading-tight">{item.titulo}</div>
-                          <p className="m-0 mt-1 text-xs text-muted leading-snug">{item.descricao}</p>
-                        </div>
-                      </Link>
-                    )
-                  })}
-                </nav>
-              </section>
+              <PainelHoje
+                reserva={
+                  <section className="p-4 sm:p-5 rounded-2xl bg-panel border border-line">
+                    <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <p className="text-xs text-muted-2 m-0">
+                          Combate & temporada
+                        </p>
+                        <h3 className="font-anton text-lg uppercase m-0 mt-0.5">Atividades da Guilda</h3>
+                      </div>
+                    </div>
+                    <nav aria-label="Atividades da Guilda" className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                      {ATIVIDADES_RPG.map((item) => {
+                        const Icone = item.Icone
+                        return (
+                          <Link
+                            key={item.para}
+                            to={item.para}
+                            className={`flex flex-col justify-between gap-2 rounded-2xl border p-3 transition-colors ${item.classeCard}`}
+                          >
+                            <div className="flex items-center justify-between gap-2">
+                              <span className={`flex h-9 w-9 items-center justify-center rounded-xl ${item.classeIcone}`}>
+                                <Icone size={17} aria-hidden="true" />
+                              </span>
+                              <span className={`rounded-full border px-2 py-0.5 tabular-nums text-xs font-bold ${item.classeSelo}`}>
+                                {item.selo}
+                              </span>
+                            </div>
+                            <div>
+                              <div className="text-sm font-bold text-text leading-tight">{item.titulo}</div>
+                              <p className="m-0 mt-1 text-xs text-muted leading-snug">{item.descricao}</p>
+                            </div>
+                          </Link>
+                        )
+                      })}
+                    </nav>
+                  </section>
+                }
+              />
 
               <CardMissoesDiarias />
 
