@@ -86,6 +86,26 @@ func ConjuntosEmUso(itens []ItemRPG) []ConjuntoEmUso {
 	return saida
 }
 
+// ConjuntoDoCatalogo é um conjunto com o bônus de cada faixa, use o herói alguma peça dele ou não.
+type ConjuntoDoCatalogo struct {
+	ID     string `json:"id"`
+	Nome   string `json:"nome"`
+	Bonus2 string `json:"bonus_2"`
+	Bonus4 string `json:"bonus_4,omitempty"`
+	Bonus6 string `json:"bonus_6,omitempty"`
+}
+
+// CatalogoDeConjuntos lista todos os conjuntos, em ordem de id, com o texto de cada faixa.
+func CatalogoDeConjuntos() []ConjuntoDoCatalogo {
+	saida := make([]ConjuntoDoCatalogo, 0, len(conjuntosRPG))
+	for id, c := range conjuntosRPG {
+		saida = append(saida, ConjuntoDoCatalogo{ID: id, Nome: c.nome, Bonus2: DescreverBonus(c.duasPecas),
+			Bonus4: DescreverBonus(c.quatroPeca), Bonus6: DescreverBonus(c.seisPecas)})
+	}
+	sort.Slice(saida, func(i, j int) bool { return saida[i].ID < saida[j].ID })
+	return saida
+}
+
 func somarBonus(a, b ItemRPG) ItemRPG {
 	a.Vida += b.Vida
 	a.Ataque += b.Ataque

@@ -43,6 +43,8 @@ export interface ReceitaDaForja extends ItemRPG {
   materiais: Record<string, number>
   possui: boolean
   bloqueado: boolean
+  /** A classe do herói ativo usa a peça (sql/146); ausente em resposta antiga. */
+  serve?: boolean
 }
 
 export interface EstadoForja {
@@ -74,6 +76,61 @@ export function faltaParaForjar(r: Pick<ReceitaDaForja, 'ouro' | 'materiais'>, e
     if (falta > 0) materiais[id] = falta
   }
   return { ouro: Math.max(0, r.ouro - estado.ouro), materiais }
+}
+
+/** A receita serve ao herói ativo: o banco diz (sql/146); sem o campo, decide pela classe. */
+export function receitaServe(r: Pick<ReceitaDaForja, 'serve' | 'classes'>, classe: string | undefined): boolean {
+  if (typeof r.serve === 'boolean') return r.serve
+  if (!r.classes) return true
+  return classe ? r.classes.includes(classe) : true
+}
+
+export interface GruposDaForja {
+  recomendadas: ReceitaDaForja[]
+  prontas: ReceitaDaForja[]
+  faltaMaterial: ReceitaDaForja[]
+  liberaDepois: ReceitaDaForja[]
+  jaTem: ReceitaDaForja[]
+  outrasClasses: ReceitaDaForja[]
+}
+
+/**
+ * Separa as receitas pelo que o jogador pode fazer, com as da classe do herói antes de tudo.
+ * Com nota, as melhores para ele (que o nível já libera) sobem ao topo.
+ */
+export function agruparReceitas(
+  receitas: ReceitaDaForja[],
+  estado: Pick<EstadoForja, 'ouro' | 'materiais'>,
+  serve: (r: ReceitaDaForja) => boolean,
+  nota?: (r: ReceitaDaForja) => { pontos: number; recomendado: boolean },
+  maximoDeRecomendadas = 3,
+): GruposDaForja {
+  const g: GruposDaForja = { recomendadas: [], prontas: [], faltaMaterial: [], liberaDepois: [], jaTem: [], outrasClasses: [] }
+  const notas = new Map(receitas.map((r) => [r.id, nota ? nota(r) : { pontos: 0, recomendado: false }]))
+  const pontos = (r: ReceitaDaForja) => notas.get(r.id)?.pontos ?? 0
+  const faltaNada = (r: ReceitaDaForja) => {
+    const f = faltaParaForjar(r, estado)
+    return f.ouro === 0 && Object.keys(f.materiais).length === 0
+  }
+  g.recomendadas = receitas
+    .filter((r) => !r.possui && !r.bloqueado && serve(r) && notas.get(r.id)?.recomendado)
+    .sort((a, b) => Number(faltaNada(b)) - Number(faltaNada(a)) || pontos(b) - pontos(a))
+    .slice(0, maximoDeRecomendadas)
+  const escolhidas = new Set(g.recomendadas.map((r) => r.id))
+  for (const r of receitas) {
+    if (escolhidas.has(r.id)) continue
+    if (r.possui) g.jaTem.push(r)
+    else if (!serve(r)) g.outrasClasses.push(r)
+    else if (r.bloqueado) g.liberaDepois.push(r)
+    else if (faltaNada(r)) g.prontas.push(r)
+    else g.faltaMaterial.push(r)
+  }
+  const porGanho = (a: ReceitaDaForja, b: ReceitaDaForja) => pontos(b) - pontos(a) || a.nivel_minimo - b.nivel_minimo
+  g.prontas.sort(porGanho)
+  g.faltaMaterial.sort(porGanho)
+  g.liberaDepois.sort((a, b) => a.nivel_minimo - b.nivel_minimo)
+  g.outrasClasses.sort((a, b) => a.nivel_minimo - b.nivel_minimo)
+  return g
 }
 
 type Resposta<T> = { ok: true; dados: T } | { ok: false; erro: string }

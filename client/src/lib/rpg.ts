@@ -180,6 +180,8 @@ export interface EstadoEquipamento {
   ouro?: number
   /** Conjuntos com ao menos uma peça em uso. */
   conjuntos?: ConjuntoEmUso[]
+  /** Todos os conjuntos do jogo, com o bônus de cada faixa. */
+  catalogo_de_conjuntos?: { id: string; nome: string; bonus_2: string; bonus_4?: string; bonus_6?: string }[]
   /** Sintonia elemental: elemento do personagem, peças em uso dele e se a Ressonância vale. */
   elemento?: string
   pecas_em_sintonia?: number
