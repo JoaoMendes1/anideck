@@ -5,6 +5,8 @@ import (
 	"context"
 	"net/http"
 	"net/http/httptest"
+	"os"
+	"strings"
 	"testing"
 
 	"github.com/JoaoMendes1/anideck/internal/middleware"
@@ -84,5 +86,36 @@ func TestHandleInvocar_SemPersonagemAntesDeSortear(t *testing.T) {
 	(&RPGHandler{}).HandleInvocar(w, req.WithContext(ctx))
 	if w.Code != http.StatusNotFound && w.Code != http.StatusServiceUnavailable {
 		t.Fatalf("sem personagem: esperava 404 (ou 503 sem banco), recebeu %d", w.Code)
+	}
+}
+
+func TestOuroDaInvocacao(t *testing.T) {
+	casos := []struct{ nivel, esperado int }{
+		{0, 25}, {1, 25}, {7, 25}, {8, 26}, {20, 50}, {60, 130},
+	}
+	for _, c := range casos {
+		if got := OuroDaInvocacao(c.nivel); got != c.esperado {
+			t.Errorf("OuroDaInvocacao(%d) = %d, esperado %d", c.nivel, got, c.esperado)
+		}
+	}
+}
+
+// A regra vive no banco; o teste confere que a migration mantém o filtro de herói, a janela de
+// nível e a mesma fórmula de Ouro do Go.
+func TestInvocacaoJustaNaMigration(t *testing.T) {
+	bruto, err := os.ReadFile("../../sql/147_rpg_invocacao_justa.sql")
+	if err != nil {
+		t.Fatalf("falha ao ler sql/147: %v", err)
+	}
+	sql := string(bruto)
+	for _, trecho := range []string{
+		"public.rpg_item_serve(it.classes, it.personagem_exclusivo, h.base)",
+		"it.nivel_minimo <= v_nivel + 5",
+		"GREATEST(25, 10 + 2 * GREATEST(1, COALESCE(p_nivel, 1)))",
+		"'ouro_por_tentativa', public.rpg_ouro_da_invocacao(v_nivel)",
+	} {
+		if !strings.Contains(sql, trecho) {
+			t.Errorf("sql/147 sem o trecho %q", trecho)
+		}
 	}
 }

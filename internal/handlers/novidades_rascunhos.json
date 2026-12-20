@@ -880,5 +880,17 @@
         "caminho": "/invocacao"
       }
     ]
+  },
+  {
+    "chave": "2026-12-20-invocacao-justa",
+    "titulo": "Invocação feita para os seus heróis",
+    "categoria": "balanceamento",
+    "resumo": "A Invocação agora só sorteia itens que algum dos seus heróis pode usar, e de preferência até 5 níveis acima do seu. Acabou a arma de outra classe ou de nível 50 no lugar do seu prêmio.\n\nQuando a tentativa vira Ouro, o valor cresce com o seu nível: no nível 20, são 50 de Ouro em vez de 25. As chances e as garantias de Raro e Lendário continuam as mesmas.",
+    "links": [
+      {
+        "rotulo": "Ir para a Invocação",
+        "caminho": "/invocacao"
+      }
+    ]
   }
 ]
