@@ -1239,6 +1239,57 @@ export async function invocar(vezes: 1 | 10): Promise<{ dados?: EstadoInvocacao;
   }
 }
 
+// --- Baú de nível (sql/148) -------------------------------------------------------------
+
+export interface NivelPremiado {
+  nivel: number
+  ouro: number
+  bilhetes: number
+  monstros: string[]
+  /** Equipamentos desse nível que servem a algum herói desbloqueado. */
+  itens: number
+}
+
+export interface RespostaBauDeNivel {
+  nivel: number
+  niveis: NivelPremiado[]
+  ouro_ganho: number
+  bilhetes_ganhos: number
+  ouro: number
+  bilhetes: number
+}
+
+/** Abre os baús dos níveis ainda não premiados. Dois pedidos seguidos pagam uma vez só. */
+export async function resgatarBauDeNivel(): Promise<{ dados?: RespostaBauDeNivel; erro?: string }> {
+  const falha = 'Não foi possível abrir o baú agora.'
+  try {
+    const res = await fetch('/api/rpg/bau-nivel', {
+      method: 'POST',
+      headers: { ...(await cabecalhoDeAutenticacao()) },
+    })
+    const json = (await res.json().catch(() => null)) as (RespostaBauDeNivel & { error?: string }) | null
+    if (!res.ok) return { erro: json?.error || falha }
+    if (!json || !Array.isArray(json.niveis)) return { erro: falha }
+    if (json.ouro_ganho > 0 || json.bilhetes_ganhos > 0) avisarOuroMudou()
+    return { dados: json }
+  } catch {
+    return { erro: falha }
+  }
+}
+
+/** Resume o que os níveis liberaram, para a celebração: monstros novos e equipamentos. */
+export function resumoDoQueLiberou(niveis: NivelPremiado[]): string {
+  const monstros = niveis.flatMap((n) => n.monstros)
+  const itens = niveis.reduce((soma, n) => soma + n.itens, 0)
+  const partes: string[] = []
+  if (itens > 0) partes.push(itens === 1 ? '1 equipamento novo para os seus heróis' : `${itens} equipamentos novos para os seus heróis`)
+  if (monstros.length > 0) {
+    const nomes = monstros.length <= 3 ? monstros.join(', ') : `${monstros.slice(0, 3).join(', ')} e mais ${monstros.length - 3}`
+    partes.push(`${monstros.length === 1 ? 'o monstro novo' : 'os monstros novos'} ${nomes}`)
+  }
+  return partes.length > 0 ? `Liberou ${partes.join(' e ')}.` : ''
+}
+
 // --- Masmorras (sql/091) ---------------------------------------------------------------
 
 export interface MasmorraNaLista {

@@ -892,5 +892,17 @@
         "caminho": "/invocacao"
       }
     ]
+  },
+  {
+    "chave": "2026-12-20-bau-de-nivel",
+    "titulo": "Baú a cada nível da Guilda",
+    "categoria": "novidade",
+    "resumo": "Subir de nível agora abre um baú: 30 de Ouro por nível alcançado (660 no nível 22) e 2 bilhetes de Invocação. Nos níveis múltiplos de 5, vêm mais 5 bilhetes.\n\nO aviso aparece na hora em que você sobe e conta o que o nível liberou: equipamentos novos para os seus heróis e monstros novos nas Expedições. O prêmio vale a partir do seu próximo nível.",
+    "links": [
+      {
+        "rotulo": "Ver a Guilda",
+        "caminho": "/guilda"
+      }
+    ]
   }
 ]
