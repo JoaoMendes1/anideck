@@ -1174,6 +1174,8 @@ export interface ChancesInvocacao {
   /** Esta tentativa sem Lendário é Lendária. */
   lendario_garantido: number
   ouro_por_tentativa: number
+  /** Até que nível o sorteio prefere itens: o nível do jogador mais 5. */
+  nivel_maximo_item?: number
 }
 
 export type ItemInvocado =

@@ -186,6 +186,11 @@ export default function Invocacao() {
                 <strong>{porcentagem(estado.chance_lendario_agora)}</strong>.
               </span>
             </p>
+            <p className="m-0 text-xs leading-snug text-text">
+              Só saem itens que algum dos seus heróis pode usar
+              {estado.chances.nivel_maximo_item ? `, de preferência até o nível ${estado.chances.nivel_maximo_item}` : ''}. O Ouro
+              cresce com o seu nível.
+            </p>
             <p className="m-0 text-xs leading-snug text-muted">
               Bilhetes só vêm de vitórias nas expedições. Eles não são vendidos, não podem ser comprados com AniCoins e não são transferidos entre contas.
             </p>

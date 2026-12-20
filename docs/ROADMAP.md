@@ -1448,3 +1448,7 @@ senha rotacionada (26), e o painel do provedor desfaz a configuração com um cl
 
 - [x] **`GET /api/anime/{id}` usa a curadoria em memória** (`CarregarCuradoria`) em vez de consultar `curated_animes` a cada abertura (`#380`)
 - [x] **Estatísticas da comunidade em cache por 1 hora** (`estatisticasEmCache` em `internal/anilist/cache.go`): uma chamada à AniList a menos por visita ao detalhe (`#380`)
+
+### Gamificação: análise do jogo e recompensas — 20/12/2026
+
+- [x] **Invocação justa** ([#390](https://github.com/JoaoMendes1/anideck/issues/390)): só sorteia itens que sirvam a algum herói desbloqueado, de preferência até 5 níveis acima do jogador; o resultado Ouro vale `10 + 2 × nível` (mínimo 25). `sql/147`

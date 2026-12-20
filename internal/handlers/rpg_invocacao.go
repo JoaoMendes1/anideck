@@ -22,7 +22,22 @@ type ChancesInvocacao struct {
 	LendarioSobeEm    int `json:"lendario_sobe_em"`
 	LendarioPasso     int `json:"lendario_passo"`
 	LendarioGarantido int `json:"lendario_garantido"`
-	OuroPorTentativa  int `json:"ouro_por_tentativa"`
+	// OuroPorTentativa vem calculado pelo nível do jogador (rpg_ouro_da_invocacao, sql/147).
+	OuroPorTentativa int `json:"ouro_por_tentativa"`
+	// NivelMaximoItem é até onde o sorteio prefere itens: o nível do jogador mais 5.
+	NivelMaximoItem int `json:"nivel_maximo_item,omitempty"`
+}
+
+// OuroDaInvocacao espelha rpg_ouro_da_invocacao (sql/147): 10 + 2 × nível, nunca abaixo de 25.
+func OuroDaInvocacao(nivel int) int {
+	if nivel < 1 {
+		nivel = 1
+	}
+	ouro := 10 + 2*nivel
+	if ouro < 25 {
+		return 25
+	}
+	return ouro
 }
 
 // ItemInvocado é um resultado do sorteio: um item ou Ouro (Tipo "ouro", sem os campos do

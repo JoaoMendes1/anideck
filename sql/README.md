@@ -178,6 +178,7 @@ SELECT pg_get_viewdef('nome_da_view'::regclass, true);
 | `143_insignias_maratona.sql` | Insígnias de maratona concluída (#341): inclui `Primeira Maratona` (meta 1) e `Lenda das Maratonas` (meta 5) em `app_settings.guilda_insignias` quando ainda não existir regra `maratonas_concluidas`. | 2026-11-20~ |
 | `144_equipamento_exclusivo_por_heroi.sql` | Equipamento exclusivo por cópia possuída (#344): saneia eventuais duplicidades em `rpg_equipados_herois`, bloqueia em `rpg_equipar_item` equipar item cujas cópias já estão todas vestidas por outro herói (informando o nome do herói) e impede `rpg_tirar_copia_repetida` de vender/desmontar cópia em uso. **Depois do `142`** | 2026-11-21~ |
 | `145_aprimoramento_por_copia.sql` | Aprimoramento individual por cópia (#346): `rpg_inventario.aprimoramentos SMALLINT[]` e `rpg_equipados_herois.copia` (com `UNIQUE (user_id, item_id, copia)` deferrable) garantem que upar um item para `+6` aplique apenas àquela cópia enquanto cópias extras permanecem `+0`; atualiza `rpg_equipar_item`, `rpg_aprimorar_item`, `rpg_tirar_copia_repetida`, `rpg_estado_jogador` e `rpg_ficha_de_duelo`. **Depois do `144`** | 2026-11-21~ |
+| `147_rpg_invocacao_justa.sql` | Invocação justa (#390): `rpg_invocar` sorteia só itens que sirvam a algum herói de `rpg_personagens.desbloqueados` (`rpg_item_serve`), preferindo até nível + 5; Ouro por tentativa vira `rpg_ouro_da_invocacao(nivel)` = `GREATEST(25, 10 + 2 × nível)`, também devolvido por `rpg_estado_invocacao` | Pelo deploy |
 
 Datas com `~` são a data do commit, não da aplicação no Supabase.
 
