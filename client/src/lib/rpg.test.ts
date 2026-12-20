@@ -1,6 +1,7 @@
 // client/src/lib/rpg.test.ts
 import { describe, it, expect } from 'vitest'
 import {
+  linhasDoDia,
   resumoDoQueLiberou,
   ESTILO_DA_RARIDADE,
   SLOTS_RPG,
@@ -256,5 +257,25 @@ describe('resumoDoQueLiberou', () => {
 
   it('fica vazio quando o nível não liberou nada', () => {
     expect(resumoDoQueLiberou([nivel(23, [], 0)])).toBe('')
+  })
+})
+
+describe('linhasDoDia', () => {
+  const base = {
+    expedicoes_feitas: 5, expedicoes_limite: 5, masmorras_feitas: 0, masmorras_limite: 1,
+    evento_feito: true, duelos_feitos: 1, duelos_limite: 3, tem_cla: false, cla_atacou: false, pendentes: 2,
+  }
+
+  it('põe o que falta antes do que já foi feito', () => {
+    const linhas = linhasDoDia(base)
+    expect(linhas.map((l) => l.chave)).toEqual(['masmorras', 'duelos', 'expedicoes', 'evento'])
+    expect(linhas[0].progresso).toBe('0 de 1 entrada')
+    expect(linhas[2].progresso).toBe('5 de 5 lutas')
+  })
+
+  it('só mostra o chefe do clã para quem tem clã', () => {
+    expect(linhasDoDia(base).some((l) => l.chave === 'cla')).toBe(false)
+    const comCla = linhasDoDia({ ...base, tem_cla: true })
+    expect(comCla.find((l) => l.chave === 'cla')?.progresso).toBe('1 ataque disponível')
   })
 })
