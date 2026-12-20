@@ -94,6 +94,8 @@ type StatusNivelGuilda struct {
 	PesoMaximoVoto   float64 `json:"peso_maximo_voto"`
 	// Ouro do RPG. Só o resumo da barra do topo preenche; nas outras respostas fica de fora.
 	Ouro                  *int   `json:"ouro,omitempty"`
+	// BausDeNivel: níveis ainda sem o baú de nível (sql/148). Só o resumo preenche.
+	BausDeNivel           int    `json:"baus_de_nivel,omitempty"`
 	UltimoEstornoMissaoEm string `json:"ultimo_estorno_missao_em,omitempty"`
 	XPPendenteTotal       int    `json:"xp_pendente_total,omitempty"`
 	MaratonasConcluidas   int    `json:"maratonas_concluidas"`
@@ -1095,7 +1097,9 @@ func (h *GuildaHandler) HandleResumoGuilda(w http.ResponseWriter, r *http.Reques
 	status.StreakAtual = streakAtual
 	status.MaiorStreak = maiorStreak
 	status.GamificacaoAtiva = economia.Ativo
-	status.Ouro = lerOuroDoJogador(dbClient, userID)
+	var nivelPremiado int
+	status.Ouro, nivelPremiado = lerOuroDoJogador(dbClient, userID)
+	status.BausDeNivel = BausDeNivelPendentes(status.Nivel, nivelPremiado)
 	status.XPPendenteTotal = totalPendenteXP
 
 	var estornosRows []struct {
@@ -1122,13 +1126,13 @@ func (h *GuildaHandler) HandleResumoGuilda(w http.ResponseWriter, r *http.Reques
 // lerOuroDoJogador lê o Ouro em rpg_recursos com o token do usuário (a RLS só devolve a
 // linha dele). Sem linha, quem ainda não lutou, o Ouro é 0. Falha de leitura devolve nil,
 // e a barra esconde o Ouro em vez de mostrar um zero falso.
-func lerOuroDoJogador(dbClient *supabase.Client, userID string) *int {
-	dados, _, err := dbClient.From("rpg_recursos").Select("ouro", "", false).Eq("user_id", userID).Execute()
+func lerOuroDoJogador(dbClient *supabase.Client, userID string) (*int, int) {
+	dados, _, err := dbClient.From("rpg_recursos").Select("ouro,nivel_premiado", "", false).Eq("user_id", userID).Execute()
 	if err != nil {
 		log.Printf("[GUILDA] Falha ao ler o Ouro (user=%s): %v", userID, err)
-		return nil
+		return nil, 0
 	}
-	return ouroDaLeitura(dados)
+	return ouroDaLeitura(dados), nivelPremiadoDaLeitura(dados)
 }
 
 // ouroDaLeitura interpreta a resposta do PostgREST: lista vazia é Ouro 0.
@@ -1144,6 +1148,18 @@ func ouroDaLeitura(dados []byte) *int {
 		ouro = linhas[0].Ouro
 	}
 	return &ouro
+}
+
+// nivelPremiadoDaLeitura devolve o maior nível já premiado; zero quando não há linha (sem
+// personagem), o que não abre baú nenhum.
+func nivelPremiadoDaLeitura(dados []byte) int {
+	var linhas []struct {
+		NivelPremiado int `json:"nivel_premiado"`
+	}
+	if err := json.Unmarshal(dados, &linhas); err != nil || len(linhas) == 0 {
+		return 0
+	}
+	return linhas[0].NivelPremiado
 }
 
 // HandleGetGuilda devolve o estado completo da página /guilda.

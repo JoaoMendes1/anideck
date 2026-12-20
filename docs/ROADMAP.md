@@ -1452,3 +1452,4 @@ senha rotacionada (26), e o painel do provedor desfaz a configuração com um cl
 ### Gamificação: análise do jogo e recompensas — 20/12/2026
 
 - [x] **Invocação justa** ([#390](https://github.com/JoaoMendes1/anideck/issues/390)): só sorteia itens que sirvam a algum herói desbloqueado, de preferência até 5 níveis acima do jogador; o resultado Ouro vale `10 + 2 × nível` (mínimo 25). `sql/147`
+- [x] **Baú de nível** ([#393](https://github.com/JoaoMendes1/anideck/issues/393)): cada nível novo paga 30 × nível de Ouro e 2 bilhetes (+5 nos múltiplos de 5), sem retroativo; celebração mostra monstros e equipamentos liberados. `sql/148`, `POST /api/rpg/bau-nivel`

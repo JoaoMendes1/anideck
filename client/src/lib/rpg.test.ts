@@ -1,6 +1,7 @@
 // client/src/lib/rpg.test.ts
 import { describe, it, expect } from 'vitest'
 import {
+  resumoDoQueLiberou,
   ESTILO_DA_RARIDADE,
   SLOTS_RPG,
   descreverTurno,
@@ -237,5 +238,23 @@ describe('efeitos de status no registro da luta', () => {
     expect(descreverTurno(t({ atacante: 'monstro', dano: 8, tique: 'Sangramento' }), 'Lobo')).toEqual({ texto: 'Você sofre Sangramento', valor: '−8' })
     expect(descreverTurno(t({ atacante: 'monstro', perdeu_vez: 'Atordoamento' }), 'Lobo').texto).toBe('Lobo está sob Atordoamento e perde a vez')
     expect(descreverTurno(t({ errou: true }), 'Lobo')).toEqual({ texto: 'Você golpeia, mas erra (Ofuscamento)', valor: '0' })
+  })
+})
+
+describe('resumoDoQueLiberou', () => {
+  const nivel = (n: number, monstros: string[], itens: number) => ({ nivel: n, ouro: 30 * n, bilhetes: 2, monstros, itens })
+
+  it('junta equipamentos e monstros de vários níveis', () => {
+    expect(resumoDoQueLiberou([nivel(22, ['Golem'], 1), nivel(23, [], 2)])).toBe(
+      'Liberou 3 equipamentos novos para os seus heróis e o monstro novo Golem.',
+    )
+  })
+
+  it('corta a lista de monstros depois de três', () => {
+    expect(resumoDoQueLiberou([nivel(30, ['A', 'B', 'C', 'D'], 0)])).toBe('Liberou os monstros novos A, B, C e mais 1.')
+  })
+
+  it('fica vazio quando o nível não liberou nada', () => {
+    expect(resumoDoQueLiberou([nivel(23, [], 0)])).toBe('')
   })
 })
