@@ -2,6 +2,7 @@ import { Suspense, useState } from 'react'
 import AvisoModeracao from './moderacao/AvisoModeracao'
 import AvisoNovidades from './novidades/AvisoNovidades'
 import ConvitesDeLuta from './rpg/ConvitesDeLuta'
+import BauDeNivel from './guilda/BauDeNivel'
 import { Outlet, useLocation } from 'react-router-dom'
 import Navbar from './Navbar'
 import BottomNav from './BottomNav'
@@ -64,6 +65,7 @@ function LayoutInterno() {
         <AvisoModeracao />
         <AvisoNovidades />
         <ConvitesDeLuta />
+        {session && <BauDeNivel />}
         {/* Só o miolo espera o código da página chegar (ver lazy() no App.tsx);
             Navbar e BottomNav ficam de pé durante a espera. */}
         <LimiteDeErro chave={pathname}>
