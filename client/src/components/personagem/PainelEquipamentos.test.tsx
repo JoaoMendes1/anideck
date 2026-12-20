@@ -68,7 +68,7 @@ describe('PainelEquipamentos', () => {
 
     fireEvent.click(await screen.findByRole('button', { name: 'Arma: Espada de Ferro. Trocar' }))
     expect(screen.getByText('+6 Ataque')).toBeTruthy()
-    expect(screen.getByText('nível 55')).toBeTruthy()
+    expect(screen.getByText('Nível 55')).toBeTruthy()
     expect(screen.getAllByRole('button', { name: 'Equipar' })).toHaveLength(1)
 
     fireEvent.click(screen.getByRole('button', { name: 'Equipar' }))
@@ -211,7 +211,7 @@ describe('Uso exclusivo por cópia entre heróis', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Arma: vazio. Equipar' }))
 
     expect(screen.getByText('Em uso por Espadachim de Éter')).toBeTruthy()
-    expect(screen.getByText('Em uso por Haruto (+6) · 1 livre (+0)')).toBeTruthy()
+    expect(screen.getByText('Em uso por Haruto (+6). 1 cópia livre.')).toBeTruthy()
     expect(screen.getByText('em uso')).toBeTruthy()
     // Apenas Lâmina de Éter (com 1 cópia livre) mantém botão Equipar ativo.
     expect(screen.getAllByRole('button', { name: 'Equipar' })).toHaveLength(1)

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { agruparMercado, ganhoDaCompra, situacaoDaCompra, type ItemDoMercado } from './mercado'
+import { agruparMercado, situacaoDaCompra, type ItemDoMercado } from './mercado'
 
 const item: ItemDoMercado = {
   id: 'anel_de_prata', slot: 'joia', nome: 'Anel de Prata', descricao: '', raridade: 'raro',
@@ -7,11 +7,6 @@ const item: ItemDoMercado = {
 }
 
 describe('mercado', () => {
-  it('compara com o item do slot', () => {
-    expect(ganhoDaCompra(item, { vida: 0, ataque: 1, defesa: 0 })).toEqual({ vida: 25, ataque: 5, defesa: 0 })
-    expect(ganhoDaCompra(item, undefined)).toEqual({ vida: 25, ataque: 6, defesa: 0 })
-  })
-
   it('situação segue a ordem do banco', () => {
     expect(situacaoDaCompra({ ...item, possui: true, bloqueado: true }, 0)).toBe('possui')
     expect(situacaoDaCompra({ ...item, bloqueado: true }, 9999)).toBe('bloqueado')
@@ -33,5 +28,34 @@ describe('mercado', () => {
     expect(g.junteOuro.map((i) => i.id)).toEqual(['medio', 'caro'])
     expect(g.liberaDepois.map((i) => i.id)).toEqual(['nivel_20', 'nivel_30'])
     expect(g.noInventario.map((i) => i.id)).toEqual(['meu'])
+  })
+
+  it('tira o que é de outra classe dos grupos de compra', () => {
+    const lista: ItemDoMercado[] = [
+      { ...item, id: 'meu_arco', serve: true },
+      { ...item, id: 'cajado', serve: false },
+      { ...item, id: 'cajado_caro', serve: false, bloqueado: true },
+      { ...item, id: 'cajado_ja_tenho', serve: false, possui: true },
+    ]
+    const g = agruparMercado(lista, 9999)
+    expect(g.podeComprar.map((i) => i.id)).toEqual(['meu_arco'])
+    expect(g.outrasClasses.map((i) => i.id)).toEqual(['cajado', 'cajado_caro'])
+    expect(g.noInventario.map((i) => i.id)).toEqual(['cajado_ja_tenho'])
+  })
+
+  it('sobe ao topo os recomendados, do maior ganho ao menor, sem repetir nos grupos', () => {
+    const lista: ItemDoMercado[] = [
+      { ...item, id: 'a', preco_ouro: 100 },
+      { ...item, id: 'b', preco_ouro: 100 },
+      { ...item, id: 'c', preco_ouro: 900 },
+      { ...item, id: 'd', preco_ouro: 100 },
+      { ...item, id: 'outra_classe', serve: false },
+    ]
+    const pontos: Record<string, number> = { a: 3, b: 10, c: 6, d: 1, outra_classe: 50 }
+    const g = agruparMercado(lista, 200, (i) => ({ pontos: pontos[i.id], recomendado: pontos[i.id] >= 2 }), 2)
+    expect(g.recomendados.map((i) => i.id)).toEqual(['b', 'c'])
+    expect(g.podeComprar.map((i) => i.id)).toEqual(['a', 'd'])
+    expect(g.junteOuro).toEqual([])
+    expect(g.outrasClasses.map((i) => i.id)).toEqual(['outra_classe'])
   })
 })

@@ -7,22 +7,23 @@
 // Fecha no X, no Esc e no toque fora. A troca é conferida e gravada no servidor.
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { Ban, Coins, Hammer, Layers, Lock, Recycle, Sparkles, X } from 'lucide-react'
+import { Ban, Check, Coins, Hammer, Lock, Recycle, Sparkles, X } from 'lucide-react'
 import {
   SLOTS_RPG,
   aprimorarItem,
-  diferencaDaTroca,
   equiparItemRPG,
   obterEquipamentos,
-  estiloDaRaridade,
-  resumoDoItem,
   textoDosRequisitos,
   SINTONIA,
-  textoDasClasses,
   type EstadoEquipamento,
+  type ItemDoInventario,
   type SlotId,
 } from '../../lib/rpg'
-import IconeDoItem from '../rpg/IconeDoItem'
+import { contextoDoEstado, organizarSlot } from '../../lib/recomendacao'
+import { membroDoElenco } from '../../lib/personagem'
+import CartaoDePeca from '../equipamento/CartaoDePeca'
+import Recolhido from '../equipamento/Recolhido'
+import SeloDaClasse from '../equipamento/SeloDaClasse'
 import IconeOuro from '../IconeOuro'
 import { desmontarRepetido, textoDosMateriais, valorDeVenda, venderRepetido } from '../../lib/forja'
 
@@ -42,16 +43,6 @@ function useDesktop(): boolean {
     return () => mq.removeEventListener('change', mudar)
   }, [])
   return desktop
-}
-
-function Diferenca({ valor, rotulo }: { valor: number; rotulo: string }) {
-  if (valor === 0) return null
-  return (
-    <span className={valor > 0 ? 'text-green' : 'text-coral'}>
-      {valor > 0 ? '+' : ''}
-      {valor} {rotulo}
-    </span>
-  )
 }
 
 export default function EscolhaDeItem({
@@ -148,10 +139,171 @@ export default function EscolhaDeItem({
   const opcoes = estado.inventario.filter((i) => i.slot === slot)
   const lado = SLOTS_DA_ESQUERDA.includes(slot) ? 'left-20 lg:left-24' : 'right-20 lg:right-24'
 
+  const ctx = contextoDoEstado(estado)
+  const organizado = organizarSlot(opcoes, ctx)
+  const nomeDoHeroi = estado.personagem_base ? membroDoElenco(estado.personagem_base).nome : undefined
+
+  const cartao = (item: ItemDoInventario, recomendado = false) => {
+    const nivel = item.aprimoramento ?? 0
+    const custo = item.custo_aprimorar ?? 0
+    const emUsoOutros = item.em_uso_outros ?? 0
+    const semCopiaLivre = !item.equipado && emUsoOutros >= item.quantidade
+    const copiasLivres = Math.max(0, item.quantidade - (item.equipado ? 1 : 0) - emUsoOutros)
+    const emUsoPorTexto =
+      item.em_uso_detalhes && item.em_uso_detalhes.length > 0
+        ? item.em_uso_detalhes.map((d) => (d.aprimoramento > 0 ? `${d.heroi} (+${d.aprimoramento})` : d.heroi)).join(', ')
+        : (item.em_uso_por ?? []).join(', ') || 'outro personagem'
+    const copiaAlvo = item.copia_alvo && item.copia_alvo > 0 ? item.copia_alvo : undefined
+    const podeComparar = !item.equipado && !semCopiaLivre && !item.bloqueado && !item.nao_serve && !item.falta_requisito
+    return (
+      <CartaoDePeca
+        key={item.id}
+        peca={item}
+        serve={!item.nao_serve}
+        bloqueado={item.bloqueado}
+        avaliacao={organizado.avaliacoes[item.id]}
+        recomendado={recomendado}
+        nomeDoHeroi={nomeDoHeroi}
+        nomeDoEquipado={noSlot?.nome}
+        classeDoHeroi={ctx.classe}
+        catalogoDoConjunto={item.conjunto ? ctx.catalogo[item.conjunto] : undefined}
+        pecasDoConjuntoAntes={item.conjunto ? ctx.pecasPorConjunto[item.conjunto] : undefined}
+        comparar={podeComparar}
+        descricao={item.descricao}
+        sufixoDoNome={
+          <>
+            {nivel > 0 && <span className="ml-1.5 tabular-nums text-sm text-gold">+{nivel}</span>}
+            {item.quantidade > 1 && <span className="ml-1.5 tabular-nums text-xs text-muted">×{item.quantidade}</span>}
+          </>
+        }
+        avisos={
+          (item.falta_requisito || (item.requisitos && textoDosRequisitos(item.requisitos)) || emUsoOutros > 0 || item.em_sintonia) && (
+            <div className="flex flex-col gap-0.5">
+              {item.requisitos && textoDosRequisitos(item.requisitos) && (
+                <p className={`m-0 text-xs ${item.falta_requisito ? 'font-bold text-coral' : 'text-muted'}`}>
+                  {item.falta_requisito ?? `Requisito: ${textoDosRequisitos(item.requisitos)}`}
+                </p>
+              )}
+              {emUsoOutros > 0 && (
+                <p className="m-0 text-xs font-bold text-gold">
+                  {item.equipado ? `Outra cópia em uso por ${emUsoPorTexto}` : `Em uso por ${emUsoPorTexto}`}
+                  {!item.equipado && item.quantidade > 1 && copiasLivres > 0 ? `. ${copiasLivres} ${copiasLivres === 1 ? 'cópia livre' : 'cópias livres'}.` : ''}
+                </p>
+              )}
+              {item.em_sintonia && (
+                <p className="m-0 inline-flex items-center gap-1 text-xs font-bold text-gold">
+                  <Sparkles size={11} aria-hidden="true" /> Sintonia: +{SINTONIA.bonusPct}% no seu herói
+                </p>
+              )}
+            </div>
+          )
+        }
+        extra={
+          <>
+            {item.quantidade > 1 && (
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-void/40 px-2 py-1.5 tabular-nums text-xs">
+                <span className="text-muted">
+                  {copiasLivres === 0 ? 'Todas as cópias estão equipadas' : item.quantidade - 1 === 1 ? '1 cópia repetida' : `${item.quantidade - 1} cópias repetidas`}
+                </span>
+                <span className="flex gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => tirarCopia(item.id, item.nome, 'vender')}
+                    disabled={salvando || copiasLivres === 0}
+                    aria-label={`Vender uma cópia de ${item.nome} por ${valorDeVenda(item.raridade)} de Ouro`}
+                    className="inline-flex min-h-10 cursor-pointer items-center gap-1 rounded-full border border-gold/50 px-3 font-bold text-gold hover:bg-gold/10 disabled:cursor-not-allowed disabled:opacity-50"
+                  >
+                    <Coins size={12} aria-hidden="true" /> +{valorDeVenda(item.raridade)}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => tirarCopia(item.id, item.nome, 'desmontar')}
+                    disabled={salvando || copiasLivres === 0}
+                    aria-label={`Desmontar uma cópia de ${item.nome} em materiais da Forja`}
+                    className="inline-flex min-h-10 cursor-pointer items-center gap-1 rounded-full border border-holo-2/50 px-3 font-bold text-holo-2 hover:bg-holo-2/10 disabled:cursor-not-allowed disabled:opacity-50"
+                  >
+                    <Recycle size={12} aria-hidden="true" /> Desmontar
+                  </button>
+                </span>
+              </div>
+            )}
+            {item.aprimoramento_maximo !== undefined && !item.nao_serve && (
+              <div className="flex items-center justify-between gap-2 rounded-lg bg-void/40 px-2 py-1.5 tabular-nums text-xs">
+                <span className="text-muted">
+                  Aprimoramento +{nivel} de +{item.aprimoramento_maximo}
+                </span>
+                {custo > 0 ? (
+                  <button
+                    type="button"
+                    onClick={() => aprimorar(item.id, copiaAlvo)}
+                    disabled={salvando || ouro < custo || semCopiaLivre}
+                    title={semCopiaLivre ? `Troque para quem usa (${emUsoPorTexto}) ou desequipe para aprimorar` : undefined}
+                    aria-label={`Aprimorar ${item.nome} para +${nivel + 1} por ${custo} de Ouro`}
+                    className="inline-flex min-h-10 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-gold/50 px-3 font-bold text-gold hover:bg-gold/10 disabled:cursor-not-allowed disabled:opacity-50"
+                  >
+                    <Hammer size={12} aria-hidden="true" /> +{nivel + 1} por {custo}
+                  </button>
+                ) : (
+                  <span className="font-bold text-gold">no máximo</span>
+                )}
+              </div>
+            )}
+          </>
+        }
+        rodape={
+          item.equipado ? (
+            <>
+              <span className="inline-flex items-center gap-1 text-xs font-bold text-green">
+                <Check size={13} aria-hidden="true" /> Equipado agora
+              </span>
+              <button
+                type="button"
+                onClick={() => trocar('')}
+                disabled={salvando}
+                className="h-10 shrink-0 cursor-pointer rounded-full border border-line px-4 text-xs font-bold text-muted hover:text-text disabled:cursor-wait disabled:opacity-60"
+              >
+                Remover
+              </button>
+            </>
+          ) : semCopiaLivre ? (
+            <span className="ml-auto inline-flex items-center gap-1 rounded-full border border-gold/40 bg-gold/10 px-3 py-1 text-xs font-bold text-gold" title={`Este equipamento está em uso por ${emUsoPorTexto}`}>
+              <Lock size={12} aria-hidden="true" /> em uso
+            </span>
+          ) : item.nao_serve ? (
+            <span className="ml-auto inline-flex items-center gap-1 text-xs font-semibold text-coral">
+              <Ban size={12} aria-hidden="true" /> Não equipa {nomeDoHeroi ? `em ${nomeDoHeroi}` : 'neste herói'}
+            </span>
+          ) : item.falta_requisito ? (
+            <span className="ml-auto inline-flex items-center gap-1 text-xs font-semibold text-coral">
+              <Lock size={12} aria-hidden="true" /> Falta atributo
+            </span>
+          ) : item.bloqueado ? (
+            <span className="ml-auto inline-flex items-center gap-1 text-xs font-semibold text-muted">
+              <Lock size={12} aria-hidden="true" /> Libera no nível {item.nivel_minimo}
+            </span>
+          ) : (
+            <button
+              type="button"
+              onClick={() => trocar(item.id, copiaAlvo)}
+              disabled={salvando}
+              className="ml-auto h-10 shrink-0 cursor-pointer rounded-full bg-holo-1 px-5 text-sm font-extrabold text-void disabled:cursor-wait disabled:opacity-60"
+            >
+              Equipar
+            </button>
+          )
+        }
+      />
+    )
+  }
+
   const conteudo = (
     <div className="flex flex-col gap-2">
       <div className="flex items-center justify-between gap-2">
-        <p className="m-0 text-xs font-semibold text-muted">{rotulo}</p>
+        <p className="m-0 flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-sm font-bold text-text">
+          {rotulo}
+          {nomeDoHeroi && <span className="text-xs font-semibold text-muted">de {nomeDoHeroi}</span>}
+          {ctx.classe && <SeloDaClasse classes={[ctx.classe]} serve />}
+        </p>
         <span className="ml-auto inline-flex items-center gap-1 tabular-nums text-xs text-gold">
           <IconeOuro size={12} /> {ouro} de Ouro
         </span>
@@ -177,173 +329,24 @@ export default function EscolhaDeItem({
       )}
 
       {opcoes.length === 0 ? (
-        <p className="m-0 text-xs text-muted">Você ainda não tem itens para este slot. Eles vêm de batalhas e da invocação.</p>
+        <p className="m-0 text-xs text-muted">Você ainda não tem itens para este slot. Eles vêm de batalhas, da Loja, da Forja e da invocação.</p>
       ) : (
-        <ul className="m-0 flex list-none flex-col gap-2 p-0">
-          {opcoes.map((item) => {
-            const estilo = estiloDaRaridade(item.raridade)
-            const dif = diferencaDaTroca(noSlot, item)
-            const nivel = item.aprimoramento ?? 0
-            const custo = item.custo_aprimorar ?? 0
-            const classes = textoDasClasses(item)
-            const conjunto = item.conjunto ? (estado.conjuntos ?? []).find((c) => c.id === item.conjunto) : undefined
-            const emUsoOutros = item.em_uso_outros ?? 0
-            const semCopiaLivre = !item.equipado && emUsoOutros >= item.quantidade
-            const copiasLivres = Math.max(0, item.quantidade - (item.equipado ? 1 : 0) - emUsoOutros)
-            const emUsoPorTexto =
-              item.em_uso_detalhes && item.em_uso_detalhes.length > 0
-                ? item.em_uso_detalhes.map((d) => (d.aprimoramento > 0 ? `${d.heroi} (+${d.aprimoramento})` : d.heroi)).join(', ')
-                : (item.em_uso_por ?? []).join(', ') || 'outro personagem'
-            const copiaAlvo = item.copia_alvo && item.copia_alvo > 0 ? item.copia_alvo : undefined
-            return (
-              <li key={item.id} className={`flex flex-wrap items-center gap-2 rounded-xl border p-2.5 ${estilo.borda} ${estilo.fundo}`}>
-                <span className={`flex h-10 w-11 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-void/50 ${estilo.texto}`}>
-                  <IconeDoItem id={item.id} slot={item.slot} tamanho={20} />
-                </span>
-                <div className="min-w-0 flex-1">
-                  <p className={`m-0 truncate text-sm font-bold ${estilo.texto}`}>
-                    {item.nome}
-                    {nivel > 0 && <span className="ml-1 tabular-nums text-xs text-gold">+{nivel}</span>}
-                    {item.quantidade > 1 && <span className="ml-1 tabular-nums text-xs text-muted">×{item.quantidade}</span>}
-                  </p>
-                  <p className="m-0 text-xs text-muted">
-                    {estilo.rotulo} · {resumoDoItem(item)}
-                  </p>
-                  {item.descricao && <p className="m-0 text-xs text-muted/80 italic">{item.descricao}</p>}
-                  {classes && (
-                    <p className={`m-0 text-xs ${item.nao_serve ? 'text-coral' : 'text-muted'}`}>Só para {classes}</p>
-                  )}
-                  {item.requisitos && textoDosRequisitos(item.requisitos) && (
-                    <p className={`m-0 text-xs ${item.falta_requisito ? 'font-bold text-coral' : 'text-muted'}`}>
-                      {item.falta_requisito ?? `Requisito: ${textoDosRequisitos(item.requisitos)}`}
-                    </p>
-                  )}
-                  {emUsoOutros > 0 && (
-                    <p className="m-0 text-xs font-bold text-gold">
-                      {item.equipado ? `Outra cópia em uso por ${emUsoPorTexto}` : `Em uso por ${emUsoPorTexto}`}
-                      {!item.equipado && item.quantidade > 1 && copiasLivres > 0
-                        ? ` · ${copiasLivres} ${copiasLivres === 1 ? 'livre' : 'livres'} (+${nivel})`
-                        : ''}
-                    </p>
-                  )}
-                  {item.em_sintonia && (
-                    <p className="m-0 inline-flex items-center gap-1 text-xs font-bold text-gold">
-                      <Sparkles size={11} aria-hidden="true" /> Sintonia: +{SINTONIA.bonusPct}% no seu herói
-                    </p>
-                  )}
-                  {item.conjunto && (
-                    <p className="m-0 inline-flex items-center gap-1 text-xs text-holo-2">
-                      <Layers size={11} aria-hidden="true" />
-                      Conjunto {conjunto?.nome ?? item.conjunto}
-                      {conjunto ? ` · ${conjunto.pecas} em uso` : ''}
-                    </p>
-                  )}
-                  {!item.equipado && !semCopiaLivre && !item.bloqueado && !item.nao_serve && !item.falta_requisito && (
-                    <p className="m-0 flex flex-wrap gap-x-2 tabular-nums text-xs">
-                      <Diferenca valor={dif.vida} rotulo="Vida" />
-                      <Diferenca valor={dif.ataque} rotulo="Ataque" />
-                      <Diferenca valor={dif.defesa} rotulo="Defesa" />
-                      <Diferenca valor={dif.magia} rotulo="Magia" />
-                      <Diferenca valor={dif.velocidade} rotulo="Velocidade" />
-                    </p>
-                  )}
-                </div>
-                {item.equipado ? (
-                  <button
-                    type="button"
-                    onClick={() => trocar('')}
-                    disabled={salvando}
-                    className="h-10 shrink-0 cursor-pointer rounded-full border border-line px-4 text-xs font-bold text-muted hover:text-text disabled:cursor-wait disabled:opacity-60"
-                  >
-                    Remover
-                  </button>
-                ) : semCopiaLivre ? (
-                  <span
-                    className="inline-flex shrink-0 items-center gap-1 rounded-full border border-gold/40 bg-gold/10 px-3 py-1 tabular-nums text-xs font-bold text-gold"
-                    title={`Este equipamento está em uso por ${emUsoPorTexto}`}
-                  >
-                    <Lock size={12} aria-hidden="true" /> em uso
-                  </span>
-                ) : item.nao_serve ? (
-                  <span className="inline-flex shrink-0 items-center gap-1 tabular-nums text-xs text-coral">
-                    <Ban size={12} aria-hidden="true" /> outra classe
-                  </span>
-                ) : item.falta_requisito ? (
-                  <span className="inline-flex shrink-0 items-center gap-1 tabular-nums text-xs text-coral">
-                    <Lock size={12} aria-hidden="true" /> falta atributo
-                  </span>
-                ) : item.bloqueado ? (
-                  <span className="inline-flex shrink-0 items-center gap-1 tabular-nums text-xs text-muted">
-                    <Lock size={12} aria-hidden="true" /> nível {item.nivel_minimo}
-                  </span>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => trocar(item.id, copiaAlvo)}
-                    disabled={salvando}
-                    className="h-10 shrink-0 cursor-pointer rounded-full bg-holo-1 px-4 text-xs font-extrabold text-void disabled:cursor-wait disabled:opacity-60"
-                  >
-                    Equipar
-                  </button>
-                )}
-                {item.quantidade > 1 && (
-                  <div className="flex w-full flex-wrap items-center justify-between gap-2 border-t border-line/60 pt-2 tabular-nums text-xs">
-                    <span className="text-muted">
-                      {copiasLivres === 0
-                        ? 'Todas as cópias estão equipadas'
-                        : item.quantidade - 1 === 1
-                          ? '1 cópia repetida'
-                          : `${item.quantidade - 1} cópias repetidas`}
-                    </span>
-                    <span className="flex gap-1.5">
-                      <button
-                        type="button"
-                        onClick={() => tirarCopia(item.id, item.nome, 'vender')}
-                        disabled={salvando || copiasLivres === 0}
-                        aria-label={`Vender uma cópia de ${item.nome} por ${valorDeVenda(item.raridade)} de Ouro`}
-                        className="inline-flex min-h-10 cursor-pointer items-center gap-1 rounded-full border border-gold/50 px-3 font-bold text-gold hover:bg-gold/10 disabled:cursor-not-allowed disabled:opacity-50"
-                      >
-                        <Coins size={12} aria-hidden="true" /> +{valorDeVenda(item.raridade)}
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => tirarCopia(item.id, item.nome, 'desmontar')}
-                        disabled={salvando || copiasLivres === 0}
-                        aria-label={`Desmontar uma cópia de ${item.nome} em materiais da Forja`}
-                        className="inline-flex min-h-10 cursor-pointer items-center gap-1 rounded-full border border-holo-2/50 px-3 font-bold text-holo-2 hover:bg-holo-2/10 disabled:cursor-not-allowed disabled:opacity-50"
-                      >
-                        <Recycle size={12} aria-hidden="true" /> Desmontar
-                      </button>
-                    </span>
-                  </div>
-                )}
-                {item.aprimoramento_maximo !== undefined && (
-                  <div className="flex w-full items-center justify-between gap-2 border-t border-line/60 pt-2 tabular-nums text-xs">
-                    <span className="text-muted">
-                      Aprimoramento +{nivel} de +{item.aprimoramento_maximo}
-                    </span>
-                    {custo > 0 ? (
-                      <button
-                        type="button"
-                        onClick={() => aprimorar(item.id, copiaAlvo)}
-                        disabled={salvando || ouro < custo || semCopiaLivre}
-                        title={semCopiaLivre ? `Troque para quem usa (${emUsoPorTexto}) ou desequipe para aprimorar` : undefined}
-                        aria-label={`Aprimorar ${item.nome} para +${nivel + 1} por ${custo} de Ouro`}
-                        className="inline-flex min-h-10 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-gold/50 px-3 font-bold text-gold hover:bg-gold/10 disabled:cursor-not-allowed disabled:opacity-50"
-                      >
-                        <Hammer size={12} aria-hidden="true" /> +{nivel + 1} · {custo}
-                      </button>
-                    ) : (
-                      <span className="font-bold text-gold">no máximo</span>
-                    )}
-                  </div>
-                )}
-              </li>
-            )
-          })}
-        </ul>
+        <>
+          {organizado.equipado.length + organizado.uteis.length + organizado.travados.length > 0 && (
+            <ul className="m-0 flex list-none flex-col gap-3 p-0">
+              {organizado.equipado.map((item) => cartao(item))}
+              {organizado.uteis.map((item) => cartao(item, item.id === organizado.recomendadoId))}
+              {organizado.travados.map((item) => cartao(item))}
+            </ul>
+          )}
+          {organizado.outrasClasses.length > 0 && (
+            <Recolhido titulo={`De outras classes (${organizado.outrasClasses.length})`} icone={<Ban size={14} aria-hidden="true" />}>
+              <p className="m-0 mb-3 text-xs text-muted">Não somam nada {nomeDoHeroi ? `em ${nomeDoHeroi}` : 'neste herói'}. Equipe em outro herói do elenco, venda ou desmonte as cópias repetidas.</p>
+              <ul className="m-0 flex list-none flex-col gap-3 p-0">{organizado.outrasClasses.map((item) => cartao(item))}</ul>
+            </Recolhido>
+          )}
+        </>
       )}
-
     </div>
   )
 
@@ -354,7 +357,7 @@ export default function EscolhaDeItem({
         ref={painelRef}
         role="dialog"
         aria-label={`Itens de ${rotulo}`}
-        className={`absolute top-16 z-20 max-h-[calc(100%-6rem)] w-80 overflow-y-auto rounded-2xl border border-holo-3/50 bg-void/95 p-3 shadow-2xl backdrop-blur-md lg:top-20 ${lado}`}
+        className={`absolute top-16 z-20 max-h-[calc(100%-6rem)] w-96 overflow-y-auto rounded-2xl border border-holo-3/50 bg-void/95 p-3 shadow-2xl backdrop-blur-md lg:top-20 ${lado}`}
       >
         {conteudo}
       </div>
@@ -367,7 +370,7 @@ export default function EscolhaDeItem({
       <div
         role="dialog"
         aria-label={`Itens de ${rotulo}`}
-        className="relative max-h-[70vh] overflow-y-auto rounded-t-2xl border-t border-holo-3/50 bg-panel p-4 pb-[max(1rem,env(safe-area-inset-bottom))]"
+        className="relative max-h-[82vh] overflow-y-auto rounded-t-2xl border-t border-holo-3/50 bg-panel p-4 pb-[max(1rem,env(safe-area-inset-bottom))]"
       >
         {conteudo}
       </div>
