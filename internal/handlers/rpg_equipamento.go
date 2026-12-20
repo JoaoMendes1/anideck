@@ -138,6 +138,9 @@ type EstadoEquipamento struct {
 	Ouro int `json:"ouro"`
 	// Conjuntos com ao menos uma peça em uso, com o bônus de cada faixa.
 	Conjuntos []ConjuntoEmUso `json:"conjuntos"`
+	// Todos os conjuntos que o jogo conhece, para a Loja, a Forja e a lista de itens
+	// mostrarem o bônus de um conjunto que o herói ainda não usa.
+	CatalogoDeConjuntos []ConjuntoDoCatalogo `json:"catalogo_de_conjuntos"`
 	// Sintonia elemental (rpg_sintonia.go): o elemento do personagem, quantas peças em uso
 	// são dele e se a Ressonância está ativa.
 	Elemento        string `json:"elemento"`
@@ -548,19 +551,20 @@ func MontarEstadoEquipamentoCompleto(nivel int, personagemBase string, inventari
 
 	base := AplicarBonusDosPontos(DerivarAtributos(nivel, primariosBase.Somar(pontos)), pontos)
 	return EstadoEquipamento{
-		Nivel:             nivel,
-		Base:              base,
-		Atributos:         AplicarRessonancia(SomarAtributos(base, emUso), pecasEmSintonia),
-		PrimariosBase:     primariosBase,
-		Pontos:            pontos,
-		PontosDisponiveis: disponiveis,
-		Slots:             slots,
-		Inventario:        lista,
-		Conjuntos:         ConjuntosEmUso(emUso),
-		Elemento:          elemento,
-		EfeitoDoElemento:  efeitoDoHeroi(elemento),
-		PecasEmSintonia:   pecasEmSintonia,
-		Ressonancia:       pecasEmSintonia >= pecasDaRessonancia,
+		Nivel:               nivel,
+		Base:                base,
+		Atributos:           AplicarRessonancia(SomarAtributos(base, emUso), pecasEmSintonia),
+		PrimariosBase:       primariosBase,
+		Pontos:              pontos,
+		PontosDisponiveis:   disponiveis,
+		Slots:               slots,
+		Inventario:          lista,
+		Conjuntos:           ConjuntosEmUso(emUso),
+		CatalogoDeConjuntos: CatalogoDeConjuntos(),
+		Elemento:            elemento,
+		EfeitoDoElemento:    efeitoDoHeroi(elemento),
+		PecasEmSintonia:     pecasEmSintonia,
+		Ressonancia:         pecasEmSintonia >= pecasDaRessonancia,
 	}
 }
 

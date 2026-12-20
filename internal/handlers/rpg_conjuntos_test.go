@@ -179,3 +179,27 @@ func TestSlotsRPG_SeteSlots(t *testing.T) {
 		}
 	}
 }
+
+func TestCatalogoDeConjuntos(t *testing.T) {
+	catalogo := CatalogoDeConjuntos()
+	if len(catalogo) != len(conjuntosRPG) {
+		t.Fatalf("catálogo com %d conjuntos, esperado %d", len(catalogo), len(conjuntosRPG))
+	}
+	for i := 1; i < len(catalogo); i++ {
+		if catalogo[i-1].ID >= catalogo[i].ID {
+			t.Fatalf("catálogo fora de ordem: %s antes de %s", catalogo[i-1].ID, catalogo[i].ID)
+		}
+	}
+	var carmesim *ConjuntoDoCatalogo
+	for i := range catalogo {
+		if catalogo[i].ID == "carmesim" {
+			carmesim = &catalogo[i]
+		}
+	}
+	if carmesim == nil || carmesim.Nome != "Carmesim" || carmesim.Bonus2 != "+8 Ataque" || carmesim.Bonus4 != "+25% Dano Crítico" {
+		t.Errorf("carmesim errado no catálogo: %+v", carmesim)
+	}
+	if estado := MontarEstadoEquipamento(10, "", nil, nil, PrimariosRPG{}); len(estado.CatalogoDeConjuntos) != len(conjuntosRPG) {
+		t.Errorf("o estado de equipamento deveria trazer o catálogo inteiro, veio %d", len(estado.CatalogoDeConjuntos))
+	}
+}

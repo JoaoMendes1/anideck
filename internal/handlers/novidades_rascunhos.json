@@ -916,5 +916,21 @@
         "caminho": "/guilda?aba=aventura"
       }
     ]
+  },
+  {
+    "chave": "2026-12-20-loja-forja-por-classe",
+    "titulo": "Loja e Forja feitas para o seu herói",
+    "categoria": "layout",
+    "resumo": "Cada peça agora mostra em destaque para qual classe é: verde quando o seu herói usa, coral quando é de outra classe. As peças de outras classes saíram do meio da vitrine e ficam recolhidas no fim, no Mercado, na Forja e na lista de itens do Personagem.\n\nNo topo aparecem as melhores para o seu herói agora, comparadas com o que ele veste, com o porquê: o ganho de atributo, o bônus de conjunto que a peça liga e a sintonia de elemento. O conjunto de cada peça mostra o bônus de 2, 4 e 6 peças, e a Forja diz material por material quanto você tem e quanto falta. Os arcos ganharam ícone de arco.",
+    "links": [
+      {
+        "rotulo": "Abrir o Mercado",
+        "caminho": "/loja?secao=mercado"
+      },
+      {
+        "rotulo": "Abrir a Forja",
+        "caminho": "/loja?secao=forja"
+      }
+    ]
   }
 ]
