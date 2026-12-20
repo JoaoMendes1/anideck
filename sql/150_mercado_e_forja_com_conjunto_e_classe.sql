@@ -1,5 +1,5 @@
 -- =============================================================================
--- 149 — Mercado e Forja com conjunto e classe
+-- 150 — Mercado e Forja com conjunto e classe
 -- =============================================================================
 -- A Loja passa a destacar o conjunto de cada peça e a separar o que serve ao herói ativo:
 --   * rpg_mercado devolve também o `conjunto` de cada item;
